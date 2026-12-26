@@ -1,0 +1,206 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { pipe, tap, get, map, callProp } from "riocuru";
+import { sns, operations } from "aws-client";
+import { SNS, SNSClient, ListTopicsCommand } from "aws-client/v3";
+
+const credentials = { accessKeyId: "TEST", secretAccessKey: "secret" };
+
+const temporary = { ...credentials, sessionToken: "token" };
+
+const base = { region: "us-east-1", credentials };
+
+const metadata = { httpStatusCode: 200, requestId: "id" };
+
+const ok = (action) => (content) =>
+  new Response(
+    "<" +
+      action +
+      "Response><" +
+      action +
+      "Result>" +
+      content +
+      "</" +
+      action +
+      "Result><ResponseMetadata><RequestId>id</RequestId></ResponseMetadata></" +
+      action +
+      "Response>",
+  );
+
+const reply =
+  (content) =>
+  (...[, { body }]) =>
+    ok(new URLSearchParams(body).get("Action"))(content);
+
+const expect = (expected) => (actual) => assert.deepEqual(actual, expected);
+
+const run = (action) => (content) =>
+  sns({ ...base, fetch: reply(content) })(action);
+
+test("all 42 operations accept an AWS Query envelope", () =>
+  pipe(
+    operations,
+    tap((list) => assert.equal(list.length, 42)),
+    map((action) => pipe("", run(action), expect({ $metadata: metadata }))),
+  ));
+
+test("SigV4 matches AWS SignatureV4 including temporary credentials", () =>
+  pipe(
+    "ListTopics",
+    (action) =>
+      sns({
+        ...base,
+        credentials: () => Promise.resolve(temporary),
+        clock: () => new Date(0),
+        fetch: (...[, options]) =>
+          pipe(
+            options,
+            tap(({ headers }) =>
+              assert.equal(
+                headers.authorization,
+                "AWS4-HMAC-SHA256 Credential=TEST/19700101/us-east-1/sns/aws4_request, SignedHeaders=content-type;host;x-amz-date;x-amz-security-token, Signature=d822e2e0c89f08cb1f9f948aaf787b441d1d2d58595b33925d639139b5a36dbf",
+              ),
+            ),
+            () =>
+              "<Topics><member><TopicArn>a&amp;b</TopicArn></member></Topics><NextToken><![CDATA[foo]]></NextToken>",
+            ok("ListTopics"),
+          ),
+      })(action),
+    expect({
+      Topics: [{ TopicArn: "a&b" }],
+      NextToken: "foo",
+      $metadata: metadata,
+    }),
+  ));
+
+const check = (expected) => (action) => (input) =>
+  sns({
+    ...base,
+    fetch: (...[, { body }]) =>
+      pipe(
+        body,
+        (s) => new URLSearchParams(s),
+        Object.fromEntries,
+        expect({ Action: action, Version: "2010-03-31", ...expected }),
+        () => "",
+        ok(action),
+      ),
+  })(action, input);
+
+test("batch messages with binary attributes", () =>
+  check({
+    "PublishBatchRequestEntries.member.1.Message": "hi + 🐱",
+    "PublishBatchRequestEntries.member.1.MessageAttributes.entry.1.Name":
+      "file",
+    "PublishBatchRequestEntries.member.1.MessageAttributes.entry.1.Value.BinaryValue":
+      "/w==",
+  })("PublishBatch")({
+    PublishBatchRequestEntries: [
+      {
+        Message: "hi + 🐱",
+        MessageAttributes: { file: { BinaryValue: new Uint8Array([255]) } },
+      },
+    ],
+  }));
+
+test("empty lists and map attributes", () =>
+  check({
+    Tags: "",
+    "Attributes.entry.1.key": "a",
+    "Attributes.entry.1.value": "b",
+  })("CreateTopic")({ Tags: [], Attributes: { a: "b" } }));
+
+test("decodes boolean", () =>
+  pipe(
+    "<IsInSandbox>true</IsInSandbox>",
+    run("GetSMSSandboxAccountStatus"),
+    get("IsInSandbox"),
+    expect(true),
+  ));
+
+test("decodes timestamps", () =>
+  pipe(
+    "<PhoneNumbers><member><CreatedAt>2026-01-01T00:00:00Z</CreatedAt></member></PhoneNumbers>",
+    run("ListOriginationNumbers"),
+    get("PhoneNumbers.0.CreatedAt"),
+    expect(new Date("2026-01-01")),
+  ));
+
+test("decodes string maps", () =>
+  pipe(
+    "<Attributes><entry><key>count</key><value>001</value></entry></Attributes>",
+    run("GetTopicAttributes"),
+    get("Attributes"),
+    expect({ count: "001" }),
+  ));
+
+test("service errors", () =>
+  assert.rejects(
+    sns({
+      ...base,
+      fetch: () =>
+        new Response(
+          "<ErrorResponse><Error><Code>Denied</Code><Message>no</Message></Error><RequestId>id</RequestId></ErrorResponse>",
+          { status: 403 },
+        ),
+    })("ListTopics"),
+    {
+      name: "Denied",
+      message: "no",
+      $metadata: { httpStatusCode: 403, requestId: "id" },
+    },
+  ));
+
+test("unexpected envelope", () =>
+  assert.rejects(
+    sns({ ...base, fetch: () => new Response("<Other>bad</Other>") })(
+      "ListTopics",
+    ),
+    { name: "ServiceError", message: "bad" },
+  ));
+
+test("invalid endpoint", () =>
+  assert.rejects(
+    sns({ ...base, endpoint: "https://example.org/path" })("ListTopics"),
+    /endpoint/,
+  ));
+
+test("missing credentials", () =>
+  assert.rejects(sns({ region: "us-east-1" })("ListTopics"), /credentials/));
+
+test("unknown operation", () =>
+  assert.rejects(sns(base)("constructor"), /Unknown/));
+
+const config = { ...base, fetch: reply("<Topics/>") };
+
+const command = new ListTopicsCommand({});
+
+test("v3 send", () =>
+  pipe(
+    config,
+    (c) => new SNSClient(c),
+    tap(callProp("destroy")),
+    callProp("send", command),
+    get("Topics"),
+    expect([]),
+  ));
+
+test("v3 aggregated API", () =>
+  pipe(
+    config,
+    (c) => new SNS(c),
+    callProp("listTopics", {}),
+    get("Topics"),
+    expect([]),
+  ));
+
+test("SNS Publish preserves message and sequence identifiers as strings", () =>
+  pipe(
+    "<MessageId>msg-1</MessageId><SequenceNumber>000123</SequenceNumber>",
+    run("Publish"),
+    expect({
+      MessageId: "msg-1",
+      SequenceNumber: "000123",
+      $metadata: metadata,
+    }),
+  ));

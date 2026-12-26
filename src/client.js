@@ -1,0 +1,137 @@
+import {
+  pipe,
+  assign,
+  get,
+  when,
+  isFunction,
+  applyTo,
+  reject,
+  switchCase,
+  or,
+  not,
+  identity,
+  isIn,
+  eq,
+  append,
+  prepend,
+} from "riocuru";
+
+import { encode } from "./query.js";
+import { read } from "./xml.js";
+import { sign } from "./sign.js";
+
+const invalid = (message) => () => reject(new TypeError(message));
+
+const send = ({
+  region,
+  service,
+  ec2Query,
+  url,
+  credentials,
+  clock,
+  transport,
+  action,
+  body,
+  output,
+  signal,
+}) =>
+  pipe(
+    { region, url, credentials, body, service },
+    assign({ date: clock }),
+    sign,
+    (headers) =>
+      transport(url, {
+        method: "POST",
+        headers,
+        body,
+        signal,
+        redirect: "error",
+      }),
+    read({ action, shape: output, ec2Query }),
+  );
+
+const request = pipe(
+  assign({
+    credentials: pipe(get("credentials"), when(isFunction, applyTo())),
+  }),
+  switchCase(
+    or(
+      not(get("credentials.accessKeyId")),
+      not(get("credentials.secretAccessKey")),
+    ),
+    invalid("Missing AWS credentials"),
+    pipe(assign({ body: encode }), send),
+  ),
+);
+
+const invoke =
+  (model) =>
+  (config) =>
+  // eslint-disable-next-line riocuru/no-multiple-params -- Public operation, input and optional transport settings.
+  (action, input = {}, options = {}) =>
+    pipe(
+      action,
+      switchCase(
+        (action) => Object.hasOwn(model.operations, action),
+        pipe(
+          () => config,
+          assign({
+            action,
+            input,
+            version: model.version,
+            shape: model.operations[action][0],
+            output: model.operations[action][1],
+            signal: options.abortSignal,
+          }),
+          request,
+        ),
+        invalid("Unknown " + config.service + " action: " + action),
+      ),
+    );
+
+const badEndpoint = invalid("Expected an HTTP(S) endpoint origin");
+
+const invalidUrl = or(
+  get("search"),
+  get("hash"),
+  get("username"),
+  get("password"),
+  not(eq(get("pathname"), "/")),
+  pipe(get("protocol"), not(isIn(["https:", "http:"]))),
+);
+
+const endpointFor = (service) => (region) =>
+  pipe(
+    region,
+    prepend("https://" + service + "."),
+    append(".amazonaws.com"),
+    when(() => region.startsWith("cn-"), append(".cn")),
+  );
+
+export const client =
+  ({
+    service,
+    model,
+    ec2Query = false,
+    endpointForRegion = endpointFor(service),
+    signingRegion = identity,
+  }) =>
+  ({
+    region,
+    credentials,
+    endpoint = endpointForRegion(region),
+    fetch: transport = globalThis.fetch,
+    clock = () => new Date(),
+  }) =>
+    pipe(
+      { service, ec2Query, region, credentials, transport, clock },
+      assign({
+        region: pipe(get("region"), signingRegion),
+        url: () => new URL(endpoint),
+      }),
+      switchCase(
+        pipe(get("url"), invalidUrl),
+        () => badEndpoint,
+        invoke(model),
+      ),
+    );
