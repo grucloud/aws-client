@@ -1,10 +1,8 @@
-import { hash } from "node:crypto";
 import { dirname } from "node:path";
-import { glob, readFile, writeFile } from "node:fs/promises";
+import { glob, readFile } from "node:fs/promises";
 import {
   pipe,
   objOf,
-  assign,
   get,
   and,
   eq,
@@ -15,10 +13,14 @@ import {
   reject,
   callProp,
   tap,
+  tryCatch,
+  when,
+  find,
+  unless,
+  first,
 } from "riocuru";
-import { compile } from "./compile.js";
 
-const clients = new URL("../clients/", import.meta.url);
+export const clients = new URL("../clients/", import.meta.url);
 
 const discover = pipe(
   () => glob("*/package.json", { cwd: clients }),
@@ -27,27 +29,11 @@ const discover = pipe(
   callProp("sort"),
 );
 
-const notice = new URL("../NOTICE", import.meta.url);
+export const readText = (encoding) => (file) => readFile(file, encoding);
 
-const readText = (encoding) => (file) => readFile(file, encoding);
-
-const source = ({ service }) =>
-  pipe(
-    service,
-    (name) => new URL(name + "/package.json", clients),
-    readText("utf8"),
-    JSON.parse,
-    get("awsApiVersion"),
-    switchCase(
-      (version) => /^\d{4}-\d{2}-\d{2}$/.test(version),
-      (version) =>
-        `https://raw.githubusercontent.com/aws/api-models-aws/main/models/${service}/service/${version}/${service}-${version}.json`,
-      () => reject(new Error("Invalid awsApiVersion for " + service)),
-    ),
-  );
-
-const usage = "Usage: npm run schema [-- <service> [model.json]]";
-const invalid = () => reject(new Error(usage));
+const usage =
+  "Usage: npm run download [-- <service>] or npm run compile [-- <service> [model.json]]";
+export const invalid = () => reject(new Error(usage));
 
 const choose = (services) =>
   pipe(
@@ -73,58 +59,33 @@ const choose = (services) =>
 export const select = (args) =>
   pipe(args, discover, (services) => choose(services)(args));
 
-const download = ({ url }) =>
+const matches = (service) =>
   pipe(
-    url,
-    (address) => fetch(address, { signal: AbortSignal.timeout(30000) }),
-    switchCase(get("ok"), callProp("text"), (response) =>
-      reject(new Error(url + " returned HTTP " + response.status)),
+    Object.entries,
+    find(
+      and(
+        pipe(first, callProp("startsWith", "com.amazonaws." + service + "#")),
+        eq(get("1.type"), "service"),
+      ),
     ),
   );
 
-const load = switchCase(
-  get("path"),
-  ({ path }) => readFile(path, "utf8"),
-  download,
-);
-
-export const build = pipe(
-  assign({ url: source }),
-  assign({ raw: load }),
-  assign({
-    data: ({ service, raw }) => pipe(raw, JSON.parse, compile(service)),
-  }),
-);
-
-const save = ({ service, data }) =>
-  writeFile(
-    new URL(`../clients/${service}/${service}.json`, import.meta.url),
-    data,
-  );
-
-const saveText = (file) => (text) => writeFile(file, text);
-
-const updateNotice = (results) =>
+export const validate = (service) =>
   pipe(
-    notice,
-    readText("utf8"),
-    (text) =>
-      results.reduce(
-        (contents, { url, raw }) =>
-          contents.replace(
-            new RegExp(
-              url.replaceAll(".", "\\.") + "\\nSource SHA-256: [a-f0-9]{64}",
-            ),
-            url + "\nSource SHA-256: " + hash("sha256", raw),
-          ),
-        text,
-      ),
-    saveText(notice),
+    get("shapes"),
+    unless(matches(service), () =>
+      reject(new Error("Service does not match Smithy model: " + service)),
+    ),
   );
 
-const persist = pipe(
-  tap(map(save)),
-  switchCase(get("0.path"), undefined, updateNotice),
+const fail = pipe(
+  tap((err) => console.error(err.message, err.cause?.message ?? "")),
+  () => (process.exitCode = 1),
 );
 
-export const generate = pipe(select, map(build), persist);
+export const run = ({ main, command }) =>
+  pipe(
+    process.argv,
+    callProp("slice", 2),
+    when(() => main, tryCatch(command, fail)),
+  );

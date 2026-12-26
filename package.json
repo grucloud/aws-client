@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test",
     "lint": "eslint src clients scripts test-support",
-    "schema": "node scripts/run.js",
+    "download": "node scripts/download.js",
+    "compile": "node scripts/compile.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100"
   },
   "devDependencies": {

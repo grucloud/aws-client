@@ -73,21 +73,22 @@ responses and fake credentials. Coverage thresholds apply to runtime JavaScript.
 ### Rebuild service schemas
 
 ```sh
-npm run schema         # all services in parallel
-npm run schema -- sns  # one service: ec2, iam, sns or sts
+npm run download  # Download all original Smithy models
+npm run compile   # Compile all local models offline
 ```
 
-The compiler discovers services from `clients/*/package.json`. Each client declares
-its AWS model date in `awsApiVersion`, independently of its npm package version.
-The compiler downloads the service models from the main branch of
-[aws/api-models-aws](https://github.com/aws/api-models-aws). It builds all selected
-schemas in memory before writing any files, formats them with Prettier, and
-records the downloaded SHA-256 checksums in `NOTICE`. Review changes to both
-`clients/` and `NOTICE` when upstream models change.
+To update a single service, use `npm run download -- sns` followed by
+`npm run compile -- sns`.
 
-For offline compilation, use `npm run schema -- ec2 /path/to/ec2-2016-11-15.json`
-or `npm run schema -- /path/to/sns.json` for SNS. Local builds leave `NOTICE`
-unchanged.
+Both commands discover clients from `clients/*/package.json`. Download reads
+each client's `awsApiVersion`, fetches its model from
+[aws/api-models-aws](https://github.com/aws/api-models-aws), saves it to
+`clients/<service>/smithy.json`, and updates SHA-256 checksums in `NOTICE`.
+Git and npm packages exclude the raw files.
+
+Compile reads the local files and writes formatted, tracked schemas to
+`clients/<service>/<service>.json`. To use an alternative local file, run
+`npm run compile -- ec2 /path/to/ec2-2016-11-15.json`.
 
 ### Schema format
 

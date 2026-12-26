@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pipe, get, tap, size } from "riocuru";
-import { select, build } from "../schema.js";
+import { select } from "../schema.js";
+import { build } from "../compile.js";
+import { fetchModel, downloadModels } from "../download.js";
 
 const expect = (expected) => (value) => assert.deepEqual(value, expected);
 
@@ -52,7 +54,7 @@ const model = {
 };
 
 test(
-  "download and compile the selected official model in memory",
+  "download the selected model without compiling",
   pipe(
     stub(
       pipe(
@@ -63,10 +65,10 @@ test(
       ),
     ),
     () => ({ service: "sns" }),
-    build,
-    get("data"),
+    fetchModel,
+    get("raw"),
     JSON.parse,
-    expect({ version: "2010-03-31", operations: {} }),
+    expect(model),
   ),
 );
 
@@ -76,7 +78,7 @@ test("reject non-success HTTP responses", (context) =>
       context,
       stub(() => new Response(null, { status: 503 })),
       () => ({ service: "iam" }),
-      build,
+      fetchModel,
     ),
     /iam.*HTTP 503/,
   ));
@@ -87,7 +89,28 @@ test("reject a different service model", (context) =>
       context,
       stub(() => Response.json(model)),
       () => ({ service: "sts" }),
-      build,
+      fetchModel,
     ),
     /does not match/,
   ));
+
+test("download rejects local input", () =>
+  assert.rejects(downloadModels(["sns", "file.json"]), /Usage/));
+
+test("missing input suggests the download command", () =>
+  assert.rejects(
+    build({ service: "sns", path: "missing-model.json" }),
+    /npm run download -- sns/,
+  ));
+
+test(
+  "compile reads a local model without fetching",
+  pipe(
+    stub(() => assert.fail("unexpected network request")),
+    () => ({ service: "sns", path: new URL("./model.json", import.meta.url) }),
+    build,
+    get("data"),
+    JSON.parse,
+    expect({ version: "2010-03-31", operations: {} }),
+  ),
+);

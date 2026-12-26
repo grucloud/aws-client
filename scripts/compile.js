@@ -1,7 +1,11 @@
+import { writeFile } from "node:fs/promises";
+import { clients, readText, select, validate, run } from "./schema.js";
 import { format } from "prettier";
 
 import {
   pipe,
+  assign,
+  tryCatch,
   all,
   values,
   eq,
@@ -14,9 +18,6 @@ import {
   when,
   not,
   prepend,
-  callProp,
-  and,
-  first,
   reject,
 } from "riocuru";
 
@@ -99,31 +100,43 @@ const inputName = switchCase(
   () => wire,
 );
 
-const matches = (service) =>
+export const compile = (service) =>
   pipe(
-    Object.entries,
-    find(
-      and(
-        pipe(first, callProp("startsWith", "com.amazonaws." + service + "#")),
-        eq(get("1.type"), "service"),
+    validate(service),
+    all({
+      version: pipe(values, find(type("service")), get("version")),
+      operations: operations(inputName(service)),
+    }),
+    JSON.stringify,
+    (json) => format(json, { parser: "json" }),
+  );
+
+const localModel = ({
+  service,
+  path = new URL(`${service}/smithy.json`, clients),
+}) =>
+  pipe(
+    path,
+    tryCatch(readText("utf8"), (error) =>
+      reject(
+        new Error(
+          `Cannot read ${error.path}. Run npm run download -- ${service} first.`,
+          { cause: error },
+        ),
       ),
     ),
   );
 
-export const compile = (service) =>
-  pipe(
-    get("shapes"),
-    switchCase(
-      matches(service),
-      pipe(
-        all({
-          version: pipe(values, find(type("service")), get("version")),
-          operations: operations(inputName(service)),
-        }),
-        JSON.stringify,
-        (json) => format(json, { parser: "json" }),
-      ),
-      () =>
-        reject(new Error("Service does not match Smithy model: " + service)),
-    ),
-  );
+export const build = pipe(
+  assign({ raw: localModel }),
+  assign({
+    data: ({ service, raw }) => pipe(raw, JSON.parse, compile(service)),
+  }),
+);
+
+const saveCompiled = ({ service, data }) =>
+  writeFile(new URL(`${service}/${service}.json`, clients), data);
+
+const compileModels = pipe(select, map(build), map(saveCompiled));
+
+run({ main: import.meta.main, command: compileModels });

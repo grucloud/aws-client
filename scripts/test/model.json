@@ -1,0 +1,5 @@
+{
+  "shapes": {
+    "com.amazonaws.sns#SNS": { "type": "service", "version": "2010-03-31" }
+  }
+}
