@@ -1,0 +1,27 @@
+{
+  "name": "@grucloud/aws-client-ec2",
+  "version": "0.1.0",
+  "awsApiVersion": "2016-11-15",
+  "description": "AWS EC2 client for GruCloud",
+  "type": "module",
+  "main": "./ec2.js",
+  "exports": {
+    ".": "./ec2.js"
+  },
+  "files": [
+    "ec2.js",
+    "ec2.json",
+    "LICENSE-AWS",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@grucloud/aws-client-core": "^0.1.0",
+    "riocuru": "0.12.1"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

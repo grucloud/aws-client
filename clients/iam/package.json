@@ -1,0 +1,27 @@
+{
+  "name": "@grucloud/aws-client-iam",
+  "version": "0.1.0",
+  "awsApiVersion": "2010-05-08",
+  "description": "AWS IAM client for GruCloud",
+  "type": "module",
+  "main": "./iam.js",
+  "exports": {
+    ".": "./iam.js"
+  },
+  "files": [
+    "iam.js",
+    "iam.json",
+    "LICENSE-AWS",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@grucloud/aws-client-core": "^0.1.0",
+    "riocuru": "0.12.1"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

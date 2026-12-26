@@ -1,0 +1,20 @@
+{
+  "name": "@grucloud/aws-client-core",
+  "version": "0.1.0",
+  "description": "Shared AWS Query and SigV4 runtime for GruCloud AWS clients",
+  "type": "module",
+  "main": "./client.js",
+  "exports": {
+    ".": "./client.js"
+  },
+  "files": [
+    "*.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "riocuru": "0.12.1",
+    "saxes": "6.0.0"
+  }
+}

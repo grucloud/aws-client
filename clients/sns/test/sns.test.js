@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pipe, tap, get, map, callProp } from "riocuru";
-import { sns, operations } from "aws-client";
-import { SNS, SNSClient, ListTopicsCommand } from "aws-client/v3";
+import { sns, operations } from "@grucloud/aws-client-sns";
+import { SNS, SNSClient, ListTopicsCommand } from "@grucloud/aws-client-sns/v3";
 
 const credentials = { accessKeyId: "TEST", secretAccessKey: "secret" };
 

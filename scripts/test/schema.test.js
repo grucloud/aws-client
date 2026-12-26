@@ -1,0 +1,93 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { pipe, get, tap, size } from "riocuru";
+import { select, build } from "../schema.js";
+
+const expect = (expected) => (value) => assert.deepEqual(value, expected);
+
+test("select a single service case-insensitively", () =>
+  pipe(["SNS"], select, expect([{ service: "sns", path: undefined }])));
+
+test("--all selects each supported client once", () =>
+  pipe(
+    ["--all"],
+    select,
+    expect([
+      { service: "ec2" },
+      { service: "iam" },
+      { service: "sns" },
+      { service: "sts" },
+    ]),
+  ));
+
+test("local files preserve case and default to SNS", () =>
+  pipe(
+    ["Model.json"],
+    select,
+    expect([{ service: "sns", path: "Model.json" }]),
+  ));
+
+test("explicit local file", () =>
+  pipe(
+    ["iam", "IAM.json"],
+    select,
+    expect([{ service: "iam", path: "IAM.json" }]),
+  ));
+
+test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
+
+test("no arguments selects every client", () =>
+  pipe([], select, size, expect(4)));
+
+test("--all cannot use a single input file", () =>
+  assert.rejects(select(["--all", "model.json"]), /Usage/));
+
+const stub = (reply) =>
+  tap(({ mock }) => mock.method(globalThis, "fetch", reply));
+
+const model = {
+  shapes: {
+    "com.amazonaws.sns#SNS": { type: "service", version: "2010-03-31" },
+  },
+};
+
+test(
+  "download and compile the selected official model in memory",
+  pipe(
+    stub(
+      pipe(
+        expect(
+          "https://raw.githubusercontent.com/aws/api-models-aws/main/models/sns/service/2010-03-31/sns-2010-03-31.json",
+        ),
+        () => Response.json(model),
+      ),
+    ),
+    () => ({ service: "sns" }),
+    build,
+    get("data"),
+    JSON.parse,
+    expect({ version: "2010-03-31", operations: {} }),
+  ),
+);
+
+test("reject non-success HTTP responses", (context) =>
+  assert.rejects(
+    pipe(
+      context,
+      stub(() => new Response(null, { status: 503 })),
+      () => ({ service: "iam" }),
+      build,
+    ),
+    /iam.*HTTP 503/,
+  ));
+
+test("reject a different service model", (context) =>
+  assert.rejects(
+    pipe(
+      context,
+      stub(() => Response.json(model)),
+      () => ({ service: "sts" }),
+      build,
+    ),
+    /does not match/,
+  ));

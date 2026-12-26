@@ -3,35 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": {
-    ".": "./clients/sns/sns.js",
-    "./v3": "./clients/sns/v3.js",
-    "./sns/v3": "./clients/sns/v3.js",
-    "./sns": "./clients/sns/sns.js",
-    "./ec2": "./clients/ec2/ec2.js",
-    "./iam": "./clients/iam/iam.js",
-    "./sts": "./clients/sts/sts.js"
-  },
-  "files": [
-    "src",
-    "clients/*/*.js",
-    "clients/*/*.json",
-    "NOTICE",
-    "LICENSE-AWS"
-  ],
   "scripts": {
     "test": "node --test",
     "lint": "eslint src clients scripts test-support",
-    "schema": "node scripts/compile.js",
+    "schema": "node scripts/run.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100"
-  },
-  "dependencies": {
-    "riocuru": "0.12.1",
-    "saxes": "6.0.0"
   },
   "devDependencies": {
     "eslint": "10.17.0",
     "eslint-plugin-riocuru": "0.60.0",
-    "prettier": "^3.3.3"
-  }
+    "prettier": "^3.3.3",
+    "riocuru": "0.12.1"
+  },
+  "workspaces": [
+    "src",
+    "clients/*"
+  ]
 }

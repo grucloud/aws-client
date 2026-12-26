@@ -1,5 +1,5 @@
 import { format } from "prettier";
-import { readFile, writeFile } from "node:fs/promises";
+
 import {
   pipe,
   all,
@@ -78,7 +78,7 @@ const describe = (config) =>
     ({ type }) => scalar[type],
   );
 
-const operations = (shapes) =>
+const operations = (inputName) => (shapes) =>
   pipe(
     shapes,
     Object.entries,
@@ -93,55 +93,37 @@ const operations = (shapes) =>
     Object.fromEntries,
   );
 
-const service = pipe(
-  process.argv,
-  get(3),
-  switchCase(eq(undefined), "sns", () => process.argv[2].toLowerCase()),
+const inputName = switchCase(
+  eq("ec2"),
+  () => requestName,
+  () => wire,
 );
 
-const inputName = pipe(
-  service,
-  switchCase(
-    eq("ec2"),
-    () => requestName,
-    () => wire,
-  ),
-);
-
-const compile = pipe(
-  get("shapes"),
-  all({
-    version: pipe(values, find(type("service")), get("version")),
-    operations,
-  }),
-  JSON.stringify,
-  (json) => format(json, { parser: "json" }),
-);
-
-const load = (encoding) => (path) => readFile(path, encoding);
-
-const matches = pipe(
-  Object.entries,
-  find(
-    and(
-      pipe(first, callProp("startsWith", "com.amazonaws." + service + "#")),
-      eq(get("1.type"), "service"),
+const matches = (service) =>
+  pipe(
+    Object.entries,
+    find(
+      and(
+        pipe(first, callProp("startsWith", "com.amazonaws." + service + "#")),
+        eq(get("1.type"), "service"),
+      ),
     ),
-  ),
-);
-
-const save = (data) =>
-  writeFile(
-    new URL("../clients/" + service + "/" + service + ".json", import.meta.url),
-    data,
   );
 
-pipe(
-  process.argv,
-  (args) => args[3] ?? args[2],
-  load("utf8"),
-  JSON.parse,
-  switchCase(pipe(get("shapes"), matches), pipe(compile, save), () =>
-    reject(new Error("Service does not match Smithy model")),
-  ),
-);
+export const compile = (service) =>
+  pipe(
+    get("shapes"),
+    switchCase(
+      matches(service),
+      pipe(
+        all({
+          version: pipe(values, find(type("service")), get("version")),
+          operations: operations(inputName(service)),
+        }),
+        JSON.stringify,
+        (json) => format(json, { parser: "json" }),
+      ),
+      () =>
+        reject(new Error("Service does not match Smithy model: " + service)),
+    ),
+  );

@@ -1,5 +1,5 @@
 import { keys, switchCase, callProp } from "riocuru";
-import { client } from "../../src/client.js";
+import { client } from "@grucloud/aws-client-core";
 import model from "./iam.json" with { type: "json" };
 
 const china = callProp("startsWith", "cn-");

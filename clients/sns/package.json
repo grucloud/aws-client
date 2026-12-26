@@ -1,0 +1,29 @@
+{
+  "name": "@grucloud/aws-client-sns",
+  "version": "0.1.0",
+  "awsApiVersion": "2010-03-31",
+  "description": "AWS SNS client for GruCloud",
+  "type": "module",
+  "main": "./sns.js",
+  "exports": {
+    ".": "./sns.js",
+    "./v3": "./v3.js"
+  },
+  "files": [
+    "sns.js",
+    "sns.json",
+    "LICENSE-AWS",
+    "NOTICE",
+    "v3.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@grucloud/aws-client-core": "^0.1.0",
+    "riocuru": "0.12.1"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
