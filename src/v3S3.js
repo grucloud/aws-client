@@ -1,6 +1,8 @@
 import { Readable } from "node:stream";
 import {
+  all,
   and,
+  applyTo,
   assign,
   callProp,
   eq,
@@ -15,6 +17,7 @@ import {
   unless,
   when,
 } from "riocuru";
+import { askChecksum, verifier } from "./v3Checksum.js";
 import { isIterable, toChunks } from "./v3Transport.js";
 
 // What the AWS SDK does for S3 only: the bodies are streams, Expires is a Date, and
@@ -68,6 +71,7 @@ const isElsewhere = and(
 );
 
 export const prepareInput = pipe(
+  askChecksum,
   when(
     isElsewhere,
     assign({ input: ({ input, region }) => addLocation(region)(input) }),
@@ -132,11 +136,13 @@ const readers = pipe(
 );
 
 // The body is not read before the caller does it: a large object is not in memory.
-const toStream = pipe(
-  toChunks,
-  (chunks) => Readable.from(chunks, { objectMode: false }),
-  (stream) => Object.defineProperties(stream, readers(stream)),
-);
+const toStream = (verify) =>
+  pipe(
+    toChunks,
+    verify,
+    (chunks) => Readable.from(chunks, { objectMode: false }),
+    (stream) => Object.defineProperties(stream, readers(stream)),
+  );
 
 const toBlobAdapter = (bytes) =>
   Object.defineProperties(bytes, {
@@ -153,7 +159,15 @@ const toValidDate = pipe(
 
 const toDate = switchCase(isHttpDate, toValidDate, undefined);
 
-export const convertOutput = (operation) =>
+const toBody = ({ operation, ...options }) =>
+  switchCase(
+    () => isS3(operation),
+    ({ body, output }) =>
+      pipe({ ...options, output }, verifier, toStream, applyTo(body)),
+    pipe(get("body"), toBlobAdapter),
+  );
+
+export const convertOutput = ({ operation, input, isRaw }) =>
   pipe(
     when(
       pipe(get("Expires"), isString),
@@ -171,8 +185,8 @@ export const convertOutput = (operation) =>
         (field) =>
           assign({
             [field]: pipe(
-              get([field]),
-              switchCase(() => isS3(operation), toStream, toBlobAdapter),
+              all({ body: get([field]), output: identity }),
+              toBody({ operation, input, isRaw }),
             ),
           }),
         () => identity,

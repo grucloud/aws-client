@@ -3,6 +3,7 @@ import {
   and,
   applyTo,
   assign,
+  callProp,
   eq,
   get,
   isFunction,
@@ -72,6 +73,32 @@ const maxAttempts = pipe(
   Number,
 );
 
+const disableClockSkewCorrection = pipe(
+  readSetting({
+    field: "disableClockSkewCorrection",
+    selectors: {
+      environmentVariableSelector: get("AWS_DISABLE_CLOCK_SKEW_CORRECTION"),
+      configFileSelector: get("disable_clock_skew_correction"),
+      default: "false",
+    },
+  }),
+  String,
+  eq("true"),
+);
+
+// WHEN_SUPPORTED or WHEN_REQUIRED, which verifies only when the input asks for it
+const responseChecksumValidation = pipe(
+  readSetting({
+    field: "responseChecksumValidation",
+    selectors: {
+      environmentVariableSelector: get("AWS_RESPONSE_CHECKSUM_VALIDATION"),
+      configFileSelector: get("response_checksum_validation"),
+      default: "WHEN_SUPPORTED",
+    },
+  }),
+  callProp("toUpperCase"),
+);
+
 // An endpoint of the AWS SDK: a URL, { url }, or { protocol, hostname, port }
 const toOrigin = switchCase(
   or(isString, (value) => value instanceof URL),
@@ -119,10 +146,17 @@ const credentials = switchCase(
   defaultCredentials,
 );
 
-// { config, serviceId, loadDefaults } => { region, credentials, endpoint, maxAttempts }
+// { config, serviceId, loadDefaults } => { region, credentials, endpoint, maxAttempts… }
 export const resolveConfig = pipe(
   assign({
     loadDefaults: ({ loadDefaults }) => tryCatch(loadDefaults, explainMissing),
   }),
-  all({ region, credentials, maxAttempts, endpoint }),
+  all({
+    region,
+    credentials,
+    maxAttempts,
+    endpoint,
+    disableClockSkewCorrection,
+    responseChecksumValidation,
+  }),
 );

@@ -18,7 +18,8 @@ import {
   when,
 } from "riocuru";
 import { resolveConfig } from "./v3Config.js";
-import { withRetries } from "./v3Retry.js";
+import { correctedDate, createClock, markSkew, withClock } from "./v3Clock.js";
+import { createQuota, withRetries } from "./v3Retry.js";
 import { convertOutput, prepareInput } from "./v3S3.js";
 import { explainNetworkErrors, fromRequestHandler } from "./v3Transport.js";
 
@@ -93,23 +94,42 @@ const toException = (service) =>
 const transportOf = switchCase(
   get("requestHandler.handle"),
   pipe(get("requestHandler"), fromRequestHandler),
-  get("fetch"),
+  get("fetch", () => globalThis.fetch),
 );
 
 const connect = pipe(
   assign({ resolved: resolveConfig }),
   assign({
-    options: ({ config, resolved: { region, credentials, endpoint } }) => ({
+    clock: pipe(
+      all({
+        now: get("config.clock"),
+        isDisabled: get("resolved.disableClockSkewCorrection"),
+      }),
+      createClock,
+    ),
+    transport: pipe(get("config"), transportOf),
+  }),
+  assign({
+    options: ({
+      config,
+      clock,
+      transport,
+      resolved: { region, credentials, endpoint },
+    }) => ({
       region,
       credentials,
       endpoint,
-      clock: config.clock,
+      clock: correctedDate(clock),
       forcePathStyle: config.forcePathStyle,
-      fetch: transportOf(config),
+      fetch: withClock({ clock, transport }),
     }),
   }),
-  ({ factory, options, resolved }) => ({
+  ({ config, factory, clock, options, resolved }) => ({
     ...resolved,
+    clock,
+    quota: createQuota(),
+    // fetch decompresses the answers, a requestHandler does not.
+    isRaw: Boolean(config.requestHandler?.handle),
     invoke: factory(options),
   }),
 );
@@ -136,15 +156,29 @@ const addToken = switchCase(
   get("input"),
 );
 
-const explainErrors = ({ service, connection, command, input, signal }) =>
-  tryCatch(
-    explainNetworkErrors(() =>
-      connection.invoke(command.operation, input, {
-        abortSignal: signal,
-        streaming: true,
-      }),
+const invoke = ({ connection, command, input, signal }) =>
+  connection.invoke(command.operation, input, {
+    abortSignal: signal,
+    streaming: true,
+  });
+
+const explainErrors = tryCatch(
+  explainNetworkErrors(invoke),
+  (error, { service, connection, offset }) =>
+    pipe(
+      error,
+      markSkew({ clock: connection.clock, offset }),
+      toException(service),
+      reject,
     ),
-    pipe(toException(service), reject),
+);
+
+// The offset which signs this attempt: the next one may have another.
+const createSend = (context) => () =>
+  pipe(
+    context,
+    assign({ offset: get("connection.clock.offset") }),
+    explainErrors,
   );
 
 const run = pipe(
@@ -154,14 +188,23 @@ const run = pipe(
         region: get("connection.region"),
         operation: get("command.operation"),
         input: pipe(get("command"), addToken),
+        checksumValidation: get("connection.responseChecksumValidation"),
       }),
       prepareInput,
     ),
   }),
   assign({
-    send: explainErrors,
+    send: createSend,
     maxAttempts: get("connection.maxAttempts"),
-    convert: pipe(get("command.operation"), convertOutput),
+    quota: get("connection.quota"),
+    convert: pipe(
+      all({
+        operation: get("command.operation"),
+        isRaw: get("connection.isRaw"),
+        input: get("input"),
+      }),
+      convertOutput,
+    ),
   }),
   ({ convert, ...options }) => pipe(options, withRetries, convert),
 );

@@ -56,8 +56,10 @@ The first two do not apply to the `v3` entry point.
   the object is in memory. Use the multipart operations for large objects.
 - `Expires` is a `Date` in an input, a string in an output.
 - The only checksum computed is SHA-256, when S3 needs one or with `ChecksumAlgorithm: "SHA256"`.
-  For another algorithm, pass its value, `ChecksumCRC32` for instance. The checksums of the
-  answers are not verified.
+  For another algorithm, pass its value, `ChecksumCRC32` for instance.
+- Only the `v3` entry point verifies the checksum of an object. It does not for XXHASH, nor for
+  an object with a `Content-Encoding` such as `gzip`: `fetch` decompresses it. Pass a `NodeHttpHandler`
+  as `requestHandler` to get the bytes of the object as they are, and verified.
 - With a customer key, pass `SSECustomerKey` in base64 and its `SSECustomerKeyMD5`.
 - The client has to be in the region of the bucket. Otherwise, S3 answers `PermanentRedirect`.
 - A key with a segment `.` or `..` is refused, since a URL cannot have one.

@@ -130,13 +130,15 @@ As with the AWS SDK:
   `$metadata` and `Code`.
 - A request is sent again after a temporary error, 3 attempts by default, with the same
   idempotency token. It waits as long as `Retry-After` asks, up to 5 seconds more than usual.
+  Each client has a quota of retries, which stops them when a service is down.
+- The clock is corrected with the date of the answers, unless `disableClockSkewCorrection` is `true`.
 - `requestHandler` accepts a `NodeHttpHandler`. The default one is `fetch`.
 - In S3, `Body` is a stream with `transformToString`, and `Expires` is a `Date`. The stream is not read
-  in advance: read it to the end or destroy it, to release its connection.
+  in advance: read it to the end or destroy it, to release its connection. Its checksum is verified
+  at the end, unless `responseChecksumValidation` is `WHEN_REQUIRED`.
 
 What is missing: the paginators (`paginateListTopics`), the waiters (`waitUntilBucketExists`),
-`middlewareStack`, callbacks, the constants (`BucketCannedACL`), the types of TypeScript,
-the correction of the clock, and the quota of retries. `CopySnapshot` of EC2 needs its `PresignedUrl`. See
+`middlewareStack`, callbacks, the constants (`BucketCannedACL`), and the types of TypeScript. `CopySnapshot` of EC2 needs its `PresignedUrl`. See
 also [the differences of S3](clients/s3/README.md#differences-with-the-aws-sdk).
 
 A bundler keeps the commands which are imported. `SNS`, with a method for each operation,

@@ -6,6 +6,7 @@ import {
   callProp,
   eq,
   get,
+  gte,
   isIn,
   lt,
   not,
@@ -18,7 +19,7 @@ import {
   when,
 } from "riocuru";
 
-// The standard mode of the AWS SDK, without its quota of retries
+// The standard mode of the AWS SDK
 
 const isThrottling = or(
   eq(get("$metadata.httpStatusCode"), 429),
@@ -44,6 +45,7 @@ const isThrottling = or(
 );
 
 const isTransient = or(
+  get("$metadata.clockSkewCorrected"),
   pipe(get("$metadata.httpStatusCode"), isIn([500, 502, 503, 504])),
   pipe(
     get("name"),
@@ -64,10 +66,29 @@ const isTransient = or(
   ),
 );
 
+// When a service is down, a client which tries everything again makes it worse: each
+// attempt takes from the quota of the client, and each success gives back.
+const QUOTA = 500;
+
+export const createQuota = () => ({ capacity: QUOTA });
+
+const costOf = pipe(get("error"), switchCase(isThrottling, 5, 14));
+
+const hasQuota = gte(get("quota.capacity"), costOf);
+
+const spend = tap(({ quota, cost }) => {
+  quota.capacity -= cost;
+});
+
+const giveBack = ({ quota, cost = 1 }) => {
+  quota.capacity = Math.min(QUOTA, quota.capacity + cost);
+};
+
 const canRetry = and(
   lt(get("attempts"), get("maxAttempts")),
   not(get("signal.aborted")),
   pipe(get("error"), or(isThrottling, isTransient)),
+  hasQuota,
 );
 
 const LONGEST = 20e3;
@@ -112,7 +133,8 @@ const setMetadata = ({ error, attempts, totalRetryDelay }) => {
 };
 
 const tryAgain = pipe(
-  assign({ base: baseDelay }),
+  assign({ base: baseDelay, cost: costOf }),
+  spend,
   assign({ delay: delayOf }),
   tap(({ delay, signal }) => wait(delay, undefined, { signal })),
   ({ delay, attempts, totalRetryDelay, ...options }) => ({
@@ -136,11 +158,17 @@ const succeed = ({ attempts, totalRetryDelay }) =>
   });
 
 const attempt = tryCatch(
-  ({ send, ...options }) => pipe({}, send, succeed(options)),
+  ({ send, ...options }) =>
+    pipe(
+      {},
+      send,
+      tap(() => giveBack(options)),
+      succeed(options),
+    ),
   (error, options) => onError({ ...options, error }),
 );
 
-// { send, maxAttempts, signal } => the output of send, with the number of attempts
+// { send, maxAttempts, signal, quota } => the output of send, with the number of attempts
 export const withRetries = pipe(
   assign({ attempts: () => 1, totalRetryDelay: () => 0 }),
   attempt,
