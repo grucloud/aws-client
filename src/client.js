@@ -16,6 +16,7 @@ import {
   reject,
   switchCase,
   or,
+  tryCatch,
   not,
   identity,
   isIn,
@@ -101,6 +102,19 @@ const restXml = {
   redirect: "manual",
 };
 
+// As in the AWS SDK, hidden from the fields of the error
+const addResponse = ({ status, headers }) =>
+  tap((error) =>
+    Object.defineProperty(error, "$response", {
+      value: { statusCode: status, headers: Object.fromEntries(headers) },
+    }),
+  );
+
+const readWith = (read) =>
+  tryCatch(read, (error, response) =>
+    pipe(error, addResponse(response), reject),
+  );
+
 const encodeAndSend = ({ protocol, transport, clock, signal, ...config }) =>
   pipe(
     config,
@@ -113,7 +127,7 @@ const encodeAndSend = ({ protocol, transport, clock, signal, ...config }) =>
     }),
     ({ url, ...request }) =>
       transport(url, { ...request, signal, redirect: protocol.redirect }),
-    protocol.read(config),
+    pipe(config, protocol.read, readWith),
   );
 
 const urlHeaders = (names) =>
@@ -243,6 +257,7 @@ const invoke =
               namespace: model.xmlNamespace,
               errors: model.errors,
               signal: options.abortSignal,
+              streaming: options.streaming,
               expiresIn: options.expiresIn ?? 900,
             }),
             send,

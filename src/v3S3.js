@@ -11,9 +11,11 @@ import {
   or,
   pipe,
   switchCase,
+  tap,
   unless,
   when,
 } from "riocuru";
+import { isIterable, toChunks } from "./v3Transport.js";
 
 // What the AWS SDK does for S3 only: the bodies are streams, Expires is a Date, and
 // a bucket is created in the region of the client. The other bodies, of Lambda for
@@ -27,8 +29,6 @@ const bodyField = switchCase(
 );
 
 const isBlob = (value) => value instanceof Blob;
-
-const isIterable = (value) => Symbol.asyncIterator in Object(value);
 
 const readStream = pipe(
   switchCase(isBlob, (blob) => [blob], Array.fromAsync),
@@ -83,30 +83,75 @@ export const prepareInput = pipe(
 
 const toText = (bytes) => (encoding) => Buffer.from(bytes).toString(encoding);
 
-// As the streams of the AWS SDK
-const readers = (bytes) => ({
-  transformToByteArray: { value: () => Promise.resolve(bytes) },
-  transformToString: {
-    value: (encoding) => Promise.try(toText(bytes), encoding),
-  },
-  transformToWebStream: { value: () => new Blob([bytes]).stream() },
+// As in the AWS SDK, transformToWebStream throws: it does not return a promise.
+// eslint-disable-next-line riocuru/no-block-arrow -- See above.
+const refuse = (message) => () => {
+  // eslint-disable-next-line riocuru/no-imperative-control-flow -- See above.
+  throw new Error(message);
+};
+
+const checkUnread = when(
+  get("transformed"),
+  refuse("The stream has already been transformed."),
+);
+
+const checkUnused = unless(
+  eq(get("stream.readableFlowing"), null),
+  refuse("The stream has been consumed by other callbacks."),
+);
+
+const markTransformed = tap((state) => {
+  state.transformed = true;
 });
 
-const toStream = (bytes) =>
-  Object.defineProperties(
-    Readable.from([bytes], { objectMode: false }),
-    readers(bytes),
-  );
+const takeStream = pipe(checkUnread, markTransformed, get("stream"));
+
+const takeBytes = pipe(takeStream, readStream);
+
+const takeWebStream = pipe(
+  checkUnread,
+  checkUnused,
+  takeStream,
+  Readable.toWeb,
+);
+
+// As the streams of the AWS SDK, which are read once
+const readers = pipe(
+  (stream) => ({ stream, transformed: false }),
+  (state) => ({
+    transformToByteArray: { value: () => Promise.try(takeBytes, state) },
+    transformToString: {
+      value: (encoding) =>
+        pipe(
+          () => Promise.try(takeBytes, state),
+          (bytes) => toText(bytes)(encoding),
+        )(),
+    },
+    transformToWebStream: { value: () => takeWebStream(state) },
+  }),
+);
+
+// The body is not read before the caller does it: a large object is not in memory.
+const toStream = pipe(
+  toChunks,
+  (chunks) => Readable.from(chunks, { objectMode: false }),
+  (stream) => Object.defineProperties(stream, readers(stream)),
+);
 
 const toBlobAdapter = (bytes) =>
   Object.defineProperties(bytes, {
     transformToString: { value: toText(bytes) },
   });
 
-const toDate = pipe(
+// "0" is not a date for the AWS SDK, but the year 2000 for JavaScript.
+const isHttpDate = callProp("match", /^[A-Z][a-z]+, .* GMT$/);
+
+const toValidDate = pipe(
   (text) => new Date(text),
-  unless(callProp("getTime"), undefined),
+  when(pipe(callProp("getTime"), Number.isNaN), undefined),
 );
+
+const toDate = switchCase(isHttpDate, toValidDate, undefined);
 
 export const convertOutput = (operation) =>
   pipe(

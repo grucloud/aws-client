@@ -1,7 +1,9 @@
 import { setTimeout as wait } from "node:timers/promises";
 import {
+  all,
   and,
   assign,
+  callProp,
   eq,
   get,
   isIn,
@@ -13,6 +15,7 @@ import {
   switchCase,
   tap,
   tryCatch,
+  when,
 } from "riocuru";
 
 // The standard mode of the AWS SDK, without its quota of retries
@@ -75,13 +78,42 @@ const baseDelay = pipe(get("error"), switchCase(isThrottling, 500, 100));
 const randomDelay = ({ base, attempts }) =>
   Math.floor(Math.random() * Math.min(base * 2 ** (attempts - 1), LONGEST));
 
+// "2" seconds, or a date
+const fromRetryAfter = switchCase(
+  callProp("match", /^\d+(\.\d+)?$/),
+  (seconds) => seconds * 1000,
+  (date) => Date.parse(date) - Date.now(),
+);
+
+// The time that the service asks to wait, in ms
+const askedDelay = pipe(
+  get("error.$response.headers", {}),
+  switchCase(
+    get("x-amz-retry-after"),
+    pipe(get("x-amz-retry-after"), Number),
+    get("retry-after"),
+    pipe(get("retry-after"), fromRetryAfter),
+    0,
+  ),
+  when(Number.isNaN, 0),
+);
+
+const LONGEST_EXTRA = 5e3;
+
+// The AWS SDK waits as long as the service asks, up to 5 seconds more than its own delay.
+export const delayOf = pipe(
+  all({ random: randomDelay, asked: askedDelay }),
+  ({ random, asked }) =>
+    Math.max(random, Math.min(asked, random + LONGEST_EXTRA)),
+);
+
 const setMetadata = ({ error, attempts, totalRetryDelay }) => {
   error.$metadata = { ...error.$metadata, attempts, totalRetryDelay };
 };
 
 const tryAgain = pipe(
   assign({ base: baseDelay }),
-  assign({ delay: randomDelay }),
+  assign({ delay: delayOf }),
   tap(({ delay, signal }) => wait(delay, undefined, { signal })),
   ({ delay, attempts, totalRetryDelay, ...options }) => ({
     ...options,

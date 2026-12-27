@@ -494,6 +494,18 @@ const expiresOf = (expires) =>
     pick(["Expires", "ExpiresString"]),
   );
 
+const readObject = (read) =>
+  pipe(
+    {
+      method: "getObject",
+      input: { Key: "k" },
+      answers: [() => new Response("hello")],
+    },
+    callS3,
+    get("output.Body"),
+    read,
+  );
+
 describe("S3 v3", () => {
   test("sends a stream, a Blob, bytes or a string", () =>
     pipe(
@@ -513,27 +525,15 @@ describe("S3 v3", () => {
 
   test("gives a stream with the methods of the AWS SDK", () =>
     pipe(
-      {
-        method: "getObject",
-        input: { Key: "k" },
-        answers: [() => new Response("hello")],
-      },
-      callS3,
-      get("output.Body"),
-      all({
-        text: callProp("transformToString"),
-        base64: callProp("transformToString", "base64"),
-        size: pipe(callProp("transformToByteArray"), size),
-        web: pipe(callProp("transformToWebStream"), text),
-        stream: text,
-      }),
-      expect({
-        text: "hello",
-        base64: "aGVsbG8=",
-        size: 5,
-        web: "hello",
-        stream: "hello",
-      }),
+      [
+        callProp("transformToString"),
+        callProp("transformToString", "base64"),
+        pipe(callProp("transformToByteArray"), size),
+        pipe(callProp("transformToWebStream"), text),
+        text,
+      ],
+      map(readObject),
+      expect(["hello", "aGVsbG8=", 5, "hello", "hello"]),
     ));
 
   test("gives Expires as a Date, undefined when it is not one", () =>

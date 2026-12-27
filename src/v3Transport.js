@@ -1,7 +1,9 @@
 import {
   all,
   and,
+  callProp,
   get,
+  identity,
   isEmpty,
   isIn,
   pipe,
@@ -12,18 +14,62 @@ import {
   when,
 } from "riocuru";
 
+// The names and the codes that Node.js gives to the errors of undici
+const NETWORK_ERRORS = {
+  UND_ERR_CONNECT_TIMEOUT: { name: "TimeoutError", code: "ETIMEDOUT" },
+  UND_ERR_HEADERS_TIMEOUT: { name: "TimeoutError", code: "ETIMEDOUT" },
+  UND_ERR_BODY_TIMEOUT: { name: "TimeoutError", code: "ETIMEDOUT" },
+  UND_ERR_SOCKET: { name: "TimeoutError", code: "ECONNRESET" },
+};
+
+// fetch hides the reason of a network error in its cause.
+const toNetworkError = ({ message, cause }) =>
+  Object.assign(new Error(`${message}: ${cause.message}`, { cause }), {
+    code: cause.code,
+    ...NETWORK_ERRORS[cause.code],
+  });
+
+const isNetworkError = and(
+  (error) => error instanceof TypeError,
+  get("cause.code"),
+);
+
+export const explainNetworkErrors = (send) =>
+  tryCatch(send, pipe(when(isNetworkError, toNetworkError), reject));
+
+export const isIterable = (value) => Symbol.asyncIterator in Object(value);
+
+const toIterator = ({ body, iterator }) => ({
+  next: explainNetworkErrors(() => iterator.next()),
+  // Without a first read, the iterator of a stream of Node.js does not close it.
+  return: pipe(
+    () => body.destroy?.(),
+    () => iterator.return(),
+  ),
+});
+
+// The chunks of a stream, which is closed when its reader stops
+export const toChunks = (body) => ({
+  [Symbol.asyncIterator]: () =>
+    pipe(
+      body,
+      all({ body: identity, iterator: callProp(Symbol.asyncIterator) }),
+      toIterator,
+    ),
+});
+
 // The Response of fetch refuses a body with these ones.
 const isEmptyStatus = pipe(get("statusCode"), isIn([204, 205, 304]));
-
-const readBody = pipe(
-  ({ body }) => Array.fromAsync(body ?? []),
-  (chunks) => new Blob(chunks),
-);
 
 const toResponse = pipe(
   get("response"),
   all({
-    body: switchCase(isEmptyStatus, null, readBody),
+    // Bytes, a Blob or a stream, which is not read here
+    body: switchCase(
+      isEmptyStatus,
+      null,
+      pipe(get("body"), when(isIterable, toChunks)),
+    ),
     status: get("statusCode"),
     headers: get("headers"),
   }),
@@ -59,26 +105,3 @@ export const fromRequestHandler =
       (request) => requestHandler.handle(request, { abortSignal: signal }),
       toResponse,
     );
-
-// The names and the codes that Node.js gives to the errors of undici
-const NETWORK_ERRORS = {
-  UND_ERR_CONNECT_TIMEOUT: { name: "TimeoutError", code: "ETIMEDOUT" },
-  UND_ERR_HEADERS_TIMEOUT: { name: "TimeoutError", code: "ETIMEDOUT" },
-  UND_ERR_BODY_TIMEOUT: { name: "TimeoutError", code: "ETIMEDOUT" },
-  UND_ERR_SOCKET: { name: "TimeoutError", code: "ECONNRESET" },
-};
-
-// fetch hides the reason of a network error in its cause.
-const toNetworkError = ({ message, cause }) =>
-  Object.assign(new Error(`${message}: ${cause.message}`, { cause }), {
-    code: cause.code,
-    ...NETWORK_ERRORS[cause.code],
-  });
-
-const isNetworkError = and(
-  (error) => error instanceof TypeError,
-  get("cause.code"),
-);
-
-export const explainNetworkErrors = (send) =>
-  tryCatch(send, pipe(when(isNetworkError, toNetworkError), reject));

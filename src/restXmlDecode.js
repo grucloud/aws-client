@@ -177,6 +177,10 @@ const payloadAs = (method) => (context) =>
     [context.output.payload[0]]: value,
   }));
 
+const streamBody = ({ output, response }) => ({
+  [output.payload[0]]: response.body ?? new Blob().stream(),
+});
+
 const hasXml = or(
   get("output.body"),
   pipe(get("output.payload.1"), isPlainObject),
@@ -185,6 +189,8 @@ const hasXml = or(
 const contentOf = switchCase(
   or(not(get("response.ok")), hasXml),
   fromXml,
+  and(get("streaming"), eq(get("output.payload.1"), 4)),
+  streamBody,
   eq(get("output.payload.1"), 4),
   payloadAs("bytes"),
   eq(get("output.payload.1"), 0),
@@ -198,10 +204,11 @@ const metadataOf = all({
   requestId: ({ headers }) => headers.get("x-amz-request-id") ?? undefined,
 });
 
-export const read = ({ operation }) =>
+export const read = ({ operation, streaming }) =>
   pipe(
     all({
       operation: () => operation,
+      streaming: () => streaming,
       output: () => operation.output,
       response: identity,
       headers: get("headers"),

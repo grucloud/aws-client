@@ -129,9 +129,10 @@ As with the AWS SDK:
 - The errors are instances of `NotFoundException`, `SNSServiceException`… with `$fault`,
   `$metadata` and `Code`.
 - A request is sent again after a temporary error, 3 attempts by default, with the same
-  idempotency token.
+  idempotency token. It waits as long as `Retry-After` asks, up to 5 seconds more than usual.
 - `requestHandler` accepts a `NodeHttpHandler`. The default one is `fetch`.
-- In S3, `Body` is a stream with `transformToString`, and `Expires` is a `Date`.
+- In S3, `Body` is a stream with `transformToString`, and `Expires` is a `Date`. The stream is not read
+  in advance: read it to the end or destroy it, to release its connection.
 
 What is missing: the paginators (`paginateListTopics`), the waiters (`waitUntilBucketExists`),
 `middlewareStack`, callbacks, the constants (`BucketCannedACL`), the types of TypeScript,

@@ -78,10 +78,17 @@ const instantiate =
       (Exception) => new Exception(options),
     );
 
+const keepResponse = ({ $response }) =>
+  tap((exception) =>
+    Object.defineProperty(exception, "$response", { value: $response }),
+  );
+
 // An error of aws-client => an instance of the class of the AWS SDK. The other ones,
 // a wrong input for example, do not come from the service.
 const toException = (service) =>
-  when(get("$metadata.httpStatusCode"), pipe(toOptions, instantiate(service)));
+  when(get("$metadata.httpStatusCode"), (error) =>
+    pipe(error, toOptions, instantiate(service), keepResponse(error)),
+  );
 
 const transportOf = switchCase(
   get("requestHandler.handle"),
@@ -132,7 +139,10 @@ const addToken = switchCase(
 const explainErrors = ({ service, connection, command, input, signal }) =>
   tryCatch(
     explainNetworkErrors(() =>
-      connection.invoke(command.operation, input, { abortSignal: signal }),
+      connection.invoke(command.operation, input, {
+        abortSignal: signal,
+        streaming: true,
+      }),
     ),
     pipe(toException(service), reject),
   );
