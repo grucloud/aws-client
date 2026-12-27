@@ -5,15 +5,17 @@ import {
   callProp,
   eq,
   get,
+  identity,
   isFunction,
   isString,
   not,
   or,
   pipe,
+  prepend,
   reject,
-  set,
   switchCase,
   tryCatch,
+  unless,
   when,
 } from "riocuru";
 
@@ -126,6 +128,31 @@ const requestChecksumCalculation = checksumSetting({
   name: "request_checksum_calculation",
 });
 
+// Without a hostname, the request would go to "undefined".
+const checkHostname = unless(get("hostname"), () =>
+  reject(new TypeError("Expected an endpoint with a hostname")),
+);
+
+// "https" is for "https:", and "v1" for "/v1", which must not be added to the hostname.
+const fromParts = pipe(
+  checkHostname,
+  all({
+    protocol: pipe(
+      get("protocol", "https:"),
+      callProp("replace", /:?\/*$/, ":"),
+    ),
+    hostname: get("hostname"),
+    port: pipe(get("port"), switchCase(Boolean, prepend(":"), "")),
+    path: pipe(
+      get("path"),
+      switchCase(Boolean, identity, ""),
+      callProp("replace", /^\/?/, "/"),
+    ),
+  }),
+  ({ protocol, hostname, port, path }) =>
+    `${protocol}//${hostname}${port}${path}`,
+);
+
 // An endpoint of the AWS SDK: a URL, { url }, or { protocol, hostname, port, path }.
 // The AWS SDK ignores its query string.
 const toEndpoint = pipe(
@@ -134,8 +161,7 @@ const toEndpoint = pipe(
     String,
     get("url"),
     pipe(get("url"), String),
-    ({ protocol = "https:", hostname, port = "", path = "" }) =>
-      `${protocol}//${hostname}:${port}${path}`,
+    fromParts,
   ),
   callProp("replace", /[?#].*$/, ""),
 );
@@ -178,10 +204,10 @@ const configuredEndpoint = pipe(
   switchCase(get("isIgnored"), undefined, readSettings),
 );
 
+// As in the AWS SDK, "" and null are not an endpoint.
 const endpoint = pipe(
-  set("field", "endpoint"),
   switchCase(
-    isGiven,
+    get("config.endpoint"),
     pipe(get("config.endpoint"), when(isFunction, applyTo())),
     get("config.ignoreConfiguredEndpointUrls"),
     undefined,

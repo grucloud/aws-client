@@ -23,7 +23,7 @@ import * as dynamodb from "@grucloud/aws-client-dynamodb/v3";
 import * as lambda from "@grucloud/aws-client-lambda/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import * as sns from "@grucloud/aws-client-sns/v3";
-import { config } from "../../test/mock.js";
+import { config, expect } from "../../test/mock.js";
 
 // The endpoints of our clients are the ones of the AWS SDK.
 
@@ -62,6 +62,12 @@ const requestOf = pipe(
   assign({ requestHandler: createHandler }),
   tap(send),
   get("requestHandler.handle.mock.calls.0.arguments.0"),
+);
+
+const toAddress = pipe(
+  ({ protocol, hostname, port, path }) =>
+    new URL(`${protocol}//${hostname}:${port ?? ""}${path}`),
+  get("href"),
 );
 
 const urlOf = pipe(requestOf, toText);
@@ -122,6 +128,22 @@ const ENDPOINTS = [
   { url: "https://proxy.example.com/aws" },
   { protocol: "https:", hostname: "proxy.example.com", path: "/aws" },
   { protocol: "http:", hostname: "proxy.example.com", port: 81, path: "/" },
+  { protocol: "http:", hostname: "proxy.example.com:81", path: "/" },
+  "",
+  null,
+];
+
+// The AWS SDK refuses the first one, and sends the others to another host:
+// proxy.example.comv1 and proxy.example.comundefined.
+const REPAIRED = [
+  [{ protocol: "https", path: "/" }, "https://proxy.example.com/"],
+  [{ protocol: "https:", path: "v1" }, "https://proxy.example.com/v1/"],
+  [
+    { protocol: "http", port: 81, path: "v1" },
+    "http://proxy.example.com:81/v1/",
+  ],
+  [{ protocol: "https://" }, "https://proxy.example.com/"],
+  [{}, "https://proxy.example.com/"],
 ];
 
 const signatureOf = pipe(
@@ -170,6 +192,8 @@ const SETTINGS = [
   { settings: { AWS_PROFILE: "unclear" } },
   { settings: { [IGNORE]: "true" } },
   { settings: ENVIRONMENT },
+  { settings: ENVIRONMENT, options: { endpoint: "" } },
+  { settings: ENVIRONMENT, options: { endpoint: null } },
   { settings: ENVIRONMENT, options: { ignoreConfiguredEndpointUrls: true } },
   {
     settings: ENVIRONMENT,
@@ -198,6 +222,29 @@ const WITH_AND_WITHOUT_SLASH = [
 
 describe("the endpoint, as with the AWS SDK", () => {
   test("keeps its path", () => pipe(ENDPOINTS, map.series(sameEach)));
+
+  test("repairs the parts of an address", () =>
+    pipe(
+      REPAIRED,
+      forEach(([parts, expected]) =>
+        pipe(
+          {
+            ...SNS,
+            library: sns,
+            options: { endpoint: { hostname: "proxy.example.com", ...parts } },
+          },
+          requestOf,
+          toAddress,
+          expect(expected),
+        ),
+      ),
+    ));
+
+  test("needs a hostname", () =>
+    assert.rejects(
+      new sns.SNS({ ...config, endpoint: { protocol: "https:" } }).listTopics(),
+      { name: "TypeError", message: "Expected an endpoint with a hostname" },
+    ));
 
   test("signs a path without its empty segments", (context) =>
     pipe(

@@ -191,6 +191,7 @@ These options are **ignored, without an error**:
 | `useDualstackEndpoint`, `AWS_USE_DUALSTACK_ENDPOINT`        | The usual endpoint is used: set `endpoint`                         |
 | `retryStrategy`, `retryMode`                                | The retries are always the ones described above                    |
 | `logger`                                                    | Nothing is logged                                                  |
+| `headers` of an `endpoint`                                  | They are not sent                                                  |
 | `customUserAgent`                                           | The requests do not have the user agent of the AWS SDK             |
 | The options of a handler in `requestHandler`, except for S3 | `{ requestTimeout: 1000 }` has no effect: pass a `NodeHttpHandler` |
 
@@ -208,6 +209,8 @@ These are different on purpose:
 - A waiter makes its last attempt 500 ms before the end of `maxWaitTime`, where the AWS SDK sends requests without
   a pause. It does not log a warning when the answers are 403.
 - `abortSignal` has to be an `AbortSignal` of Node.js, not the one of a package such as `abort-controller`.
+- An `endpoint` in parts may be `{ protocol: "https", hostname, path: "v1" }`. The AWS SDK needs `https:`, and adds
+  a path without `/` to the hostname: the request goes to another host.
 - An error of AWS without a message has `HTTP 403` as its message, where the AWS SDK has `UnknownError`.
 
 ## Workspaces
