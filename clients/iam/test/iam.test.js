@@ -1,5 +1,5 @@
 import test from "node:test";
-import { pipe, get } from "riocuru";
+import { pipe, get, forEach } from "riocuru";
 import { iam } from "@grucloud/aws-client-iam";
 import { config, expect, mock } from "../../../test/mock.js";
 
@@ -61,3 +61,57 @@ test("IAM GetAccountSummary decodes the numbers of a map", () =>
     get("SummaryMap"),
     expect({ Users: 7 }),
   ));
+
+const listsIn = ({ region, host, signingRegion }) =>
+  iam({
+    ...config,
+    region,
+    fetch: mock({
+      host,
+      scope: "/" + signingRegion + "/iam/aws4_request",
+      params: { Action: "ListUsers", Version: "2010-05-08" },
+      xml: "<ListUsersResponse><ListUsersResult/></ListUsersResponse>",
+    }),
+  })("ListUsers");
+
+// From the endpoint tests of the Smithy model
+const endpoints = [
+  {
+    region: "cn-northwest-1",
+    host: "iam.cn-north-1.amazonaws.com.cn",
+    signingRegion: "cn-north-1",
+  },
+  {
+    region: "us-gov-east-1",
+    host: "iam.us-gov.amazonaws.com",
+    signingRegion: "us-gov-west-1",
+  },
+  {
+    region: "eusc-de-east-1",
+    host: "iam.eusc-de-east-1.amazonaws.eu",
+    signingRegion: "eusc-de-east-1",
+  },
+  {
+    region: "us-iso-west-1",
+    host: "iam.us-iso-east-1.c2s.ic.gov",
+    signingRegion: "us-iso-east-1",
+  },
+  {
+    region: "us-isob-east-1",
+    host: "iam.us-isob-east-1.sc2s.sgov.gov",
+    signingRegion: "us-isob-east-1",
+  },
+  {
+    region: "eu-isoe-west-1",
+    host: "iam.eu-isoe-west-1.cloud.adc-e.uk",
+    signingRegion: "eu-isoe-west-1",
+  },
+  {
+    region: "us-isof-south-1",
+    host: "iam.us-isof-south-1.csp.hci.ic.gov",
+    signingRegion: "us-isof-south-1",
+  },
+];
+
+test("IAM endpoint and signing region of each partition", () =>
+  pipe(endpoints, forEach(listsIn)));

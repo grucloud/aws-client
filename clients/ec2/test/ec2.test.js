@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pipe, reject } from "riocuru";
+import { pipe, get, reject } from "riocuru";
 import { ec2 } from "@grucloud/aws-client-ec2";
 import { config, expect, mock } from "../../../test/mock.js";
 
@@ -98,3 +98,49 @@ test("EC2 refuses a null item in a list", () =>
     InstanceIds: ["i-1", null],
     message: "Expected a value for InstanceId.2",
   }));
+
+const prices = ({ StartTime, params }) =>
+  ec2({
+    ...config,
+    fetch: mock({
+      host: "ec2.eu-west-1.amazonaws.com",
+      scope: "/eu-west-1/ec2/aws4_request",
+      params: {
+        Action: "DescribeSpotPriceHistory",
+        Version: "2016-11-15",
+        ...params,
+      },
+      xml: "<DescribeSpotPriceHistoryResponse/>",
+    }),
+  })("DescribeSpotPriceHistory", { StartTime });
+
+test("EC2 sends a date", () =>
+  prices({
+    StartTime: new Date("2026-01-01"),
+    params: { StartTime: "2026-01-01T00:00:00.000Z" },
+  }));
+
+const invalidDate = {
+  name: "TypeError",
+  message: "Expected a valid Date for StartTime",
+};
+
+test("EC2 refuses a date given as text", () =>
+  assert.rejects(prices({ StartTime: "2026-01-01" }), invalidDate));
+
+test("EC2 refuses an invalid date", () =>
+  assert.rejects(prices({ StartTime: new Date("soon") }), invalidDate));
+
+test("EC2 decodes the security groups of a launch template", () =>
+  pipe(
+    "GetLaunchTemplateData",
+    ec2({
+      ...config,
+      fetch: () =>
+        new Response(
+          "<GetLaunchTemplateDataResponse><launchTemplateData><networkInterfaceSet><item><groupSet><groupId>sg-1</groupId><groupId>sg-2</groupId></groupSet></item></networkInterfaceSet></launchTemplateData></GetLaunchTemplateDataResponse>",
+        ),
+    }),
+    get("LaunchTemplateData.NetworkInterfaces.0.Groups"),
+    expect(["sg-1", "sg-2"]),
+  ));

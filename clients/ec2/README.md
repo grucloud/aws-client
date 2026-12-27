@@ -19,3 +19,15 @@ const result = await client("DescribeRegions");
 
 Pass an input object as the second argument. You can also supply an async
 credentials provider. Pagination and retries are managed by the caller.
+
+## Values the AWS SDK fills in
+
+This client only sends what it is given:
+
+- `ClientToken` makes a request safe to send again. Pass one, such as
+  `crypto.randomUUID()`, when you retry. It is required by
+  `CreateNetworkInsightsPath`, `StartNetworkInsightsAnalysis`,
+  `CreateNetworkInsightsAccessScope` and
+  `StartNetworkInsightsAccessScopeAnalysis`.
+- `PresignedUrl` is needed by `CopySnapshot` to copy an encrypted snapshot.
+  The AWS SDK generates it. Here, the caller must sign and pass it.

@@ -58,45 +58,45 @@ const child = (name) => pipe(get("children", []), find(eq(get("name"), name)));
 
 const text = (name) => pipe(child(name), get("text"));
 
-const decode = (member) =>
-  switchCase(
-    isPlainObject,
-    (shape) => (node) =>
-      pipe(
-        shape,
-        Object.entries,
-        map(field),
-        filter(({ name }) => child(name)(node)),
-        map(({ key, name, type }) => [
-          key,
-          pipe(node, child(name), decode(member)(type)),
-        ]),
-        Object.fromEntries,
-      ),
-    and(Array.isArray, eq(size, 1)),
-    ([type]) => pipe(children(member), map(decode(member)(type))),
-    Array.isArray,
-    ([key, value, type]) =>
-      pipe(
-        children("entry"),
-        map((entry) => [
-          text(key)(entry),
-          pipe(entry, child(value), decode(member)(type)),
-        ]),
-        Object.fromEntries,
-      ),
-    eq(1),
-    () => pipe(get("text"), Number),
-    eq(4),
-    () => pipe(get("text"), Uint8Array.fromBase64),
-    eq(2),
-    () => eq(get("text"), "true"),
-    eq(3),
-    () =>
-      ({ text }) =>
-        new Date(text),
-    () => get("text"),
-  );
+const decode = switchCase(
+  isPlainObject,
+  (shape) => (node) =>
+    pipe(
+      shape,
+      Object.entries,
+      map(field),
+      filter(({ name }) => child(name)(node)),
+      map(({ key, name, type }) => [
+        key,
+        pipe(node, child(name), decode(type)),
+      ]),
+      Object.fromEntries,
+    ),
+  and(Array.isArray, eq(size, 1)),
+  // AWS names the elements of a list in many ways: item, member, groupId
+  ([type]) => pipe(get("children"), map(decode(type))),
+  Array.isArray,
+  ([key, value, type]) =>
+    pipe(
+      children("entry"),
+      map((entry) => [
+        text(key)(entry),
+        pipe(entry, child(value), decode(type)),
+      ]),
+      Object.fromEntries,
+    ),
+  eq(1),
+  () => pipe(get("text"), Number),
+  eq(4),
+  () => pipe(get("text"), Uint8Array.fromBase64),
+  eq(2),
+  () => eq(get("text"), "true"),
+  eq(3),
+  () =>
+    ({ text }) =>
+      new Date(text),
+  () => get("text"),
+);
 
 const serviceError = ({ message, name = "ServiceError", metadata, cause }) =>
   pipe(
@@ -139,8 +139,8 @@ const result = ({ response, action, shape, ec2Query }) =>
         root,
         switchCase(
           () => ec2Query,
-          decode("item")(shape),
-          pipe(child(action + "Result"), decode("member")(shape)),
+          decode(shape),
+          pipe(child(action + "Result"), decode(shape)),
         ),
       ),
       $metadata: metadata,

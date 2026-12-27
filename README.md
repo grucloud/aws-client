@@ -31,6 +31,9 @@ const client = sns(config);
 const { Topics, NextToken } = await client("ListTopics");
 ```
 
+A field of type timestamp takes a `Date`. A binary field takes bytes or text,
+not base64: the client encodes it. Invalid input is refused before any request.
+
 Use a credentials object or an async provider called per request. Pass an optional
 third argument `{ abortSignal }`. For local testing, supply a trusted endpoint
 origin or a custom fetch implementation. Each request sends credentials-related
@@ -69,6 +72,10 @@ Each client has its own `test/` directory. Run one suite with, for example,
 
 Run `npm ci`, `npm run lint` and `npm run test:coverage`. Tests use mock
 responses and fake credentials. Coverage thresholds apply to runtime JavaScript.
+
+The `sdk.test.js` files compare each client with the AWS SDK, without network.
+Both send the same input and decode the same answer, for every operation. The
+endpoints and the signature scopes are compared in every AWS partition.
 
 ### AWS Emulator integration tests
 

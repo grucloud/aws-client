@@ -12,6 +12,10 @@
     "test:emulator": "node --test --test-global-setup=./test/setup.js --test-concurrency=1 --test-timeout=60000 './clients/*/integration/*.js'"
   },
   "devDependencies": {
+    "@aws-sdk/client-ec2": "3.1197.0",
+    "@aws-sdk/client-iam": "3.1197.0",
+    "@aws-sdk/client-sns": "3.1197.0",
+    "@aws-sdk/client-sts": "3.1197.0",
     "@grucloud/docker-client": "14.0.0",
     "eslint": "10.17.0",
     "eslint-plugin-riocuru": "0.60.0",

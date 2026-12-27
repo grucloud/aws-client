@@ -39,6 +39,16 @@ const expectedList = expected("a list");
 
 const expectedBinary = expected("a string or binary data");
 
+const expectedDate = expected("a valid Date");
+
+const isDate = and(
+  (value) => value instanceof Date,
+  not(pipe(callProp("getTime"), Number.isNaN)),
+);
+
+const timestamp = (path) =>
+  switchCase(isDate, callProp("toISOString"), expectedDate(path));
+
 const isBinary = or(
   ArrayBuffer.isView,
   (value) => value instanceof ArrayBuffer,
@@ -113,7 +123,7 @@ const fields = ({ shape, path = "", separator }) =>
       ),
     pipe(
       when(() => pipe(shape, eq(4)), binary(path)),
-      when(() => pipe(shape, eq(3)), callProp("toISOString")),
+      when(() => pipe(shape, eq(3)), timestamp(path)),
       (value) => [[path, value]],
     ),
   );

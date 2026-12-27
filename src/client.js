@@ -12,13 +12,15 @@ import {
   identity,
   isIn,
   eq,
-  append,
   prepend,
 } from "riocuru";
 
 import { encode } from "./query.js";
 import { read } from "./xml.js";
 import { sign } from "./sign.js";
+import { partition } from "./partitions.js";
+
+export { partition };
 
 const invalid = (message) => () => reject(new TypeError(message));
 
@@ -102,12 +104,12 @@ const invalidUrl = or(
   pipe(get("protocol"), not(isIn(["https:", "http:"]))),
 );
 
-const endpointFor = (service) => (region) =>
+export const endpointFor = (service) => (region) =>
   pipe(
     region,
-    prepend("https://" + service + "."),
-    append(".amazonaws.com"),
-    when(() => region.startsWith("cn-"), append(".cn")),
+    partition,
+    get("suffix"),
+    prepend(`https://${service}.${region}.`),
   );
 
 const create =
