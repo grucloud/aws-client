@@ -12,6 +12,7 @@ import {
   get,
   identity,
   isEmpty,
+  isFunction,
   isIn,
   map,
   noop,
@@ -179,45 +180,78 @@ const send = tryCatch(
   pipe(nameLostConnection, reject),
 );
 
-const toConfig = ({
-  connectionTimeout = CONNECTION_TIMEOUT,
-  httpAgent = new http.Agent(agentOptions),
-  httpsAgent = new https.Agent(agentOptions),
-  requestTimeout,
-  throwOnRequestTimeout = false,
-  logger = console,
-} = {}) => ({
-  connectionTimeout,
-  httpAgent,
-  httpsAgent,
-  requestTimeout,
-  throwOnRequestTimeout,
-  logger,
-});
+// The options of an agent => an agent. The one of another package, such as a proxy, is kept.
+const toAgent = ({ Agent }) =>
+  unless(
+    pipe(get("destroy"), isFunction),
+    (options) => new Agent({ ...agentOptions, ...options }),
+  );
+
+const toConfig = pipe(
+  when(isEmpty, {}),
+  ({
+    connectionTimeout = CONNECTION_TIMEOUT,
+    httpAgent,
+    httpsAgent,
+    requestTimeout,
+    throwOnRequestTimeout = false,
+    logger = console,
+  }) => ({
+    connectionTimeout,
+    httpAgent: toAgent(http)(httpAgent),
+    httpsAgent: toAgent(https)(httpsAgent),
+    requestTimeout,
+    throwOnRequestTimeout,
+    logger,
+  }),
+);
 
 // The requestHandler of the AWS SDK clients
 /* eslint-disable riocuru/no-class, riocuru/no-multiple-params -- The API of @smithy/node-http-handler. */
 export class NodeHttpHandler {
   metadata = { handlerProtocol: "http/1.1" };
 
+  // options: an object, or a function which gives it or its promise
   constructor(options) {
-    this.config = toConfig(options);
+    pipe(
+      { options },
+      switchCase(
+        pipe(get("options"), isFunction),
+        () => this.load(options),
+        () => this.configure(options),
+      ),
+    );
   }
 
-  handle(
-    request,
-    { abortSignal, requestTimeout = this.config.requestTimeout } = {},
-  ) {
-    return send({
-      request,
-      config: this.config,
-      signal: abortSignal,
-      requestTimeout,
-    });
+  configure(options) {
+    this.config = toConfig(options);
+    return this.config;
+  }
+
+  // The error of the function is the one of each request.
+  load(getOptions) {
+    this.loading = Promise.try(
+      pipe(getOptions, (options) => this.configure(options)),
+    );
+    this.loading.catch(noop);
+  }
+
+  handle(request, { abortSignal, requestTimeout } = {}) {
+    return pipe(
+      { handler: this },
+      ({ handler }) => handler.config ?? handler.loading,
+      all({
+        request: () => request,
+        config: identity,
+        signal: () => abortSignal,
+        requestTimeout: (config) => requestTimeout ?? config.requestTimeout,
+      }),
+      send,
+    );
   }
 
   destroy() {
-    this.config.httpAgent.destroy();
-    this.config.httpsAgent.destroy();
+    this.config?.httpAgent.destroy();
+    this.config?.httpsAgent.destroy();
   }
 }

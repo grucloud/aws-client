@@ -1,4 +1,6 @@
 /// <reference types="node" />
+import type * as http from "node:http";
+import type * as https from "node:https";
 import type { Readable } from "node:stream";
 
 // What the v3 clients of all the services have in common
@@ -23,6 +25,17 @@ export interface AwsCredentialIdentity {
 export interface RequestHandler {
   handle(request: any, options?: any): Promise<{ response: any }>;
   destroy?(): void;
+}
+
+/** The options of a NodeHttpHandler */
+export interface NodeHttpHandlerOptions {
+  /** 0 is without a limit */
+  connectionTimeout?: number;
+  requestTimeout?: number;
+  throwOnRequestTimeout?: boolean;
+  httpAgent?: http.Agent | http.AgentOptions;
+  httpsAgent?: https.Agent | https.AgentOptions;
+  logger?: { warn?(...args: any[]): void };
 }
 
 export interface Endpoint {
@@ -50,6 +63,12 @@ export interface ClientConfig {
   /** Used without a requestHandler */
   fetch?: typeof globalThis.fetch;
   disableClockSkewCorrection?: Setting<boolean>;
+}
+
+/** The configuration of a client which has a NodeHttpHandler */
+export interface NodeClientConfig extends Omit<ClientConfig, "requestHandler"> {
+  /** Or the options of its NodeHttpHandler */
+  requestHandler?: RequestHandler | NodeHttpHandlerOptions;
 }
 
 export interface ResolvedClientConfig {
@@ -93,7 +112,7 @@ export declare class Command<
 
 export declare class Client<
   Service extends string,
-  Config extends ClientConfig = ClientConfig,
+  Config extends Omit<ClientConfig, "requestHandler"> = ClientConfig,
 > {
   constructor(config?: Config);
   readonly config: ResolvedClientConfig &

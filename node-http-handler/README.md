@@ -25,6 +25,12 @@ handshake included. It does not include the time to wait for a free connection,
 which `@smithy/node-http-handler` 4.14.2 counts, nor the time of the response. The
 error is named `TimeoutError`.
 
+`connectionTimeout: 0` is without a limit.
+
+`httpAgent` and `httpsAgent` are an `Agent`, or its options, which are added to the default ones:
+`{ httpsAgent: { maxSockets: 200 } }`. The options of the handler may come from a function, async or not:
+`new NodeHttpHandler(async () => ({ requestTimeout: 1e3 }))`.
+
 `maxSockets` is per address: the other requests wait for a free connection. Share
 one handler, or its agents, between clients to share the connections.
 

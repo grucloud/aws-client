@@ -475,6 +475,105 @@ pipe(
   ),
 );
 
+const agentsOf = pipe(
+  get("handler.config"),
+  pick(["httpAgent", "httpsAgent"]),
+  map(pick(["options", "maxSockets"])),
+);
+
+const ping = pipe(handle(), readBody, expect("ok"));
+
+test(
+  "creates the agents with their options",
+  pipe(
+    start(answer()),
+    withHandler({ httpAgent: { maxSockets: 7 }, httpsAgent: { ca: "ca" } }),
+    tap(ping),
+    agentsOf,
+    all({
+      http: get("httpAgent.maxSockets"),
+      https: get("httpsAgent.maxSockets"),
+      ca: get("httpsAgent.options.ca"),
+      keepAlive: get("httpAgent.options.keepAlive"),
+    }),
+    expect({ http: 7, https: 50, ca: "ca", keepAlive: true }),
+  ),
+);
+
+const AGENTS = {
+  httpAgent: new http.Agent(),
+  httpsAgent: { addRequest: noop, destroy: noop },
+};
+
+test("keeps an agent, also the one of another package", () =>
+  pipe(
+    AGENTS,
+    (options) => new NodeHttpHandler(options),
+    get("config"),
+    tap(({ httpAgent }) => assert.equal(httpAgent, AGENTS.httpAgent)),
+    ({ httpsAgent }) => assert.equal(httpsAgent, AGENTS.httpsAgent),
+  ));
+
+// Not in a pipeline, which would wait for the answer
+const orWaiting = (context) =>
+  Promise.race([handle()(context), delay(100, "waiting")]);
+
+test(
+  "has no connection timeout with 0",
+  pipe(
+    tap((t) =>
+      t.mock.method(http.Agent.prototype, "createConnection", deadSocket),
+    ),
+    (t) => ({ t, url: "http://127.0.0.1:1" }),
+    withHandler({ connectionTimeout: 0 }),
+    orWaiting,
+    expect("waiting"),
+  ),
+);
+
+const withOptions = (getOptions) =>
+  assign({ handler: () => new NodeHttpHandler(getOptions) });
+
+const AGENT = { httpAgent: { maxSockets: 7 } };
+
+const GETTERS = {
+  "a promise": () => Promise.resolve(AGENT),
+  "an object": () => AGENT,
+};
+
+pipe(
+  GETTERS,
+  Object.entries,
+  forEach(([name, getOptions]) =>
+    test(
+      `takes a function which gives ${name}`,
+      pipe(
+        start(answer()),
+        withOptions(getOptions),
+        tap(ping),
+        tap(({ handler }) => handler.destroy()),
+        get("handler.config.httpAgent.maxSockets"),
+        expect(7),
+      ),
+    ),
+  ),
+);
+
+const waitABit = () => delay(10);
+
+test("rejects with the error of the function of its options", () =>
+  pipe(
+    { url: "http://127.0.0.1:1" },
+    withOptions(() => Promise.reject(boom)),
+    tap(({ handler }) => handler.destroy()),
+    // The error is not unhandled before the first request.
+    tap(waitABit),
+    rejects(boom),
+  ));
+
+test("accepts null as its options", () =>
+  assert.equal(new NodeHttpHandler(null).config.connectionTimeout, 30e3));
+
 test("checks the certificate of the server", (t) =>
   pipe(t, createCertificate, (certificate) =>
     pipe(

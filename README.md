@@ -130,7 +130,8 @@ As with the AWS SDK:
   idempotency token. It waits as long as `Retry-After` asks, up to 5 seconds more than usual.
   Each client has a quota of retries, which stops them when a service is down.
 - The clock is corrected with the date of the answers, unless `disableClockSkewCorrection` is `true`.
-- `requestHandler` accepts a `NodeHttpHandler`. The default one is `fetch`, and a `NodeHttpHandler` for S3.
+- `requestHandler` accepts a `NodeHttpHandler`. The default one is `fetch`, and a `NodeHttpHandler` for S3,
+  whose `requestHandler` may also be the options: `{ httpsAgent: { maxSockets: 200 } }`.
 - In S3, `Body` is a stream with `transformToString`, and `Expires` is a `Date`. The stream is not read
   in advance: read it to the end or destroy it, to release its connection. Its checksum is verified
   at the end, unless `responseChecksumValidation` is `WHEN_REQUIRED`.

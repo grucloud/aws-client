@@ -130,7 +130,8 @@ const createRequest = ({ protocol, options }) =>
 export const sendRequest = pipe(
   assign({ request: createRequest }),
   tap(pipe(get("request"), callProp("on", "error", noop))),
-  tap(limitConnection),
+  // 0 is without a limit, as in the AWS SDK.
+  tap(when(get("connectionTimeout"), limitConnection)),
   tap(when(get("requestTimeout"), limitRequest)),
   assign({ failures: watchBody }),
   tap(({ write, request }) => {

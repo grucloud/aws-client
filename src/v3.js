@@ -318,15 +318,16 @@ const settings = pipe(
   }),
 );
 
-// The configuration of a client, with the requestHandler of its service if it has one
+// The configuration of a client, with the requestHandler of its service if it has one.
+// As in the AWS SDK, requestHandler may be the options of this one.
 const withHandler = ({ createHandler }) =>
   unless(
     or(
-      get("requestHandler"),
-      get("fetch"),
+      get("requestHandler.handle"),
+      and(get("fetch"), not(get("requestHandler"))),
       not(() => createHandler),
     ),
-    assign({ requestHandler: () => createHandler() }),
+    assign({ requestHandler: pipe(get("requestHandler"), createHandler) }),
   );
 
 const createClient = (service) =>

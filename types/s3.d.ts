@@ -2799,7 +2799,7 @@ export type MetricsStatus = "Enabled" | "Disabled";
 export type FilterRuleName = "prefix" | "suffix";
 export type UseSourceMultiRegionKeyStatus = "Enabled" | "Disabled";
 
-export interface S3ClientConfig extends core.ClientConfig {
+export interface S3ClientConfig extends core.NodeClientConfig {
   forcePathStyle?: boolean;
   /** Signs the requests for the directory buckets without a session */
   disableS3ExpressSessionAuth?: core.Setting<boolean>;

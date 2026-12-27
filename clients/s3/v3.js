@@ -38,7 +38,7 @@ const service = createService({
     UnsupportedMediaType: "client",
   },
   loadDefaults: () => import("@grucloud/credential-providers"),
-  createHandler: () => new NodeHttpHandler(),
+  createHandler: (options) => new NodeHttpHandler(options),
 });
 export const S3Client = service.Client;
 export const S3ServiceException = service.Base;

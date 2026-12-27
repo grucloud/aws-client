@@ -459,6 +459,15 @@ test("the v3 clients read an answer without body from a requestHandler", () =>
     expect([204, 200]),
   ));
 
+test("the options of the requestHandler of S3 are the ones of its NodeHttpHandler", () =>
+  pipe(
+    { requestHandler: { httpAgent: { maxSockets: 7 } } },
+    (options) => new S3({ ...config, ...options }),
+    tap(callProp("destroy")),
+    get("config.requestHandler.config.httpAgent.maxSockets"),
+    expect(7),
+  ));
+
 test("a v3 client without requestHandler can be destroyed", () =>
   new SNSClient(config).destroy());
 

@@ -77,7 +77,7 @@ const SPECIFIC = {
   // fetch decompresses the objects which are stored with gzip.
   s3: {
     imports: `import { NodeHttpHandler } from "@grucloud/node-http-handler";\n`,
-    options: "createHandler: () => new NodeHttpHandler(),",
+    options: "createHandler: (options) => new NodeHttpHandler(options),",
   },
   dynamodb: { options: "maxAttempts: 4, baseDelay: 25," },
 };

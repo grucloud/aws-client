@@ -267,3 +267,7 @@ export const documents = async (client: DynamoDBClient) => {
   const item: Record<string, AttributeValue> = marshall({ id });
   return { Attributes, item: unmarshall(item) };
 };
+
+export const withAgent = new S3Client({
+  requestHandler: { connectionTimeout: 0, httpsAgent: { maxSockets: 200 } },
+});

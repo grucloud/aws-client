@@ -336,8 +336,11 @@ const SETTINGS = {
   responseChecksumValidation?: core.Setting<core.ChecksumMode>;`,
 };
 
+// The one of S3 accepts more in requestHandler.
+const CONFIGS = { s3: "core.NodeClientConfig" };
+
 const clientSource = ({ service, serviceId }) => `
-export interface ${serviceId}ClientConfig extends core.ClientConfig {${SETTINGS[service] ?? ""}}
+export interface ${serviceId}ClientConfig extends ${CONFIGS[service] ?? "core.ClientConfig"} {${SETTINGS[service] ?? ""}}
 export declare class ${serviceId}Client extends core.Client<"${serviceId}", ${serviceId}ClientConfig> {}
 export declare class ${serviceId}ServiceException extends core.ServiceException {}`;
 
