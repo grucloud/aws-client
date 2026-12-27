@@ -16,7 +16,7 @@ import {
   loadFiles,
   profileName,
 } from "@grucloud/node-config-provider/profiles.js";
-import { fail } from "./fail.js";
+import { fail, failNext } from "./fail.js";
 import {
   assumeRole,
   fromEnvironment,
@@ -24,6 +24,7 @@ import {
   fromStatic,
   fromWebIdentity,
 } from "./sources.js";
+import { fromContainer, fromInstance } from "./remote.js";
 import { fromSso } from "./sso.js";
 
 const has = (setting) => get(["profile", setting]);
@@ -57,7 +58,14 @@ const unsupported = (what) =>
 const fromCredentialSource = switchCase(
   eq(has("credential_source"), "Environment"),
   fromEnvironment,
-  unsupported("a credential_source other than Environment"),
+  eq(has("credential_source"), "EcsContainer"),
+  fromContainer,
+  eq(has("credential_source"), "Ec2InstanceMetadata"),
+  fromInstance,
+  fail(
+    ({ name, profile }) =>
+      `Profile ${name} has an unknown credential_source: ${profile.credential_source}.`,
+  ),
 );
 
 const toSource = ({ files, options, region, visited, profile }) =>
@@ -93,9 +101,14 @@ const fromRole = pipe(
   assumeRole,
 );
 
-const unknown = fail(
-  ({ name }) =>
-    `Could not resolve credentials using profile: [${name}] in configuration/credentials file(s).`,
+const describeUnknown = ({ name }) =>
+  `Could not resolve credentials using profile: [${name}] in configuration/credentials file(s).`;
+
+// The profile does not exist, or has no credentials.
+const unknown = switchCase(
+  isNested,
+  fail(describeUnknown),
+  failNext(describeUnknown),
 );
 
 // In the order of the AWS SDK
@@ -128,7 +141,7 @@ const resolve = pipe(
   ),
 );
 
-const load = (options) =>
+export const loadProfile = (options) =>
   pipe(
     options,
     all({
@@ -144,5 +157,5 @@ const load = (options) =>
 // credentials of a profile. They are kept until shortly before they expire.
 export const fromIni = (options = {}) =>
   cacheCredentials({ clock: () => new Date(), keepPermanent: true })(() =>
-    load(options),
+    loadProfile(options),
   );

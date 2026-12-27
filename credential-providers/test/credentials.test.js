@@ -36,7 +36,7 @@ const fails = ({ message, ...options }) =>
 
 const unsupported = [
   { profile: "login", message: /^Profile login uses aws login/ },
-  { profile: "container", message: /credential_source other than Environment/ },
+  { profile: "source-unknown", message: /unknown credential_source: Moon/ },
 ];
 
 test("the profiles which are not supported have a clear error", () =>

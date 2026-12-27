@@ -1,7 +1,7 @@
 {
   "name": "@grucloud/credential-providers",
-  "version": "0.1.0",
-  "description": "fromIni: the credentials of an AWS profile",
+  "version": "0.1.1",
+  "description": "The credentials of AWS: fromIni and fromNodeProviderChain",
   "license": "ISC",
   "repository": {
     "type": "git",
@@ -12,9 +12,9 @@
   "engines": {
     "node": ">=26"
   },
-  "main": "./fromIni.js",
+  "main": "./credentialProviders.js",
   "exports": {
-    ".": "./fromIni.js"
+    ".": "./credentialProviders.js"
   },
   "files": [
     "*.js"

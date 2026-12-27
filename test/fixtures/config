@@ -116,3 +116,11 @@ login_session = arn:aws:iam::123456789012:user/me
 [profile unnamed]
 role_arn = arn:aws:iam::123456789012:role/dev
 source_profile = static
+
+[profile source-unknown]
+role_arn = arn:aws:iam::123456789012:role/dev
+credential_source = Moon
+
+[profile instance]
+role_arn = arn:aws:iam::123456789012:role/dev
+credential_source = Ec2InstanceMetadata

@@ -1,7 +1,7 @@
 # @grucloud/credential-providers
 
-`fromIni` with the API of `@aws-sdk/credential-providers`, without its dependencies.
-It reads `~/.aws/config` and `~/.aws/credentials`. Requires Node.js 26 or later.
+`fromIni` and `fromNodeProviderChain` with the API of `@aws-sdk/credential-providers`, without its dependencies.
+They read `~/.aws/config` and `~/.aws/credentials`. Requires Node.js 26 or later.
 
 ```js
 import { fromIni } from "@grucloud/credential-providers";
@@ -36,16 +36,16 @@ AWS SDK also accept both functions, without `await`.
 | `clientConfig`                              | The configuration of the STS client, for example `region`                                         |
 | `roleAssumer`, `roleAssumerWithWebIdentity` | Replace the calls to STS                                                                          |
 
-| Profile                                                           | Supported |
-| ----------------------------------------------------------------- | --------- |
-| `aws_access_key_id`, `aws_secret_access_key`, `aws_session_token` | yes       |
-| `role_arn` with `source_profile`, chains and MFA                  | yes       |
-| `role_arn` with `credential_source = Environment`                 | yes       |
-| `role_arn` with `web_identity_token_file`                         | yes       |
-| `credential_process`                                              | yes       |
-| `credential_source` `EcsContainer` or `Ec2InstanceMetadata`       | no        |
-| SSO (`sso_session`, `sso_start_url`), after `aws sso login`       | yes       |
-| `aws login` (`login_session`)                                     | no        |
+| Profile                                                                     | Supported |
+| --------------------------------------------------------------------------- | --------- |
+| `aws_access_key_id`, `aws_secret_access_key`, `aws_session_token`           | yes       |
+| `role_arn` with `source_profile`, chains and MFA                            | yes       |
+| `role_arn` with `credential_source = Environment`                           | yes       |
+| `role_arn` with `web_identity_token_file`                                   | yes       |
+| `credential_process`                                                        | yes       |
+| `role_arn` with `credential_source` `EcsContainer` or `Ec2InstanceMetadata` | yes       |
+| SSO (`sso_session`, `sso_start_url`), after `aws sso login`                 | yes       |
+| `aws login` (`login_session`)                                               | no        |
 
 A profile which is not supported is rejected with an error which says so. Use
 `fromIni` of `@aws-sdk/credential-providers` for it. Errors are named
@@ -55,6 +55,19 @@ An SSO profile uses the token that `aws sso login` writes in `~/.aws/sso/cache`.
 token of an `sso_session` is renewed 5 minutes before it expires, and saved in the same
 file. Once it cannot be renewed, the error asks to run `aws sso login` again.
 `fromIni` does not open the browser to log in.
+
+## fromNodeProviderChain
+
+`fromNodeProviderChain(options)` takes the options of `fromIni`, and uses the first source found:
+
+1. `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, unless a profile is given by `profile` or `AWS_PROFILE`
+2. The profile, as `fromIni`
+3. `AWS_WEB_IDENTITY_TOKEN_FILE` and `AWS_ROLE_ARN`, for a service account of EKS
+4. The role of a container of ECS, or of a pod of EKS
+5. The role of the EC2 instance, with IMDSv2 only, unless `AWS_EC2_METADATA_DISABLED` is `true`
+
+A profile which has settings for its credentials but fails, such as an expired SSO session, is
+an error. The next sources are not tried: they could be for another account.
 
 A role without `role_session_name` gets a session named `grucloud-<time>`, where the
 AWS SDK uses `aws-sdk-js-<time>`.
