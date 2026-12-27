@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "test": "node --test '**/*.test.js'",
-    "lint": "eslint src clients credentials node-http-handler scripts test",
+    "lint": "eslint src clients credential-providers node-http-handler scripts test",
     "download": "node scripts/download.js",
     "compile": "node scripts/compile.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-include='credentials/*.js' --test-coverage-include='node-http-handler/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 '**/*.test.js'",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-include='credential-providers/*.js' --test-coverage-include='node-http-handler/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 '**/*.test.js'",
     "test:emulator": "node --test --test-global-setup=./test/setup.js --test-concurrency=1 --test-timeout=60000 './clients/*/integration/*.js'"
   },
   "devDependencies": {
@@ -28,7 +28,7 @@
   "workspaces": [
     "src",
     "clients/*",
-    "credentials",
+    "credential-providers",
     "node-http-handler"
   ]
 }

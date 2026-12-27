@@ -1,5 +1,5 @@
 {
-  "name": "@grucloud/aws-credentials",
+  "name": "@grucloud/credential-providers",
   "version": "0.1.0",
   "description": "fromIni and loadConfig: read the credentials and the region of an AWS profile",
   "license": "ISC",

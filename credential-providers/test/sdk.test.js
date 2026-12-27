@@ -22,7 +22,7 @@ import {
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
 import * as config from "@smithy/node-config-provider";
-import { fromIni, loadConfig } from "@grucloud/aws-credentials";
+import { fromIni, loadConfig } from "@grucloud/credential-providers";
 import { files } from "./setup.js";
 
 // Compare with the AWS SDK, without network: same files, same result.

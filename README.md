@@ -41,10 +41,10 @@ third argument `{ abortSignal }`. For local testing, supply a trusted endpoint
 origin or a custom fetch implementation. Each request sends credentials-related
 headers to that endpoint. Use HTTPS outside local tests.
 
-To use the profiles of `~/.aws`, see [@grucloud/aws-credentials](credentials/README.md):
+To use the profiles of `~/.aws`, see [@grucloud/credential-providers](credential-providers/README.md):
 
 ```js
-import { fromIni, loadConfig } from "@grucloud/aws-credentials";
+import { fromIni, loadConfig } from "@grucloud/credential-providers";
 
 const options = { profile: "dev" };
 const client = sns({

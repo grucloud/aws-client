@@ -25,7 +25,7 @@ import {
   when,
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
-import { fromIni, loadConfig } from "@grucloud/aws-credentials";
+import { fromIni, loadConfig } from "@grucloud/credential-providers";
 import { sts } from "@grucloud/aws-client-sts";
 import { files } from "./setup.js";
 

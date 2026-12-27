@@ -46,7 +46,7 @@ const isSso = or(
 const unsupported = (what) =>
   fail(
     ({ name }) =>
-      `Profile ${name} uses ${what}, which @grucloud/aws-credentials does not support. Use fromIni of @aws-sdk/credential-providers.`,
+      `Profile ${name} uses ${what}, which @grucloud/credential-providers does not support. Use fromIni of @aws-sdk/credential-providers.`,
   );
 
 const fromCredentialSource = switchCase(

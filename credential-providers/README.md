@@ -1,15 +1,15 @@
-# @grucloud/aws-credentials
+# @grucloud/credential-providers
 
 `fromIni` and `loadConfig` with the API of the AWS SDK, without its dependencies.
 They read `~/.aws/config` and `~/.aws/credentials`. Requires Node.js 26 or later.
 
-| Import from the AWS SDK                                     | Import from this package                                 |
-| ----------------------------------------------------------- | -------------------------------------------------------- |
-| `import { fromIni } from "@aws-sdk/credential-providers"`   | `import { fromIni } from "@grucloud/aws-credentials"`    |
-| `import { loadConfig } from "@smithy/node-config-provider"` | `import { loadConfig } from "@grucloud/aws-credentials"` |
+| Import from the AWS SDK                                     | Import from this package                                      |
+| ----------------------------------------------------------- | ------------------------------------------------------------- |
+| `import { fromIni } from "@aws-sdk/credential-providers"`   | `import { fromIni } from "@grucloud/credential-providers"`    |
+| `import { loadConfig } from "@smithy/node-config-provider"` | `import { loadConfig } from "@grucloud/credential-providers"` |
 
 ```js
-import { fromIni, loadConfig } from "@grucloud/aws-credentials";
+import { fromIni, loadConfig } from "@grucloud/credential-providers";
 import { ec2 } from "@grucloud/aws-client-ec2";
 
 const options = { profile: "dev" };

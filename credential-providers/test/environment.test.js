@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pipe, applyTo, get, map } from "riocuru";
-import { fromIni, loadConfig } from "@grucloud/aws-credentials";
+import { fromIni, loadConfig } from "@grucloud/credential-providers";
 import { files, setEnv } from "./setup.js";
 
 // In its own file: the environment is the one of the process.
