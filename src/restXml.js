@@ -1,0 +1,161 @@
+import {
+  all,
+  and,
+  assign,
+  callProp,
+  eq,
+  filterOut,
+  first,
+  get,
+  isEmpty,
+  keys,
+  map,
+  not,
+  or,
+  pipe,
+  prepend,
+  some,
+  switchCase,
+  when,
+} from "riocuru";
+import { missing, toBytes } from "./query.js";
+import { toPairs, toXml } from "./restXmlEncode.js";
+import { encodeUri, toUrl } from "./restXmlUrl.js";
+import { sha256 } from "./sign.js";
+
+export { read } from "./restXmlDecode.js";
+
+// The requests of the REST-XML protocol. See README.md for the format of the operations.
+
+const DECLARATION = '<?xml version="1.0" encoding="UTF-8"?>';
+
+const pairsOf = (section) =>
+  pipe(
+    all({ shape: get(["operation", "input", section]), input: get("input") }),
+    toPairs,
+  );
+
+// "acl", "list-type=2" or "x-id=PutObject" are in the path of the operation.
+const toQuery = pipe(
+  all([
+    get("operation.http.2", ""),
+    pipe(
+      pairsOf("query"),
+      map(([name, value]) => `${name}=${encodeUri(value)}`),
+      callProp("join", "&"),
+    ),
+  ]),
+  filterOut(isEmpty),
+  callProp("join", "&"),
+);
+
+const metadataPairs = ({ operation, input }) =>
+  pipe(operation, get("input.prefix", []), ([key, prefix]) =>
+    pipe(
+      input,
+      get([key], {}),
+      Object.entries,
+      map(([name, value]) => [prefix + name, value]),
+    ),
+  );
+
+const lowerCase = ([name, value]) => [name.toLowerCase(), String(value)];
+
+const xmlBody = ({ operation, namespace, input }) =>
+  pipe(
+    operation,
+    get("input.payload"),
+    ([path, type, name]) => ({
+      path,
+      type,
+      name,
+      value: input[path],
+      attributes: ` xmlns="${namespace}"`,
+    }),
+    toXml,
+    prepend(DECLARATION),
+    toBytes("XML"),
+  );
+
+const isXml = get("operation.input.payload.2");
+
+const payloadName = get("operation.input.payload.0");
+
+const payloadOf = pipe(
+  all({ input: get("input"), key: payloadName }),
+  ({ input, key }) => input[key],
+);
+
+const rawBody = pipe(
+  all({ value: payloadOf, convert: pipe(payloadName, toBytes) }),
+  ({ value, convert }) => convert(value),
+);
+
+const toBody = switchCase(
+  pipe(payloadOf, missing),
+  undefined,
+  isXml,
+  xmlBody,
+  rawBody,
+);
+
+const contentType = switchCase(
+  isXml,
+  "application/xml",
+  eq(get("operation.input.payload.1"), 4),
+  "application/octet-stream",
+  "text/plain",
+);
+
+const defaultHeaders = switchCase(
+  get("body"),
+  pipe(contentType, (type) => [["content-type", type]]),
+  () => [],
+);
+
+const toHeaders = pipe(
+  all([defaultHeaders, pairsOf("headers"), metadataPairs]),
+  callProp("flat"),
+  map(lowerCase),
+  // fetch computes the length.
+  filterOut(eq(first, "content-length")),
+  Object.fromEntries,
+);
+
+const hasChecksum = pipe(
+  get("headers"),
+  keys,
+  some(or(eq("content-md5"), callProp("startsWith", "x-amz-checksum-"))),
+);
+
+const wantsChecksum = or(
+  get("operation.checksum"),
+  eq(get(["headers", "x-amz-sdk-checksum-algorithm"]), "SHA256"),
+);
+
+// S3 accepts any algorithm: this digest is already there for the signature.
+const addChecksum = when(
+  and(wantsChecksum, not(hasChecksum)),
+  assign({
+    headers: ({ headers, digest }) => ({
+      ...headers,
+      "x-amz-checksum-sha256": digest.toBase64(),
+    }),
+  }),
+);
+
+export const toRequest = pipe(
+  assign({ template: get("operation.http.1"), query: toQuery, body: toBody }),
+  assign({
+    url: toUrl,
+    headers: toHeaders,
+    digest: ({ body = "" }) => sha256(body),
+  }),
+  addChecksum,
+  ({ operation, url, headers, body, digest }) => ({
+    method: operation.http[0],
+    url,
+    body,
+    headers: { ...headers, "x-amz-content-sha256": digest.toHex() },
+  }),
+);

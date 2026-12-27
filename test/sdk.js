@@ -243,7 +243,7 @@ export const compareOperations = ({
     ),
   );
 
-const regions = [
+export const regions = [
   "us-east-1",
   "eu-west-1",
   "cn-north-1",

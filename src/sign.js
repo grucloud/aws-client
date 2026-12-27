@@ -1,5 +1,9 @@
 import {
   pipe,
+  filterOut,
+  isEmpty,
+  isString,
+  unless,
   all,
   prepend,
   assign,
@@ -16,7 +20,17 @@ const bytes = (text) => encoder.encode(text);
 
 const hex = (buffer) => new Uint8Array(buffer).toHex();
 
-const hash = pipe(bytes, (data) => crypto.subtle.digest("SHA-256", data), hex);
+const digest = (data) => crypto.subtle.digest("SHA-256", data);
+
+export const sha256 = pipe(
+  when(isString, bytes),
+  digest,
+  (buffer) => new Uint8Array(buffer),
+);
+
+const hash = pipe(sha256, callProp("toHex"));
+
+const PAYLOAD_HASH = "x-amz-content-sha256";
 
 const hmac = (text) =>
   pipe(
@@ -49,22 +63,40 @@ const signature =
       hex,
     );
 
-const requestHeaders = ({ url, contentType, time, credentials }) =>
+const requestHeaders = ({ url, headers, time, credentials }) =>
   pipe(
     url,
     all({
-      "content-type": () => contentType,
       host: get("host"),
       "x-amz-date": time,
     }),
+    (signed) => ({ ...headers, ...signed }),
     when(
       () => credentials.sessionToken,
       assign({ "x-amz-security-token": credentials.sessionToken }),
     ),
   );
 
+// ?acl&prefix=a => acl=&prefix=a, sorted
+const canonicalQuery = pipe(
+  callProp("slice", 1),
+  callProp("split", "&"),
+  filterOut(isEmpty),
+  map(callProp("split", "=")),
+  callProp("sort"),
+  map(([name, value = ""]) => `${name}=${value}`),
+  callProp("join", "&"),
+);
+
+const canonicalValue = pipe(
+  String,
+  callProp("trim"),
+  callProp("replace", / +/g, " "),
+);
+
 const authorize = ({
-  body,
+  method,
+  body = "",
   url,
   headers,
   names,
@@ -75,15 +107,16 @@ const authorize = ({
   signDigest,
 }) =>
   pipe(
-    body,
-    hash,
+    headers,
+    get([PAYLOAD_HASH]),
+    unless(Boolean, () => hash(body)),
     (digest) => [
-      "POST",
+      method,
       url.pathname,
-      "",
+      canonicalQuery(url.search),
       pipe(
         names,
-        map((name) => name + ":" + headers[name] + "\n"),
+        map((name) => name + ":" + canonicalValue(headers[name]) + "\n"),
         callProp("join", ""),
       ),
       signedHeaders,

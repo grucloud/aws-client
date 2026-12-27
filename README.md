@@ -1,12 +1,13 @@
 # aws-client
 
-AWS clients for SNS, EC2, IAM, STS and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, EC2, IAM, STS and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
 
 | Import                       | Factory | Operations |
 | ---------------------------- | ------- | ---------: |
+| @grucloud/aws-client-s3      | s3      |        111 |
 | @grucloud/aws-client-sns     | sns     |         42 |
 | @grucloud/aws-client-ec2     | ec2     |        869 |
 | @grucloud/aws-client-iam     | iam     |        210 |
@@ -15,9 +16,10 @@ The workspace root is private.
 
 Each folder in `clients/` contains the service factory and its compiled Smithy JSON.
 Shared signing, serialization, XML and JSON handling live in `src/`.
-Account uses the REST-JSON protocol, the others AWS Query. The core does not support
+S3 uses the REST-XML protocol, Account REST-JSON, the others AWS Query. The core does not support
 the REST-JSON operations with parameters in the path, the query string or the headers. The counts describe
-model coverage. Only representative operations have been tested for EC2, IAM and STS.
+model coverage. Only representative operations have been tested for S3, EC2, IAM and STS.
+See [the README of S3](clients/s3/README.md) for what its client does not support.
 
 ```js
 import { sns } from "@grucloud/aws-client-sns";
@@ -128,7 +130,7 @@ to discover the Docker socket and manage containers. It uses the local `aws-emul
 builds it from `test/emulator/Dockerfile` on first use.
 
 The suite starts one AWS Emulator on `https://127.0.0.1:9297` and runs the
-Account, EC2, IAM, SNS and STS tests sequentially. It reads the emulator credentials
+Account, EC2, IAM, S3, SNS and STS tests sequentially. It reads the emulator credentials
 and CA certificate from `~/.aws/emulator/9297/`. Each test cleans up the
 resources it creates. Teardown stops the container even if a test fails.
 If an emulator was already running, the suite reuses it and leaves it running.
@@ -161,3 +163,33 @@ arrays describe lists and triples describe maps by key name, value name and
 value shape. Scalars use 0 for strings and enums, 1 for integers, 2 for booleans,
 3 for timestamps and 4 for blobs. An operation of the REST-JSON protocol has its path as
 third element. There, 3 is a number of seconds and 5 an ISO 8601 date.
+
+An operation of the REST-XML protocol is an object, which tells where each field goes:
+
+```json
+{
+  "http": ["PUT", "/{Bucket}/{Key+}", "tagging"],
+  "input": {
+    "query": { "VersionId:versionId": 0 },
+    "headers": { "ContentMD5:Content-MD5": 0 },
+    "payload": [
+      "Tagging",
+      { "TagSet": [{ "Key": 0, "Value": 0 }, "Tag"] },
+      "Tagging"
+    ]
+  },
+  "output": { "headers": { "VersionId:x-amz-version-id": 0 } },
+  "checksum": true
+}
+```
+
+- `http`: the method, the path and the constant part of the query string.
+- `query`, `headers`: the fields by place. `prefix` is the field for the other headers with
+  this prefix, such as `["Metadata", "x-amz-meta-"]`.
+- `payload`: the field which is the whole body, its shape and the name of the root element.
+- `body`, in an output: the shape of the root element.
+- `checksum`: S3 refuses the request without a checksum.
+- `unwrapped`: the text of the root element is the value.
+
+A list has the name of its elements, empty when they have no parent element. The name of an XML
+attribute starts with `@`. In a header, 6 is an HTTP date.

@@ -18,14 +18,18 @@ import {
   and,
 } from "riocuru";
 
-const element = (name) => ({ name, text: "", children: [] });
+const element = ({ name, attributes }) => ({
+  name: last(name.split(":")),
+  attributes,
+  text: "",
+  children: [],
+});
 
 const append = (stack) => (text) => (last(stack).text += text);
 
 const push = (stack) => (node) => stack.push(node);
 
-const open = (stack) =>
-  pipe(get("name"), callProp("split", ":"), last, element, push(stack));
+const open = (stack) => pipe(element, push(stack));
 
 const close = (stack) =>
   pipe(
@@ -35,8 +39,8 @@ const close = (stack) =>
 
 const on = (event) => (handler) => tap(callProp("on", event, handler));
 
-const parse =
-  (stack = [element("")]) =>
+export const parse =
+  (stack = [element({ name: "" })]) =>
   (xml) =>
     pipe(
       xml,
@@ -50,11 +54,13 @@ const parse =
       () => stack[0].children[0],
     );
 
-const children = (name) => pipe(get("children"), filter(eq(get("name"), name)));
+export const children = (name) =>
+  pipe(get("children"), filter(eq(get("name"), name)));
 
-const child = (name) => pipe(get("children", []), find(eq(get("name"), name)));
+export const child = (name) =>
+  pipe(get("children", []), find(eq(get("name"), name)));
 
-const text = (name) => pipe(child(name), get("text"));
+export const text = (name) => pipe(child(name), get("text"));
 
 const decode = switchCase(
   isPlainObject,
@@ -125,7 +131,7 @@ const result = ({ response, action, shape, ec2Query }) =>
   );
 
 export const read =
-  ({ action, shape, ec2Query }) =>
+  ({ action, output: shape, ec2Query }) =>
   (response) =>
     pipe(
       response,

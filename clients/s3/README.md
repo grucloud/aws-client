@@ -1,0 +1,48 @@
+# @grucloud/aws-client-s3
+
+AWS S3 client for Node.js. Tested on Node.js 26.
+
+```js
+import { s3 } from "@grucloud/aws-client-s3";
+
+const client = s3({
+  region: "us-east-1",
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+    sessionToken: process.env.AWS_SESSION_TOKEN,
+  },
+});
+
+const Bucket = "my-bucket";
+const Key = "docs/hello.txt";
+
+await client("PutObject", {
+  Bucket,
+  Key,
+  Body: "hello",
+  ContentType: "text/plain",
+});
+
+const { Body } = await client("GetObject", { Bucket, Key });
+
+const text = new TextDecoder().decode(Body);
+```
+
+You can also supply an async credentials provider. Pagination and retries are managed by the caller.
+
+The bucket is in the host name. It is in the path with a custom `endpoint`, or when its name has a dot.
+
+## Differences with the AWS SDK
+
+- `Body` is a string or bytes in an input, a `Uint8Array` in an output. There are no streams:
+  the object is in memory. Use the multipart operations for large objects.
+- `Expires` is a `Date` in an input, a string in an output.
+- The only checksum computed is SHA-256, when S3 needs one or with `ChecksumAlgorithm: "SHA256"`.
+  For another algorithm, pass its value, `ChecksumCRC32` for instance. The checksums of the
+  answers are not verified.
+- With a customer key, pass `SSECustomerKey` in base64 and its `SSECustomerKeyMD5`.
+- The client has to be in the region of the bucket. Otherwise, S3 answers `PermanentRedirect`.
+- A key with a segment `.` or `..` is refused, since a URL cannot have one.
+
+Access points, directory buckets, S3 Object Lambda and `SelectObjectContent` are not supported.

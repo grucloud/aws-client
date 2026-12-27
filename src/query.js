@@ -55,20 +55,20 @@ const isBinary = or(
   (value) => value instanceof ArrayBuffer,
 );
 
-export const binary = (path) =>
-  pipe(
-    switchCase(
-      isString,
-      utf8,
-      isBinary,
-      (data) => new Uint8Array(data),
-      expectedBinary(path),
-    ),
-    callProp("toBase64"),
-  );
+const copyBytes = switchCase(
+  ArrayBuffer.isView,
+  ({ buffer, byteOffset, byteLength }) =>
+    new Uint8Array(buffer, byteOffset, byteLength),
+  (data) => new Uint8Array(data),
+);
+
+export const toBytes = (path) =>
+  switchCase(isString, utf8, isBinary, copyBytes, expectedBinary(path));
+
+export const binary = (path) => pipe(toBytes(path), callProp("toBase64"));
 
 export const field = ([label, type]) =>
-  pipe(label, callProp("split", ":"), ([key, name = key]) => ({
+  pipe(label, callProp("split", /:(.*)/), ([key, name = key]) => ({
     key,
     name,
     type,

@@ -1,0 +1,16 @@
+import test from "node:test";
+import * as sdk from "@aws-sdk/client-s3";
+import { s3 } from "@grucloud/aws-client-s3";
+import model from "../s3.json" with { type: "json" };
+import { compareOperations, compareRegions } from "../../../test/sdkRestXml.js";
+
+const options = { client: s3, sdk, name: "S3Client", model };
+
+test("S3 sends and decodes every operation as the AWS SDK does", () =>
+  compareOperations(options));
+
+test("S3 uses the endpoints of the AWS SDK in every partition", () =>
+  compareRegions({ ...options, action: "HeadBucket" }));
+
+test("S3 lists the buckets with the endpoints of the AWS SDK", () =>
+  compareRegions({ ...options, action: "ListBuckets" }));

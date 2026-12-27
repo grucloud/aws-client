@@ -137,7 +137,7 @@ const failed = ({ response, content, metadata }) =>
 const parse = switchCase(isEmpty, () => ({}), JSON.parse);
 
 export const read =
-  ({ shape }) =>
+  ({ output: shape }) =>
   (response) =>
     pipe(
       response,

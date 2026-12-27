@@ -1,0 +1,40 @@
+import { all, callProp, eq, get, objOf, pipe, switchCase } from "riocuru";
+
+export const type = (name) => eq(get("type"), name);
+
+export const wire = (fallback) => (member) =>
+  member.traits?.["smithy.api#xmlName"] ?? fallback;
+
+export const scalar = {
+  string: 0,
+  enum: 0,
+  integer: 1,
+  long: 1,
+  float: 1,
+  double: 1,
+  boolean: 2,
+  timestamp: 3,
+  blob: 4,
+};
+
+// smithy.api#String is a string. smithy.api#Unit is a structure without members.
+export const builtIn = pipe(
+  callProp("replace", "smithy.api#", ""),
+  callProp("toLowerCase"),
+  switchCase(
+    eq("unit"),
+    () => ({ type: "structure", members: {} }),
+    objOf("type"),
+  ),
+);
+
+// A member => the arguments of findShape
+export const targetOf = ({ shapes }) =>
+  all({ shapes: () => shapes, target: get("target") });
+
+export const findShape = ({ shapes, target }) =>
+  shapes[target] ?? builtIn(target);
+
+export const DATE_TIME = 5;
+
+export const HTTP_DATE = 6;

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pipe, get, tap, size } from "riocuru";
+import { pipe, get, tap, size, unless, includes, prepend } from "riocuru";
 import { select } from "../schema.js";
 import { build, compile } from "../compile.js";
 import { fetchModel, downloadModels } from "../download.js";
@@ -18,6 +18,7 @@ test("--all selects each supported client once", () =>
       { service: "account" },
       { service: "ec2" },
       { service: "iam" },
+      { service: "s3" },
       { service: "sns" },
       { service: "sts" },
     ]),
@@ -40,7 +41,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(5)));
+  pipe([], select, size, expect(6)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
@@ -180,5 +181,144 @@ test("compile adds the path and the formats of dates of REST-JSON", () =>
     expect({
       version: "2021-02-01",
       operations: { Get: [{ Token: 0, Date: 3, IsoDate: 5 }, {}, "/get"] },
+    }),
+  ));
+
+const string = "smithy.api#String";
+const names = "com.amazonaws.s3#Names";
+
+const restXml = {
+  shapes: {
+    "com.amazonaws.s3#AmazonS3": {
+      type: "service",
+      version: "2006-03-01",
+      traits: {
+        "aws.protocols#restXml": {},
+        "smithy.api#xmlNamespace": { uri: "http://s3/" },
+      },
+    },
+    "com.amazonaws.s3#Put": {
+      type: "operation",
+      input: { target: "com.amazonaws.s3#PutInput" },
+      output: { target: "com.amazonaws.s3#PutOutput" },
+      traits: {
+        "smithy.api#http": { method: "PUT", uri: "/{Bucket}?acl" },
+        "aws.protocols#httpChecksum": { requestChecksumRequired: true },
+      },
+    },
+    "com.amazonaws.s3#Events": {
+      type: "operation",
+      input: { target: "smithy.api#Unit" },
+      output: { target: "com.amazonaws.s3#EventsOutput" },
+      traits: { "smithy.api#http": { method: "GET", uri: "/" } },
+    },
+    "com.amazonaws.s3#PutInput": {
+      type: "structure",
+      members: {
+        Bucket: { target: string, traits: { "smithy.api#httpLabel": {} } },
+        Id: { target: string, traits: { "smithy.api#httpQuery": "id" } },
+        Expires: {
+          target: string,
+          traits: { "smithy.api#httpHeader": "Expires" },
+        },
+        Since: {
+          target: "smithy.api#Timestamp",
+          traits: {
+            "smithy.api#httpHeader": "x-since",
+          },
+        },
+        Names: {
+          target: names,
+          traits: { "smithy.api#httpHeader": "x-names" },
+        },
+        Metadata: {
+          target: "com.amazonaws.s3#Metadata",
+          traits: {
+            "smithy.api#httpPrefixHeaders": "x-meta-",
+          },
+        },
+        Policy: {
+          target: "com.amazonaws.s3#Policy",
+          traits: {
+            "smithy.api#httpPayload": {},
+            "smithy.api#xmlName": "AccessPolicy",
+          },
+        },
+      },
+    },
+    "com.amazonaws.s3#Policy": {
+      type: "structure",
+      members: {
+        Type: {
+          target: string,
+          traits: {
+            "smithy.api#xmlName": "xsi:type",
+            "smithy.api#xmlAttribute": {},
+          },
+        },
+        Names: { target: names },
+        Rules: {
+          target: names,
+          traits: {
+            "smithy.api#xmlName": "Rule",
+            "smithy.api#xmlFlattened": {},
+          },
+        },
+      },
+    },
+    "com.amazonaws.s3#Names": {
+      type: "list",
+      member: { target: string, traits: { "smithy.api#xmlName": "Name" } },
+    },
+    "com.amazonaws.s3#PutOutput": {
+      type: "structure",
+      members: { Date: { target: "smithy.api#Timestamp" } },
+    },
+    "com.amazonaws.s3#EventsOutput": {
+      type: "structure",
+      members: {
+        Stream: {
+          target: "com.amazonaws.s3#Stream",
+          traits: { "smithy.api#httpPayload": {} },
+        },
+      },
+    },
+    "com.amazonaws.s3#Stream": {
+      type: "union",
+      members: {},
+      traits: { "smithy.api#streaming": {} },
+    },
+  },
+};
+
+test("compile tells where REST-XML puts each field", () =>
+  pipe(
+    restXml,
+    compile("s3"),
+    JSON.parse,
+    expect({
+      version: "2006-03-01",
+      xmlNamespace: "http://s3/",
+      operations: {
+        Put: {
+          http: ["PUT", "/{Bucket}", "acl"],
+          input: {
+            query: { "Id:id": 0 },
+            headers: { Expires: 6, "Since:x-since": 6, "Names:x-names": [0] },
+            prefix: ["Metadata", "x-meta-"],
+            payload: [
+              "Policy",
+              {
+                "Type:@xsi:type": 0,
+                Names: [0, "Name"],
+                "Rules:Rule": [0, ""],
+              },
+              "AccessPolicy",
+            ],
+          },
+          output: { body: { Date: 5 } },
+          checksum: true,
+        },
+      },
     }),
   ));

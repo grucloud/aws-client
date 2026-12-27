@@ -1,0 +1,3218 @@
+{
+  "version": "2006-03-01",
+  "xmlNamespace": "http://s3.amazonaws.com/doc/2006-03-01/",
+  "operations": {
+    "AbortMultipartUpload": {
+      "http": ["DELETE", "/{Bucket}/{Key+}", "x-id=AbortMultipartUpload"],
+      "input": {
+        "query": { "UploadId:uploadId": 0 },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "IfMatchInitiatedTime:x-amz-if-match-initiated-time": 6
+        }
+      },
+      "output": {
+        "headers": {
+          "RequestCharged:x-amz-request-charged": 0,
+          "VersionId:x-amz-version-id": 0
+        }
+      }
+    },
+    "CompleteMultipartUpload": {
+      "http": ["POST", "/{Bucket}/{Key+}"],
+      "input": {
+        "query": { "UploadId:uploadId": 0 },
+        "headers": {
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "ChecksumType:x-amz-checksum-type": 0,
+          "MpuObjectSize:x-amz-mp-object-size": 1,
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "IfMatch:If-Match": 0,
+          "IfNoneMatch:If-None-Match": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0
+        },
+        "payload": [
+          "MultipartUpload",
+          {
+            "Parts:Part": [
+              {
+                "ETag": 0,
+                "ChecksumCRC32": 0,
+                "ChecksumCRC32C": 0,
+                "ChecksumCRC64NVME": 0,
+                "ChecksumSHA1": 0,
+                "ChecksumSHA256": 0,
+                "ChecksumSHA512": 0,
+                "ChecksumMD5": 0,
+                "ChecksumXXHASH64": 0,
+                "ChecksumXXHASH3": 0,
+                "ChecksumXXHASH128": 0,
+                "PartNumber": 1
+              },
+              ""
+            ]
+          },
+          "CompleteMultipartUpload"
+        ]
+      },
+      "output": {
+        "headers": {
+          "Expiration:x-amz-expiration": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "VersionId:x-amz-version-id": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "RequestCharged:x-amz-request-charged": 0
+        },
+        "body": {
+          "Location": 0,
+          "Bucket": 0,
+          "Key": 0,
+          "ETag": 0,
+          "ChecksumCRC32": 0,
+          "ChecksumCRC32C": 0,
+          "ChecksumCRC64NVME": 0,
+          "ChecksumSHA1": 0,
+          "ChecksumSHA256": 0,
+          "ChecksumSHA512": 0,
+          "ChecksumMD5": 0,
+          "ChecksumXXHASH64": 0,
+          "ChecksumXXHASH3": 0,
+          "ChecksumXXHASH128": 0,
+          "ChecksumType": 0
+        }
+      }
+    },
+    "CopyObject": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "x-id=CopyObject"],
+      "input": {
+        "headers": {
+          "ACL:x-amz-acl": 0,
+          "CacheControl:Cache-Control": 0,
+          "ChecksumAlgorithm:x-amz-checksum-algorithm": 0,
+          "ContentDisposition:Content-Disposition": 0,
+          "ContentEncoding:Content-Encoding": 0,
+          "ContentLanguage:Content-Language": 0,
+          "ContentType:Content-Type": 0,
+          "CopySource:x-amz-copy-source": 0,
+          "CopySourceIfMatch:x-amz-copy-source-if-match": 0,
+          "CopySourceIfModifiedSince:x-amz-copy-source-if-modified-since": 6,
+          "CopySourceIfNoneMatch:x-amz-copy-source-if-none-match": 0,
+          "CopySourceIfUnmodifiedSince:x-amz-copy-source-if-unmodified-since": 6,
+          "Expires": 6,
+          "GrantFullControl:x-amz-grant-full-control": 0,
+          "GrantRead:x-amz-grant-read": 0,
+          "GrantReadACP:x-amz-grant-read-acp": 0,
+          "GrantWriteACP:x-amz-grant-write-acp": 0,
+          "IfMatch:If-Match": 0,
+          "IfNoneMatch:If-None-Match": 0,
+          "MetadataDirective:x-amz-metadata-directive": 0,
+          "TaggingDirective:x-amz-tagging-directive": 0,
+          "AnnotationDirective:x-amz-object-annotation-directive": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "StorageClass:x-amz-storage-class": 0,
+          "WebsiteRedirectLocation:x-amz-website-redirect-location": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "SSEKMSEncryptionContext:x-amz-server-side-encryption-context": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "CopySourceSSECustomerAlgorithm:x-amz-copy-source-server-side-encryption-customer-algorithm": 0,
+          "CopySourceSSECustomerKey:x-amz-copy-source-server-side-encryption-customer-key": 0,
+          "CopySourceSSECustomerKeyMD5:x-amz-copy-source-server-side-encryption-customer-key-MD5": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "Tagging:x-amz-tagging": 0,
+          "ObjectLockMode:x-amz-object-lock-mode": 0,
+          "ObjectLockRetainUntilDate:x-amz-object-lock-retain-until-date": 5,
+          "ObjectLockLegalHoldStatus:x-amz-object-lock-legal-hold": 0,
+          "ObjectLockEventHold:x-amz-object-lock-event-hold": 0,
+          "ObjectLockEventHoldDurationDays:x-amz-object-lock-event-hold-duration-days": 1,
+          "ObjectLockEventHoldDurationYears:x-amz-object-lock-event-hold-duration-years": 1,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ExpectedSourceBucketOwner:x-amz-source-expected-bucket-owner": 0
+        },
+        "prefix": ["Metadata", "x-amz-meta-"]
+      },
+      "output": {
+        "headers": {
+          "Expiration:x-amz-expiration": 0,
+          "CopySourceVersionId:x-amz-copy-source-version-id": 0,
+          "VersionId:x-amz-version-id": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "SSEKMSEncryptionContext:x-amz-server-side-encryption-context": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "RequestCharged:x-amz-request-charged": 0
+        },
+        "payload": [
+          "CopyObjectResult",
+          {
+            "ETag": 0,
+            "LastModified": 5,
+            "ChecksumType": 0,
+            "ChecksumCRC32": 0,
+            "ChecksumCRC32C": 0,
+            "ChecksumCRC64NVME": 0,
+            "ChecksumSHA1": 0,
+            "ChecksumSHA256": 0,
+            "ChecksumSHA512": 0,
+            "ChecksumMD5": 0,
+            "ChecksumXXHASH64": 0,
+            "ChecksumXXHASH3": 0,
+            "ChecksumXXHASH128": 0
+          },
+          "CopyObjectResult"
+        ]
+      }
+    },
+    "CreateBucket": {
+      "http": ["PUT", "/{Bucket}"],
+      "input": {
+        "headers": {
+          "ACL:x-amz-acl": 0,
+          "GrantFullControl:x-amz-grant-full-control": 0,
+          "GrantRead:x-amz-grant-read": 0,
+          "GrantReadACP:x-amz-grant-read-acp": 0,
+          "GrantWrite:x-amz-grant-write": 0,
+          "GrantWriteACP:x-amz-grant-write-acp": 0,
+          "ObjectLockEnabledForBucket:x-amz-bucket-object-lock-enabled": 2,
+          "ObjectOwnership:x-amz-object-ownership": 0,
+          "BucketNamespace:x-amz-bucket-namespace": 0
+        },
+        "payload": [
+          "CreateBucketConfiguration",
+          {
+            "LocationConstraint": 0,
+            "Location": { "Type": 0, "Name": 0 },
+            "Bucket": { "DataRedundancy": 0, "Type": 0 },
+            "Tags": [{ "Key": 0, "Value": 0 }, "Tag"]
+          },
+          "CreateBucketConfiguration"
+        ]
+      },
+      "output": {
+        "headers": { "Location": 0, "BucketArn:x-amz-bucket-arn": 0 }
+      }
+    },
+    "CreateBucketMetadataConfiguration": {
+      "http": ["POST", "/{Bucket}", "metadataConfiguration"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "MetadataConfiguration",
+          {
+            "JournalTableConfiguration": {
+              "RecordExpiration": { "Expiration": 0, "Days": 1 },
+              "EncryptionConfiguration": { "SseAlgorithm": 0, "KmsKeyArn": 0 }
+            },
+            "InventoryTableConfiguration": {
+              "ConfigurationState": 0,
+              "EncryptionConfiguration": { "SseAlgorithm": 0, "KmsKeyArn": 0 }
+            },
+            "AnnotationTableConfiguration": {
+              "ConfigurationState": 0,
+              "EncryptionConfiguration": { "SseAlgorithm": 0, "KmsKeyArn": 0 },
+              "Role": 0
+            }
+          },
+          "MetadataConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "CreateBucketMetadataTableConfiguration": {
+      "http": ["POST", "/{Bucket}", "metadataTable"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "MetadataTableConfiguration",
+          { "S3TablesDestination": { "TableBucketArn": 0, "TableName": 0 } },
+          "MetadataTableConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "CreateMultipartUpload": {
+      "http": ["POST", "/{Bucket}/{Key+}", "uploads"],
+      "input": {
+        "headers": {
+          "ACL:x-amz-acl": 0,
+          "CacheControl:Cache-Control": 0,
+          "ContentDisposition:Content-Disposition": 0,
+          "ContentEncoding:Content-Encoding": 0,
+          "ContentLanguage:Content-Language": 0,
+          "ContentType:Content-Type": 0,
+          "Expires": 6,
+          "GrantFullControl:x-amz-grant-full-control": 0,
+          "GrantRead:x-amz-grant-read": 0,
+          "GrantReadACP:x-amz-grant-read-acp": 0,
+          "GrantWriteACP:x-amz-grant-write-acp": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "StorageClass:x-amz-storage-class": 0,
+          "WebsiteRedirectLocation:x-amz-website-redirect-location": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "SSEKMSEncryptionContext:x-amz-server-side-encryption-context": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "RequestPayer:x-amz-request-payer": 0,
+          "Tagging:x-amz-tagging": 0,
+          "ObjectLockMode:x-amz-object-lock-mode": 0,
+          "ObjectLockRetainUntilDate:x-amz-object-lock-retain-until-date": 5,
+          "ObjectLockLegalHoldStatus:x-amz-object-lock-legal-hold": 0,
+          "ObjectLockEventHold:x-amz-object-lock-event-hold": 0,
+          "ObjectLockEventHoldDurationDays:x-amz-object-lock-event-hold-duration-days": 1,
+          "ObjectLockEventHoldDurationYears:x-amz-object-lock-event-hold-duration-years": 1,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ChecksumAlgorithm:x-amz-checksum-algorithm": 0,
+          "ChecksumType:x-amz-checksum-type": 0
+        },
+        "prefix": ["Metadata", "x-amz-meta-"]
+      },
+      "output": {
+        "headers": {
+          "AbortDate:x-amz-abort-date": 6,
+          "AbortRuleId:x-amz-abort-rule-id": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "SSEKMSEncryptionContext:x-amz-server-side-encryption-context": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "RequestCharged:x-amz-request-charged": 0,
+          "ChecksumAlgorithm:x-amz-checksum-algorithm": 0,
+          "ChecksumType:x-amz-checksum-type": 0,
+          "VersionId:x-amz-version-id": 0
+        },
+        "body": { "Bucket": 0, "Key": 0, "UploadId": 0 }
+      }
+    },
+    "DeleteBucket": {
+      "http": ["DELETE", "/{Bucket}"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketAnalyticsConfiguration": {
+      "http": ["DELETE", "/{Bucket}", "analytics"],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketCors": {
+      "http": ["DELETE", "/{Bucket}", "cors"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketEncryption": {
+      "http": ["DELETE", "/{Bucket}", "encryption"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketIntelligentTieringConfiguration": {
+      "http": ["DELETE", "/{Bucket}", "intelligent-tiering"],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketInventoryConfiguration": {
+      "http": ["DELETE", "/{Bucket}", "inventory"],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketLifecycle": {
+      "http": ["DELETE", "/{Bucket}", "lifecycle"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketMetadataConfiguration": {
+      "http": ["DELETE", "/{Bucket}", "metadataConfiguration"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketMetadataTableConfiguration": {
+      "http": ["DELETE", "/{Bucket}", "metadataTable"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketMetricsConfiguration": {
+      "http": ["DELETE", "/{Bucket}", "metrics"],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketOwnershipControls": {
+      "http": ["DELETE", "/{Bucket}", "ownershipControls"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketPolicy": {
+      "http": ["DELETE", "/{Bucket}", "policy"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketReplication": {
+      "http": ["DELETE", "/{Bucket}", "replication"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketTagging": {
+      "http": ["DELETE", "/{Bucket}", "tagging"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteBucketWebsite": {
+      "http": ["DELETE", "/{Bucket}", "website"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "DeleteObject": {
+      "http": ["DELETE", "/{Bucket}/{Key+}", "x-id=DeleteObject"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "MFA:x-amz-mfa": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "BypassGovernanceRetention:x-amz-bypass-governance-retention": 2,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "IfMatch:If-Match": 0,
+          "IfMatchLastModifiedTime:x-amz-if-match-last-modified-time": 6,
+          "IfMatchSize:x-amz-if-match-size": 1
+        }
+      },
+      "output": {
+        "headers": {
+          "DeleteMarker:x-amz-delete-marker": 2,
+          "VersionId:x-amz-version-id": 0,
+          "RequestCharged:x-amz-request-charged": 0
+        }
+      }
+    },
+    "DeleteObjectAnnotation": {
+      "http": ["DELETE", "/{Bucket}/{Key+}", "annotation"],
+      "input": {
+        "query": {
+          "AnnotationName:annotationName": 0,
+          "VersionId:versionId": 0
+        },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ObjectIfMatch:x-amz-object-if-match": 0
+        }
+      },
+      "output": {
+        "headers": {
+          "ObjectVersionId:x-amz-object-version-id": 0,
+          "RequestCharged:x-amz-request-charged": 0
+        }
+      }
+    },
+    "DeleteObjectTagging": {
+      "http": ["DELETE", "/{Bucket}/{Key+}", "tagging"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": { "headers": { "VersionId:x-amz-version-id": 0 } }
+    },
+    "DeleteObjects": {
+      "http": ["POST", "/{Bucket}", "delete"],
+      "input": {
+        "headers": {
+          "MFA:x-amz-mfa": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "BypassGovernanceRetention:x-amz-bypass-governance-retention": 2,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0
+        },
+        "payload": [
+          "Delete",
+          {
+            "Objects:Object": [
+              {
+                "Key": 0,
+                "VersionId": 0,
+                "ETag": 0,
+                "LastModifiedTime": 6,
+                "Size": 1
+              },
+              ""
+            ],
+            "Quiet": 2
+          },
+          "Delete"
+        ]
+      },
+      "output": {
+        "headers": { "RequestCharged:x-amz-request-charged": 0 },
+        "body": {
+          "Deleted": [
+            {
+              "Key": 0,
+              "VersionId": 0,
+              "DeleteMarker": 2,
+              "DeleteMarkerVersionId": 0
+            },
+            ""
+          ],
+          "Errors:Error": [
+            { "Key": 0, "VersionId": 0, "Code": 0, "Message": 0 },
+            ""
+          ]
+        }
+      },
+      "checksum": true
+    },
+    "DeletePublicAccessBlock": {
+      "http": ["DELETE", "/{Bucket}", "publicAccessBlock"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {}
+    },
+    "GetBucketAbac": {
+      "http": ["GET", "/{Bucket}", "abac"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": { "payload": ["AbacStatus", { "Status": 0 }, "AbacStatus"] }
+    },
+    "GetBucketAccelerateConfiguration": {
+      "http": ["GET", "/{Bucket}", "accelerate"],
+      "input": {
+        "headers": {
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "RequestPayer:x-amz-request-payer": 0
+        }
+      },
+      "output": {
+        "headers": { "RequestCharged:x-amz-request-charged": 0 },
+        "body": { "Status": 0 }
+      }
+    },
+    "GetBucketAcl": {
+      "http": ["GET", "/{Bucket}", "acl"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "body": {
+          "Owner": { "DisplayName": 0, "ID": 0 },
+          "Grants:AccessControlList": [
+            {
+              "Grantee": {
+                "DisplayName": 0,
+                "EmailAddress": 0,
+                "ID": 0,
+                "URI": 0,
+                "Type:@xsi:type": 0
+              },
+              "Permission": 0
+            },
+            "Grant"
+          ]
+        }
+      }
+    },
+    "GetBucketAnalyticsConfiguration": {
+      "http": [
+        "GET",
+        "/{Bucket}",
+        "analytics&x-id=GetBucketAnalyticsConfiguration"
+      ],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "AnalyticsConfiguration",
+          {
+            "Id": 0,
+            "Filter": {
+              "Prefix": 0,
+              "Tag": { "Key": 0, "Value": 0 },
+              "And": { "Prefix": 0, "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""] }
+            },
+            "StorageClassAnalysis": {
+              "DataExport": {
+                "OutputSchemaVersion": 0,
+                "Destination": {
+                  "S3BucketDestination": {
+                    "Format": 0,
+                    "BucketAccountId": 0,
+                    "Bucket": 0,
+                    "Prefix": 0
+                  }
+                }
+              }
+            }
+          },
+          "AnalyticsConfiguration"
+        ]
+      }
+    },
+    "GetBucketCors": {
+      "http": ["GET", "/{Bucket}", "cors"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "body": {
+          "CORSRules:CORSRule": [
+            {
+              "ID": 0,
+              "AllowedHeaders:AllowedHeader": [0, ""],
+              "AllowedMethods:AllowedMethod": [0, ""],
+              "AllowedOrigins:AllowedOrigin": [0, ""],
+              "ExposeHeaders:ExposeHeader": [0, ""],
+              "MaxAgeSeconds": 1
+            },
+            ""
+          ]
+        }
+      }
+    },
+    "GetBucketDefaultStorageClass": {
+      "http": ["GET", "/{Bucket}", "default-storage-class"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "DefaultStorageClassConfiguration",
+          { "DefaultStorageClass": 0 },
+          "DefaultStorageClassConfiguration"
+        ]
+      }
+    },
+    "GetBucketEncryption": {
+      "http": ["GET", "/{Bucket}", "encryption"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "ServerSideEncryptionConfiguration",
+          {
+            "Rules:Rule": [
+              {
+                "ApplyServerSideEncryptionByDefault": {
+                  "SSEAlgorithm": 0,
+                  "KMSMasterKeyID": 0
+                },
+                "BucketKeyEnabled": 2,
+                "BlockedEncryptionTypes": { "EncryptionType": [0, ""] }
+              },
+              ""
+            ]
+          },
+          "ServerSideEncryptionConfiguration"
+        ]
+      }
+    },
+    "GetBucketIntelligentTieringConfiguration": {
+      "http": [
+        "GET",
+        "/{Bucket}",
+        "intelligent-tiering&x-id=GetBucketIntelligentTieringConfiguration"
+      ],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "IntelligentTieringConfiguration",
+          {
+            "Id": 0,
+            "Filter": {
+              "Prefix": 0,
+              "Tag": { "Key": 0, "Value": 0 },
+              "And": { "Prefix": 0, "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""] }
+            },
+            "Status": 0,
+            "Tierings:Tiering": [{ "Days": 1, "AccessTier": 0 }, ""]
+          },
+          "IntelligentTieringConfiguration"
+        ]
+      }
+    },
+    "GetBucketInventoryConfiguration": {
+      "http": [
+        "GET",
+        "/{Bucket}",
+        "inventory&x-id=GetBucketInventoryConfiguration"
+      ],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "InventoryConfiguration",
+          {
+            "Destination": {
+              "S3BucketDestination": {
+                "AccountId": 0,
+                "Bucket": 0,
+                "Format": 0,
+                "Prefix": 0,
+                "Encryption": {
+                  "SSES3:SSE-S3": {},
+                  "SSEKMS:SSE-KMS": { "KeyId": 0 }
+                }
+              }
+            },
+            "IsEnabled": 2,
+            "Filter": { "Prefix": 0 },
+            "Id": 0,
+            "IncludedObjectVersions": 0,
+            "OptionalFields": [0, "Field"],
+            "Schedule": { "Frequency": 0 }
+          },
+          "InventoryConfiguration"
+        ]
+      }
+    },
+    "GetBucketLifecycleConfiguration": {
+      "http": ["GET", "/{Bucket}", "lifecycle"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "headers": {
+          "TransitionDefaultMinimumObjectSize:x-amz-transition-default-minimum-object-size": 0
+        },
+        "body": {
+          "Rules:Rule": [
+            {
+              "Expiration": {
+                "Date": 5,
+                "Days": 1,
+                "ExpiredObjectDeleteMarker": 2
+              },
+              "ID": 0,
+              "Prefix": 0,
+              "Filter": {
+                "Prefix": 0,
+                "Tag": { "Key": 0, "Value": 0 },
+                "ObjectSizeGreaterThan": 1,
+                "ObjectSizeLessThan": 1,
+                "And": {
+                  "Prefix": 0,
+                  "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""],
+                  "ObjectSizeGreaterThan": 1,
+                  "ObjectSizeLessThan": 1
+                }
+              },
+              "Status": 0,
+              "Transitions:Transition": [
+                { "Date": 5, "Days": 1, "StorageClass": 0 },
+                ""
+              ],
+              "NoncurrentVersionTransitions:NoncurrentVersionTransition": [
+                {
+                  "NoncurrentDays": 1,
+                  "StorageClass": 0,
+                  "NewerNoncurrentVersions": 1
+                },
+                ""
+              ],
+              "NoncurrentVersionExpiration": {
+                "NoncurrentDays": 1,
+                "NewerNoncurrentVersions": 1
+              },
+              "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+            },
+            ""
+          ]
+        }
+      }
+    },
+    "GetBucketLocation": {
+      "http": ["GET", "/{Bucket}", "location"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": { "body": { "LocationConstraint": 0 } },
+      "unwrapped": true
+    },
+    "GetBucketLogging": {
+      "http": ["GET", "/{Bucket}", "logging"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "body": {
+          "LoggingEnabled": {
+            "TargetBucket": 0,
+            "TargetGrants": [
+              {
+                "Grantee": {
+                  "DisplayName": 0,
+                  "EmailAddress": 0,
+                  "ID": 0,
+                  "URI": 0,
+                  "Type:@xsi:type": 0
+                },
+                "Permission": 0
+              },
+              "Grant"
+            ],
+            "TargetPrefix": 0,
+            "TargetObjectKeyFormat": {
+              "SimplePrefix": {},
+              "PartitionedPrefix": { "PartitionDateSource": 0 }
+            }
+          }
+        }
+      }
+    },
+    "GetBucketMetadataConfiguration": {
+      "http": ["GET", "/{Bucket}", "metadataConfiguration"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "GetBucketMetadataConfigurationResult",
+          {
+            "MetadataConfigurationResult": {
+              "DestinationResult": {
+                "TableBucketType": 0,
+                "TableBucketArn": 0,
+                "TableNamespace": 0
+              },
+              "JournalTableConfigurationResult": {
+                "TableStatus": 0,
+                "Error": { "ErrorCode": 0, "ErrorMessage": 0 },
+                "TableName": 0,
+                "TableArn": 0,
+                "RecordExpiration": { "Expiration": 0, "Days": 1 }
+              },
+              "InventoryTableConfigurationResult": {
+                "ConfigurationState": 0,
+                "TableStatus": 0,
+                "Error": { "ErrorCode": 0, "ErrorMessage": 0 },
+                "TableName": 0,
+                "TableArn": 0
+              },
+              "AnnotationTableConfigurationResult": {
+                "ConfigurationState": 0,
+                "TableStatus": 0,
+                "Error": { "ErrorCode": 0, "ErrorMessage": 0 },
+                "TableName": 0,
+                "TableArn": 0,
+                "Role": 0
+              }
+            }
+          },
+          "GetBucketMetadataConfigurationResult"
+        ]
+      }
+    },
+    "GetBucketMetadataTableConfiguration": {
+      "http": ["GET", "/{Bucket}", "metadataTable"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "GetBucketMetadataTableConfigurationResult",
+          {
+            "MetadataTableConfigurationResult": {
+              "S3TablesDestinationResult": {
+                "TableBucketArn": 0,
+                "TableName": 0,
+                "TableArn": 0,
+                "TableNamespace": 0
+              }
+            },
+            "Status": 0,
+            "Error": { "ErrorCode": 0, "ErrorMessage": 0 }
+          },
+          "GetBucketMetadataTableConfigurationResult"
+        ]
+      }
+    },
+    "GetBucketMetricsConfiguration": {
+      "http": [
+        "GET",
+        "/{Bucket}",
+        "metrics&x-id=GetBucketMetricsConfiguration"
+      ],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "MetricsConfiguration",
+          {
+            "Id": 0,
+            "Filter": {
+              "Prefix": 0,
+              "Tag": { "Key": 0, "Value": 0 },
+              "AccessPointArn": 0,
+              "And": {
+                "Prefix": 0,
+                "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""],
+                "AccessPointArn": 0
+              }
+            }
+          },
+          "MetricsConfiguration"
+        ]
+      }
+    },
+    "GetBucketNotificationConfiguration": {
+      "http": ["GET", "/{Bucket}", "notification"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "body": {
+          "TopicConfigurations:TopicConfiguration": [
+            {
+              "Id": 0,
+              "TopicArn:Topic": 0,
+              "Events:Event": [0, ""],
+              "Filter": {
+                "Key:S3Key": {
+                  "FilterRules:FilterRule": [{ "Name": 0, "Value": 0 }, ""]
+                }
+              }
+            },
+            ""
+          ],
+          "QueueConfigurations:QueueConfiguration": [
+            {
+              "Id": 0,
+              "QueueArn:Queue": 0,
+              "Events:Event": [0, ""],
+              "Filter": {
+                "Key:S3Key": {
+                  "FilterRules:FilterRule": [{ "Name": 0, "Value": 0 }, ""]
+                }
+              }
+            },
+            ""
+          ],
+          "LambdaFunctionConfigurations:CloudFunctionConfiguration": [
+            {
+              "Id": 0,
+              "LambdaFunctionArn:CloudFunction": 0,
+              "Events:Event": [0, ""],
+              "Filter": {
+                "Key:S3Key": {
+                  "FilterRules:FilterRule": [{ "Name": 0, "Value": 0 }, ""]
+                }
+              }
+            },
+            ""
+          ],
+          "EventBridgeConfiguration": {}
+        }
+      }
+    },
+    "GetBucketOwnershipControls": {
+      "http": ["GET", "/{Bucket}", "ownershipControls"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "OwnershipControls",
+          { "Rules:Rule": [{ "ObjectOwnership": 0 }, ""] },
+          "OwnershipControls"
+        ]
+      }
+    },
+    "GetBucketPolicy": {
+      "http": ["GET", "/{Bucket}", "policy"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": { "payload": ["Policy", 0] }
+    },
+    "GetBucketPolicyStatus": {
+      "http": ["GET", "/{Bucket}", "policyStatus"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": ["PolicyStatus", { "IsPublic": 2 }, "PolicyStatus"]
+      }
+    },
+    "GetBucketReplication": {
+      "http": ["GET", "/{Bucket}", "replication"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "ReplicationConfiguration",
+          {
+            "Role": 0,
+            "Rules:Rule": [
+              {
+                "ID": 0,
+                "Priority": 1,
+                "Prefix": 0,
+                "Filter": {
+                  "Prefix": 0,
+                  "Tag": { "Key": 0, "Value": 0 },
+                  "And": {
+                    "Prefix": 0,
+                    "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""],
+                    "Not": {
+                      "Prefix": 0,
+                      "Tag": { "Key": 0, "Value": 0 },
+                      "Or": {
+                        "Prefixes:Prefix": [0, ""],
+                        "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""]
+                      }
+                    }
+                  },
+                  "Not": {
+                    "Prefix": 0,
+                    "Tag": { "Key": 0, "Value": 0 },
+                    "Or": {
+                      "Prefixes:Prefix": [0, ""],
+                      "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""]
+                    }
+                  }
+                },
+                "Status": 0,
+                "SourceSelectionCriteria": {
+                  "SseKmsEncryptedObjects": { "Status": 0 },
+                  "ReplicaModifications": { "Status": 0 }
+                },
+                "ExistingObjectReplication": { "Status": 0 },
+                "Destination": {
+                  "Bucket": 0,
+                  "Account": 0,
+                  "StorageClass": 0,
+                  "AccessControlTranslation": { "Owner": 0 },
+                  "EncryptionConfiguration": {
+                    "ReplicaKmsKeyID": 0,
+                    "UseSourceMultiRegionKey": { "Status": 0 }
+                  },
+                  "ReplicationTime": { "Status": 0, "Time": { "Minutes": 1 } },
+                  "Metrics": { "Status": 0, "EventThreshold": { "Minutes": 1 } }
+                },
+                "DeleteMarkerReplication": { "Status": 0 }
+              },
+              ""
+            ]
+          },
+          "ReplicationConfiguration"
+        ]
+      }
+    },
+    "GetBucketRequestPayment": {
+      "http": ["GET", "/{Bucket}", "requestPayment"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": { "body": { "Payer": 0 } }
+    },
+    "GetBucketTagging": {
+      "http": ["GET", "/{Bucket}", "tagging"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": { "body": { "TagSet": [{ "Key": 0, "Value": 0 }, "Tag"] } }
+    },
+    "GetBucketVersioning": {
+      "http": ["GET", "/{Bucket}", "versioning"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": { "body": { "Status": 0, "MFADelete:MfaDelete": 0 } }
+    },
+    "GetBucketWebsite": {
+      "http": ["GET", "/{Bucket}", "website"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "body": {
+          "RedirectAllRequestsTo": { "HostName": 0, "Protocol": 0 },
+          "IndexDocument": { "Suffix": 0 },
+          "ErrorDocument": { "Key": 0 },
+          "RoutingRules": [
+            {
+              "Condition": {
+                "HttpErrorCodeReturnedEquals": 0,
+                "KeyPrefixEquals": 0
+              },
+              "Redirect": {
+                "HostName": 0,
+                "HttpRedirectCode": 0,
+                "Protocol": 0,
+                "ReplaceKeyPrefixWith": 0,
+                "ReplaceKeyWith": 0
+              }
+            },
+            "RoutingRule"
+          ]
+        }
+      }
+    },
+    "GetObject": {
+      "http": ["GET", "/{Bucket}/{Key+}", "x-id=GetObject"],
+      "input": {
+        "query": {
+          "ResponseCacheControl:response-cache-control": 0,
+          "ResponseContentDisposition:response-content-disposition": 0,
+          "ResponseContentEncoding:response-content-encoding": 0,
+          "ResponseContentLanguage:response-content-language": 0,
+          "ResponseContentType:response-content-type": 0,
+          "ResponseExpires:response-expires": 6,
+          "VersionId:versionId": 0,
+          "PartNumber:partNumber": 1
+        },
+        "headers": {
+          "IfMatch:If-Match": 0,
+          "IfModifiedSince:If-Modified-Since": 6,
+          "IfNoneMatch:If-None-Match": 0,
+          "IfUnmodifiedSince:If-Unmodified-Since": 6,
+          "Range": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ChecksumMode:x-amz-checksum-mode": 0
+        }
+      },
+      "output": {
+        "headers": {
+          "DeleteMarker:x-amz-delete-marker": 2,
+          "AcceptRanges:accept-ranges": 0,
+          "Expiration:x-amz-expiration": 0,
+          "Restore:x-amz-restore": 0,
+          "LastModified:Last-Modified": 6,
+          "ContentLength:Content-Length": 1,
+          "ETag": 0,
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "ChecksumType:x-amz-checksum-type": 0,
+          "MissingMeta:x-amz-missing-meta": 1,
+          "VersionId:x-amz-version-id": 0,
+          "CacheControl:Cache-Control": 0,
+          "ContentDisposition:Content-Disposition": 0,
+          "ContentEncoding:Content-Encoding": 0,
+          "ContentLanguage:Content-Language": 0,
+          "ContentRange:Content-Range": 0,
+          "ContentType:Content-Type": 0,
+          "Expires": 0,
+          "WebsiteRedirectLocation:x-amz-website-redirect-location": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "StorageClass:x-amz-storage-class": 0,
+          "RequestCharged:x-amz-request-charged": 0,
+          "ReplicationStatus:x-amz-replication-status": 0,
+          "PartsCount:x-amz-mp-parts-count": 1,
+          "TagCount:x-amz-tagging-count": 1,
+          "ObjectLockMode:x-amz-object-lock-mode": 0,
+          "ObjectLockRetainUntilDate:x-amz-object-lock-retain-until-date": 5,
+          "ObjectLockLegalHoldStatus:x-amz-object-lock-legal-hold": 0,
+          "ObjectLockEventHold:x-amz-object-lock-event-hold": 0,
+          "ObjectLockEventHoldDurationDays:x-amz-object-lock-event-hold-duration-days": 1,
+          "ObjectLockEventHoldDurationYears:x-amz-object-lock-event-hold-duration-years": 1
+        },
+        "prefix": ["Metadata", "x-amz-meta-"],
+        "payload": ["Body", 4]
+      }
+    },
+    "GetObjectAcl": {
+      "http": ["GET", "/{Bucket}/{Key+}", "acl"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        }
+      },
+      "output": {
+        "headers": { "RequestCharged:x-amz-request-charged": 0 },
+        "body": {
+          "Owner": { "DisplayName": 0, "ID": 0 },
+          "Grants:AccessControlList": [
+            {
+              "Grantee": {
+                "DisplayName": 0,
+                "EmailAddress": 0,
+                "ID": 0,
+                "URI": 0,
+                "Type:@xsi:type": 0
+              },
+              "Permission": 0
+            },
+            "Grant"
+          ]
+        }
+      }
+    },
+    "GetObjectAnnotation": {
+      "http": [
+        "GET",
+        "/{Bucket}/{Key+}",
+        "annotation&x-id=GetObjectAnnotation"
+      ],
+      "input": {
+        "query": {
+          "AnnotationName:annotationName": 0,
+          "VersionId:versionId": 0
+        },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ChecksumMode:x-amz-checksum-mode": 0
+        }
+      },
+      "output": {
+        "headers": {
+          "ObjectVersionId:x-amz-object-version-id": 0,
+          "LastModified:Last-Modified": 6,
+          "ContentLength:Content-Length": 1,
+          "ETag": 0,
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "ChecksumType:x-amz-checksum-type": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "RequestCharged:x-amz-request-charged": 0,
+          "ReplicationStatus:x-amz-replication-status": 0
+        },
+        "payload": ["AnnotationPayload", 4]
+      }
+    },
+    "GetObjectAttributes": {
+      "http": ["GET", "/{Bucket}/{Key+}", "attributes"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "MaxParts:x-amz-max-parts": 1,
+          "PartNumberMarker:x-amz-part-number-marker": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ObjectAttributes:x-amz-object-attributes": [0]
+        }
+      },
+      "output": {
+        "headers": {
+          "DeleteMarker:x-amz-delete-marker": 2,
+          "LastModified:Last-Modified": 6,
+          "VersionId:x-amz-version-id": 0,
+          "RequestCharged:x-amz-request-charged": 0
+        },
+        "body": {
+          "ETag": 0,
+          "Checksum": {
+            "ChecksumCRC32": 0,
+            "ChecksumCRC32C": 0,
+            "ChecksumCRC64NVME": 0,
+            "ChecksumSHA1": 0,
+            "ChecksumSHA256": 0,
+            "ChecksumSHA512": 0,
+            "ChecksumMD5": 0,
+            "ChecksumXXHASH64": 0,
+            "ChecksumXXHASH3": 0,
+            "ChecksumXXHASH128": 0,
+            "ChecksumType": 0
+          },
+          "ObjectParts": {
+            "TotalPartsCount:PartsCount": 1,
+            "PartNumberMarker": 0,
+            "NextPartNumberMarker": 0,
+            "MaxParts": 1,
+            "IsTruncated": 2,
+            "Parts:Part": [
+              {
+                "PartNumber": 1,
+                "Size": 1,
+                "ChecksumCRC32": 0,
+                "ChecksumCRC32C": 0,
+                "ChecksumCRC64NVME": 0,
+                "ChecksumSHA1": 0,
+                "ChecksumSHA256": 0,
+                "ChecksumSHA512": 0,
+                "ChecksumMD5": 0,
+                "ChecksumXXHASH64": 0,
+                "ChecksumXXHASH3": 0,
+                "ChecksumXXHASH128": 0
+              },
+              ""
+            ]
+          },
+          "StorageClass": 0,
+          "ObjectSize": 1
+        }
+      }
+    },
+    "GetObjectLegalHold": {
+      "http": ["GET", "/{Bucket}/{Key+}", "legal-hold"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        }
+      },
+      "output": { "payload": ["LegalHold", { "Status": 0 }, "LegalHold"] }
+    },
+    "GetObjectLockConfiguration": {
+      "http": ["GET", "/{Bucket}", "object-lock"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "ObjectLockConfiguration",
+          {
+            "ObjectLockEnabled": 0,
+            "Rule": {
+              "DefaultRetention": {
+                "Mode": 0,
+                "Days": 1,
+                "Years": 1,
+                "DefaultEventHold": { "Days": 1, "Years": 1 }
+              }
+            }
+          },
+          "ObjectLockConfiguration"
+        ]
+      }
+    },
+    "GetObjectRetention": {
+      "http": ["GET", "/{Bucket}/{Key+}", "retention"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        }
+      },
+      "output": {
+        "payload": [
+          "Retention",
+          {
+            "Mode": 0,
+            "RetainUntilDate": 5,
+            "EventHold": 0,
+            "EventHoldDuration": { "Days": 1, "Years": 1 }
+          },
+          "Retention"
+        ]
+      }
+    },
+    "GetObjectTagging": {
+      "http": ["GET", "/{Bucket}/{Key+}", "tagging"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "RequestPayer:x-amz-request-payer": 0
+        }
+      },
+      "output": {
+        "headers": { "VersionId:x-amz-version-id": 0 },
+        "body": { "TagSet": [{ "Key": 0, "Value": 0 }, "Tag"] }
+      }
+    },
+    "GetObjectTorrent": {
+      "http": ["GET", "/{Bucket}/{Key+}", "torrent"],
+      "input": {
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        }
+      },
+      "output": {
+        "headers": { "RequestCharged:x-amz-request-charged": 0 },
+        "payload": ["Body", 4]
+      }
+    },
+    "GetPart": {
+      "http": ["GET", "/{Bucket}/{Key+}", "part"],
+      "input": {
+        "query": { "UploadId:uploadId": 0, "PartNumber:partNumber": 1 },
+        "headers": {
+          "Range": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ChecksumMode:x-amz-checksum-mode": 0
+        }
+      },
+      "output": {
+        "headers": {
+          "AcceptRanges:accept-ranges": 0,
+          "ContentLength:Content-Length": 1,
+          "ETag": 0,
+          "MultipartUploadStatus:x-amz-multipart-upload-status": 0,
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "VersionId:x-amz-version-id": 0,
+          "ContentRange:Content-Range": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "StorageClass:x-amz-storage-class": 0,
+          "RequestCharged:x-amz-request-charged": 0
+        },
+        "payload": ["Body", 4]
+      }
+    },
+    "GetPublicAccessBlock": {
+      "http": ["GET", "/{Bucket}", "publicAccessBlock"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "payload": [
+          "PublicAccessBlockConfiguration",
+          {
+            "BlockPublicAcls": 2,
+            "IgnorePublicAcls": 2,
+            "BlockPublicPolicy": 2,
+            "RestrictPublicBuckets": 2
+          },
+          "PublicAccessBlockConfiguration"
+        ]
+      }
+    },
+    "HeadBucket": {
+      "http": ["HEAD", "/{Bucket}"],
+      "input": {
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "headers": {
+          "BucketArn:x-amz-bucket-arn": 0,
+          "BucketLocationType:x-amz-bucket-location-type": 0,
+          "BucketLocationName:x-amz-bucket-location-name": 0,
+          "BucketRegion:x-amz-bucket-region": 0,
+          "AccessPointAlias:x-amz-access-point-alias": 2
+        }
+      }
+    },
+    "HeadObject": {
+      "http": ["HEAD", "/{Bucket}/{Key+}"],
+      "input": {
+        "query": {
+          "ResponseCacheControl:response-cache-control": 0,
+          "ResponseContentDisposition:response-content-disposition": 0,
+          "ResponseContentEncoding:response-content-encoding": 0,
+          "ResponseContentLanguage:response-content-language": 0,
+          "ResponseContentType:response-content-type": 0,
+          "ResponseExpires:response-expires": 6,
+          "VersionId:versionId": 0,
+          "PartNumber:partNumber": 1
+        },
+        "headers": {
+          "IfMatch:If-Match": 0,
+          "IfModifiedSince:If-Modified-Since": 6,
+          "IfNoneMatch:If-None-Match": 0,
+          "IfUnmodifiedSince:If-Unmodified-Since": 6,
+          "Range": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ChecksumMode:x-amz-checksum-mode": 0
+        }
+      },
+      "output": {
+        "headers": {
+          "DeleteMarker:x-amz-delete-marker": 2,
+          "AcceptRanges:accept-ranges": 0,
+          "Expiration:x-amz-expiration": 0,
+          "Restore:x-amz-restore": 0,
+          "ArchiveStatus:x-amz-archive-status": 0,
+          "LastModified:Last-Modified": 6,
+          "ContentLength:Content-Length": 1,
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "ChecksumType:x-amz-checksum-type": 0,
+          "ETag": 0,
+          "MissingMeta:x-amz-missing-meta": 1,
+          "VersionId:x-amz-version-id": 0,
+          "CacheControl:Cache-Control": 0,
+          "ContentDisposition:Content-Disposition": 0,
+          "ContentEncoding:Content-Encoding": 0,
+          "ContentLanguage:Content-Language": 0,
+          "ContentType:Content-Type": 0,
+          "ContentRange:Content-Range": 0,
+          "Expires": 0,
+          "WebsiteRedirectLocation:x-amz-website-redirect-location": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "StorageClass:x-amz-storage-class": 0,
+          "RequestCharged:x-amz-request-charged": 0,
+          "ReplicationStatus:x-amz-replication-status": 0,
+          "PartsCount:x-amz-mp-parts-count": 1,
+          "TagCount:x-amz-tagging-count": 1,
+          "ObjectLockMode:x-amz-object-lock-mode": 0,
+          "ObjectLockRetainUntilDate:x-amz-object-lock-retain-until-date": 5,
+          "ObjectLockLegalHoldStatus:x-amz-object-lock-legal-hold": 0,
+          "ObjectLockEventHold:x-amz-object-lock-event-hold": 0,
+          "ObjectLockEventHoldDurationDays:x-amz-object-lock-event-hold-duration-days": 1,
+          "ObjectLockEventHoldDurationYears:x-amz-object-lock-event-hold-duration-years": 1
+        },
+        "prefix": ["Metadata", "x-amz-meta-"]
+      }
+    },
+    "ListBucketAnalyticsConfigurations": {
+      "http": [
+        "GET",
+        "/{Bucket}",
+        "analytics&x-id=ListBucketAnalyticsConfigurations"
+      ],
+      "input": {
+        "query": { "ContinuationToken:continuation-token": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "body": {
+          "IsTruncated": 2,
+          "ContinuationToken": 0,
+          "NextContinuationToken": 0,
+          "AnalyticsConfigurationList:AnalyticsConfiguration": [
+            {
+              "Id": 0,
+              "Filter": {
+                "Prefix": 0,
+                "Tag": { "Key": 0, "Value": 0 },
+                "And": {
+                  "Prefix": 0,
+                  "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""]
+                }
+              },
+              "StorageClassAnalysis": {
+                "DataExport": {
+                  "OutputSchemaVersion": 0,
+                  "Destination": {
+                    "S3BucketDestination": {
+                      "Format": 0,
+                      "BucketAccountId": 0,
+                      "Bucket": 0,
+                      "Prefix": 0
+                    }
+                  }
+                }
+              }
+            },
+            ""
+          ]
+        }
+      }
+    },
+    "ListBucketIntelligentTieringConfigurations": {
+      "http": [
+        "GET",
+        "/{Bucket}",
+        "intelligent-tiering&x-id=ListBucketIntelligentTieringConfigurations"
+      ],
+      "input": {
+        "query": { "ContinuationToken:continuation-token": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "body": {
+          "IsTruncated": 2,
+          "ContinuationToken": 0,
+          "NextContinuationToken": 0,
+          "IntelligentTieringConfigurationList:IntelligentTieringConfiguration": [
+            {
+              "Id": 0,
+              "Filter": {
+                "Prefix": 0,
+                "Tag": { "Key": 0, "Value": 0 },
+                "And": {
+                  "Prefix": 0,
+                  "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""]
+                }
+              },
+              "Status": 0,
+              "Tierings:Tiering": [{ "Days": 1, "AccessTier": 0 }, ""]
+            },
+            ""
+          ]
+        }
+      }
+    },
+    "ListBucketInventoryConfigurations": {
+      "http": [
+        "GET",
+        "/{Bucket}",
+        "inventory&x-id=ListBucketInventoryConfigurations"
+      ],
+      "input": {
+        "query": { "ContinuationToken:continuation-token": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "body": {
+          "ContinuationToken": 0,
+          "InventoryConfigurationList:InventoryConfiguration": [
+            {
+              "Destination": {
+                "S3BucketDestination": {
+                  "AccountId": 0,
+                  "Bucket": 0,
+                  "Format": 0,
+                  "Prefix": 0,
+                  "Encryption": {
+                    "SSES3:SSE-S3": {},
+                    "SSEKMS:SSE-KMS": { "KeyId": 0 }
+                  }
+                }
+              },
+              "IsEnabled": 2,
+              "Filter": { "Prefix": 0 },
+              "Id": 0,
+              "IncludedObjectVersions": 0,
+              "OptionalFields": [0, "Field"],
+              "Schedule": { "Frequency": 0 }
+            },
+            ""
+          ],
+          "IsTruncated": 2,
+          "NextContinuationToken": 0
+        }
+      }
+    },
+    "ListBucketMetricsConfigurations": {
+      "http": [
+        "GET",
+        "/{Bucket}",
+        "metrics&x-id=ListBucketMetricsConfigurations"
+      ],
+      "input": {
+        "query": { "ContinuationToken:continuation-token": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 }
+      },
+      "output": {
+        "body": {
+          "IsTruncated": 2,
+          "ContinuationToken": 0,
+          "NextContinuationToken": 0,
+          "MetricsConfigurationList:MetricsConfiguration": [
+            {
+              "Id": 0,
+              "Filter": {
+                "Prefix": 0,
+                "Tag": { "Key": 0, "Value": 0 },
+                "AccessPointArn": 0,
+                "And": {
+                  "Prefix": 0,
+                  "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""],
+                  "AccessPointArn": 0
+                }
+              }
+            },
+            ""
+          ]
+        }
+      }
+    },
+    "ListBuckets": {
+      "http": ["GET", "/", "x-id=ListBuckets"],
+      "input": {
+        "query": {
+          "MaxBuckets:max-buckets": 1,
+          "ContinuationToken:continuation-token": 0,
+          "Prefix:prefix": 0,
+          "BucketRegion:bucket-region": 0
+        }
+      },
+      "output": {
+        "body": {
+          "Buckets": [
+            { "Name": 0, "CreationDate": 5, "BucketRegion": 0, "BucketArn": 0 },
+            "Bucket"
+          ],
+          "Owner": { "DisplayName": 0, "ID": 0 },
+          "ContinuationToken": 0,
+          "Prefix": 0
+        }
+      }
+    },
+    "ListMultipartUploads": {
+      "http": ["GET", "/{Bucket}", "uploads"],
+      "input": {
+        "query": {
+          "Delimiter:delimiter": 0,
+          "EncodingType:encoding-type": 0,
+          "KeyMarker:key-marker": 0,
+          "MaxUploads:max-uploads": 1,
+          "Prefix:prefix": 0,
+          "UploadIdMarker:upload-id-marker": 0
+        },
+        "headers": {
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "RequestPayer:x-amz-request-payer": 0
+        }
+      },
+      "output": {
+        "headers": { "RequestCharged:x-amz-request-charged": 0 },
+        "body": {
+          "Bucket": 0,
+          "KeyMarker": 0,
+          "UploadIdMarker": 0,
+          "NextKeyMarker": 0,
+          "Prefix": 0,
+          "Delimiter": 0,
+          "NextUploadIdMarker": 0,
+          "MaxUploads": 1,
+          "IsTruncated": 2,
+          "Uploads:Upload": [
+            {
+              "UploadId": 0,
+              "Key": 0,
+              "Initiated": 5,
+              "StorageClass": 0,
+              "Owner": { "DisplayName": 0, "ID": 0 },
+              "Initiator": { "ID": 0, "DisplayName": 0 },
+              "ChecksumAlgorithm": 0,
+              "ChecksumType": 0,
+              "VersionId": 0
+            },
+            ""
+          ],
+          "CommonPrefixes": [{ "Prefix": 0 }, ""],
+          "EncodingType": 0
+        }
+      }
+    },
+    "ListObjectAnnotations": {
+      "http": [
+        "GET",
+        "/{Bucket}/{Key+}",
+        "annotation&x-id=ListObjectAnnotations"
+      ],
+      "input": {
+        "query": {
+          "VersionId:versionId": 0,
+          "MaxAnnotationResults:max-annotation-results": 1,
+          "AnnotationPrefix:annotation-prefix": 0,
+          "ContinuationToken:continuation-token": 0
+        },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        }
+      },
+      "output": {
+        "headers": {
+          "ObjectVersionId:x-amz-object-version-id": 0,
+          "RequestCharged:x-amz-request-charged": 0
+        },
+        "body": {
+          "Annotations": [
+            {
+              "AnnotationName": 0,
+              "LastModified": 5,
+              "ETag": 0,
+              "ChecksumAlgorithm": [0, ""],
+              "Size": 1,
+              "ReplicationStatus": 0
+            },
+            "AnnotationEntry"
+          ],
+          "Bucket": 0,
+          "Key": 0,
+          "AnnotationPrefix": 0,
+          "MaxAnnotationResults": 1,
+          "AnnotationCount": 1,
+          "ContinuationToken": 0,
+          "NextContinuationToken": 0
+        }
+      }
+    },
+    "ListObjectVersions": {
+      "http": ["GET", "/{Bucket}", "versions"],
+      "input": {
+        "query": {
+          "Delimiter:delimiter": 0,
+          "EncodingType:encoding-type": 0,
+          "KeyMarker:key-marker": 0,
+          "MaxKeys:max-keys": 1,
+          "Prefix:prefix": 0,
+          "VersionIdMarker:version-id-marker": 0
+        },
+        "headers": {
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "OptionalObjectAttributes:x-amz-optional-object-attributes": [0]
+        }
+      },
+      "output": {
+        "headers": { "RequestCharged:x-amz-request-charged": 0 },
+        "body": {
+          "IsTruncated": 2,
+          "KeyMarker": 0,
+          "VersionIdMarker": 0,
+          "NextKeyMarker": 0,
+          "NextVersionIdMarker": 0,
+          "Versions:Version": [
+            {
+              "ETag": 0,
+              "ChecksumAlgorithm": [0, ""],
+              "ChecksumType": 0,
+              "Size": 1,
+              "StorageClass": 0,
+              "Key": 0,
+              "VersionId": 0,
+              "IsLatest": 2,
+              "LastModified": 5,
+              "Owner": { "DisplayName": 0, "ID": 0 },
+              "RestoreStatus": {
+                "IsRestoreInProgress": 2,
+                "RestoreExpiryDate": 5
+              }
+            },
+            ""
+          ],
+          "DeleteMarkers:DeleteMarker": [
+            {
+              "Owner": { "DisplayName": 0, "ID": 0 },
+              "Key": 0,
+              "VersionId": 0,
+              "IsLatest": 2,
+              "LastModified": 5
+            },
+            ""
+          ],
+          "Name": 0,
+          "Prefix": 0,
+          "Delimiter": 0,
+          "MaxKeys": 1,
+          "CommonPrefixes": [{ "Prefix": 0 }, ""],
+          "EncodingType": 0
+        }
+      }
+    },
+    "ListObjects": {
+      "http": ["GET", "/{Bucket}"],
+      "input": {
+        "query": {
+          "Delimiter:delimiter": 0,
+          "EncodingType:encoding-type": 0,
+          "Marker:marker": 0,
+          "MaxKeys:max-keys": 1,
+          "Prefix:prefix": 0
+        },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "OptionalObjectAttributes:x-amz-optional-object-attributes": [0]
+        }
+      },
+      "output": {
+        "headers": { "RequestCharged:x-amz-request-charged": 0 },
+        "body": {
+          "IsTruncated": 2,
+          "Marker": 0,
+          "NextMarker": 0,
+          "Contents": [
+            {
+              "Key": 0,
+              "LastModified": 5,
+              "ETag": 0,
+              "ChecksumAlgorithm": [0, ""],
+              "ChecksumType": 0,
+              "Size": 1,
+              "StorageClass": 0,
+              "Owner": { "DisplayName": 0, "ID": 0 },
+              "RestoreStatus": {
+                "IsRestoreInProgress": 2,
+                "RestoreExpiryDate": 5
+              }
+            },
+            ""
+          ],
+          "Name": 0,
+          "Prefix": 0,
+          "Delimiter": 0,
+          "MaxKeys": 1,
+          "CommonPrefixes": [{ "Prefix": 0 }, ""],
+          "EncodingType": 0
+        }
+      }
+    },
+    "ListObjectsV2": {
+      "http": ["GET", "/{Bucket}", "list-type=2"],
+      "input": {
+        "query": {
+          "Delimiter:delimiter": 0,
+          "EncodingType:encoding-type": 0,
+          "MaxKeys:max-keys": 1,
+          "Prefix:prefix": 0,
+          "ContinuationToken:continuation-token": 0,
+          "FetchOwner:fetch-owner": 2,
+          "StartAfter:start-after": 0
+        },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "OptionalObjectAttributes:x-amz-optional-object-attributes": [0]
+        }
+      },
+      "output": {
+        "headers": { "RequestCharged:x-amz-request-charged": 0 },
+        "body": {
+          "IsTruncated": 2,
+          "Contents": [
+            {
+              "Key": 0,
+              "LastModified": 5,
+              "ETag": 0,
+              "ChecksumAlgorithm": [0, ""],
+              "ChecksumType": 0,
+              "Size": 1,
+              "StorageClass": 0,
+              "Owner": { "DisplayName": 0, "ID": 0 },
+              "RestoreStatus": {
+                "IsRestoreInProgress": 2,
+                "RestoreExpiryDate": 5
+              }
+            },
+            ""
+          ],
+          "Name": 0,
+          "Prefix": 0,
+          "Delimiter": 0,
+          "MaxKeys": 1,
+          "CommonPrefixes": [{ "Prefix": 0 }, ""],
+          "EncodingType": 0,
+          "KeyCount": 1,
+          "ContinuationToken": 0,
+          "NextContinuationToken": 0,
+          "StartAfter": 0
+        }
+      }
+    },
+    "ListParts": {
+      "http": ["GET", "/{Bucket}/{Key+}", "x-id=ListParts"],
+      "input": {
+        "query": {
+          "MaxParts:max-parts": 1,
+          "PartNumberMarker:part-number-marker": 0,
+          "UploadId:uploadId": 0
+        },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0
+        }
+      },
+      "output": {
+        "headers": {
+          "AbortDate:x-amz-abort-date": 6,
+          "AbortRuleId:x-amz-abort-rule-id": 0,
+          "RequestCharged:x-amz-request-charged": 0,
+          "VersionId:x-amz-version-id": 0
+        },
+        "body": {
+          "Bucket": 0,
+          "Key": 0,
+          "UploadId": 0,
+          "PartNumberMarker": 0,
+          "NextPartNumberMarker": 0,
+          "MaxParts": 1,
+          "IsTruncated": 2,
+          "Parts:Part": [
+            {
+              "PartNumber": 1,
+              "LastModified": 5,
+              "ETag": 0,
+              "Size": 1,
+              "ChecksumCRC32": 0,
+              "ChecksumCRC32C": 0,
+              "ChecksumCRC64NVME": 0,
+              "ChecksumSHA1": 0,
+              "ChecksumSHA256": 0,
+              "ChecksumSHA512": 0,
+              "ChecksumMD5": 0,
+              "ChecksumXXHASH64": 0,
+              "ChecksumXXHASH3": 0,
+              "ChecksumXXHASH128": 0
+            },
+            ""
+          ],
+          "Initiator": { "ID": 0, "DisplayName": 0 },
+          "Owner": { "DisplayName": 0, "ID": 0 },
+          "StorageClass": 0,
+          "ChecksumAlgorithm": 0,
+          "ChecksumType": 0
+        }
+      }
+    },
+    "PutBucketAbac": {
+      "http": ["PUT", "/{Bucket}", "abac"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": ["AbacStatus", { "Status": 0 }, "AbacStatus"]
+      },
+      "output": {}
+    },
+    "PutBucketAccelerateConfiguration": {
+      "http": ["PUT", "/{Bucket}", "accelerate"],
+      "input": {
+        "headers": {
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0
+        },
+        "payload": [
+          "AccelerateConfiguration",
+          { "Status": 0 },
+          "AccelerateConfiguration"
+        ]
+      },
+      "output": {}
+    },
+    "PutBucketAcl": {
+      "http": ["PUT", "/{Bucket}", "acl"],
+      "input": {
+        "headers": {
+          "ACL:x-amz-acl": 0,
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "GrantFullControl:x-amz-grant-full-control": 0,
+          "GrantRead:x-amz-grant-read": 0,
+          "GrantReadACP:x-amz-grant-read-acp": 0,
+          "GrantWrite:x-amz-grant-write": 0,
+          "GrantWriteACP:x-amz-grant-write-acp": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "AccessControlPolicy",
+          {
+            "Grants:AccessControlList": [
+              {
+                "Grantee": {
+                  "DisplayName": 0,
+                  "EmailAddress": 0,
+                  "ID": 0,
+                  "URI": 0,
+                  "Type:@xsi:type": 0
+                },
+                "Permission": 0
+              },
+              "Grant"
+            ],
+            "Owner": { "DisplayName": 0, "ID": 0 }
+          },
+          "AccessControlPolicy"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketAnalyticsConfiguration": {
+      "http": ["PUT", "/{Bucket}", "analytics"],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 },
+        "payload": [
+          "AnalyticsConfiguration",
+          {
+            "Id": 0,
+            "Filter": {
+              "Prefix": 0,
+              "Tag": { "Key": 0, "Value": 0 },
+              "And": { "Prefix": 0, "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""] }
+            },
+            "StorageClassAnalysis": {
+              "DataExport": {
+                "OutputSchemaVersion": 0,
+                "Destination": {
+                  "S3BucketDestination": {
+                    "Format": 0,
+                    "BucketAccountId": 0,
+                    "Bucket": 0,
+                    "Prefix": 0
+                  }
+                }
+              }
+            }
+          },
+          "AnalyticsConfiguration"
+        ]
+      },
+      "output": {}
+    },
+    "PutBucketCors": {
+      "http": ["PUT", "/{Bucket}", "cors"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "CORSConfiguration",
+          {
+            "CORSRules:CORSRule": [
+              {
+                "ID": 0,
+                "AllowedHeaders:AllowedHeader": [0, ""],
+                "AllowedMethods:AllowedMethod": [0, ""],
+                "AllowedOrigins:AllowedOrigin": [0, ""],
+                "ExposeHeaders:ExposeHeader": [0, ""],
+                "MaxAgeSeconds": 1
+              },
+              ""
+            ]
+          },
+          "CORSConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketDefaultStorageClass": {
+      "http": ["PUT", "/{Bucket}", "default-storage-class"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "DefaultStorageClassConfiguration",
+          { "DefaultStorageClass": 0 },
+          "DefaultStorageClassConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketEncryption": {
+      "http": ["PUT", "/{Bucket}", "encryption"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "ServerSideEncryptionConfiguration",
+          {
+            "Rules:Rule": [
+              {
+                "ApplyServerSideEncryptionByDefault": {
+                  "SSEAlgorithm": 0,
+                  "KMSMasterKeyID": 0
+                },
+                "BucketKeyEnabled": 2,
+                "BlockedEncryptionTypes": { "EncryptionType": [0, ""] }
+              },
+              ""
+            ]
+          },
+          "ServerSideEncryptionConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketIntelligentTieringConfiguration": {
+      "http": ["PUT", "/{Bucket}", "intelligent-tiering"],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 },
+        "payload": [
+          "IntelligentTieringConfiguration",
+          {
+            "Id": 0,
+            "Filter": {
+              "Prefix": 0,
+              "Tag": { "Key": 0, "Value": 0 },
+              "And": { "Prefix": 0, "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""] }
+            },
+            "Status": 0,
+            "Tierings:Tiering": [{ "Days": 1, "AccessTier": 0 }, ""]
+          },
+          "IntelligentTieringConfiguration"
+        ]
+      },
+      "output": {}
+    },
+    "PutBucketInventoryConfiguration": {
+      "http": ["PUT", "/{Bucket}", "inventory"],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 },
+        "payload": [
+          "InventoryConfiguration",
+          {
+            "Destination": {
+              "S3BucketDestination": {
+                "AccountId": 0,
+                "Bucket": 0,
+                "Format": 0,
+                "Prefix": 0,
+                "Encryption": {
+                  "SSES3:SSE-S3": {},
+                  "SSEKMS:SSE-KMS": { "KeyId": 0 }
+                }
+              }
+            },
+            "IsEnabled": 2,
+            "Filter": { "Prefix": 0 },
+            "Id": 0,
+            "IncludedObjectVersions": 0,
+            "OptionalFields": [0, "Field"],
+            "Schedule": { "Frequency": 0 }
+          },
+          "InventoryConfiguration"
+        ]
+      },
+      "output": {}
+    },
+    "PutBucketLifecycleConfiguration": {
+      "http": ["PUT", "/{Bucket}", "lifecycle"],
+      "input": {
+        "headers": {
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "TransitionDefaultMinimumObjectSize:x-amz-transition-default-minimum-object-size": 0
+        },
+        "payload": [
+          "LifecycleConfiguration",
+          {
+            "Rules:Rule": [
+              {
+                "Expiration": {
+                  "Date": 5,
+                  "Days": 1,
+                  "ExpiredObjectDeleteMarker": 2
+                },
+                "ID": 0,
+                "Prefix": 0,
+                "Filter": {
+                  "Prefix": 0,
+                  "Tag": { "Key": 0, "Value": 0 },
+                  "ObjectSizeGreaterThan": 1,
+                  "ObjectSizeLessThan": 1,
+                  "And": {
+                    "Prefix": 0,
+                    "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""],
+                    "ObjectSizeGreaterThan": 1,
+                    "ObjectSizeLessThan": 1
+                  }
+                },
+                "Status": 0,
+                "Transitions:Transition": [
+                  { "Date": 5, "Days": 1, "StorageClass": 0 },
+                  ""
+                ],
+                "NoncurrentVersionTransitions:NoncurrentVersionTransition": [
+                  {
+                    "NoncurrentDays": 1,
+                    "StorageClass": 0,
+                    "NewerNoncurrentVersions": 1
+                  },
+                  ""
+                ],
+                "NoncurrentVersionExpiration": {
+                  "NoncurrentDays": 1,
+                  "NewerNoncurrentVersions": 1
+                },
+                "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+              },
+              ""
+            ]
+          },
+          "LifecycleConfiguration"
+        ]
+      },
+      "output": {
+        "headers": {
+          "TransitionDefaultMinimumObjectSize:x-amz-transition-default-minimum-object-size": 0
+        }
+      },
+      "checksum": true
+    },
+    "PutBucketLogging": {
+      "http": ["PUT", "/{Bucket}", "logging"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "BucketLoggingStatus",
+          {
+            "LoggingEnabled": {
+              "TargetBucket": 0,
+              "TargetGrants": [
+                {
+                  "Grantee": {
+                    "DisplayName": 0,
+                    "EmailAddress": 0,
+                    "ID": 0,
+                    "URI": 0,
+                    "Type:@xsi:type": 0
+                  },
+                  "Permission": 0
+                },
+                "Grant"
+              ],
+              "TargetPrefix": 0,
+              "TargetObjectKeyFormat": {
+                "SimplePrefix": {},
+                "PartitionedPrefix": { "PartitionDateSource": 0 }
+              }
+            }
+          },
+          "BucketLoggingStatus"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketMetricsConfiguration": {
+      "http": ["PUT", "/{Bucket}", "metrics"],
+      "input": {
+        "query": { "Id:id": 0 },
+        "headers": { "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0 },
+        "payload": [
+          "MetricsConfiguration",
+          {
+            "Id": 0,
+            "Filter": {
+              "Prefix": 0,
+              "Tag": { "Key": 0, "Value": 0 },
+              "AccessPointArn": 0,
+              "And": {
+                "Prefix": 0,
+                "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""],
+                "AccessPointArn": 0
+              }
+            }
+          },
+          "MetricsConfiguration"
+        ]
+      },
+      "output": {}
+    },
+    "PutBucketNotificationConfiguration": {
+      "http": ["PUT", "/{Bucket}", "notification"],
+      "input": {
+        "headers": {
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "SkipDestinationValidation:x-amz-skip-destination-validation": 2
+        },
+        "payload": [
+          "NotificationConfiguration",
+          {
+            "TopicConfigurations:TopicConfiguration": [
+              {
+                "Id": 0,
+                "TopicArn:Topic": 0,
+                "Events:Event": [0, ""],
+                "Filter": {
+                  "Key:S3Key": {
+                    "FilterRules:FilterRule": [{ "Name": 0, "Value": 0 }, ""]
+                  }
+                }
+              },
+              ""
+            ],
+            "QueueConfigurations:QueueConfiguration": [
+              {
+                "Id": 0,
+                "QueueArn:Queue": 0,
+                "Events:Event": [0, ""],
+                "Filter": {
+                  "Key:S3Key": {
+                    "FilterRules:FilterRule": [{ "Name": 0, "Value": 0 }, ""]
+                  }
+                }
+              },
+              ""
+            ],
+            "LambdaFunctionConfigurations:CloudFunctionConfiguration": [
+              {
+                "Id": 0,
+                "LambdaFunctionArn:CloudFunction": 0,
+                "Events:Event": [0, ""],
+                "Filter": {
+                  "Key:S3Key": {
+                    "FilterRules:FilterRule": [{ "Name": 0, "Value": 0 }, ""]
+                  }
+                }
+              },
+              ""
+            ],
+            "EventBridgeConfiguration": {}
+          },
+          "NotificationConfiguration"
+        ]
+      },
+      "output": {}
+    },
+    "PutBucketOwnershipControls": {
+      "http": ["PUT", "/{Bucket}", "ownershipControls"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0
+        },
+        "payload": [
+          "OwnershipControls",
+          { "Rules:Rule": [{ "ObjectOwnership": 0 }, ""] },
+          "OwnershipControls"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketPolicy": {
+      "http": ["PUT", "/{Bucket}", "policy"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ConfirmRemoveSelfBucketAccess:x-amz-confirm-remove-self-bucket-access": 2,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": ["Policy", 0]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketReplication": {
+      "http": ["PUT", "/{Bucket}", "replication"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "Token:x-amz-bucket-object-lock-token": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "ReplicationConfiguration",
+          {
+            "Role": 0,
+            "Rules:Rule": [
+              {
+                "ID": 0,
+                "Priority": 1,
+                "Prefix": 0,
+                "Filter": {
+                  "Prefix": 0,
+                  "Tag": { "Key": 0, "Value": 0 },
+                  "And": {
+                    "Prefix": 0,
+                    "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""],
+                    "Not": {
+                      "Prefix": 0,
+                      "Tag": { "Key": 0, "Value": 0 },
+                      "Or": {
+                        "Prefixes:Prefix": [0, ""],
+                        "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""]
+                      }
+                    }
+                  },
+                  "Not": {
+                    "Prefix": 0,
+                    "Tag": { "Key": 0, "Value": 0 },
+                    "Or": {
+                      "Prefixes:Prefix": [0, ""],
+                      "Tags:Tag": [{ "Key": 0, "Value": 0 }, ""]
+                    }
+                  }
+                },
+                "Status": 0,
+                "SourceSelectionCriteria": {
+                  "SseKmsEncryptedObjects": { "Status": 0 },
+                  "ReplicaModifications": { "Status": 0 }
+                },
+                "ExistingObjectReplication": { "Status": 0 },
+                "Destination": {
+                  "Bucket": 0,
+                  "Account": 0,
+                  "StorageClass": 0,
+                  "AccessControlTranslation": { "Owner": 0 },
+                  "EncryptionConfiguration": {
+                    "ReplicaKmsKeyID": 0,
+                    "UseSourceMultiRegionKey": { "Status": 0 }
+                  },
+                  "ReplicationTime": { "Status": 0, "Time": { "Minutes": 1 } },
+                  "Metrics": { "Status": 0, "EventThreshold": { "Minutes": 1 } }
+                },
+                "DeleteMarkerReplication": { "Status": 0 }
+              },
+              ""
+            ]
+          },
+          "ReplicationConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketRequestPayment": {
+      "http": ["PUT", "/{Bucket}", "requestPayment"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "RequestPaymentConfiguration",
+          { "Payer": 0 },
+          "RequestPaymentConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketTagging": {
+      "http": ["PUT", "/{Bucket}", "tagging"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "Tagging",
+          { "TagSet": [{ "Key": 0, "Value": 0 }, "Tag"] },
+          "Tagging"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketVersioning": {
+      "http": ["PUT", "/{Bucket}", "versioning"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "MFA:x-amz-mfa": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "VersioningConfiguration",
+          { "MFADelete:MfaDelete": 0, "Status": 0 },
+          "VersioningConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutBucketWebsite": {
+      "http": ["PUT", "/{Bucket}", "website"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "WebsiteConfiguration",
+          {
+            "ErrorDocument": { "Key": 0 },
+            "IndexDocument": { "Suffix": 0 },
+            "RedirectAllRequestsTo": { "HostName": 0, "Protocol": 0 },
+            "RoutingRules": [
+              {
+                "Condition": {
+                  "HttpErrorCodeReturnedEquals": 0,
+                  "KeyPrefixEquals": 0
+                },
+                "Redirect": {
+                  "HostName": 0,
+                  "HttpRedirectCode": 0,
+                  "Protocol": 0,
+                  "ReplaceKeyPrefixWith": 0,
+                  "ReplaceKeyWith": 0
+                }
+              },
+              "RoutingRule"
+            ]
+          },
+          "WebsiteConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "PutObject": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "x-id=PutObject"],
+      "input": {
+        "headers": {
+          "ACL:x-amz-acl": 0,
+          "CacheControl:Cache-Control": 0,
+          "ContentDisposition:Content-Disposition": 0,
+          "ContentEncoding:Content-Encoding": 0,
+          "ContentLanguage:Content-Language": 0,
+          "ContentLength:Content-Length": 1,
+          "ContentMD5:Content-MD5": 0,
+          "ContentType:Content-Type": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "Expires": 6,
+          "IfMatch:If-Match": 0,
+          "IfNoneMatch:If-None-Match": 0,
+          "GrantFullControl:x-amz-grant-full-control": 0,
+          "GrantRead:x-amz-grant-read": 0,
+          "GrantReadACP:x-amz-grant-read-acp": 0,
+          "GrantWriteACP:x-amz-grant-write-acp": 0,
+          "WriteOffsetBytes:x-amz-write-offset-bytes": 1,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "StorageClass:x-amz-storage-class": 0,
+          "WebsiteRedirectLocation:x-amz-website-redirect-location": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "SSEKMSEncryptionContext:x-amz-server-side-encryption-context": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "RequestPayer:x-amz-request-payer": 0,
+          "Tagging:x-amz-tagging": 0,
+          "ObjectLockMode:x-amz-object-lock-mode": 0,
+          "ObjectLockRetainUntilDate:x-amz-object-lock-retain-until-date": 5,
+          "ObjectLockLegalHoldStatus:x-amz-object-lock-legal-hold": 0,
+          "ObjectLockEventHold:x-amz-object-lock-event-hold": 0,
+          "ObjectLockEventHoldDurationDays:x-amz-object-lock-event-hold-duration-days": 1,
+          "ObjectLockEventHoldDurationYears:x-amz-object-lock-event-hold-duration-years": 1,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "prefix": ["Metadata", "x-amz-meta-"],
+        "payload": ["Body", 4]
+      },
+      "output": {
+        "headers": {
+          "Expiration:x-amz-expiration": 0,
+          "ETag": 0,
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "ChecksumType:x-amz-checksum-type": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "VersionId:x-amz-version-id": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "SSEKMSEncryptionContext:x-amz-server-side-encryption-context": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "Size:x-amz-object-size": 1,
+          "RequestCharged:x-amz-request-charged": 0
+        }
+      }
+    },
+    "PutObjectAcl": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "acl"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "ACL:x-amz-acl": 0,
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "GrantFullControl:x-amz-grant-full-control": 0,
+          "GrantRead:x-amz-grant-read": 0,
+          "GrantReadACP:x-amz-grant-read-acp": 0,
+          "GrantWrite:x-amz-grant-write": 0,
+          "GrantWriteACP:x-amz-grant-write-acp": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "AccessControlPolicy",
+          {
+            "Grants:AccessControlList": [
+              {
+                "Grantee": {
+                  "DisplayName": 0,
+                  "EmailAddress": 0,
+                  "ID": 0,
+                  "URI": 0,
+                  "Type:@xsi:type": 0
+                },
+                "Permission": 0
+              },
+              "Grant"
+            ],
+            "Owner": { "DisplayName": 0, "ID": 0 }
+          },
+          "AccessControlPolicy"
+        ]
+      },
+      "output": { "headers": { "RequestCharged:x-amz-request-charged": 0 } },
+      "checksum": true
+    },
+    "PutObjectAnnotation": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "annotation"],
+      "input": {
+        "query": {
+          "VersionId:versionId": 0,
+          "AnnotationName:annotationName": 0
+        },
+        "headers": {
+          "ObjectIfMatch:x-amz-object-if-match": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "ContentMD5:Content-MD5": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": ["AnnotationPayload", 4]
+      },
+      "output": {
+        "headers": {
+          "ObjectVersionId:x-amz-object-version-id": 0,
+          "ETag": 0,
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "ChecksumType:x-amz-checksum-type": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "RequestCharged:x-amz-request-charged": 0
+        },
+        "body": { "Key": 0, "AnnotationName": 0 }
+      }
+    },
+    "PutObjectLegalHold": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "legal-hold"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": ["LegalHold", { "Status": 0 }, "LegalHold"]
+      },
+      "output": { "headers": { "RequestCharged:x-amz-request-charged": 0 } },
+      "checksum": true
+    },
+    "PutObjectLockConfiguration": {
+      "http": ["PUT", "/{Bucket}", "object-lock"],
+      "input": {
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "Token:x-amz-bucket-object-lock-token": 0,
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "ObjectLockConfiguration",
+          {
+            "ObjectLockEnabled": 0,
+            "Rule": {
+              "DefaultRetention": {
+                "Mode": 0,
+                "Days": 1,
+                "Years": 1,
+                "DefaultEventHold": { "Days": 1, "Years": 1 }
+              }
+            }
+          },
+          "ObjectLockConfiguration"
+        ]
+      },
+      "output": { "headers": { "RequestCharged:x-amz-request-charged": 0 } },
+      "checksum": true
+    },
+    "PutObjectRetention": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "retention"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "BypassGovernanceRetention:x-amz-bypass-governance-retention": 2,
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "Retention",
+          {
+            "Mode": 0,
+            "RetainUntilDate": 5,
+            "EventHold": 0,
+            "EventHoldDuration": { "Days": 1, "Years": 1 }
+          },
+          "Retention"
+        ]
+      },
+      "output": { "headers": { "RequestCharged:x-amz-request-charged": 0 } },
+      "checksum": true
+    },
+    "PutObjectTagging": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "tagging"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "RequestPayer:x-amz-request-payer": 0
+        },
+        "payload": [
+          "Tagging",
+          { "TagSet": [{ "Key": 0, "Value": 0 }, "Tag"] },
+          "Tagging"
+        ]
+      },
+      "output": { "headers": { "VersionId:x-amz-version-id": 0 } },
+      "checksum": true
+    },
+    "PutPublicAccessBlock": {
+      "http": ["PUT", "/{Bucket}", "publicAccessBlock"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "PublicAccessBlockConfiguration",
+          {
+            "BlockPublicAcls": 2,
+            "IgnorePublicAcls": 2,
+            "BlockPublicPolicy": 2,
+            "RestrictPublicBuckets": 2
+          },
+          "PublicAccessBlockConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "RenameObject": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "renameObject"],
+      "input": {
+        "headers": {
+          "RenameSource:x-amz-rename-source": 0,
+          "DestinationIfMatch:If-Match": 0,
+          "DestinationIfNoneMatch:If-None-Match": 0,
+          "DestinationIfModifiedSince:If-Modified-Since": 6,
+          "DestinationIfUnmodifiedSince:If-Unmodified-Since": 6,
+          "SourceIfMatch:x-amz-rename-source-if-match": 0,
+          "SourceIfNoneMatch:x-amz-rename-source-if-none-match": 0,
+          "SourceIfModifiedSince:x-amz-rename-source-if-modified-since": 6,
+          "SourceIfUnmodifiedSince:x-amz-rename-source-if-unmodified-since": 6,
+          "ClientToken:x-amz-client-token": 0
+        }
+      },
+      "output": {}
+    },
+    "RestoreObject": {
+      "http": ["POST", "/{Bucket}/{Key+}", "restore"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "RestoreRequest",
+          {
+            "Days": 1,
+            "GlacierJobParameters": { "Tier": 0 },
+            "Type": 0,
+            "Tier": 0,
+            "Description": 0,
+            "SelectParameters": {
+              "InputSerialization": {
+                "CSV": {
+                  "FileHeaderInfo": 0,
+                  "Comments": 0,
+                  "QuoteEscapeCharacter": 0,
+                  "RecordDelimiter": 0,
+                  "FieldDelimiter": 0,
+                  "QuoteCharacter": 0,
+                  "AllowQuotedRecordDelimiter": 2
+                },
+                "CompressionType": 0,
+                "JSON": { "Type": 0 },
+                "Parquet": {}
+              },
+              "ExpressionType": 0,
+              "Expression": 0,
+              "OutputSerialization": {
+                "CSV": {
+                  "QuoteFields": 0,
+                  "QuoteEscapeCharacter": 0,
+                  "RecordDelimiter": 0,
+                  "FieldDelimiter": 0,
+                  "QuoteCharacter": 0
+                },
+                "JSON": { "RecordDelimiter": 0 }
+              }
+            },
+            "OutputLocation": {
+              "S3": {
+                "BucketName": 0,
+                "Prefix": 0,
+                "Encryption": {
+                  "EncryptionType": 0,
+                  "KMSKeyId": 0,
+                  "KMSContext": 0
+                },
+                "CannedACL": 0,
+                "AccessControlList": [
+                  {
+                    "Grantee": {
+                      "DisplayName": 0,
+                      "EmailAddress": 0,
+                      "ID": 0,
+                      "URI": 0,
+                      "Type:@xsi:type": 0
+                    },
+                    "Permission": 0
+                  },
+                  "Grant"
+                ],
+                "Tagging": { "TagSet": [{ "Key": 0, "Value": 0 }, "Tag"] },
+                "UserMetadata": [{ "Name": 0, "Value": 0 }, "MetadataEntry"],
+                "StorageClass": 0
+              }
+            }
+          },
+          "RestoreRequest"
+        ]
+      },
+      "output": {
+        "headers": {
+          "RequestCharged:x-amz-request-charged": 0,
+          "RestoreOutputPath:x-amz-restore-output-path": 0
+        }
+      }
+    },
+    "UpdateBucketMetadataAnnotationTableConfiguration": {
+      "http": ["PUT", "/{Bucket}", "metadataAnnotationTable"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "AnnotationTableConfiguration",
+          {
+            "ConfigurationState": 0,
+            "EncryptionConfiguration": { "SseAlgorithm": 0, "KmsKeyArn": 0 },
+            "Role": 0
+          },
+          "AnnotationTableConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "UpdateBucketMetadataInventoryTableConfiguration": {
+      "http": ["PUT", "/{Bucket}", "metadataInventoryTable"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "InventoryTableConfiguration",
+          {
+            "ConfigurationState": 0,
+            "EncryptionConfiguration": { "SseAlgorithm": 0, "KmsKeyArn": 0 }
+          },
+          "InventoryTableConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "UpdateBucketMetadataJournalTableConfiguration": {
+      "http": ["PUT", "/{Bucket}", "metadataJournalTable"],
+      "input": {
+        "headers": {
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": [
+          "JournalTableConfiguration",
+          { "RecordExpiration": { "Expiration": 0, "Days": 1 } },
+          "JournalTableConfiguration"
+        ]
+      },
+      "output": {},
+      "checksum": true
+    },
+    "UpdateObjectEncryption": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "encryption"],
+      "input": {
+        "query": { "VersionId:versionId": 0 },
+        "headers": {
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0
+        },
+        "payload": [
+          "ObjectEncryption",
+          { "SSEKMS:SSE-KMS": { "KMSKeyArn": 0, "BucketKeyEnabled": 2 } },
+          "ObjectEncryption"
+        ]
+      },
+      "output": { "headers": { "RequestCharged:x-amz-request-charged": 0 } },
+      "checksum": true
+    },
+    "UploadPart": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "x-id=UploadPart"],
+      "input": {
+        "query": { "PartNumber:partNumber": 1, "UploadId:uploadId": 0 },
+        "headers": {
+          "ContentLength:Content-Length": 1,
+          "ContentMD5:Content-MD5": 0,
+          "ChecksumAlgorithm:x-amz-sdk-checksum-algorithm": 0,
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0
+        },
+        "payload": ["Body", 4]
+      },
+      "output": {
+        "headers": {
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "ETag": 0,
+          "ChecksumCRC32:x-amz-checksum-crc32": 0,
+          "ChecksumCRC32C:x-amz-checksum-crc32c": 0,
+          "ChecksumCRC64NVME:x-amz-checksum-crc64nvme": 0,
+          "ChecksumSHA1:x-amz-checksum-sha1": 0,
+          "ChecksumSHA256:x-amz-checksum-sha256": 0,
+          "ChecksumSHA512:x-amz-checksum-sha512": 0,
+          "ChecksumMD5:x-amz-checksum-md5": 0,
+          "ChecksumXXHASH64:x-amz-checksum-xxhash64": 0,
+          "ChecksumXXHASH3:x-amz-checksum-xxhash3": 0,
+          "ChecksumXXHASH128:x-amz-checksum-xxhash128": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "RequestCharged:x-amz-request-charged": 0,
+          "VersionId:x-amz-version-id": 0
+        }
+      }
+    },
+    "UploadPartCopy": {
+      "http": ["PUT", "/{Bucket}/{Key+}", "x-id=UploadPartCopy"],
+      "input": {
+        "query": { "PartNumber:partNumber": 1, "UploadId:uploadId": 0 },
+        "headers": {
+          "CopySource:x-amz-copy-source": 0,
+          "CopySourceIfMatch:x-amz-copy-source-if-match": 0,
+          "CopySourceIfModifiedSince:x-amz-copy-source-if-modified-since": 6,
+          "CopySourceIfNoneMatch:x-amz-copy-source-if-none-match": 0,
+          "CopySourceIfUnmodifiedSince:x-amz-copy-source-if-unmodified-since": 6,
+          "CopySourceRange:x-amz-copy-source-range": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "CopySourceSSECustomerAlgorithm:x-amz-copy-source-server-side-encryption-customer-algorithm": 0,
+          "CopySourceSSECustomerKey:x-amz-copy-source-server-side-encryption-customer-key": 0,
+          "CopySourceSSECustomerKeyMD5:x-amz-copy-source-server-side-encryption-customer-key-MD5": 0,
+          "RequestPayer:x-amz-request-payer": 0,
+          "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+          "ExpectedSourceBucketOwner:x-amz-source-expected-bucket-owner": 0
+        }
+      },
+      "output": {
+        "headers": {
+          "CopySourceVersionId:x-amz-copy-source-version-id": 0,
+          "ServerSideEncryption:x-amz-server-side-encryption": 0,
+          "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+          "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+          "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+          "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+          "RequestCharged:x-amz-request-charged": 0,
+          "VersionId:x-amz-version-id": 0
+        },
+        "payload": [
+          "CopyPartResult",
+          {
+            "ETag": 0,
+            "LastModified": 5,
+            "ChecksumCRC32": 0,
+            "ChecksumCRC32C": 0,
+            "ChecksumCRC64NVME": 0,
+            "ChecksumSHA1": 0,
+            "ChecksumSHA256": 0,
+            "ChecksumSHA512": 0,
+            "ChecksumMD5": 0,
+            "ChecksumXXHASH64": 0,
+            "ChecksumXXHASH3": 0,
+            "ChecksumXXHASH128": 0
+          },
+          "CopyPartResult"
+        ]
+      }
+    }
+  }
+}

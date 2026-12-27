@@ -1,4 +1,6 @@
 import {
+  all,
+  first,
   pipe,
   assign,
   get,
@@ -18,6 +20,7 @@ import {
 
 import * as json from "./json.js";
 import * as query from "./query.js";
+import * as xmlRest from "./restXml.js";
 import * as xml from "./xml.js";
 import { sign } from "./sign.js";
 import { cacheCredentials } from "./credentials.js";
@@ -27,58 +30,54 @@ export { cacheCredentials, partition };
 
 const invalid = (message) => () => reject(new TypeError(message));
 
-const headersFor = switchCase(
-  get("unsigned"),
-  ({ contentType }) => ({ "content-type": contentType }),
-  sign,
-);
+const headersFor = switchCase(get("unsigned"), get("headers"), sign);
+
+const post =
+  ({ contentType, encode }) =>
+  ({ path = "/", url, ...request }) =>
+    pipe(request, encode, (body) => ({
+      method: "POST",
+      url: new URL(path, url),
+      headers: { "content-type": contentType },
+      body,
+    }));
 
 const awsQuery = {
-  contentType: "application/x-www-form-urlencoded; charset=utf-8",
-  encode: query.encode,
+  toRequest: post({
+    contentType: "application/x-www-form-urlencoded; charset=utf-8",
+    encode: query.encode,
+  }),
   read: xml.read,
+  redirect: "error",
 };
 
 const restJson = {
-  contentType: "application/json",
-  encode: json.encode,
+  toRequest: post({ contentType: "application/json", encode: json.encode }),
   read: json.read,
+  redirect: "error",
 };
 
-const send = ({
-  unsigned,
-  protocol: { contentType, read },
-  region,
-  service,
-  ec2Query,
-  url,
-  credentials,
-  clock,
-  transport,
-  action,
-  body,
-  output,
-  signal,
-}) =>
-  pipe(
-    { unsigned, region, url, contentType, credentials, body, service },
-    assign({ date: clock }),
-    headersFor,
-    (headers) =>
-      transport(url, {
-        method: "POST",
-        headers,
-        body,
-        signal,
-        redirect: "error",
-      }),
-    read({ action, shape: output, ec2Query }),
-  );
+const restXml = {
+  toRequest: xmlRest.toRequest,
+  read: xmlRest.read,
+  // S3 answers 301 for another region, and tells which one.
+  redirect: "manual",
+};
 
-const encodeAndSend = pipe(
-  assign({ body: ({ protocol, ...request }) => protocol.encode(request) }),
-  send,
-);
+const encodeAndSend = ({ protocol, transport, clock, signal, ...config }) =>
+  pipe(
+    config,
+    protocol.toRequest,
+    assign({
+      headers: pipe(
+        (request) => ({ ...config, ...request, date: clock() }),
+        headersFor,
+      ),
+    }),
+    ({ url, ...request }) =>
+      transport(url, { ...request, signal, redirect: protocol.redirect }),
+    protocol.read(config),
+  );
 
 const signedRequest = pipe(
   assign({
@@ -96,6 +95,22 @@ const signedRequest = pipe(
 
 const request = switchCase(get("unsigned"), encodeAndSend, signedRequest);
 
+// See README.md for the format of the operations of each protocol.
+const describe = switchCase(
+  not(Array.isArray),
+  (operation) => ({ operation, protocol: restXml }),
+  all({
+    shape: first,
+    output: get("1"),
+    path: get("2"),
+    protocol: switchCase(
+      get("2"),
+      () => restJson,
+      () => awsQuery,
+    ),
+  }),
+);
+
 const invoke =
   (model) =>
   (config) =>
@@ -112,15 +127,9 @@ const invoke =
             input,
             version: model.version,
             unsigned: pipe(model, get("unsigned", []), includes(action)),
-            shape: model.operations[action][0],
-            output: model.operations[action][1],
-            path: () => model.operations[action][2],
+            ...describe(model.operations[action]),
+            namespace: model.xmlNamespace,
             signal: options.abortSignal,
-          }),
-          // Only the operations of the REST-JSON protocol have a path.
-          assign({
-            protocol: switchCase(get("path"), restJson, awsQuery),
-            url: ({ url, path = "/" }) => new URL(path, url),
           }),
           request,
         ),
@@ -160,7 +169,7 @@ const create =
   ({
     region,
     credentials,
-    endpoint = endpointForRegion(region),
+    endpoint,
     fetch: transport = globalThis.fetch,
     clock = () => new Date(),
   }) =>
@@ -172,7 +181,8 @@ const create =
           get("credentials"),
           when(isFunction, cacheCredentials({ clock })),
         ),
-        url: () => new URL(endpoint),
+        url: () => new URL(endpoint ?? endpointForRegion(region)),
+        isCustom: () => Boolean(endpoint),
       }),
       switchCase(
         pipe(get("url"), invalidUrl),

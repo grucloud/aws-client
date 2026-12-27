@@ -1,0 +1,36 @@
+{
+  "name": "@grucloud/aws-client-s3",
+  "version": "0.1.0",
+  "awsApiVersion": "2006-03-01",
+  "description": "AWS S3 client for GruCloud",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "clients/s3"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "main": "./s3.js",
+  "exports": {
+    ".": "./s3.js"
+  },
+  "files": [
+    "s3.js",
+    "s3.json",
+    "LICENSE-AWS",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@grucloud/aws-client-core": "^0.1.0",
+    "riocuru": "0.12.1"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

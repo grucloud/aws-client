@@ -1,5 +1,14 @@
 import { writeFile } from "node:fs/promises";
 import { clients, readText, select, validate, run } from "./schema.js";
+import { restXmlOperations } from "./compileRestXml.js";
+import {
+  DATE_TIME,
+  findShape,
+  scalar,
+  targetOf,
+  type,
+  wire,
+} from "./shapes.js";
 import { format } from "prettier";
 
 import {
@@ -27,11 +36,6 @@ import {
   omit,
 } from "riocuru";
 
-const type = (name) => eq(get("type"), name);
-
-const wire = (fallback) => (member) =>
-  member.traits?.["smithy.api#xmlName"] ?? fallback;
-
 const upper = (name) => name[0].toUpperCase() + name.slice(1);
 
 // EC2 Query uses separate request and response field names.
@@ -43,35 +47,7 @@ const fieldName =
   ([key, member]) =>
     pipe(member, direction(key), when(not(eq(key)), prepend(key + ":")));
 
-const scalar = {
-  string: 0,
-  enum: 0,
-  integer: 1,
-  long: 1,
-  float: 1,
-  double: 1,
-  boolean: 2,
-  timestamp: 3,
-  blob: 4,
-};
-
-const DATE_TIME = 5;
-
-// smithy.api#String is a string. smithy.api#Unit is a structure without members.
-const builtIn = pipe(
-  callProp("replace", "smithy.api#", ""),
-  callProp("toLowerCase"),
-  switchCase(
-    eq("unit"),
-    () => ({ type: "structure", members: {} }),
-    objOf("type"),
-  ),
-);
-
-const shape =
-  (config) =>
-  ({ target }) =>
-    describe(config)(config.shapes[target] ?? builtIn(target));
+const shape = (config) => pipe(targetOf(config), findShape, describe(config));
 
 const isDateTime = eq(
   get(["traits", "smithy.api#timestampFormat"]),
@@ -104,12 +80,10 @@ const describe = (config) =>
     ({ type }) => scalar[type],
   );
 
-const isRestJson = pipe(
-  values,
-  find(type("service")),
-  get("traits", {}),
-  (traits) => Object.hasOwn(traits, "aws.protocols#restJson1"),
-);
+const hasProtocol = (name) =>
+  pipe(values, find(type("service")), get("traits", {}), (traits) =>
+    Object.hasOwn(traits, `aws.protocols#${name}`),
+  );
 
 // The operations of AWS Query are all sent to the same path.
 const path = switchCase(
@@ -151,15 +125,31 @@ const inputName = switchCase(
   () => wire,
 );
 
+// The XML namespace of the bodies of REST-XML
+const xmlNamespace = switchCase(
+  hasProtocol("restXml"),
+  pipe(
+    values,
+    find(type("service")),
+    get(["traits", "smithy.api#xmlNamespace", "uri"]),
+  ),
+  undefined,
+);
+
 export const compile = (service) =>
   pipe(
     validate(service),
     all({
       version: pipe(values, find(type("service")), get("version")),
       unsigned,
-      operations: pipe(
-        all({ shapes: identity, restJson: isRestJson }),
-        operations(inputName(service)),
+      xmlNamespace,
+      operations: switchCase(
+        hasProtocol("restXml"),
+        restXmlOperations,
+        pipe(
+          all({ shapes: identity, restJson: hasProtocol("restJson1") }),
+          operations(inputName(service)),
+        ),
       ),
     }),
     when(pipe(get("unsigned"), isEmpty), omit(["unsigned"])),

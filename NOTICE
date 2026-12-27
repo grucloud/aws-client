@@ -11,6 +11,9 @@ Source SHA-256: 68d869d70e95071cc210d299231ce3d8bae8584407a111513220e4b6aeca6c0a
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/iam/service/2010-05-08/iam-2010-05-08.json
 Source SHA-256: ae3d050512e56577af160b5fc759524ca5ff8cb23e7cbfe66ede80078587bd9e
 
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/s3/service/2006-03-01/s3-2006-03-01.json
+Source SHA-256: 1e10ed99d1ae61dac51ba16cb1159b94284aa20d2ff6783a53bc49e74cb2bfb5
+
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/sns/service/2010-03-31/sns-2010-03-31.json
 Source SHA-256: 4277558234bf8df413fe5b0945a61bc4db6ea8a72582c930b295f793a202da45
 
