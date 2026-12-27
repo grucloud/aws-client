@@ -23,7 +23,10 @@ delete process.env.AWS_PROFILE;
 delete process.env.AWS_REGION;
 delete process.env.AWS_ACCOUNT_ID;
 
-const fixture = (name) => join(import.meta.dirname, "fixtures", name);
+// The files are in its fixtures
+export const directory = import.meta.dirname;
+
+const fixture = (name) => join(directory, "fixtures", name);
 
 export const files = {
   filepath: fixture("credentials"),

@@ -1,15 +1,11 @@
 # @grucloud/credential-providers
 
-`fromIni` and `loadConfig` with the API of the AWS SDK, without its dependencies.
-They read `~/.aws/config` and `~/.aws/credentials`. Requires Node.js 26 or later.
-
-| Import from the AWS SDK                                     | Import from this package                                      |
-| ----------------------------------------------------------- | ------------------------------------------------------------- |
-| `import { fromIni } from "@aws-sdk/credential-providers"`   | `import { fromIni } from "@grucloud/credential-providers"`    |
-| `import { loadConfig } from "@smithy/node-config-provider"` | `import { loadConfig } from "@grucloud/credential-providers"` |
+`fromIni` with the API of `@aws-sdk/credential-providers`, without its dependencies.
+It reads `~/.aws/config` and `~/.aws/credentials`. Requires Node.js 26 or later.
 
 ```js
-import { fromIni, loadConfig } from "@grucloud/credential-providers";
+import { fromIni } from "@grucloud/credential-providers";
+import { loadConfig } from "@grucloud/node-config-provider";
 import { ec2 } from "@grucloud/aws-client-ec2";
 
 const options = { profile: "dev" };
@@ -23,7 +19,8 @@ const client = ec2({
 });
 ```
 
-`region` must be a string: await the value of `loadConfig`. The clients of the
+[@grucloud/node-config-provider](../node-config-provider/README.md) reads the region.
+It must be a string: await the value of `loadConfig`. The clients of the
 AWS SDK also accept both functions, without `await`.
 
 ## fromIni
@@ -58,18 +55,3 @@ AWS SDK uses `aws-sdk-js-<time>`.
 
 The credentials are kept until 5 minutes before they expire. Share one `fromIni`
 between clients to call STS once. Create a new one to read the files again.
-
-## loadConfig
-
-`loadConfig(selectors, options)` returns a function which looks for a value in the
-environment, then in the files, then in the default. The value is read once.
-
-| Selector                      | Description                                 |
-| ----------------------------- | ------------------------------------------- |
-| `environmentVariableSelector` | Receives `process.env`                      |
-| `configFileSelector`          | Receives the profile, then all the sections |
-| `default`                     | A value, or a function which returns it     |
-
-The options are `profile`, `filepath`, `configFilepath` and `preferredFile`,
-`config` by default: when both files have the same setting, that file wins.
-Without any value, the result is `undefined`.

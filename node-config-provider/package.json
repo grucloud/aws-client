@@ -1,0 +1,27 @@
+{
+  "name": "@grucloud/node-config-provider",
+  "version": "0.1.0",
+  "description": "loadConfig: read a setting from the environment or from the AWS files",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "main": "./loadConfig.js",
+  "exports": {
+    ".": "./loadConfig.js",
+    "./profiles.js": "./profiles.js"
+  },
+  "files": [
+    "*.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "riocuru": "0.12.1"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

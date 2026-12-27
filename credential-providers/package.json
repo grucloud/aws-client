@@ -1,15 +1,15 @@
 {
   "name": "@grucloud/credential-providers",
   "version": "0.1.0",
-  "description": "fromIni and loadConfig: read the credentials and the region of an AWS profile",
+  "description": "fromIni: the credentials of an AWS profile",
   "license": "ISC",
   "type": "module",
   "engines": {
     "node": ">=26"
   },
-  "main": "./credentials.js",
+  "main": "./fromIni.js",
   "exports": {
-    ".": "./credentials.js"
+    ".": "./fromIni.js"
   },
   "files": [
     "*.js"
@@ -20,6 +20,7 @@
   "dependencies": {
     "@grucloud/aws-client-core": "^0.1.0",
     "@grucloud/aws-client-sts": "^0.1.0",
+    "@grucloud/node-config-provider": "^0.1.0",
     "riocuru": "0.12.1"
   },
   "scripts": {

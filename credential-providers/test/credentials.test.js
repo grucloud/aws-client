@@ -11,7 +11,6 @@ import {
   applyTo,
   assign,
   callProp,
-  eq,
   first,
   forEach,
   get,
@@ -19,15 +18,13 @@ import {
   objOf,
   pick,
   pluck,
-  reject,
   tap,
-  tryCatch,
-  when,
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
-import { fromIni, loadConfig } from "@grucloud/credential-providers";
+import { fromIni } from "@grucloud/credential-providers";
+import { loadConfig } from "@grucloud/node-config-provider";
 import { sts } from "@grucloud/aws-client-sts";
-import { files } from "./setup.js";
+import { files } from "../../node-config-provider/test/setup.js";
 
 const expect = (expected) => (value) => assert.deepEqual(value, expected);
 
@@ -51,14 +48,6 @@ test("a credential_process which fails shows its error, not its command", () =>
     profile: "process-fails",
     message: "Profile process-fails credential_process failed: session expired",
   }));
-
-test("without file, variable and default, loadConfig finds nothing", () =>
-  pipe(
-    { configFileSelector: get("region") },
-    loadConfig,
-    applyTo(),
-    expect(undefined),
-  ));
 
 const inMinutes = (count) => new Date(Date.now() + count * 60e3);
 
@@ -91,25 +80,6 @@ test("fromIni keeps the credentials until 5 minutes before they expire", () =>
     forEach(({ keys, ...options }) =>
       pipe(options, counter, keysOf, expect(keys)),
     ),
-  ));
-
-// Rejects the first time, then returns the number of calls
-const failsOnce = (state) => () =>
-  pipe(
-    state,
-    tap((state) => (state.calls += 1)),
-    get("calls"),
-    when(eq(1), () => reject(new Error("first"))),
-  );
-
-test("loadConfig reads its value once, and tries again after an error", () =>
-  pipe(
-    { calls: 0 },
-    all({ default: failsOnce }),
-    loadConfig,
-    (read) => tryCatch(read, get("message")),
-    (read) => pipe([1, 2, 3], map.series(read)),
-    expect(["first", 2, 2]),
   ));
 
 const sessionName = (...[, { RoleSessionName }]) =>
@@ -198,7 +168,7 @@ web_identity_token_file = ${token}
 // A profile with a token file, in a temporary directory
 const webProfile = (context) =>
   pipe(
-    join(tmpdir(), "aws-credentials-"),
+    join(tmpdir(), "credential-providers-"),
     mkdtemp,
     tap((directory) => context.after(() => removeDirectory(directory))),
     (directory) => ({

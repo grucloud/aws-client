@@ -9,7 +9,6 @@ import {
   eq,
   filterOut,
   first,
-  flatMap,
   forEach,
   get,
   isPlainObject,
@@ -21,9 +20,8 @@ import {
   when,
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
-import * as config from "@smithy/node-config-provider";
-import { fromIni, loadConfig } from "@grucloud/credential-providers";
-import { files } from "./setup.js";
+import { fromIni } from "@grucloud/credential-providers";
+import { files } from "../../node-config-provider/test/setup.js";
 
 // Compare with the AWS SDK, without network: same files, same result.
 
@@ -211,57 +209,3 @@ const assumer = (...[{ accessKeyId }, { RoleArn }]) =>
 
 test("fromIni gives the parameters to roleAssumer", () =>
   compareIni({ profile: "role", roleAssumer: assumer }));
-
-const selectors = [
-  { configFileSelector: get("region") },
-  { configFileSelector: get("region"), default: "none" },
-  { configFileSelector: get("region"), default: () => "computed" },
-  { configFileSelector: get(["s3.addressing_style"]) },
-  { configFileSelector: ({ missing }) => missing.length, default: "none" },
-  {
-    environmentVariableSelector: get("AWS_ACCESS_KEY_ID"),
-    configFileSelector: get("region"),
-  },
-  {
-    environmentVariableSelector: get("AWS_REGION"),
-    configFileSelector: (...[profile, sections]) => ({ profile, sections }),
-  },
-];
-
-const valueOf =
-  (load) =>
-  ({ selector, ...options }) =>
-    outcome(load(selector, { ...files, ...options }));
-
-const compareConfig = pipe(
-  all([valueOf(loadConfig), valueOf(config.loadConfig)]),
-  same,
-);
-
-const names = [
-  "static",
-  "both",
-  "quoted",
-  "nested",
-  "unprefixed",
-  "nope",
-  undefined,
-];
-
-const withSelectors = (options) =>
-  pipe(
-    selectors,
-    map((selector) => ({ ...options, selector })),
-  );
-
-test("loadConfig finds the values of the AWS SDK", () =>
-  pipe(
-    names,
-    flatMap((profile) => [
-      { profile, preferredFile: "config" },
-      { profile, preferredFile: "credentials" },
-    ]),
-    flatMap(withSelectors),
-    tap((cases) => assert.equal(cases.length, 98)),
-    forEach(compareConfig),
-  ));

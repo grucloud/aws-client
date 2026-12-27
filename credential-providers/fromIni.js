@@ -11,8 +11,12 @@ import {
   switchCase,
 } from "riocuru";
 import { cacheCredentials } from "@grucloud/aws-client-core";
+import {
+  findProfile,
+  loadFiles,
+  profileName,
+} from "@grucloud/node-config-provider/profiles.js";
 import { fail } from "./fail.js";
-import { findProfile, loadFiles, profileName } from "./profiles.js";
 import {
   assumeRole,
   fromEnvironment,
