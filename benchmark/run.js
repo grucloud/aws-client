@@ -164,13 +164,21 @@ const savings = [];
 
 using archives = mkdtempDisposableSync(join(tmpdir(), "aws-archives-"));
 const core = pack("src", archives.path);
+const handler = pack("node-http-handler", archives.path);
+// The packages of this repository which a client needs may not be published yet.
+const localPackages = (service) => {
+  const { dependencies } = readJson(
+    join(root, "clients", service, "package.json"),
+  );
+  return dependencies["@grucloud/node-http-handler"] ? [core, handler] : [core];
+};
 const rows = [];
 for (const service of ["ec2", "s3"]) {
   const sdk = "@aws-sdk/client-" + service;
   const client = pack("clients/" + service, archives.path);
   using localDir = mkdtempDisposableSync(join(tmpdir(), "grucloud-size-"));
   using sdkDir = mkdtempDisposableSync(join(tmpdir(), "sdk-size-"));
-  install(localDir.path, [core, client]);
+  install(localDir.path, [...localPackages(service), client]);
   install(sdkDir.path, [sdk + "@" + versions[sdk]]);
   const [local, aws] = await Promise.all([
     measure(service, "grucloud", localDir.path),

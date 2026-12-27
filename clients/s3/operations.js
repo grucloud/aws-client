@@ -379,7 +379,35 @@ const shape61 = [
   "AccessControlPolicy",
 ];
 const shape62 = ["Tagging", shape43, "Tagging"];
-const shape63 = { "PartNumber:partNumber": 1, "UploadId:uploadId": 0 };
+const shape63 = {
+  CSV: {
+    FileHeaderInfo: 0,
+    Comments: 0,
+    QuoteEscapeCharacter: 0,
+    RecordDelimiter: 0,
+    FieldDelimiter: 0,
+    QuoteCharacter: 0,
+    AllowQuotedRecordDelimiter: 2,
+  },
+  CompressionType: 0,
+  JSON: { Type: 0 },
+  Parquet: {},
+};
+const shape64 = {
+  CSV: {
+    QuoteFields: 0,
+    QuoteEscapeCharacter: 0,
+    RecordDelimiter: 0,
+    FieldDelimiter: 0,
+    QuoteCharacter: 0,
+  },
+  JSON: { RecordDelimiter: 0 },
+};
+const shape65 = [
+  "Details",
+  { BytesScanned: 1, BytesProcessed: 1, BytesReturned: 1 },
+];
+const shape66 = { "PartNumber:partNumber": 1, "UploadId:uploadId": 0 };
 export const AbortMultipartUpload = {
   service: "s3",
   action: "AbortMultipartUpload",
@@ -2537,32 +2565,10 @@ export const RestoreObject = {
           Tier: 0,
           Description: 0,
           SelectParameters: {
-            InputSerialization: {
-              CSV: {
-                FileHeaderInfo: 0,
-                Comments: 0,
-                QuoteEscapeCharacter: 0,
-                RecordDelimiter: 0,
-                FieldDelimiter: 0,
-                QuoteCharacter: 0,
-                AllowQuotedRecordDelimiter: 2,
-              },
-              CompressionType: 0,
-              JSON: { Type: 0 },
-              Parquet: {},
-            },
+            InputSerialization: shape63,
             ExpressionType: 0,
             Expression: 0,
-            OutputSerialization: {
-              CSV: {
-                QuoteFields: 0,
-                QuoteEscapeCharacter: 0,
-                RecordDelimiter: 0,
-                FieldDelimiter: 0,
-                QuoteCharacter: 0,
-              },
-              JSON: { RecordDelimiter: 0 },
-            },
+            OutputSerialization: shape64,
           },
           OutputLocation: {
             S3: {
@@ -2585,6 +2591,42 @@ export const RestoreObject = {
         "RequestCharged:x-amz-request-charged": 0,
         "RestoreOutputPath:x-amz-restore-output-path": 0,
       },
+    },
+  },
+};
+export const SelectObjectContent = {
+  service: "s3",
+  action: "SelectObjectContent",
+  schema: {
+    http: ["POST", "/{Bucket}/{Key+}", "select&select-type=2"],
+    input: {
+      headers: {
+        "SSECustomerAlgorithm:x-amz-server-side-encryption-customer-algorithm": 0,
+        "SSECustomerKey:x-amz-server-side-encryption-customer-key": 0,
+        "SSECustomerKeyMD5:x-amz-server-side-encryption-customer-key-MD5": 0,
+        "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
+      },
+      body: {
+        Expression: 0,
+        ExpressionType: 0,
+        RequestProgress: { Enabled: 2 },
+        InputSerialization: shape63,
+        OutputSerialization: shape64,
+        ScanRange: { Start: 1, End: 1 },
+      },
+      root: "SelectObjectContentRequest",
+    },
+    output: {
+      events: [
+        "Payload",
+        {
+          Records: ["Payload", 4],
+          Stats: shape65,
+          Progress: shape65,
+          Cont: {},
+          End: {},
+        },
+      ],
     },
   },
 };
@@ -2668,7 +2710,7 @@ export const UploadPart = {
   schema: {
     http: ["PUT", "/{Bucket}/{Key+}", "x-id=UploadPart"],
     input: {
-      query: shape63,
+      query: shape66,
       headers: {
         "ContentLength:Content-Length": 1,
         "ContentMD5:Content-MD5": 0,
@@ -2721,7 +2763,7 @@ export const UploadPartCopy = {
   schema: {
     http: ["PUT", "/{Bucket}/{Key+}", "x-id=UploadPartCopy"],
     input: {
-      query: shape63,
+      query: shape66,
       headers: {
         "CopySource:x-amz-copy-source": 0,
         "CopySourceIfMatch:x-amz-copy-source-if-match": 0,

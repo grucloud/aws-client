@@ -364,6 +364,9 @@ export const RenameObjectCommand = /* @__PURE__ */ createCommand(
 export const RestoreObjectCommand = /* @__PURE__ */ createCommand(
   operations.RestoreObject,
 );
+export const SelectObjectContentCommand = /* @__PURE__ */ createCommand(
+  operations.SelectObjectContent,
+);
 export const UpdateBucketMetadataAnnotationTableConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateBucketMetadataAnnotationTableConfiguration,
@@ -491,6 +494,7 @@ export const S3 = /* @__PURE__ */ createAggregate(service, [
   PutPublicAccessBlockCommand,
   RenameObjectCommand,
   RestoreObjectCommand,
+  SelectObjectContentCommand,
   UpdateBucketMetadataAnnotationTableConfigurationCommand,
   UpdateBucketMetadataInventoryTableConfigurationCommand,
   UpdateBucketMetadataJournalTableConfigurationCommand,

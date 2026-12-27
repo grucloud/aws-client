@@ -179,6 +179,10 @@ const failed = ({
     metadata,
   });
 
+// The text of a structure, empty when it has no field
+export const decode = ({ shape, text }) =>
+  pipe(text, parse, convert({ direction: decoding, shape }));
+
 // An operation without output answers nothing.
 const parse = switchCase(isEmpty, () => ({}), JSON.parse);
 

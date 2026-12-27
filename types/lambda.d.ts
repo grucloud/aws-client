@@ -584,6 +584,23 @@ export interface InvokeAsyncRequest {
 export interface InvokeAsyncResponse {
   Status?: number | undefined;
 }
+export interface InvokeWithResponseStreamRequest {
+  FunctionName: string | undefined;
+  LogType?: LogType | undefined;
+  ClientContext?: string | undefined;
+  Qualifier?: string | undefined;
+  Payload?: core.BlobInput | undefined;
+  TenantId?: string | undefined;
+  InvocationType?: ResponseStreamingInvocationType | undefined;
+}
+export interface InvokeWithResponseStreamResponse {
+  StatusCode?: number | undefined;
+  ExecutedVersion?: string | undefined;
+  EventStream?:
+    | AsyncIterable<InvokeWithResponseStreamResponseEvent>
+    | undefined;
+  ResponseStreamContentType?: string | undefined;
+}
 export interface ListAliasesRequest {
   FunctionName: string | undefined;
   FunctionVersion?: string | undefined;
@@ -1476,6 +1493,28 @@ export type ProvisionedConcurrencyStatusEnum =
 export type UpdateRuntimeOn = "Auto" | "Manual" | "FunctionUpdate";
 export type InvocationType = "Event" | "RequestResponse" | "DryRun";
 export type LogType = "None" | "Tail";
+export type ResponseStreamingInvocationType = "RequestResponse" | "DryRun";
+export type InvokeWithResponseStreamResponseEvent =
+  | InvokeWithResponseStreamResponseEvent.PayloadChunkMember
+  | InvokeWithResponseStreamResponseEvent.InvokeCompleteMember
+  | InvokeWithResponseStreamResponseEvent.$UnknownMember;
+export declare namespace InvokeWithResponseStreamResponseEvent {
+  interface PayloadChunkMember {
+    PayloadChunk: InvokeResponseStreamUpdate;
+    InvokeComplete?: never;
+    $unknown?: never;
+  }
+  interface InvokeCompleteMember {
+    InvokeComplete: InvokeWithResponseStreamCompleteEvent;
+    PayloadChunk?: never;
+    $unknown?: never;
+  }
+  interface $UnknownMember {
+    PayloadChunk?: never;
+    InvokeComplete?: never;
+    $unknown: [string, any];
+  }
+}
 export type CapacityProviderState =
   | "Pending"
   | "Active"
@@ -1634,6 +1673,14 @@ export interface ResolvedS3Object {
 export interface FunctionCodeLocationError {
   ErrorCode?: string | undefined;
   Message?: string | undefined;
+}
+export interface InvokeResponseStreamUpdate {
+  Payload?: Uint8Array | undefined;
+}
+export interface InvokeWithResponseStreamCompleteEvent {
+  ErrorCode?: string | undefined;
+  ErrorDetails?: string | undefined;
+  LogResult?: string | undefined;
 }
 export interface DurableExecutionJob {
   JobId: string | undefined;
@@ -3074,6 +3121,19 @@ export declare class InvokeAsyncCommand extends core.Command<
   constructor(input: InvokeAsyncCommandInput);
 }
 
+export interface InvokeWithResponseStreamCommandInput
+  extends InvokeWithResponseStreamRequest {}
+export interface InvokeWithResponseStreamCommandOutput
+  extends InvokeWithResponseStreamResponse,
+    core.MetadataBearer {}
+export declare class InvokeWithResponseStreamCommand extends core.Command<
+  "Lambda",
+  InvokeWithResponseStreamCommandInput,
+  InvokeWithResponseStreamCommandOutput
+> {
+  constructor(input: InvokeWithResponseStreamCommandInput);
+}
+
 export interface ListAliasesCommandInput extends ListAliasesRequest {}
 export interface ListAliasesCommandOutput
   extends ListAliasesResponse,
@@ -3864,6 +3924,10 @@ export declare class Lambda extends LambdaClient {
     input: InvokeAsyncCommandInput,
     options?: core.SendOptions,
   ): Promise<InvokeAsyncCommandOutput>;
+  invokeWithResponseStream(
+    input: InvokeWithResponseStreamCommandInput,
+    options?: core.SendOptions,
+  ): Promise<InvokeWithResponseStreamCommandOutput>;
   listAliases(
     input: ListAliasesCommandInput,
     options?: core.SendOptions,

@@ -97,7 +97,11 @@ const mapType = pipe(
   ),
 );
 
+const isEventStream = and(type("union"), has("streaming"));
+
 const describeType = switchCase(
+  pipe(get("shape"), isEventStream),
+  ({ target }) => `AsyncIterable<${typeName(target)}>`,
   pipe(get("shape"), isNamed),
   pipe(get("target"), typeName),
   pipe(get("shape"), type("list")),

@@ -20,6 +20,7 @@ import {
   tryCatch,
   unless,
 } from "riocuru";
+import { readEventStream } from "./eventStream.js";
 import { metadataOf } from "./metadata.js";
 import { field } from "./query.js";
 import { serviceError, unreadable } from "./serviceError.js";
@@ -179,6 +180,12 @@ const streamBody = ({ output, response }) => ({
   [output.payload[0]]: response.body ?? new Blob().stream(),
 });
 
+const decode = ({ shape, text }) =>
+  pipe(text, switchCase(isEmpty, {}, pipe(parse(), fromNode(shape))));
+
+const eventsOf = ({ output, response }) =>
+  readEventStream({ output, response, parse: decode });
+
 const hasXml = or(
   get("output.body"),
   pipe(get("output.payload.1"), isPlainObject),
@@ -187,6 +194,8 @@ const hasXml = or(
 const contentOf = switchCase(
   or(not(get("response.ok")), hasXml),
   fromXml,
+  get("output.events"),
+  eventsOf,
   and(get("streaming"), eq(get("output.payload.1"), 4)),
   streamBody,
   eq(get("output.payload.1"), 4),

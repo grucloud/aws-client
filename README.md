@@ -7,7 +7,7 @@ The workspace root is private.
 
 | Import                        | Factory  | Operations |
 | ----------------------------- | -------- | ---------: |
-| @grucloud/aws-client-s3       | s3       |        111 |
+| @grucloud/aws-client-s3       | s3       |        112 |
 | @grucloud/aws-client-sns      | sns      |         42 |
 | @grucloud/aws-client-ec2      | ec2      |        869 |
 | @grucloud/aws-client-iam      | iam      |        210 |
@@ -15,15 +15,14 @@ The workspace root is private.
 | @grucloud/aws-client-account  | account  |         21 |
 | @grucloud/aws-client-dynamodb | dynamodb |         61 |
 | @grucloud/aws-client-ecs      | ecs      |         88 |
-| @grucloud/aws-client-lambda   | lambda   |         98 |
+| @grucloud/aws-client-lambda   | lambda   |         99 |
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
 S3 uses the REST-XML protocol, Account and Lambda REST-JSON, DynamoDB and ECS AWS JSON, the others
-AWS Query. The core does not support the answers in several parts. The counts describe
-model coverage: every operation is compared with the AWS SDK, without network, and only
-representative ones are tested on the AWS Emulator. See the READMEs of [S3](clients/s3/README.md),
-[DynamoDB](clients/dynamodb/README.md) and [Lambda](clients/lambda/README.md) for what their clients do not support.
+AWS Query. The counts describe model coverage: every operation is compared with the AWS SDK,
+without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
+[S3](clients/s3/README.md) and [DynamoDB](clients/dynamodb/README.md) for what their clients do not support.
 
 ```js
 import { sns, ListTopics } from "@grucloud/aws-client-sns";
@@ -284,6 +283,22 @@ An operation of `restJson1` is an object, with the same sections as the ones of 
 `body` is the shape of the JSON, `payload` the field which is the whole body, and `status` the
 field with the status of the answer.
 
+`events`, in an output of both REST protocols, is for an answer in several parts
+(`application/vnd.amazon.eventstream`): the field, and the events by name. The shape of an event is
+the one of its body, or `["Payload", 4]` when one field is the whole body:
+
+```json
+{
+  "events": [
+    "EventStream",
+    {
+      "PayloadChunk": ["Payload", 4],
+      "InvokeComplete": { "ErrorCode": 0, "ErrorDetails": 0, "LogResult": 0 }
+    }
+  ]
+}
+```
+
 An operation of the REST-XML protocol is an object, which tells where each field goes:
 
 ```json
@@ -307,7 +322,7 @@ An operation of the REST-XML protocol is an object, which tells where each field
 - `query`, `headers`: the fields by place. `prefix` is the field for the other headers with
   this prefix, such as `["Metadata", "x-amz-meta-"]`.
 - `payload`: the field which is the whole body, its shape and the name of the root element.
-- `body`, in an output: the shape of the root element.
+- `body`: the shape of the root element. In an input, `root` is the name of this element.
 - `checksum`: S3 refuses the request without a checksum.
 - `unwrapped`: the text of the root element is the value.
 

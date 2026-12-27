@@ -16,12 +16,13 @@ import {
 } from "riocuru";
 import {
   boundTo,
+  eventsOf,
   hasTrait,
   isBound,
-  isEventStream,
   members,
   nameOf,
   trait,
+  withEvents,
   withoutEmpty,
 } from "./compileRestXml.js";
 import { findShape, targetOf, type } from "./shapes.js";
@@ -63,8 +64,13 @@ const sections = ({ shapes, describe }) =>
       headers: headersOf(shapes),
       status: nameOfBound("httpResponseCode"),
       payload: payloadOf({ shapes, describe }),
+      events: eventsOf({
+        shapes,
+        shapeOf: pipe(targetOf({ shapes }), findShape, describe),
+      }),
       body: bodyOf(describe),
     }),
+    withEvents,
     withoutEmpty,
   );
 
@@ -80,12 +86,12 @@ export const restJsonOperations = ({ shapes, describe }) =>
     shapes,
     Object.entries,
     filter(pipe(last, type("operation"))),
-    // The answers in several parts
-    filterOut(pipe(last, isEventStream(shapes))),
-    map(([id, operation]) => [
-      nameOf(id),
-      compileOperation({ shapes, describe })(operation),
-    ]),
+    map(
+      all([
+        pipe(first, nameOf),
+        pipe(last, compileOperation({ shapes, describe })),
+      ]),
+    ),
     Object.fromEntries,
   );
 

@@ -12,7 +12,11 @@ import {
   paginateDescribeInstances,
   EC2Client,
 } from "@grucloud/aws-client-ec2/v3";
-import { InvokeCommand, LambdaClient } from "@grucloud/aws-client-lambda/v3";
+import {
+  InvokeCommand,
+  InvokeWithResponseStreamCommand,
+  LambdaClient,
+} from "@grucloud/aws-client-lambda/v3";
 import {
   type _Object,
   type BucketLocationConstraint,
@@ -25,6 +29,7 @@ import {
   S3ServiceException,
   waitForBucketExists,
   waitUntilBucketExists,
+  SelectObjectContentCommand,
 } from "@grucloud/aws-client-s3/v3";
 import {
   ListTopicsCommand,
@@ -193,4 +198,33 @@ export const waiters = async (client: S3Client) => {
     input,
   );
   return { isDone: state === "SUCCESS", reason };
+};
+
+export const events = async (lambda: LambdaClient, s3: S3Client) => {
+  const { EventStream, StatusCode } = await lambda.send(
+    new InvokeWithResponseStreamCommand({ FunctionName: "name" }),
+  );
+  const chunks: Uint8Array[] = [];
+  for await (const { PayloadChunk, InvokeComplete } of EventStream ?? []) {
+    chunks.push(PayloadChunk?.Payload ?? new Uint8Array());
+    const code: string | undefined = InvokeComplete?.ErrorCode;
+    // @ts-expect-error -- the bytes are not text
+    const text: string | undefined = PayloadChunk?.Payload;
+    console.log(code, text);
+  }
+  const { Payload } = await s3.send(
+    new SelectObjectContentCommand({
+      Bucket: "bucket",
+      Key: "key",
+      Expression: "SELECT * FROM S3Object",
+      ExpressionType: "SQL",
+      InputSerialization: { CSV: {} },
+      OutputSerialization: { JSON: {} },
+    }),
+  );
+  for await (const { Stats } of Payload ?? []) {
+    const scanned: number | undefined = Stats?.Details?.BytesScanned;
+    console.log(scanned);
+  }
+  return { chunks, StatusCode };
 };

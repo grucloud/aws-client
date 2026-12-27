@@ -1423,6 +1423,23 @@ export interface RestoreObjectOutput {
   RequestCharged?: RequestCharged | undefined;
   RestoreOutputPath?: string | undefined;
 }
+export interface SelectObjectContentRequest {
+  Bucket: string | undefined;
+  Key: string | undefined;
+  SSECustomerAlgorithm?: string | undefined;
+  SSECustomerKey?: string | undefined;
+  SSECustomerKeyMD5?: string | undefined;
+  Expression: string | undefined;
+  ExpressionType: ExpressionType | undefined;
+  RequestProgress?: RequestProgress | undefined;
+  InputSerialization: InputSerialization | undefined;
+  OutputSerialization: OutputSerialization | undefined;
+  ScanRange?: ScanRange | undefined;
+  ExpectedBucketOwner?: string | undefined;
+}
+export interface SelectObjectContentOutput {
+  Payload?: AsyncIterable<SelectObjectContentEventStream> | undefined;
+}
 export interface UpdateBucketMetadataAnnotationTableConfigurationRequest {
   Bucket: string | undefined;
   ContentMD5?: string | undefined;
@@ -1849,6 +1866,81 @@ export interface RestoreRequest {
   SelectParameters?: SelectParameters | undefined;
   OutputLocation?: OutputLocation | undefined;
 }
+export type ExpressionType = "SQL";
+export interface RequestProgress {
+  Enabled?: boolean | undefined;
+}
+export interface InputSerialization {
+  CSV?: CSVInput | undefined;
+  CompressionType?: CompressionType | undefined;
+  JSON?: JSONInput | undefined;
+  Parquet?: ParquetInput | undefined;
+}
+export interface OutputSerialization {
+  CSV?: CSVOutput | undefined;
+  JSON?: JSONOutput | undefined;
+}
+export interface ScanRange {
+  Start?: number | undefined;
+  End?: number | undefined;
+}
+export type SelectObjectContentEventStream =
+  | SelectObjectContentEventStream.RecordsMember
+  | SelectObjectContentEventStream.StatsMember
+  | SelectObjectContentEventStream.ProgressMember
+  | SelectObjectContentEventStream.ContMember
+  | SelectObjectContentEventStream.EndMember
+  | SelectObjectContentEventStream.$UnknownMember;
+export declare namespace SelectObjectContentEventStream {
+  interface RecordsMember {
+    Records: RecordsEvent;
+    Stats?: never;
+    Progress?: never;
+    Cont?: never;
+    End?: never;
+    $unknown?: never;
+  }
+  interface StatsMember {
+    Stats: StatsEvent;
+    Records?: never;
+    Progress?: never;
+    Cont?: never;
+    End?: never;
+    $unknown?: never;
+  }
+  interface ProgressMember {
+    Progress: ProgressEvent;
+    Records?: never;
+    Stats?: never;
+    Cont?: never;
+    End?: never;
+    $unknown?: never;
+  }
+  interface ContMember {
+    Cont: ContinuationEvent;
+    Records?: never;
+    Stats?: never;
+    Progress?: never;
+    End?: never;
+    $unknown?: never;
+  }
+  interface EndMember {
+    End: EndEvent;
+    Records?: never;
+    Stats?: never;
+    Progress?: never;
+    Cont?: never;
+    $unknown?: never;
+  }
+  interface $UnknownMember {
+    Records?: never;
+    Stats?: never;
+    Progress?: never;
+    Cont?: never;
+    End?: never;
+    $unknown: [string, any];
+  }
+}
 export interface AnnotationTableConfigurationUpdates {
   ConfigurationState: AnnotationConfigurationState | undefined;
   EncryptionConfiguration?: MetadataTableEncryptionConfiguration | undefined;
@@ -2197,6 +2289,41 @@ export interface SelectParameters {
 export interface OutputLocation {
   S3?: S3Location | undefined;
 }
+export interface CSVInput {
+  FileHeaderInfo?: FileHeaderInfo | undefined;
+  Comments?: string | undefined;
+  QuoteEscapeCharacter?: string | undefined;
+  RecordDelimiter?: string | undefined;
+  FieldDelimiter?: string | undefined;
+  QuoteCharacter?: string | undefined;
+  AllowQuotedRecordDelimiter?: boolean | undefined;
+}
+export type CompressionType = "NONE" | "GZIP" | "BZIP2";
+export interface JSONInput {
+  Type?: JSONType | undefined;
+}
+export interface ParquetInput {}
+export interface CSVOutput {
+  QuoteFields?: QuoteFields | undefined;
+  QuoteEscapeCharacter?: string | undefined;
+  RecordDelimiter?: string | undefined;
+  FieldDelimiter?: string | undefined;
+  QuoteCharacter?: string | undefined;
+}
+export interface JSONOutput {
+  RecordDelimiter?: string | undefined;
+}
+export interface RecordsEvent {
+  Payload?: Uint8Array | undefined;
+}
+export interface StatsEvent {
+  Details?: Stats | undefined;
+}
+export interface ProgressEvent {
+  Details?: Progress | undefined;
+}
+export interface ContinuationEvent {}
+export interface EndEvent {}
 export type AnnotationConfigurationState = "ENABLED" | "DISABLED";
 export interface MetadataTableEncryptionConfiguration {
   SseAlgorithm: TableSseAlgorithm | undefined;
@@ -2433,17 +2560,6 @@ export type ObjectStorageClass =
   | "FSX_ONTAP"
   | "AWS_BACKUP_WARM"
   | "AWS_BACKUP_LOW_COST_WARM";
-export interface InputSerialization {
-  CSV?: CSVInput | undefined;
-  CompressionType?: CompressionType | undefined;
-  JSON?: JSONInput | undefined;
-  Parquet?: ParquetInput | undefined;
-}
-export type ExpressionType = "SQL";
-export interface OutputSerialization {
-  CSV?: CSVOutput | undefined;
-  JSON?: JSONOutput | undefined;
-}
 export interface S3Location {
   BucketName: string | undefined;
   Prefix: string | undefined;
@@ -2453,6 +2569,19 @@ export interface S3Location {
   Tagging?: Tagging | undefined;
   UserMetadata?: MetadataEntry[] | undefined;
   StorageClass?: StorageClass | undefined;
+}
+export type FileHeaderInfo = "USE" | "IGNORE" | "NONE";
+export type JSONType = "DOCUMENT" | "LINES";
+export type QuoteFields = "ALWAYS" | "ASNEEDED";
+export interface Stats {
+  BytesScanned?: number | undefined;
+  BytesProcessed?: number | undefined;
+  BytesReturned?: number | undefined;
+}
+export interface Progress {
+  BytesScanned?: number | undefined;
+  BytesProcessed?: number | undefined;
+  BytesReturned?: number | undefined;
 }
 export type TableSseAlgorithm = "aws:kms" | "AES256";
 export type ExpirationState = "ENABLED" | "DISABLED";
@@ -2557,30 +2686,6 @@ export interface Destination {
 export interface DeleteMarkerReplication {
   Status?: DeleteMarkerReplicationStatus | undefined;
 }
-export interface CSVInput {
-  FileHeaderInfo?: FileHeaderInfo | undefined;
-  Comments?: string | undefined;
-  QuoteEscapeCharacter?: string | undefined;
-  RecordDelimiter?: string | undefined;
-  FieldDelimiter?: string | undefined;
-  QuoteCharacter?: string | undefined;
-  AllowQuotedRecordDelimiter?: boolean | undefined;
-}
-export type CompressionType = "NONE" | "GZIP" | "BZIP2";
-export interface JSONInput {
-  Type?: JSONType | undefined;
-}
-export interface ParquetInput {}
-export interface CSVOutput {
-  QuoteFields?: QuoteFields | undefined;
-  QuoteEscapeCharacter?: string | undefined;
-  RecordDelimiter?: string | undefined;
-  FieldDelimiter?: string | undefined;
-  QuoteCharacter?: string | undefined;
-}
-export interface JSONOutput {
-  RecordDelimiter?: string | undefined;
-}
 export interface Encryption {
   EncryptionType: ServerSideEncryption | undefined;
   KMSKeyId?: string | undefined;
@@ -2636,9 +2741,6 @@ export interface Metrics {
   EventThreshold?: ReplicationTimeValue | undefined;
 }
 export type DeleteMarkerReplicationStatus = "Enabled" | "Disabled";
-export type FileHeaderInfo = "USE" | "IGNORE" | "NONE";
-export type JSONType = "DOCUMENT" | "LINES";
-export type QuoteFields = "ALWAYS" | "ASNEEDED";
 export interface MetadataEntry {
   Name?: string | undefined;
   Value?: string | undefined;
@@ -4109,6 +4211,19 @@ export declare class RestoreObjectCommand extends core.Command<
   constructor(input: RestoreObjectCommandInput);
 }
 
+export interface SelectObjectContentCommandInput
+  extends SelectObjectContentRequest {}
+export interface SelectObjectContentCommandOutput
+  extends SelectObjectContentOutput,
+    core.MetadataBearer {}
+export declare class SelectObjectContentCommand extends core.Command<
+  "S3",
+  SelectObjectContentCommandInput,
+  SelectObjectContentCommandOutput
+> {
+  constructor(input: SelectObjectContentCommandInput);
+}
+
 export interface UpdateBucketMetadataAnnotationTableConfigurationCommandInput
   extends UpdateBucketMetadataAnnotationTableConfigurationRequest {}
 export interface UpdateBucketMetadataAnnotationTableConfigurationCommandOutput
@@ -4607,6 +4722,10 @@ export declare class S3 extends S3Client {
     input: RestoreObjectCommandInput,
     options?: core.SendOptions,
   ): Promise<RestoreObjectCommandOutput>;
+  selectObjectContent(
+    input: SelectObjectContentCommandInput,
+    options?: core.SendOptions,
+  ): Promise<SelectObjectContentCommandOutput>;
   updateBucketMetadataAnnotationTableConfiguration(
     input: UpdateBucketMetadataAnnotationTableConfigurationCommandInput,
     options?: core.SendOptions,

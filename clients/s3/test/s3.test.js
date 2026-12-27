@@ -47,7 +47,7 @@ const requestOf = ({ options = {}, action, input, requests = [] }) =>
   );
 
 test("S3 lists its operations", () => {
-  assert.equal(operations.length, 111);
+  assert.equal(operations.length, 112);
   assert.ok(Object.isFrozen(operations));
 });
 

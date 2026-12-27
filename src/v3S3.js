@@ -206,8 +206,16 @@ const toBody = ({ operation, ...options }) =>
     pipe(get("body"), toBlobAdapter),
   );
 
+// The network errors have the names of Node.js, as when the request is sent.
+const explainEvents = switchCase(
+  Boolean,
+  ([field]) => assign({ [field]: pipe(get([field]), toChunks) }),
+  () => identity,
+);
+
 export const convertOutput = ({ operation, input, isRaw }) =>
   pipe(
+    pipe(operation, get("schema.output.events"), explainEvents),
     when(
       pipe(get("Expires"), isString),
       assign({

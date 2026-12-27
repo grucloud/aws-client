@@ -26,6 +26,7 @@ import {
 } from "riocuru";
 import { field } from "../src/query.js";
 import { parse } from "../src/xml.js";
+import { eventsReply, readEvents } from "./events.js";
 import { config } from "./mock.js";
 import { regions } from "./sdk.js";
 
@@ -105,6 +106,7 @@ const inputOf = pipe(
       () => [],
     ),
     pipe(get("input.payload"), payloadSample),
+    pipe(get("input.body", {}), structure, Object.entries),
   ]),
   callProp("flat"),
   filterOut(isComputed),
@@ -159,7 +161,16 @@ const NAMESPACE = ' xmlns="http://s3.amazonaws.com/doc/2006-03-01/"';
 
 const location = tag("LocationConstraint", NAMESPACE)("eu-west-1");
 
+// Records has bytes, Stats has one field which is the root element.
+const bodyOfEvent = switchCase(
+  eq(get("1"), 4),
+  "text é",
+  pipe((shape) => ({ name: "Event", type: shape[1] ?? shape }), xml),
+);
+
 const replyOf = switchCase(
+  get("output.events"),
+  eventsReply(bodyOfEvent),
   get("unwrapped"),
   () => location,
   or(eq(get("output.payload.1"), 0), eq(get("output.payload.1"), 4)),
@@ -311,6 +322,7 @@ const readOutput = pipe(
     ...(ExpiresString && { Expires: ExpiresString }),
   }),
   map(readStream),
+  map(readEvents),
 );
 
 const run = ({ send, requests = [], ...options }) =>

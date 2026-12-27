@@ -63,23 +63,39 @@ const metadataPairs = ({ operation, input }) =>
 
 const lowerCase = ([name, value]) => [name.toLowerCase(), String(value)];
 
-const xmlBody = ({ operation, namespace, input }) =>
-  pipe(
-    operation,
-    get("input.payload"),
-    ([path, type, name]) => ({
+const xmlBody = pipe(
+  assign({ attributes: ({ namespace }) => ` xmlns="${namespace}"` }),
+  toXml,
+  prepend(DECLARATION),
+  toBytes("XML"),
+);
+
+const fieldBody = pipe(
+  ({ operation, namespace, input }) =>
+    pipe(operation, get("input.payload"), ([path, type, name]) => ({
       path,
       type,
       name,
       value: input[path],
-      attributes: ` xmlns="${namespace}"`,
-    }),
-    toXml,
-    prepend(DECLARATION),
-    toBytes("XML"),
-  );
+      namespace,
+    })),
+  xmlBody,
+);
 
-const isXml = get("operation.input.payload.2");
+// SelectObjectContent: the fields which are not in the path nor in the headers
+const inputBody = pipe(
+  all({
+    type: get("operation.input.body"),
+    name: get("operation.input.root"),
+    value: get("input"),
+    namespace: get("namespace"),
+  }),
+  xmlBody,
+);
+
+const hasBody = get("operation.input.body");
+
+const isXml = or(hasBody, get("operation.input.payload.2"));
 
 const payloadName = get("operation.input.payload.0");
 
@@ -96,13 +112,15 @@ const rawBody = pipe(
 const isStream = (value) => Symbol.asyncIterator in Object(value);
 
 const toBody = switchCase(
+  hasBody,
+  inputBody,
   pipe(payloadOf, missing),
   undefined,
   // Only the v3 clients send a stream.
   and(get("checksum"), pipe(payloadOf, isStream)),
   payloadOf,
   isXml,
-  xmlBody,
+  fieldBody,
   rawBody,
 );
 

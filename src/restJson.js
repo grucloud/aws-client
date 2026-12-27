@@ -20,6 +20,7 @@ import {
   when,
 } from "riocuru";
 import * as json from "./json.js";
+import { readEventStream } from "./eventStream.js";
 import { metadataOf } from "./metadata.js";
 import { field, missing, toBytes } from "./query.js";
 import { toPairs, toText } from "./restXmlEncode.js";
@@ -158,7 +159,18 @@ const readBytes = ({ output, response }) =>
 const readJson = ({ output, errorShapes, response }) =>
   pipe(response, json.read({ output: output.body ?? {}, errorShapes }));
 
+const readEvents = pipe(
+  all([
+    ({ output, response }) =>
+      readEventStream({ output, response, parse: json.decode }),
+    pipe(get("response"), metadataOf),
+  ]),
+  ([events, $metadata]) => ({ ...events, $metadata }),
+);
+
 const readContent = switchCase(
+  and(get("response.ok"), get("output.events")),
+  readEvents,
   and(get("response.ok"), get("output.payload")),
   readBytes,
   readJson,

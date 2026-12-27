@@ -145,6 +145,7 @@ const DIFFERENCES = {
     "lambda.InvocationRequest",
     "lambda.InvokeAsyncCommandInput",
     "lambda.InvokeAsyncRequest",
+    "lambda.InvokeWithResponseStreamRequest",
     "s3.PutObjectAnnotationCommandInput",
     "s3.PutObjectAnnotationRequest",
     "s3.PutObjectCommandInput",

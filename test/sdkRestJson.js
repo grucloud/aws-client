@@ -19,6 +19,7 @@ import {
 import { field } from "../src/query.js";
 import { operationOf } from "../src/schema.js";
 import { sign } from "../src/sign.js";
+import { eventsReply, readEvents } from "./events.js";
 import { config } from "./mock.js";
 import { json, regions, sample } from "./sdk.js";
 
@@ -54,7 +55,15 @@ const inputOf = pipe(
   Object.fromEntries,
 );
 
+const bodyOfEvent = switchCase(
+  Array.isArray,
+  "text é",
+  pipe(json, JSON.stringify),
+);
+
 const replyOf = switchCase(
+  get("output.events"),
+  eventsReply(bodyOfEvent),
   get("output.payload"),
   '{"b":1}',
   pipe(get("output.body", {}), json, JSON.stringify),
@@ -174,7 +183,10 @@ const toPlain = when(
 const run = ({ send, requests = [], ...options }) =>
   pipe(
     { ...options, keep: (request) => requests.push(request) },
-    tryCatch(pipe(send, omit(["$metadata"]), map(toPlain)), errorOf),
+    tryCatch(
+      pipe(send, omit(["$metadata"]), map(toPlain), map(readEvents)),
+      errorOf,
+    ),
     (output) => ({ output, request: summary(requests[0]) }),
   );
 

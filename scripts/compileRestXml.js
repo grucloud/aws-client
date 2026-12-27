@@ -15,11 +15,14 @@ import {
   last,
   map,
   not,
+  omit,
   or,
   pipe,
   prepend,
+  reject,
   some,
   switchCase,
+  unless,
   when,
 } from "riocuru";
 import {
@@ -167,6 +170,50 @@ const payloadOf = (shapes) =>
     ),
   );
 
+const isEventStream = and(type("union"), hasTrait("streaming"));
+
+const checkHeaders = when(
+  pipe(members, some(pipe(last, hasTrait("eventHeader")))),
+  () => reject(new Error("Unsupported headers in an event")),
+);
+
+// [field, shape] for the field which is the whole event, or the shape of the event
+const eventOf =
+  ({ shapes, shapeOf }) =>
+  (member) =>
+    pipe(
+      member,
+      targetOf({ shapes }),
+      findShape,
+      checkHeaders,
+      members,
+      find(pipe(last, hasTrait("eventPayload"))),
+      switchCase(Boolean, all([first, pipe(last, shapeOf)]), () =>
+        shapeOf(member),
+      ),
+    );
+
+// An answer in several parts: [field, { event: its shape }]
+export const eventsOf = ({ shapes, shapeOf }) =>
+  pipe(
+    members,
+    map(([key, member]) => ({
+      key,
+      shape: findShape({ shapes, target: member.target }),
+    })),
+    find(pipe(get("shape"), isEventStream)),
+    unless(
+      isEmpty,
+      all([
+        get("key"),
+        pipe(get("shape.members"), map(eventOf({ shapes, shapeOf }))),
+      ]),
+    ),
+  );
+
+// The events are not a payload which is read at once.
+export const withEvents = when(get("events"), omit(["payload"]));
+
 const BINDINGS = [
   "httpHeader",
   "httpLabel",
@@ -206,8 +253,10 @@ const sections =
         }),
         prefix: prefixOf,
         payload: payloadOf(shapes),
+        events: eventsOf({ shapes, shapeOf: bodyShape(shapes) }),
         body: bodyOf(shapes),
       }),
+      withEvents,
       withoutEmpty,
     );
 
@@ -222,6 +271,17 @@ const expiresAsDate = when(
   }),
 );
 
+// The fields of a request which are not elsewhere are in one element.
+const inputOf = (shapes) =>
+  pipe(
+    all({ target: get("target"), input: sections(shapes) }),
+    ({ target, input }) => ({
+      ...input,
+      ...(input.body && { root: nameOf(target) }),
+    }),
+    expiresAsDate,
+  );
+
 const compileOperation = (shapes) =>
   pipe(
     all({
@@ -229,7 +289,7 @@ const compileOperation = (shapes) =>
         method,
         ...uri.split("?"),
       ]),
-      input: pipe(get("input"), sections(shapes), expiresAsDate),
+      input: pipe(get("input"), inputOf(shapes)),
       output: pipe(get("output"), sections(shapes)),
       checksum: get(["traits", CHECKSUM, "requestChecksumRequired"]),
       unwrapped: pipe(
@@ -242,30 +302,17 @@ const compileOperation = (shapes) =>
 // These operations are only for the directory buckets, which have other endpoints and sessions.
 const DIRECTORY = ["CreateSession", "ListDirectoryBuckets"];
 
-export const isEventStream =
-  (shapes) =>
-  ({ output }) =>
-    pipe(
-      { shapes, ...output },
-      findShape,
-      members,
-      map(([, { target }]) => findShape({ shapes, target })),
-      some(and(type("union"), hasTrait("streaming"))),
-    );
-
-const isUnsupported = (shapes) =>
-  or(
-    pipe(first, nameOf, isIn(DIRECTORY)),
-    pipe(last, hasTrait("endpoint")),
-    pipe(last, isEventStream(shapes)),
-  );
+const isUnsupported = or(
+  pipe(first, nameOf, isIn(DIRECTORY)),
+  pipe(last, hasTrait("endpoint")),
+);
 
 export const restXmlOperations = (shapes) =>
   pipe(
     shapes,
     Object.entries,
     filter(pipe(last, type("operation"))),
-    filterOut(isUnsupported(shapes)),
-    map(([id, operation]) => [nameOf(id), compileOperation(shapes)(operation)]),
+    filterOut(isUnsupported),
+    map(all([pipe(first, nameOf), pipe(last, compileOperation(shapes))])),
     Object.fromEntries,
   );

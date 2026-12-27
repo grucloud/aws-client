@@ -331,6 +331,9 @@ export const InvokeCommand = /* @__PURE__ */ createCommand(operations.Invoke);
 export const InvokeAsyncCommand = /* @__PURE__ */ createCommand(
   operations.InvokeAsync,
 );
+export const InvokeWithResponseStreamCommand = /* @__PURE__ */ createCommand(
+  operations.InvokeWithResponseStream,
+);
 export const ListAliasesCommand = /* @__PURE__ */ createCommand(
   operations.ListAliases,
 );
@@ -514,6 +517,7 @@ export const Lambda = /* @__PURE__ */ createAggregate(service, [
   GetRuntimeManagementConfigCommand,
   InvokeCommand,
   InvokeAsyncCommand,
+  InvokeWithResponseStreamCommand,
   ListAliasesCommand,
   ListCapacityProvidersCommand,
   ListCodeSigningConfigsCommand,

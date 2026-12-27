@@ -48,6 +48,30 @@ const url = await presign(GetObject, { Bucket, Key }, { expiresIn: 3600 });
 
 The input cannot have a field sent in the body or in a header, `Range` for instance.
 
+## Query an object
+
+`SelectObjectContent` gives its answer in several parts. `Payload` is read once, and the connection is closed
+when the loop stops before the end. S3 only accepts it for the accounts which already used it before July 2024.
+
+```js
+import { SelectObjectContent } from "@grucloud/aws-client-s3";
+
+const { Payload } = await client(SelectObjectContent, {
+  Bucket,
+  Key: "users.csv",
+  Expression: "SELECT s.name FROM S3Object s",
+  ExpressionType: "SQL",
+  InputSerialization: { CSV: { FileHeaderInfo: "USE" } },
+  OutputSerialization: { JSON: {} },
+});
+const decoder = new TextDecoder();
+for await (const { Records } of Payload) {
+  if (Records) {
+    process.stdout.write(decoder.decode(Records.Payload, { stream: true }));
+  }
+}
+```
+
 ## Differences with the AWS SDK
 
 The first three do not apply to the `v3` entry point.
@@ -69,7 +93,7 @@ The first three do not apply to the `v3` entry point.
   except for a stream which is already read.
 - A key with a segment `.` or `..` is refused, since a URL cannot have one.
 
-Access points, directory buckets, S3 Object Lambda and `SelectObjectContent` are not supported.
+Access points, directory buckets and S3 Object Lambda are not supported.
 
 For string action names and the full `operations` list, import from
 `@grucloud/aws-client-s3/all`. This includes the full schema.

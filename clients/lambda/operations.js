@@ -1152,6 +1152,40 @@ export const InvokeAsync = {
     output: { status: "Status" },
   },
 };
+export const InvokeWithResponseStream = {
+  service: "lambda",
+  action: "InvokeWithResponseStream",
+  schema: {
+    http: [
+      "POST",
+      "/2021-11-15/functions/{FunctionName}/response-streaming-invocations",
+    ],
+    input: {
+      query: { Qualifier: 0 },
+      headers: {
+        "LogType:X-Amz-Log-Type": 0,
+        "ClientContext:X-Amz-Client-Context": 0,
+        "TenantId:X-Amz-Tenant-Id": 0,
+        "InvocationType:X-Amz-Invocation-Type": 0,
+      },
+      payload: ["Payload", 4],
+    },
+    output: {
+      headers: {
+        "ExecutedVersion:X-Amz-Executed-Version": 0,
+        "ResponseStreamContentType:Content-Type": 0,
+      },
+      status: "StatusCode",
+      events: [
+        "EventStream",
+        {
+          PayloadChunk: ["Payload", 4],
+          InvokeComplete: { ErrorCode: 0, ErrorDetails: 0, LogResult: 0 },
+        },
+      ],
+    },
+  },
+};
 export const ListAliases = {
   service: "lambda",
   action: "ListAliases",

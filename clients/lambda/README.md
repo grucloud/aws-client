@@ -41,6 +41,28 @@ const { Payload, FunctionError } = await client(Invoke, {
 const result = JSON.parse(new TextDecoder().decode(Payload));
 ```
 
-## Differences with the AWS SDK
+## Read an answer as it comes
 
-`InvokeWithResponseStream` is missing: its answer comes in several parts.
+`InvokeWithResponseStream` gives its answer in several parts. `EventStream` is read once, and the connection is
+closed when the loop stops before the end.
+
+```js
+import { InvokeWithResponseStream } from "@grucloud/aws-client-lambda";
+
+const { EventStream } = await client(InvokeWithResponseStream, {
+  FunctionName: "my-function",
+});
+const decoder = new TextDecoder();
+for await (const { PayloadChunk, InvokeComplete } of EventStream) {
+  if (PayloadChunk) {
+    process.stdout.write(
+      decoder.decode(PayloadChunk.Payload, { stream: true }),
+    );
+  }
+  if (InvokeComplete?.ErrorCode) {
+    console.error(InvokeComplete.ErrorCode, InvokeComplete.ErrorDetails);
+  }
+}
+```
+
+As with the AWS SDK, the request fails when the first part is an error. A later error is thrown by the loop.

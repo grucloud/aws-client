@@ -208,9 +208,13 @@ const restXml = {
     },
     "com.amazonaws.s3#Events": {
       type: "operation",
-      input: { target: "smithy.api#Unit" },
+      input: { target: "com.amazonaws.s3#EventsRequest" },
       output: { target: "com.amazonaws.s3#EventsOutput" },
-      traits: { "smithy.api#http": { method: "GET", uri: "/" } },
+      traits: { "smithy.api#http": { method: "POST", uri: "/" } },
+    },
+    "com.amazonaws.s3#EventsRequest": {
+      type: "structure",
+      members: { Id: { target: string } },
     },
     "com.amazonaws.s3#PutInput": {
       type: "structure",
@@ -285,11 +289,43 @@ const restXml = {
     },
     "com.amazonaws.s3#Stream": {
       type: "union",
-      members: {},
+      members: {
+        Bytes: { target: "com.amazonaws.s3#Bytes" },
+        End: { target: "com.amazonaws.s3#End" },
+      },
       traits: { "smithy.api#streaming": {} },
+    },
+    "com.amazonaws.s3#Bytes": {
+      type: "structure",
+      members: {
+        Value: {
+          target: "smithy.api#Blob",
+          traits: { "smithy.api#eventPayload": {} },
+        },
+      },
+    },
+    "com.amazonaws.s3#End": {
+      type: "structure",
+      members: { Id: { target: string } },
     },
   },
 };
+
+const withEventHeader = pipe(
+  () => structuredClone(restXml),
+  tap(({ shapes }) => {
+    shapes["com.amazonaws.s3#End"].members.Id.traits = {
+      "smithy.api#eventHeader": {},
+    };
+  }),
+);
+
+const compileEventHeader = pipe(withEventHeader, compile("s3"));
+
+test("compile refuses an event with a field in a header", () =>
+  assert.rejects(Promise.try(compileEventHeader), {
+    message: "Unsupported headers in an event",
+  }));
 
 test("compile tells where REST-XML puts each field", () =>
   pipe(
@@ -317,6 +353,13 @@ test("compile tells where REST-XML puts each field", () =>
           },
           output: { body: { Date: 5 } },
           checksum: true,
+        },
+        Events: {
+          http: ["POST", "/"],
+          input: { body: { Id: 0 }, root: "EventsRequest" },
+          output: {
+            events: ["Stream", { Bytes: ["Value", 4], End: { Id: 0 } }],
+          },
         },
       },
     }),
