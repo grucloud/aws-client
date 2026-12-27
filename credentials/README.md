@@ -1,7 +1,7 @@
 # @grucloud/aws-credentials
 
 `fromIni` and `loadConfig` with the API of the AWS SDK, without its dependencies.
-They read `~/.aws/config` and `~/.aws/credentials`. Requires Node.js 25 or later.
+They read `~/.aws/config` and `~/.aws/credentials`. Requires Node.js 26 or later.
 
 | Import from the AWS SDK                                     | Import from this package                                 |
 | ----------------------------------------------------------- | -------------------------------------------------------- |
