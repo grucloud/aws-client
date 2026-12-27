@@ -204,6 +204,10 @@ These are different on purpose:
 - A list with `undefined` or `null` is refused with a `TypeError`, before any request. The AWS SDK leaves them out:
   `DescribeInstances` with `InstanceIds: [undefined]` would give all the instances. In a map, an entry
   without a value is left out by both.
+- A waiter which is aborted cancels its request. The AWS SDK leaves it, and sends it again if it fails.
+- A waiter makes its last attempt 500 ms before the end of `maxWaitTime`, where the AWS SDK sends requests without
+  a pause. It does not log a warning when the answers are 403.
+- `abortSignal` has to be an `AbortSignal` of Node.js, not the one of a package such as `abort-controller`.
 - An error of AWS without a message has `HTTP 403` as its message, where the AWS SDK has `UnknownError`.
 
 ## Workspaces

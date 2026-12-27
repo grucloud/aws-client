@@ -1,5 +1,6 @@
 import "../../test/fakeAwsEnv.js";
 import assert from "node:assert/strict";
+import { getEventListeners } from "node:events";
 import { describe, test } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
 import {
@@ -238,6 +239,72 @@ test("a waiter is cancelled at once", () =>
     map(outcomeOf),
     forEach(({ name }) => assert.equal(name, "AbortError")),
   ));
+
+// The client of a signal: it answers when its request is cancelled.
+const createPending = ({ signals }) => ({
+  send: (...[, { abortSignal }]) =>
+    new Promise((...[, reject]) => {
+      signals.push(abortSignal);
+      abortSignal.addEventListener("abort", () => reject(abortSignal.reason));
+    }),
+});
+
+test("a waiter cancels its request, and does not send another one", () =>
+  pipe(
+    { signals: [] },
+    tap(({ signals }) =>
+      assert.rejects(
+        s3.waitUntilBucketExists(
+          {
+            ...FAST,
+            client: createPending({ signals }),
+            abortSignal: cancelSoon().signal,
+          },
+          {},
+        ),
+        { name: "AbortError" },
+      ),
+    ),
+    tap(pipe(() => 20, delay)),
+    ({ signals }) => signals.map(get("aborted")),
+    expect([true]),
+  ));
+
+// It answers at once, and keeps the signals.
+const createAnswering = ({ signals }) => ({
+  send: (...[, { abortSignal }]) =>
+    pipe(
+      abortSignal,
+      tap((signal) => {
+        signals.push(signal);
+      }),
+      answer(),
+    ),
+});
+
+test(
+  "a waiter which ends does not stay in the signal of the caller",
+  pipe(
+    () => ({ signals: [], controller: new AbortController() }),
+    tap(({ signals, controller }) =>
+      s3.waitUntilBucketExists(
+        {
+          ...FAST,
+          client: createAnswering({ signals }),
+          abortSignal: controller.signal,
+        },
+        {},
+      ),
+    ),
+    ({ signals: [signal], controller }) => ({
+      // Node.js only keeps the signals which are not aborted.
+      waiter: signal.aborted,
+      caller: controller.signal.aborted,
+      listeners: getEventListeners(signal, "abort").length,
+    }),
+    expect({ waiter: true, caller: false, listeners: 0 }),
+  ),
+);
 
 // A list which has itself as its only item, and as the value of all its other fields:
 // an expression of any waiter reads it to its end.

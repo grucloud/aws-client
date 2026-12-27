@@ -58,7 +58,8 @@ const toAcceptor = ([state, matcher, expected, read]) => ({
 
 const sendCommand = tryCatch(
   pipe(
-    ({ client, command }) => client.send(command),
+    ({ client, command, signal }) =>
+      client.send(command, { abortSignal: signal }),
     all({ output: identity, reason: identity }),
   ),
   all({ error: identity, reason: identity }),
@@ -181,8 +182,13 @@ const validate = (options) =>
     when(Boolean, ([, toMessage]) => reject(new Error(toMessage(options)))),
   );
 
+// The signals of the caller, and the one of the waiter, which stops it at its end
 const signalOf = pipe(
-  all([get("abortSignal"), get("abortController.signal")]),
+  all([
+    get("abortSignal"),
+    get("abortController.signal"),
+    get("ending.signal"),
+  ]),
   filter(Boolean),
   // eslint-disable-next-line riocuru/prefer-curried-method -- A method of the platform.
   (signals) => AbortSignal.any(signals),
@@ -197,11 +203,18 @@ const waitForAbort = ({ signal }) =>
 
 const pollUntilAborted = (context) =>
   // Not in a stage, which would wait for both.
-  Promise.race([poll(context), waitForAbort(context)]);
+  Promise.race([waitForAbort(context), poll(context)]);
 
+// Node.js keeps a signal which has a listener as long as the ones of the caller: without
+// the end, each waiter would stay in memory.
 const run = pipe(
+  assign({ ending: () => new AbortController() }),
   assign({ signal: signalOf }),
-  switchCase(get("signal.aborted"), { state: "ABORTED" }, pollUntilAborted),
+  tryCatch(
+    switchCase(get("signal.aborted"), { state: "ABORTED" }, pollUntilAborted),
+    undefined,
+    ({ ending }) => ending.abort(),
+  ),
 );
 
 // waitForBucketExists gives { state, reason, observedResponses }, even after a failure.
