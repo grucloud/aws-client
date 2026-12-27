@@ -344,8 +344,20 @@ const createClient = (service) =>
         const { abortSignal: signal } = handlerOptions;
         return pipe(
           { service, command, signal, handlerOptions },
-          assign({ connection: this.connect }),
-          run,
+          switchCase(
+            // A command of a document client converts its values around another one.
+            get("command.sendTo"),
+            pipe(
+              assign({
+                target: ({ handlerOptions: options }) => ({
+                  client: this,
+                  options,
+                }),
+              }),
+              ({ command, target }) => command.sendTo(target),
+            ),
+            pipe(assign({ connection: this.connect }), run),
+          ),
         );
       }
 

@@ -17,6 +17,8 @@
   "exports": {
     ".": "./dynamodb.js",
     "./v3": "./v3.js",
+    "./document": "./document.js",
+    "./util": "./util.js",
     "./all": "./all.js"
   },
   "files": [
@@ -25,6 +27,10 @@
     "NOTICE",
     "v3.js",
     "v3.d.ts",
+    "document.js",
+    "document.d.ts",
+    "util.js",
+    "util.d.ts",
     "all.js",
     "operations.js"
   ],

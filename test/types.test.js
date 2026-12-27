@@ -87,10 +87,22 @@ const declarationsOf = (service) => readText(`types/${service}.d.ts`);
 
 const expect = (expected) => (value) => assert.deepEqual(value, expected);
 
-const withSdk = callProp(
-  "replaceAll",
-  /@grucloud\/aws-client-(\w+)\/v3/g,
-  "@aws-sdk/client-$1",
+const withSdk = pipe(
+  callProp(
+    "replaceAll",
+    /@grucloud\/aws-client-(\w+)\/v3/g,
+    "@aws-sdk/client-$1",
+  ),
+  callProp(
+    "replaceAll",
+    "@grucloud/aws-client-dynamodb/document",
+    "@aws-sdk/lib-dynamodb",
+  ),
+  callProp(
+    "replaceAll",
+    "@grucloud/aws-client-dynamodb/util",
+    "@aws-sdk/util-dynamodb",
+  ),
 );
 
 const SAMPLE = "test/types/sample.ts";
@@ -184,6 +196,45 @@ const comparisonsOf = (service) =>
     map((name) => comparisonOf({ service, name })),
     callProp("join", ""),
   );
+
+// The names of the types of @aws-sdk/lib-dynamodb and of @aws-sdk/util-dynamodb
+const DOCUMENT = {
+  document: { file: "dynamodb-document", sdk: "@aws-sdk/lib-dynamodb" },
+  util: { file: "dynamodb-util", sdk: "@aws-sdk/util-dynamodb" },
+};
+
+const documentNames = namesIn(
+  /^export (?:interface|type) (?!\w+Configuration)(\w+)/gm,
+);
+
+const saveDocumentComparisons = ([entry, { file, sdk }]) =>
+  pipe(
+    file,
+    declarationsOf,
+    documentNames,
+    tap((names) => assert.ok(names.length > 5)),
+    map((name) => comparisonOf({ service: entry, name })),
+    callProp("join", ""),
+    (comparisons) => ({
+      file: file + ".ts",
+      source: `
+import type * as Ours from "@grucloud/aws-client-dynamodb/${entry}";
+import type * as Sdk from "${sdk}";
+type Assign<To, From extends To> = From;
+${comparisons}`,
+    }),
+    save,
+  );
+
+test("the types of the document client can replace the ones of the AWS SDK", () =>
+  pipe(
+    DOCUMENT,
+    Object.entries,
+    map(saveDocumentComparisons),
+    (files) => Promise.all(files),
+    check,
+    expect(""),
+  ));
 
 const saveComparisons = pipe(
   all({ service: identity, comparisons: comparisonsOf }),

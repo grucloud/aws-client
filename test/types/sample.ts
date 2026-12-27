@@ -13,6 +13,15 @@ import {
   EC2Client,
 } from "@grucloud/aws-client-ec2/v3";
 import {
+  DynamoDBDocument,
+  DynamoDBDocumentClient,
+  GetCommand,
+  NumberValue,
+  paginateQuery,
+  PutCommand,
+} from "@grucloud/aws-client-dynamodb/document";
+import { marshall, unmarshall } from "@grucloud/aws-client-dynamodb/util";
+import {
   InvokeCommand,
   InvokeWithResponseStreamCommand,
   LambdaClient,
@@ -227,4 +236,34 @@ export const events = async (lambda: LambdaClient, s3: S3Client) => {
     console.log(scanned);
   }
   return { chunks, StatusCode };
+};
+
+export const documents = async (client: DynamoDBClient) => {
+  const document = DynamoDBDocumentClient.from(client, {
+    marshallOptions: { removeUndefinedValues: true },
+  });
+  await document.send(
+    new PutCommand({
+      TableName: "table",
+      Item: { id: 1, tags: new Set(["a"]), price: NumberValue.from("1.10") },
+    }),
+  );
+  // @ts-expect-error -- the key is missing
+  new GetCommand({ TableName: "table" });
+  const { Item } = await document.send(
+    new GetCommand({ TableName: "table", Key: { id: 1 } }),
+  );
+  const id: number = Item?.id;
+  for await (const { Items } of paginateQuery(
+    { client: document },
+    { TableName: "table" },
+  )) {
+    console.log(Items?.length);
+  }
+  const { Attributes } = await DynamoDBDocument.from({}).delete({
+    TableName: "table",
+    Key: { id },
+  });
+  const item: Record<string, AttributeValue> = marshall({ id });
+  return { Attributes, item: unmarshall(item) };
 };

@@ -12,7 +12,9 @@ import {
   PutItem,
   SearchVectors,
 } from "@grucloud/aws-client-dynamodb";
-import { emulator } from "../../../test/emulator.js";
+import { DynamoDBDocument } from "@grucloud/aws-client-dynamodb/document";
+import { DynamoDBClient } from "@grucloud/aws-client-dynamodb/v3";
+import { emulator, emulatorClient } from "../../../test/emulator.js";
 import { expect } from "../../../test/mock.js";
 
 const send = emulator(dynamodb);
@@ -107,4 +109,45 @@ test("DynamoDB searches the closest vectors", (testContext) =>
     get("SearchResults"),
     pluck("Item.id.S"),
     expect(["right", "up"]),
+  ));
+
+const documents = DynamoDBDocument.from(emulatorClient(DynamoDBClient));
+
+const documentTable = { TableName: TableName + "-documents" };
+
+const createDocumentTable = () =>
+  send(CreateTable, { ...definition, ...documentTable });
+
+const deleteDocumentTable = () => send(DeleteTable, documentTable);
+
+const user = { id: "1", tags: new Set(["a"]), scores: [1, 2.5], none: null };
+
+const putUser = () => documents.put({ ...documentTable, Item: user });
+
+const updateUser = () =>
+  documents.update({
+    ...documentTable,
+    Key: { id: "1" },
+    UpdateExpression: "SET active = :active",
+    ExpressionAttributeValues: { ":active": true },
+  });
+
+const queryUsers = () =>
+  documents.query({
+    ...documentTable,
+    KeyConditionExpression: "id = :id",
+    ExpressionAttributeValues: { ":id": "1" },
+  });
+
+test("The document client keeps the values of JavaScript", (testContext) =>
+  pipe(
+    {},
+    createDocumentTable,
+    tap(() => testContext.after(deleteDocumentTable)),
+    waitUntilActive(documentTable.TableName),
+    putUser,
+    updateUser,
+    queryUsers,
+    get("Items"),
+    expect([{ ...user, active: true }]),
   ));

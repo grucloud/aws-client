@@ -1,6 +1,7 @@
 # @grucloud/aws-client-types
 
-The TypeScript declarations of the `v3` entry points of the AWS clients of GruCloud. They have the names
+The TypeScript declarations of the `v3` entry points of the AWS clients of GruCloud, and of the
+`document` and `util` entry points of DynamoDB. They have the names
 of the AWS SDK v3.
 
 ```sh

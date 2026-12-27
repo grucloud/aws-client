@@ -32,8 +32,39 @@ The values are the ones of DynamoDB, `{ S: "text" }` or `{ N: "1" }`. A binary v
 takes and gives bytes at any depth, also in the errors, such as `CancellationReasons` of
 `TransactionCanceledException`.
 
+## Document client
+
+`@grucloud/aws-client-dynamodb/document` replaces `@aws-sdk/lib-dynamodb`: the items have the values
+of JavaScript.
+
+```js
+import { DynamoDBClient } from "@grucloud/aws-client-dynamodb/v3";
+import {
+  DynamoDBDocumentClient,
+  GetCommand,
+  PutCommand,
+} from "@grucloud/aws-client-dynamodb/document";
+
+const client = DynamoDBDocumentClient.from(new DynamoDBClient({}), {
+  marshallOptions: { removeUndefinedValues: true },
+});
+
+await client.send(
+  new PutCommand({ TableName: "users", Item: { id: 1, tags: ["a", "b"] } }),
+);
+
+const { Item } = await client.send(
+  new GetCommand({ TableName: "users", Key: { id: 1 } }),
+);
+```
+
+It has all the commands of `@aws-sdk/lib-dynamodb`, `DynamoDBDocument`, `paginateQuery`,
+`paginateScan`, `paginatedBatchGet` and `NumberValue`, for the numbers that JavaScript would round.
+
+`@grucloud/aws-client-dynamodb/util` replaces `@aws-sdk/util-dynamodb`, with `marshall` and
+`unmarshall`.
+
 ## Differences with the AWS SDK
 
 - The requests go to `dynamodb.<region>.amazonaws.com`, or `search-dynamodb.<region>.amazonaws.com` for `SearchVectors`, also when the credentials have an `accountId` or when the table is an ARN,
   for which the AWS SDK uses an endpoint of the account.
-- `@aws-sdk/lib-dynamodb` and its `DynamoDBDocumentClient` are not replaced.

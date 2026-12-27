@@ -156,12 +156,16 @@ for await (const { Topics } of paginateListTopics(
 }
 ```
 
-The types of TypeScript are in another package, for the `v3` entry points only. See
+The types of TypeScript are in another package, for the `v3` entry points, and `document` and `util` of DynamoDB. See
 [@grucloud/aws-client-types](types/README.md):
 
 ```sh
 npm install --save-dev @grucloud/aws-client-types
 ```
+
+`@aws-sdk/lib-dynamodb` and `@aws-sdk/util-dynamodb` are replaced by
+`@grucloud/aws-client-dynamodb/document` and `@grucloud/aws-client-dynamodb/util`, see
+[the document client](clients/dynamodb/README.md#document-client).
 
 What is missing: `middlewareStack`, callbacks, the constants (`BucketCannedACL`), and the paginators and
 waiters as methods of `SNS` or `S3`. `CopySnapshot` of EC2 needs its `PresignedUrl`. See
