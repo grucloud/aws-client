@@ -48,7 +48,7 @@ const npmPublish =
 // [{ name, version }], in the order of the workspaces: a package comes after its dependencies.
 export const listPackages = pipe(
   () => ({
-    args: ["pkg", "get", "name", "version", "--workspaces"],
+    args: ["pkg", "get", "name", "version", "--workspaces", "--json"],
     stdout: "pipe",
   }),
   start,
