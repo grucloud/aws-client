@@ -216,6 +216,9 @@ These are different on purpose:
   a path without `/` to the hostname: the request goes to another host.
 - The exceptions keep the `cause` of their options, where the AWS SDK drops it. The types refuse it, as the ones of the
   AWS SDK.
+- `error instanceof NotFoundException` needs an instance of this very class. The AWS SDK also accepts an error with the
+  same `name`, `$fault` and `$metadata`, such as the one of another copy of the client: compare its `name`. The
+  exceptions have no `isInstance` and no `shapeId`.
 - An error of AWS without a message has `HTTP 403` as its message, where the AWS SDK has `UnknownError`.
 
 ## Workspaces

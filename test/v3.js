@@ -5,6 +5,7 @@ import {
   callProp,
   filter,
   filterOut,
+  find,
   forEach,
   get,
   isIn,
@@ -16,6 +17,7 @@ import {
   switchCase,
   tap,
   tryCatch,
+  values,
 } from "riocuru";
 import { config } from "./mock.js";
 
@@ -30,7 +32,7 @@ const isException = (value) => value?.prototype instanceof Error;
 
 const fields = pipe(
   assign({ message: get("message") }),
-  pick(["name", "message", "$fault", "$metadata", "$retryable"]),
+  pick(["name", "message", "$fault", "$metadata", "$retryable", "isBase"]),
 );
 
 const errorOptions = {
@@ -40,11 +42,18 @@ const errorOptions = {
   $metadata: { httpStatusCode: 400 },
 };
 
+// SNSServiceException, the class that the other ones extend
+const isInstanceOfBase = pipe(
+  values,
+  find(pipe(get("name", ""), callProp("endsWith", "ServiceException"))),
+  (Base) => (error) => error instanceof Base,
+);
+
 const create = (module) => (name) =>
   pipe(
     errorOptions,
     (options) => new module[name](options),
-    assign({ isBase: (error) => error instanceof module[name] }),
+    assign({ isBase: isInstanceOfBase(module) }),
     fields,
   );
 
