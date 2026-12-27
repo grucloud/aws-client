@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "awsApiVersion": "2016-11-15",
   "description": "AWS EC2 client for GruCloud",
+  "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=25"
+  },
   "main": "./ec2.js",
   "exports": {
     ".": "./ec2.js"

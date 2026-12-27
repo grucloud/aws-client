@@ -5,6 +5,10 @@ import {
   eq,
   isPlainObject,
   isEmpty,
+  isString,
+  not,
+  or,
+  reject,
   switchCase,
   and,
   size,
@@ -17,7 +21,40 @@ import {
 // Smithy structures, lists and maps use different AWS Query paths.
 const list = and(Array.isArray, eq(size, 1));
 
-const binary = (value) => new Uint8Array(value).toBase64();
+const missing = (value) => value == null;
+
+const utf8 = (text) => new TextEncoder().encode(text);
+
+const expected = (what) => (path) => () =>
+  pipe(
+    path,
+    when(isEmpty, "the input"),
+    prepend("Expected " + what + " for "),
+    (message) => reject(new TypeError(message)),
+  );
+
+const expectedValue = expected("a value");
+
+const expectedList = expected("a list");
+
+const expectedBinary = expected("a string or binary data");
+
+const isBinary = or(
+  ArrayBuffer.isView,
+  (value) => value instanceof ArrayBuffer,
+);
+
+const binary = (path) =>
+  pipe(
+    switchCase(
+      isString,
+      utf8,
+      isBinary,
+      (data) => new Uint8Array(data),
+      expectedBinary(path),
+    ),
+    callProp("toBase64"),
+  );
 
 export const field = ([label, type]) =>
   pipe(label, callProp("split", ":"), ([key, name = key]) => ({
@@ -28,8 +65,12 @@ export const field = ([label, type]) =>
 
 const fields = ({ shape, path = "", separator }) =>
   switchCase(
+    missing,
+    expectedValue(path),
     () => list(shape),
     switchCase(
+      not(Array.isArray),
+      expectedList(path),
       isEmpty,
       () => [[path, ""]],
       flatMap((value, i) =>
@@ -43,6 +84,7 @@ const fields = ({ shape, path = "", separator }) =>
     () => Array.isArray(shape),
     pipe(
       Object.entries,
+      filter(([, value]) => value != null),
       flatMap(([key, value], i) =>
         fields({
           separator,
@@ -69,24 +111,23 @@ const fields = ({ shape, path = "", separator }) =>
           })(input[key]),
         ),
       ),
-    (value) => [
-      [
-        path,
-        pipe(
-          value,
-          when(() => pipe(shape, eq(4)), binary),
-          when(() => pipe(shape, eq(3)), callProp("toISOString")),
-        ),
-      ],
-    ],
+    pipe(
+      when(() => pipe(shape, eq(4)), binary(path)),
+      when(() => pipe(shape, eq(3)), callProp("toISOString")),
+      (value) => [[path, value]],
+    ),
   );
 
 export const encode = ({ action, version, shape, input, ec2Query }) =>
-  new URLSearchParams([
-    ["Action", action],
-    ["Version", version],
-    ...fields({
+  pipe(
+    input,
+    fields({
       shape,
       separator: pipe(ec2Query, switchCase(Boolean, ".", ".member.")),
-    })(input),
-  ]).toString();
+    }),
+    prepend([
+      ["Action", action],
+      ["Version", version],
+    ]),
+    (pairs) => new URLSearchParams(pairs).toString(),
+  );

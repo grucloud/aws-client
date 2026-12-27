@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "awsApiVersion": "2010-03-31",
   "description": "AWS SNS client for GruCloud",
+  "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=25"
+  },
   "main": "./sns.js",
   "exports": {
     ".": "./sns.js",

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pipe, tap, get, map, callProp } from "riocuru";
+import { pipe, tap, get, map, callProp, reject } from "riocuru";
 import { sns, operations } from "@grucloud/aws-client-sns";
 import { SNS, SNSClient, ListTopicsCommand } from "@grucloud/aws-client-sns/v3";
 
@@ -204,3 +204,103 @@ test("SNS Publish preserves message and sequence identifiers as strings", () =>
       $metadata: metadata,
     }),
   ));
+
+const fails = ({ body, status, message }) =>
+  assert.rejects(
+    sns({ ...base, fetch: () => new Response(body, { status }) })("ListTopics"),
+    {
+      name: "ServiceError",
+      message,
+      $metadata: { httpStatusCode: status },
+    },
+  );
+
+test("an empty error response keeps the HTTP status", () =>
+  fails({
+    body: "",
+    status: 503,
+    message: "HTTP 503: the response is not valid XML",
+  }));
+
+test("a plain text error response keeps the HTTP status", () =>
+  fails({
+    body: "Bad gateway",
+    status: 502,
+    message: "HTTP 502: the response is not valid XML",
+  }));
+
+test("an HTML error response keeps the HTTP status", () =>
+  fails({
+    body: "<html><body>Service Unavailable<br></body></html>",
+    status: 503,
+    message: "HTTP 503: the response is not valid XML",
+  }));
+
+test("an XML error response without a message shows the HTTP status", () =>
+  assert.rejects(
+    sns({
+      ...base,
+      fetch: () =>
+        new Response("<html><body>down</body></html>", { status: 503 }),
+    })("ListTopics"),
+    { name: "ServiceError", message: "HTTP 503" },
+  ));
+
+const publish = (BinaryValue) => ({
+  Message: "hi",
+  MessageAttributes: { file: { DataType: "Binary", BinaryValue } },
+});
+
+const published = check({
+  Message: "hi",
+  "MessageAttributes.entry.1.Name": "file",
+  "MessageAttributes.entry.1.Value.DataType": "Binary",
+  "MessageAttributes.entry.1.Value.BinaryValue": "aMOp",
+})("Publish");
+
+test("a binary value given as text is sent as UTF-8", () =>
+  pipe("hé", publish, published));
+
+const { buffer } = Uint8Array.of(104, 195, 169);
+
+test("a binary value given as an ArrayBuffer", () =>
+  pipe(buffer, publish, published));
+
+const unsent = {
+  ...base,
+  fetch: () => reject(new Error("unexpected network request")),
+};
+
+const refuses = ({ config = unsent, action, input, message }) =>
+  assert.rejects(() => sns(config)(action, input), {
+    name: "TypeError",
+    message,
+  });
+
+test("a binary value of another type is refused", () =>
+  refuses({
+    action: "Publish",
+    input: publish(42),
+    message:
+      "Expected a string or binary data for MessageAttributes.entry.1.Value.BinaryValue",
+  }));
+
+test("a missing region is refused", () =>
+  refuses({
+    config: { ...unsent, region: undefined },
+    action: "ListTopics",
+    message: "Missing AWS region",
+  }));
+
+test("a null input is refused", () =>
+  refuses({
+    action: "ListTopics",
+    input: null,
+    message: "Expected a value for the input",
+  }));
+
+test("the missing values of a map are not sent", () =>
+  check({
+    "Attributes.entry.1.key": "b",
+    "Attributes.entry.1.value": "c",
+  })("CreateTopic")({ Attributes: { a: undefined, b: "c" } }));

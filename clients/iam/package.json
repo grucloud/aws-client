@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "awsApiVersion": "2010-05-08",
   "description": "AWS IAM client for GruCloud",
+  "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=25"
+  },
   "main": "./iam.js",
   "exports": {
     ".": "./iam.js"

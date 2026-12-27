@@ -11,6 +11,9 @@ import {
   tap,
   callProp,
   reject,
+  tryCatch,
+  when,
+  isEmpty,
   find,
   last,
   size,
@@ -73,10 +76,13 @@ const decode = (member) =>
     and(Array.isArray, eq(size, 1)),
     ([type]) => pipe(children(member), map(decode(member)(type))),
     Array.isArray,
-    ([key, value]) =>
+    ([key, value, type]) =>
       pipe(
         children("entry"),
-        map((entry) => [text(key)(entry), text(value)(entry)]),
+        map((entry) => [
+          text(key)(entry),
+          pipe(entry, child(value), decode(member)(type)),
+        ]),
         Object.fromEntries,
       ),
     eq(1),
@@ -92,17 +98,38 @@ const decode = (member) =>
     () => get("text"),
   );
 
+const serviceError = ({ message, name = "ServiceError", metadata, cause }) =>
+  pipe(
+    message,
+    when(isEmpty, "HTTP " + metadata.httpStatusCode),
+    (message) =>
+      Object.assign(new Error(message, { cause }), {
+        name,
+        $metadata: metadata,
+      }),
+    reject,
+  );
+
 const failed = ({
   root,
   metadata,
   error = child("Error")(child("Errors")(root) ?? root),
 }) =>
-  reject(
-    Object.assign(new Error(text("Message")(error) ?? root.text), {
-      name: text("Code")(error) ?? "ServiceError",
-      $metadata: metadata,
-    }),
-  );
+  serviceError({
+    message: text("Message")(error) ?? root.text,
+    name: text("Code")(error),
+    metadata,
+  });
+
+// A proxy or a load balancer may answer with HTML, plain text or nothing.
+const unreadable =
+  ({ status }) =>
+  (cause) =>
+    serviceError({
+      message: "HTTP " + status + ": the response is not valid XML",
+      metadata: { httpStatusCode: status },
+      cause,
+    });
 
 const result = ({ response, action, shape, ec2Query }) =>
   switchCase(
@@ -127,7 +154,7 @@ export const read =
     pipe(
       response,
       callProp("text"),
-      parse(),
+      tryCatch(parse(), unreadable(response)),
       (root) => ({
         root,
         metadata: {

@@ -89,6 +89,8 @@ const invoke =
       ),
     );
 
+const noRegion = invalid("Missing AWS region");
+
 const badEndpoint = invalid("Expected an HTTP(S) endpoint origin");
 
 const invalidUrl = or(
@@ -108,7 +110,7 @@ const endpointFor = (service) => (region) =>
     when(() => region.startsWith("cn-"), append(".cn")),
   );
 
-export const client =
+const create =
   ({
     service,
     model,
@@ -135,3 +137,6 @@ export const client =
         invoke(model),
       ),
     );
+
+export const client = (definition) =>
+  switchCase(get("region"), create(definition), () => noRegion);

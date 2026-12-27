@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "awsApiVersion": "2011-06-15",
   "description": "AWS STS client for GruCloud",
+  "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=25"
+  },
   "main": "./sts.js",
   "exports": {
     ".": "./sts.js"

@@ -47,3 +47,17 @@ test("IAM ListUsers preserves pagination tokens and decodes users", () =>
       $metadata: { requestId: "iam-id", httpStatusCode: 200 },
     }),
   ));
+
+test("IAM GetAccountSummary decodes the numbers of a map", () =>
+  pipe(
+    "GetAccountSummary",
+    iam({
+      ...config,
+      fetch: () =>
+        new Response(
+          "<GetAccountSummaryResponse><GetAccountSummaryResult><SummaryMap><entry><key>Users</key><value>7</value></entry></SummaryMap></GetAccountSummaryResult></GetAccountSummaryResponse>",
+        ),
+    }),
+    get("SummaryMap"),
+    expect({ Users: 7 }),
+  ));

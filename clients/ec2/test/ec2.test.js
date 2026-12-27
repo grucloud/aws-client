@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pipe } from "riocuru";
+import { pipe, reject } from "riocuru";
 import { ec2 } from "@grucloud/aws-client-ec2";
 import { config, expect, mock } from "../../../test/mock.js";
 
@@ -78,3 +78,23 @@ test("EC2 DescribeRegions returns multiple regions in order", () =>
       $metadata: { requestId: "r", httpStatusCode: 200 },
     }),
   ));
+
+const unsent = ec2({
+  ...config,
+  fetch: () => reject(new Error("unexpected network request")),
+});
+
+const refuses = ({ InstanceIds, message }) =>
+  assert.rejects(unsent("DescribeInstances", { InstanceIds }), {
+    name: "TypeError",
+    message,
+  });
+
+test("EC2 refuses a string instead of a list", () =>
+  refuses({ InstanceIds: "i-1", message: "Expected a list for InstanceId" }));
+
+test("EC2 refuses a null item in a list", () =>
+  refuses({
+    InstanceIds: ["i-1", null],
+    message: "Expected a value for InstanceId.2",
+  }));
