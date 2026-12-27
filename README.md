@@ -136,6 +136,9 @@ As with the AWS SDK:
 - In S3, `Body` is a stream with `transformToString`, and `Expires` is a `Date`. The stream is not read
   in advance: read it to the end or destroy it, to release its connection. Its checksum is verified
   at the end, unless `responseChecksumValidation` is `WHEN_REQUIRED`.
+- S3 gets a CRC32 of the body, or the `ChecksumAlgorithm` of the input: `CRC32C`, `CRC64NVME`, `SHA1`,
+  `SHA256` or `MD5`. With `requestChecksumCalculation: "WHEN_REQUIRED"`, only when S3 needs one or
+  when the input asks for it.
 
 What is missing: the paginators (`paginateListTopics`), the waiters (`waitUntilBucketExists`),
 `middlewareStack`, callbacks, the constants (`BucketCannedACL`), and the types of TypeScript. `CopySnapshot` of EC2 needs its `PresignedUrl`. See

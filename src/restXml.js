@@ -16,6 +16,7 @@ import {
   prepend,
   some,
   switchCase,
+  unless,
   when,
 } from "riocuru";
 import { missing, toBytes } from "./query.js";
@@ -128,9 +129,52 @@ const hasChecksum = pipe(
   some(or(eq("content-md5"), callProp("startsWith", "x-amz-checksum-"))),
 );
 
+const ALGORITHM = "x-amz-sdk-checksum-algorithm";
+
 const wantsChecksum = or(
   get("operation.checksum"),
-  eq(get(["headers", "x-amz-sdk-checksum-algorithm"]), "SHA256"),
+  eq(get(["headers", ALGORITHM]), "SHA256"),
+);
+
+const takesChecksum = eq(
+  get(["operation", "input", "headers", "ChecksumAlgorithm:" + ALGORITHM]),
+  0,
+);
+
+const hasOwnChecksum = pipe(
+  get("headers"),
+  keys,
+  some(callProp("startsWith", "x-amz-checksum-")),
+);
+
+// The algorithm of the input, or CRC32 as the AWS SDK does
+const algorithmOf = switchCase(
+  get(["headers", ALGORITHM]),
+  get(["headers", ALGORITHM]),
+  and(takesChecksum, or(get("operation.checksum"), get("checksum.isDefault"))),
+  "CRC32",
+  undefined,
+);
+
+// The v3 clients give the function which computes the checksums.
+const addAnyChecksum = pipe(
+  assign({ algorithm: algorithmOf }),
+  unless(
+    or(not(get("algorithm")), hasOwnChecksum),
+    pipe(
+      assign({
+        computed: ({ algorithm, body = "", checksum }) =>
+          checksum.compute({ algorithm, body }),
+      }),
+      assign({
+        headers: ({ headers, algorithm, computed }) => ({
+          ...headers,
+          [ALGORITHM]: algorithm,
+          ...computed,
+        }),
+      }),
+    ),
+  ),
 );
 
 // S3 accepts any algorithm: this digest is already there for the signature.
@@ -151,7 +195,7 @@ export const toRequest = pipe(
     headers: toHeaders,
     digest: ({ body = "" }) => sha256(body),
   }),
-  addChecksum,
+  switchCase(get("checksum"), addAnyChecksum, addChecksum),
   ({ operation, url, headers, body, digest }) => ({
     method: operation.http[0],
     url,

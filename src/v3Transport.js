@@ -2,12 +2,18 @@ import {
   all,
   and,
   callProp,
+  eq,
+  first,
+  groupBy,
   get,
   identity,
   isEmpty,
   isIn,
+  map,
   pipe,
+  pluck,
   reject,
+  size,
   switchCase,
   tryCatch,
   unless,
@@ -82,17 +88,25 @@ const portOf = pipe(
   when(isEmpty, undefined),
 );
 
-// The query is already encoded, and signed: it stays in the path.
-const toRequest = ({ url, method, headers, body }) => ({
-  method,
-  headers,
-  body,
-  protocol: url.protocol,
-  hostname: url.hostname,
-  port: portOf(url),
-  path: url.pathname + url.search,
-  query: {},
+// tagKeys=a&tagKeys=b&x=1 => { tagKeys: ["a", "b"], x: "1" }
+// A handler encodes it as the signature does.
+const queryOf = ({ searchParams }) =>
+  pipe(
+    [...searchParams],
+    groupBy(first),
+    map(pipe(pluck("1"), when(eq(size, 1), first))),
+    Object.fromEntries,
+  );
+
+const locationOf = all({
+  protocol: get("protocol"),
+  hostname: get("hostname"),
+  port: portOf,
+  path: get("pathname"),
+  query: queryOf,
 });
+
+const toRequest = ({ url, ...request }) => ({ ...request, ...locationOf(url) });
 
 // The requestHandler of the AWS SDK => fetch
 export const fromRequestHandler =

@@ -258,6 +258,7 @@ const invoke =
               errors: model.errors,
               signal: options.abortSignal,
               streaming: options.streaming,
+              checksum: options.checksum,
               expiresIn: options.expiresIn ?? 900,
             }),
             send,

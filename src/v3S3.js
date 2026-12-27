@@ -18,6 +18,7 @@ import {
   when,
 } from "riocuru";
 import { askChecksum, verifier } from "./v3Checksum.js";
+import { readBody } from "./v3Body.js";
 import { isIterable, toChunks } from "./v3Transport.js";
 
 // What the AWS SDK does for S3 only: the bodies are streams, Expires is a Date, and
@@ -34,18 +35,27 @@ const bodyField = switchCase(
 const isBlob = (value) => value instanceof Blob;
 
 const readStream = pipe(
-  switchCase(isBlob, (blob) => [blob], Array.fromAsync),
+  Array.fromAsync,
   (chunks) => new Blob(chunks),
   callProp("bytes"),
 );
 
 // The bytes of a stream: a request may be sent again.
-const readBody = ({ operation, input, field = operation.field }) =>
+const readField = ({ operation: { field }, input, signal }) =>
   pipe(
     input,
     when(
       pipe(get([field]), or(isBlob, isIterable)),
-      assign({ [field]: pipe(get([field]), readStream) }),
+      assign({
+        [field]: pipe(
+          get([field]),
+          switchCase(
+            isBlob,
+            callProp("bytes"),
+            pipe((body) => ({ body, signal, read: readStream }), readBody),
+          ),
+        ),
+      }),
     ),
   );
 
@@ -82,7 +92,7 @@ export const prepareInput = pipe(
       field: bodyField(operation.schema.input),
     }),
   }),
-  switchCase(get("operation.field"), readBody, get("input")),
+  switchCase(get("operation.field"), readField, get("input")),
 );
 
 const toText = (bytes) => (encoding) => Buffer.from(bytes).toString(encoding);

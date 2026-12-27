@@ -1,4 +1,5 @@
 import { field } from "./query.js";
+import { metadataOf } from "./metadata.js";
 import { serviceError, unreadable } from "./serviceError.js";
 import { SaxesParser } from "saxes";
 import {
@@ -148,23 +149,29 @@ const result = ({ response, action, shape, ec2Query, errors }) =>
     pipe(assign({ errors: () => errors }), failed),
   );
 
+// The id of the headers, or the one which is in the document
+const withRequestId = ({ metadata, requestId }) => ({
+  ...metadata,
+  requestId: metadata.requestId ?? requestId,
+});
+
 export const read =
   ({ action, output: shape, ec2Query, errors }) =>
   (response) =>
     pipe(
       response,
       callProp("text"),
-      tryCatch(parse(), unreadable({ status: response.status, format: "XML" })),
+      tryCatch(parse(), unreadable({ response, format: "XML" })),
       (root) => ({
         root,
-        metadata: {
-          httpStatusCode: response.status,
+        metadata: withRequestId({
+          metadata: metadataOf(response),
           requestId:
             text("RequestId")(child("ResponseMetadata")(root)) ??
             text("RequestId")(root) ??
             text("requestId")(root) ??
             text("RequestID")(root),
-        },
+        }),
       }),
       result({ response, action, shape, ec2Query, errors }),
     );

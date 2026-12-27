@@ -223,7 +223,7 @@ const fails = ({ body, status, message }) =>
     {
       name: "ServiceError",
       message,
-      $metadata: { httpStatusCode: status },
+      $metadata: { httpStatusCode: status, requestId: undefined },
     },
   );
 

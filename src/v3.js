@@ -23,6 +23,7 @@ import {
 import { resolveConfig } from "./v3Config.js";
 import { correctedDate, createClock, markSkew, withClock } from "./v3Clock.js";
 import { createQuota, withRetries } from "./v3Retry.js";
+import { computeChecksum } from "./v3Checksum.js";
 import { convertOutput, prepareInput } from "./v3S3.js";
 import { explainNetworkErrors, fromRequestHandler } from "./v3Transport.js";
 
@@ -159,11 +160,19 @@ const addToken = switchCase(
   get("input"),
 );
 
-const invoke = ({ connection, command, input, signal }) =>
+const isChecksumDefault = eq(
+  get("connection.requestChecksumCalculation"),
+  "WHEN_SUPPORTED",
+);
+
+const send = ({ connection, command, input, signal, isDefault }) =>
   connection.invoke(command.operation, input, {
     abortSignal: signal,
     streaming: true,
+    checksum: { isDefault, compute: computeChecksum },
   });
+
+const invoke = pipe(assign({ isDefault: isChecksumDefault }), send);
 
 const explainErrors = tryCatch(
   explainNetworkErrors(invoke),
@@ -191,6 +200,7 @@ const run = pipe(
         region: get("connection.region"),
         operation: get("command.operation"),
         input: pipe(get("command"), addToken),
+        signal: get("signal"),
         checksumValidation: get("connection.responseChecksumValidation"),
       }),
       prepareInput,

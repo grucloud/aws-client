@@ -20,6 +20,7 @@ import {
   tryCatch,
   unless,
 } from "riocuru";
+import { metadataOf } from "./metadata.js";
 import { field } from "./query.js";
 import { serviceError, unreadable } from "./serviceError.js";
 import { child, children, detailsOf, parse, text } from "./xml.js";
@@ -122,10 +123,7 @@ const parseBody = ({ response }) =>
   pipe(
     response,
     callProp("text"),
-    unless(
-      isEmpty,
-      tryCatch(parse(), unreadable({ status: response.status, format: "XML" })),
-    ),
+    unless(isEmpty, tryCatch(parse(), unreadable({ response, format: "XML" }))),
   );
 
 // The answers to HEAD have no body.
@@ -198,11 +196,6 @@ const contentOf = switchCase(
   // Read to the end, the connection can be used again.
   pipe(get("response"), callProp("text"), () => ({})),
 );
-
-const metadataOf = all({
-  httpStatusCode: get("status"),
-  requestId: ({ headers }) => headers.get("x-amz-request-id") ?? undefined,
-});
 
 export const read = ({ operation, streaming }) =>
   pipe(

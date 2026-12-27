@@ -1,4 +1,5 @@
 import { isEmpty, pipe, reject, when } from "riocuru";
+import { metadataOf } from "./metadata.js";
 
 // The error of AWS, as the AWS SDK gives it: its name, the code of AWS in Code, and
 // the other fields of the answer in details.
@@ -25,10 +26,10 @@ export const serviceError = ({
 
 // A proxy or a load balancer may answer with HTML, plain text or nothing.
 export const unreadable =
-  ({ status, format }) =>
+  ({ response, format }) =>
   (cause) =>
     serviceError({
-      message: `HTTP ${status}: the response is not valid ${format}`,
-      metadata: { httpStatusCode: status },
+      message: `HTTP ${response.status}: the response is not valid ${format}`,
+      metadata: metadataOf(response),
       cause,
     });

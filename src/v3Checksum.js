@@ -8,10 +8,12 @@ import {
   find,
   get,
   identity,
+  isIn,
   keys,
   not,
   or,
   pipe,
+  prepend,
   reject,
   switchCase,
   tap,
@@ -34,6 +36,34 @@ const ALGORITHMS = {
   SHA512: hash("sha512"),
   MD5: hash("md5"),
 };
+
+const headerOf = switchCase(
+  eq("MD5"),
+  "content-md5",
+  pipe(callProp("toLowerCase"), prepend("x-amz-checksum-")),
+);
+
+// The ones that the AWS SDK computes
+const REQUEST_ALGORITHMS = ["CRC32", "CRC32C", "CRC64NVME", "SHA1", "SHA256"];
+
+const unsupported = ({ algorithm }) =>
+  reject(
+    new Error(
+      `The checksum algorithm "${algorithm}" is not supported by the client.` +
+        ` Select one of ${REQUEST_ALGORITHMS}.`,
+    ),
+  );
+
+// { algorithm: "CRC32", body } => { "x-amz-checksum-crc32": "NSRBwg==" }
+export const computeChecksum = switchCase(
+  pipe(get("algorithm"), isIn([...REQUEST_ALGORITHMS, "MD5"])),
+  ({ algorithm, body }) => ({
+    [headerOf(algorithm)]: ALGORITHMS[algorithm]()
+      .update(Buffer.from(body))
+      .digest("base64"),
+  }),
+  unsupported,
+);
 
 const MODE = "ChecksumMode:x-amz-checksum-mode";
 

@@ -87,18 +87,30 @@ const disableClockSkewCorrection = pipe(
   eq("true"),
 );
 
-// WHEN_SUPPORTED or WHEN_REQUIRED, which verifies only when the input asks for it
-const responseChecksumValidation = pipe(
-  readSetting({
-    field: "responseChecksumValidation",
-    selectors: {
-      environmentVariableSelector: get("AWS_RESPONSE_CHECKSUM_VALIDATION"),
-      configFileSelector: get("response_checksum_validation"),
-      default: "WHEN_SUPPORTED",
-    },
-  }),
-  callProp("toUpperCase"),
-);
+const checksumSetting = ({ field, name }) =>
+  pipe(
+    readSetting({
+      field,
+      selectors: {
+        environmentVariableSelector: get("AWS_" + name.toUpperCase()),
+        configFileSelector: get(name),
+        default: "WHEN_SUPPORTED",
+      },
+    }),
+    callProp("toUpperCase"),
+  );
+
+// WHEN_SUPPORTED or WHEN_REQUIRED: only when the input asks for it
+const responseChecksumValidation = checksumSetting({
+  field: "responseChecksumValidation",
+  name: "response_checksum_validation",
+});
+
+// WHEN_SUPPORTED or WHEN_REQUIRED: only when S3 needs it, or the input asks for it
+const requestChecksumCalculation = checksumSetting({
+  field: "requestChecksumCalculation",
+  name: "request_checksum_calculation",
+});
 
 // An endpoint of the AWS SDK: a URL, { url }, or { protocol, hostname, port }
 const toOrigin = switchCase(
@@ -159,5 +171,6 @@ export const resolveConfig = pipe(
     endpoint,
     disableClockSkewCorrection,
     responseChecksumValidation,
+    requestChecksumCalculation,
   }),
 );

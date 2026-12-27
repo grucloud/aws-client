@@ -34,6 +34,7 @@ import {
   timestamp,
 } from "./query.js";
 import { fromHeaders } from "./restXmlDecode.js";
+import { metadataOf } from "./metadata.js";
 import { serviceError, unreadable } from "./serviceError.js";
 
 // The REST-JSON protocol, for the shapes which are described in README.md
@@ -181,18 +182,13 @@ const failed = ({
 // An operation without output answers nothing.
 const parse = switchCase(isEmpty, () => ({}), JSON.parse);
 
-export const metadataOf = ({ status, headers }) => ({
-  httpStatusCode: status,
-  requestId: headers.get("x-amzn-requestid") ?? undefined,
-});
-
 export const read =
   ({ output: shape, errorShapes }) =>
   (response) =>
     pipe(
       response,
       callProp("text"),
-      tryCatch(parse, unreadable({ status: response.status, format: "JSON" })),
+      tryCatch(parse, unreadable({ response, format: "JSON" })),
       (content) => ({
         response,
         content,

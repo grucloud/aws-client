@@ -74,6 +74,8 @@ export const field = ([label, type]) =>
     type,
   }));
 
+const EC2_SEPARATOR = ".";
+
 const fields = ({ shape, path = "", separator }) =>
   switchCase(
     missing,
@@ -83,7 +85,8 @@ const fields = ({ shape, path = "", separator }) =>
       not(Array.isArray),
       expectedList(path),
       isEmpty,
-      () => [[path, ""]],
+      // EC2 has no empty list, the other services do: "Tags="
+      switchCase(eq(EC2_SEPARATOR, separator), [], [[path, ""]]),
       flatMap((value, i) =>
         pipe(
           value,
@@ -145,7 +148,7 @@ export const encode = ({ action, version, shape, input, ec2Query }) =>
     input,
     fields({
       shape,
-      separator: pipe(ec2Query, switchCase(Boolean, ".", ".member.")),
+      separator: pipe(ec2Query, switchCase(Boolean, EC2_SEPARATOR, ".member.")),
     }),
     prepend([
       ["Action", action],

@@ -20,6 +20,7 @@ import {
   when,
 } from "riocuru";
 import * as json from "./json.js";
+import { metadataOf } from "./metadata.js";
 import { field, missing, toBytes } from "./query.js";
 import { toPairs, toText } from "./restXmlEncode.js";
 import { fromHeaders } from "./restXmlDecode.js";
@@ -150,7 +151,7 @@ export const toRequest = pipe(
 const readBytes = ({ output, response }) =>
   pipe(response, callProp("bytes"), (bytes) => ({
     [output.payload[0]]: bytes,
-    $metadata: json.metadataOf(response),
+    $metadata: metadataOf(response),
   }));
 
 const readJson = ({ output, errorShapes, response }) =>
