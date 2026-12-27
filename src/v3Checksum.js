@@ -37,7 +37,7 @@ const ALGORITHMS = {
   MD5: hash("md5"),
 };
 
-const headerOf = switchCase(
+export const checksumHeader = switchCase(
   eq("MD5"),
   "content-md5",
   pipe(callProp("toLowerCase"), prepend("x-amz-checksum-")),
@@ -54,16 +54,19 @@ const unsupported = ({ algorithm }) =>
     ),
   );
 
-// { algorithm: "CRC32", body } => { "x-amz-checksum-crc32": "NSRBwg==" }
-export const computeChecksum = switchCase(
+export const checkAlgorithm = unless(
   pipe(get("algorithm"), isIn([...REQUEST_ALGORITHMS, "MD5"])),
-  ({ algorithm, body }) => ({
-    [headerOf(algorithm)]: ALGORITHMS[algorithm]()
-      .update(Buffer.from(body))
-      .digest("base64"),
-  }),
   unsupported,
 );
+
+export const createHasher = (algorithm) => ALGORITHMS[algorithm]();
+
+// { algorithm: "CRC32", body } => { "x-amz-checksum-crc32": "NSRBwg==" }
+export const computeChecksum = pipe(checkAlgorithm, ({ algorithm, body }) => ({
+  [checksumHeader(algorithm)]: createHasher(algorithm)
+    .update(Buffer.from(body))
+    .digest("base64"),
+}));
 
 const MODE = "ChecksumMode:x-amz-checksum-mode";
 

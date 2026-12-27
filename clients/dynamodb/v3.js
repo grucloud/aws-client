@@ -2,7 +2,10 @@
 import {
   createAggregate,
   createCommand,
+  createPaginator,
   createService,
+  createWaiter,
+  orFail,
 } from "@grucloud/aws-client-core/v3";
 import { dynamodb } from "./dynamodb.js";
 import * as operations from "./operations.js";
@@ -349,3 +352,198 @@ export const DynamoDB = /* @__PURE__ */ createAggregate(service, [
   UpdateTableReplicaAutoScalingCommand,
   UpdateTimeToLiveCommand,
 ]);
+export const paginateListBulkOperations = /* @__PURE__ */ createPaginator(
+  service,
+  ListBulkOperationsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateListContributorInsights = /* @__PURE__ */ createPaginator(
+  service,
+  ListContributorInsightsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateListExports = /* @__PURE__ */ createPaginator(
+  service,
+  ListExportsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateListImports = /* @__PURE__ */ createPaginator(
+  service,
+  ListImportsCommand,
+  "NextToken",
+  "NextToken",
+  "PageSize",
+);
+export const paginateListTables = /* @__PURE__ */ createPaginator(
+  service,
+  ListTablesCommand,
+  "ExclusiveStartTableName",
+  "LastEvaluatedTableName",
+  "Limit",
+);
+export const paginateQuery = /* @__PURE__ */ createPaginator(
+  service,
+  QueryCommand,
+  "ExclusiveStartKey",
+  "LastEvaluatedKey",
+  "Limit",
+);
+export const paginateScan = /* @__PURE__ */ createPaginator(
+  service,
+  ScanCommand,
+  "ExclusiveStartKey",
+  "LastEvaluatedKey",
+  "Limit",
+);
+export const waitForBulkOperationCompleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeBulkOperationCommand,
+  minDelay: 20,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "stringEquals",
+      "COMPLETED",
+      (x) => x.BulkOperationDescription.BulkOperationStatus,
+    ],
+    [
+      "SUCCESS",
+      "stringEquals",
+      "COMPLETED_WITH_ERRORS",
+      (x) => x.BulkOperationDescription.BulkOperationStatus,
+    ],
+    [
+      "FAILURE",
+      "stringEquals",
+      "CANCELLED",
+      (x) => x.BulkOperationDescription.BulkOperationStatus,
+    ],
+    [
+      "FAILURE",
+      "stringEquals",
+      "FAILED",
+      (x) => x.BulkOperationDescription.BulkOperationStatus,
+    ],
+  ],
+});
+export const waitUntilBulkOperationCompleted = /* @__PURE__ */ orFail(
+  waitForBulkOperationCompleted,
+);
+export const waitForContributorInsightsEnabled = /* @__PURE__ */ createWaiter({
+  Command: DescribeContributorInsightsCommand,
+  minDelay: 20,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "stringEquals", "ENABLED", (x) => x.ContributorInsightsStatus],
+    ["FAILURE", "stringEquals", "FAILED", (x) => x.ContributorInsightsStatus],
+  ],
+});
+export const waitUntilContributorInsightsEnabled = /* @__PURE__ */ orFail(
+  waitForContributorInsightsEnabled,
+);
+export const waitForExportCompleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeExportCommand,
+  minDelay: 20,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "stringEquals",
+      "COMPLETED",
+      (x) => x.ExportDescription.ExportStatus,
+    ],
+    [
+      "FAILURE",
+      "stringEquals",
+      "FAILED",
+      (x) => x.ExportDescription.ExportStatus,
+    ],
+  ],
+});
+export const waitUntilExportCompleted = /* @__PURE__ */ orFail(
+  waitForExportCompleted,
+);
+export const waitForImportCompleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeImportCommand,
+  minDelay: 20,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "stringEquals",
+      "COMPLETED",
+      (x) => x.ImportTableDescription.ImportStatus,
+    ],
+    [
+      "FAILURE",
+      "stringEquals",
+      "FAILED",
+      (x) => x.ImportTableDescription.ImportStatus,
+    ],
+    [
+      "FAILURE",
+      "stringEquals",
+      "CANCELLED",
+      (x) => x.ImportTableDescription.ImportStatus,
+    ],
+  ],
+});
+export const waitUntilImportCompleted = /* @__PURE__ */ orFail(
+  waitForImportCompleted,
+);
+export const waitForKinesisStreamingDestinationActive =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeKinesisStreamingDestinationCommand,
+    minDelay: 20,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "anyStringEquals",
+        "ACTIVE",
+        (x) =>
+          x.KinesisDataStreamDestinations.flat().map(
+            (x1) => x1.DestinationStatus,
+          ),
+      ],
+      [
+        "FAILURE",
+        "booleanEquals",
+        true,
+        (x) =>
+          x.KinesisDataStreamDestinations.length > 0 &&
+          x.KinesisDataStreamDestinations.filter(
+            (x1) =>
+              x1.DestinationStatus === "DISABLED" ||
+              x1.DestinationStatus === "ENABLE_FAILED",
+          ).length === x.KinesisDataStreamDestinations.length,
+      ],
+    ],
+  });
+export const waitUntilKinesisStreamingDestinationActive =
+  /* @__PURE__ */ orFail(waitForKinesisStreamingDestinationActive);
+export const waitForTableExists = /* @__PURE__ */ createWaiter({
+  Command: DescribeTableCommand,
+  minDelay: 20,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "stringEquals", "ACTIVE", (x) => x.Table.TableStatus],
+    ["RETRY", "errorType", "ResourceNotFoundException"],
+  ],
+});
+export const waitUntilTableExists = /* @__PURE__ */ orFail(waitForTableExists);
+export const waitForTableNotExists = /* @__PURE__ */ createWaiter({
+  Command: DescribeTableCommand,
+  minDelay: 20,
+  maxDelay: 120,
+  acceptors: [["SUCCESS", "errorType", "ResourceNotFoundException"]],
+});
+export const waitUntilTableNotExists = /* @__PURE__ */ orFail(
+  waitForTableNotExists,
+);

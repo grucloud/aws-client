@@ -4,6 +4,7 @@ import {
   pipe,
   filterOut,
   isEmpty,
+  isIn,
   isString,
   unless,
   switchCase,
@@ -183,8 +184,18 @@ const withScope = pipe(
   }),
 );
 
+// A proxy may change these ones.
+const UNSIGNED = ["content-length", "expect"];
+
 const withSignature = pipe(
-  assign({ names: pipe(get("headers"), keys, callProp("sort")) }),
+  assign({
+    names: pipe(
+      get("headers"),
+      keys,
+      filterOut(isIn(UNSIGNED)),
+      callProp("sort"),
+    ),
+  }),
   assign({ signedHeaders: pipe(get("names"), callProp("join", ";")) }),
   assign({ signed: signRequest }),
 );

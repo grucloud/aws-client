@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-sns",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2010-03-31",
   "description": "AWS SNS client for GruCloud",
   "license": "ISC",
@@ -31,7 +31,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@grucloud/aws-client-core": "^0.1.4",
+    "@grucloud/aws-client-core": "^0.1.5",
     "riocuru": "0.12.1"
   },
   "peerDependencies": {

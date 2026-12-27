@@ -2,7 +2,10 @@
 import {
   createAggregate,
   createCommand,
+  createPaginator,
   createService,
+  createWaiter,
+  orFail,
 } from "@grucloud/aws-client-core/v3";
 import { iam } from "./iam.js";
 import * as operations from "./operations.js";
@@ -946,3 +949,329 @@ export const IAM = /* @__PURE__ */ createAggregate(service, [
   UploadServerCertificateCommand,
   UploadSigningCertificateCommand,
 ]);
+export const paginateGetAccountAuthorizationDetails =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetAccountAuthorizationDetailsCommand,
+    "Marker",
+    "Marker",
+    "MaxItems",
+  );
+export const paginateGetGroup = /* @__PURE__ */ createPaginator(
+  service,
+  GetGroupCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListAccessKeys = /* @__PURE__ */ createPaginator(
+  service,
+  ListAccessKeysCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListAccountAliases = /* @__PURE__ */ createPaginator(
+  service,
+  ListAccountAliasesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListAttachedGroupPolicies =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListAttachedGroupPoliciesCommand,
+    "Marker",
+    "Marker",
+    "MaxItems",
+  );
+export const paginateListAttachedRolePolicies = /* @__PURE__ */ createPaginator(
+  service,
+  ListAttachedRolePoliciesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListAttachedUserPolicies = /* @__PURE__ */ createPaginator(
+  service,
+  ListAttachedUserPoliciesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListEntitiesForPolicy = /* @__PURE__ */ createPaginator(
+  service,
+  ListEntitiesForPolicyCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListGroupPolicies = /* @__PURE__ */ createPaginator(
+  service,
+  ListGroupPoliciesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListGroups = /* @__PURE__ */ createPaginator(
+  service,
+  ListGroupsCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListGroupsForUser = /* @__PURE__ */ createPaginator(
+  service,
+  ListGroupsForUserCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListInstanceProfileTags = /* @__PURE__ */ createPaginator(
+  service,
+  ListInstanceProfileTagsCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListInstanceProfiles = /* @__PURE__ */ createPaginator(
+  service,
+  ListInstanceProfilesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListInstanceProfilesForRole =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListInstanceProfilesForRoleCommand,
+    "Marker",
+    "Marker",
+    "MaxItems",
+  );
+export const paginateListMFADeviceTags = /* @__PURE__ */ createPaginator(
+  service,
+  ListMFADeviceTagsCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListMFADevices = /* @__PURE__ */ createPaginator(
+  service,
+  ListMFADevicesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListOpenIDConnectProviderTags =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListOpenIDConnectProviderTagsCommand,
+    "Marker",
+    "Marker",
+    "MaxItems",
+  );
+export const paginateListPolicies = /* @__PURE__ */ createPaginator(
+  service,
+  ListPoliciesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListPolicyTags = /* @__PURE__ */ createPaginator(
+  service,
+  ListPolicyTagsCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListPolicyVersions = /* @__PURE__ */ createPaginator(
+  service,
+  ListPolicyVersionsCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListRolePolicies = /* @__PURE__ */ createPaginator(
+  service,
+  ListRolePoliciesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListRoleTags = /* @__PURE__ */ createPaginator(
+  service,
+  ListRoleTagsCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListRoles = /* @__PURE__ */ createPaginator(
+  service,
+  ListRolesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListSAMLProviderTags = /* @__PURE__ */ createPaginator(
+  service,
+  ListSAMLProviderTagsCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListSSHPublicKeys = /* @__PURE__ */ createPaginator(
+  service,
+  ListSSHPublicKeysCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListServerCertificateTags =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListServerCertificateTagsCommand,
+    "Marker",
+    "Marker",
+    "MaxItems",
+  );
+export const paginateListServerCertificates = /* @__PURE__ */ createPaginator(
+  service,
+  ListServerCertificatesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListSigningCertificates = /* @__PURE__ */ createPaginator(
+  service,
+  ListSigningCertificatesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListUserPolicies = /* @__PURE__ */ createPaginator(
+  service,
+  ListUserPoliciesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListUserTags = /* @__PURE__ */ createPaginator(
+  service,
+  ListUserTagsCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListUsers = /* @__PURE__ */ createPaginator(
+  service,
+  ListUsersCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListVirtualMFADevices = /* @__PURE__ */ createPaginator(
+  service,
+  ListVirtualMFADevicesCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateListWorkloadIdentityProviderOutboundSigners =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListWorkloadIdentityProviderOutboundSignersCommand,
+    "Marker",
+    "Marker",
+    "MaxItems",
+  );
+export const paginateListWorkloadIdentityProviderTags =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListWorkloadIdentityProviderTagsCommand,
+    "Marker",
+    "Marker",
+    "MaxItems",
+  );
+export const paginateListWorkloadIdentityProviders =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListWorkloadIdentityProvidersCommand,
+    "Marker",
+    "Marker",
+    "MaxItems",
+  );
+export const paginateListWorkloadIdentityTemplateTags =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListWorkloadIdentityTemplateTagsCommand,
+    "Marker",
+    "Marker",
+    "MaxItems",
+  );
+export const paginateListWorkloadIdentityTemplates =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListWorkloadIdentityTemplatesCommand,
+    "Marker",
+    "Marker",
+    "MaxItems",
+  );
+export const paginateSimulateCustomPolicy = /* @__PURE__ */ createPaginator(
+  service,
+  SimulateCustomPolicyCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const paginateSimulatePrincipalPolicy = /* @__PURE__ */ createPaginator(
+  service,
+  SimulatePrincipalPolicyCommand,
+  "Marker",
+  "Marker",
+  "MaxItems",
+);
+export const waitForInstanceProfileExists = /* @__PURE__ */ createWaiter({
+  Command: GetInstanceProfileCommand,
+  minDelay: 1,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "success", true],
+    ["RETRY", "errorType", "NoSuchEntityException"],
+  ],
+});
+export const waitUntilInstanceProfileExists = /* @__PURE__ */ orFail(
+  waitForInstanceProfileExists,
+);
+export const waitForPolicyExists = /* @__PURE__ */ createWaiter({
+  Command: GetPolicyCommand,
+  minDelay: 1,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "success", true],
+    ["RETRY", "errorType", "NoSuchEntity"],
+  ],
+});
+export const waitUntilPolicyExists =
+  /* @__PURE__ */ orFail(waitForPolicyExists);
+export const waitForRoleExists = /* @__PURE__ */ createWaiter({
+  Command: GetRoleCommand,
+  minDelay: 1,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "success", true],
+    ["RETRY", "errorType", "NoSuchEntity"],
+  ],
+});
+export const waitUntilRoleExists = /* @__PURE__ */ orFail(waitForRoleExists);
+export const waitForUserExists = /* @__PURE__ */ createWaiter({
+  Command: GetUserCommand,
+  minDelay: 1,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "success", true],
+    ["RETRY", "errorType", "NoSuchEntity"],
+  ],
+});
+export const waitUntilUserExists = /* @__PURE__ */ orFail(waitForUserExists);

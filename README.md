@@ -140,8 +140,26 @@ As with the AWS SDK:
   `SHA256` or `MD5`. With `requestChecksumCalculation: "WHEN_REQUIRED"`, only when S3 needs one or
   when the input asks for it.
 
-What is missing: the paginators (`paginateListTopics`), the waiters (`waitUntilBucketExists`),
-`middlewareStack`, callbacks, the constants (`BucketCannedACL`), and the types of TypeScript. `CopySnapshot` of EC2 needs its `PresignedUrl`. See
+- `Body` may be a stream. S3 gets it as it is read, once, when its length is known: from
+  `ContentLength`, or for a file of `createReadStream`. Without a length, the stream is read in memory
+  before, where the AWS SDK fails.
+- `paginateListTopics({ client }, input)` gives the pages of an operation, and
+  `waitUntilBucketExists({ client, maxWaitTime: 60 }, input)` waits for a resource. `waitForBucketExists`
+  gives the state instead of an error.
+
+```js
+import { paginateListTopics, SNSClient } from "@grucloud/aws-client-sns/v3";
+
+for await (const { Topics } of paginateListTopics(
+  { client: new SNSClient() },
+  {},
+)) {
+  console.log(Topics);
+}
+```
+
+What is missing: `middlewareStack`, callbacks, the constants (`BucketCannedACL`), and the types of
+TypeScript. `CopySnapshot` of EC2 needs its `PresignedUrl`. See
 also [the differences of S3](clients/s3/README.md#differences-with-the-aws-sdk).
 
 A bundler keeps the commands which are imported. `SNS`, with a method for each operation,

@@ -2,12 +2,12 @@
 
 | Service | Size in bytes |  GruCloud | AWS SDK v3 |   GruCloud vs AWS |
 | ------- | ------------- | --------: | ---------: | ----------------: |
-| EC2     | Installed     | 1,046,184 | 24,517,198 | **95.7% smaller** |
-| EC2     | Bundled       |    67,045 |    902,153 | **92.6% smaller** |
-| EC2     | Gzipped       |    21,769 |    242,850 | **91.0% smaller** |
-| S3      | Installed     |   510,273 |  8,574,674 | **94.0% smaller** |
-| S3      | Bundled       |    60,514 |    432,943 | **86.0% smaller** |
-| S3      | Gzipped       |    20,036 |    133,068 | **84.9% smaller** |
+| EC2     | Installed     | 1,134,309 | 24,517,198 | **95.4% smaller** |
+| EC2     | Bundled       |    67,661 |    902,153 | **92.5% smaller** |
+| EC2     | Gzipped       |    21,983 |    242,850 | **90.9% smaller** |
+| S3      | Installed     |   529,064 |  8,574,674 | **93.8% smaller** |
+| S3      | Bundled       |    61,130 |    432,943 | **85.9% smaller** |
+| S3      | Gzipped       |    20,252 |    133,068 | **84.8% smaller** |
 
 Tree shaking keeps one GruCloud operation per example. The EC2 bundle retains
 `DescribeInstances` (1 of 869) and S3 retains `ListObjectsV2` (1 of 111).

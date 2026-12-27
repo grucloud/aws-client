@@ -11,9 +11,10 @@ import {
   tryCatch,
 } from "riocuru";
 
-// The stream of a request is read before it is sent: the caller may cancel it.
+// Reads the stream of a request before it is sent, when its length is not known:
+// the caller may cancel it.
 
-const abortError = () =>
+export const abortError = () =>
   Object.assign(new Error("Request aborted"), { name: "AbortError" });
 
 const createCancel = pipe(

@@ -2,7 +2,10 @@
 import {
   createAggregate,
   createCommand,
+  createPaginator,
   createService,
+  createWaiter,
+  orFail,
 } from "@grucloud/aws-client-core/v3";
 import { lambda } from "./lambda.js";
 import * as operations from "./operations.js";
@@ -558,3 +561,243 @@ export const Lambda = /* @__PURE__ */ createAggregate(service, [
   UpdateFunctionUrlConfigCommand,
   UpdateLayerCommand,
 ]);
+export const paginateGetDurableExecutionHistory =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetDurableExecutionHistoryCommand,
+    "Marker",
+    "NextMarker",
+    "MaxItems",
+  );
+export const paginateGetDurableExecutionState = /* @__PURE__ */ createPaginator(
+  service,
+  GetDurableExecutionStateCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const paginateListAliases = /* @__PURE__ */ createPaginator(
+  service,
+  ListAliasesCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const paginateListCapacityProviders = /* @__PURE__ */ createPaginator(
+  service,
+  ListCapacityProvidersCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const paginateListCodeSigningConfigs = /* @__PURE__ */ createPaginator(
+  service,
+  ListCodeSigningConfigsCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const paginateListDurableExecutionJobs = /* @__PURE__ */ createPaginator(
+  service,
+  ListDurableExecutionJobsCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const paginateListDurableExecutionsByFunction =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListDurableExecutionsByFunctionCommand,
+    "Marker",
+    "NextMarker",
+    "MaxItems",
+  );
+export const paginateListEventSourceMappings = /* @__PURE__ */ createPaginator(
+  service,
+  ListEventSourceMappingsCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const paginateListFunctionEventInvokeConfigs =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListFunctionEventInvokeConfigsCommand,
+    "Marker",
+    "NextMarker",
+    "MaxItems",
+  );
+export const paginateListFunctionUrlConfigs = /* @__PURE__ */ createPaginator(
+  service,
+  ListFunctionUrlConfigsCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const paginateListFunctionVersionsByCapacityProvider =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListFunctionVersionsByCapacityProviderCommand,
+    "Marker",
+    "NextMarker",
+    "MaxItems",
+  );
+export const paginateListFunctions = /* @__PURE__ */ createPaginator(
+  service,
+  ListFunctionsCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const paginateListFunctionsByCodeSigningConfig =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListFunctionsByCodeSigningConfigCommand,
+    "Marker",
+    "NextMarker",
+    "MaxItems",
+  );
+export const paginateListLayerVersions = /* @__PURE__ */ createPaginator(
+  service,
+  ListLayerVersionsCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const paginateListLayers = /* @__PURE__ */ createPaginator(
+  service,
+  ListLayersCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const paginateListProvisionedConcurrencyConfigs =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListProvisionedConcurrencyConfigsCommand,
+    "Marker",
+    "NextMarker",
+    "MaxItems",
+  );
+export const paginateListVersionsByFunction = /* @__PURE__ */ createPaginator(
+  service,
+  ListVersionsByFunctionCommand,
+  "Marker",
+  "NextMarker",
+  "MaxItems",
+);
+export const waitForFunctionActiveV2 = /* @__PURE__ */ createWaiter({
+  Command: GetFunctionCommand,
+  minDelay: 1,
+  maxDelay: 300,
+  acceptors: [
+    ["SUCCESS", "stringEquals", "Active", (x) => x.Configuration.State],
+    ["FAILURE", "stringEquals", "Failed", (x) => x.Configuration.State],
+    ["RETRY", "stringEquals", "Pending", (x) => x.Configuration.State],
+  ],
+});
+export const waitUntilFunctionActiveV2 = /* @__PURE__ */ orFail(
+  waitForFunctionActiveV2,
+);
+export const waitForFunctionExists = /* @__PURE__ */ createWaiter({
+  Command: GetFunctionCommand,
+  minDelay: 1,
+  maxDelay: 20,
+  acceptors: [
+    ["SUCCESS", "success", true],
+    ["RETRY", "errorType", "ResourceNotFoundException"],
+  ],
+});
+export const waitUntilFunctionExists = /* @__PURE__ */ orFail(
+  waitForFunctionExists,
+);
+export const waitForFunctionUpdatedV2 = /* @__PURE__ */ createWaiter({
+  Command: GetFunctionCommand,
+  minDelay: 1,
+  maxDelay: 300,
+  acceptors: [
+    [
+      "SUCCESS",
+      "stringEquals",
+      "Successful",
+      (x) => x.Configuration.LastUpdateStatus,
+    ],
+    [
+      "FAILURE",
+      "stringEquals",
+      "Failed",
+      (x) => x.Configuration.LastUpdateStatus,
+    ],
+    [
+      "RETRY",
+      "stringEquals",
+      "InProgress",
+      (x) => x.Configuration.LastUpdateStatus,
+    ],
+  ],
+});
+export const waitUntilFunctionUpdatedV2 = /* @__PURE__ */ orFail(
+  waitForFunctionUpdatedV2,
+);
+export const waitForFunctionActive = /* @__PURE__ */ createWaiter({
+  Command: GetFunctionConfigurationCommand,
+  minDelay: 5,
+  maxDelay: 300,
+  acceptors: [
+    ["SUCCESS", "stringEquals", "Active", (x) => x.State],
+    ["FAILURE", "stringEquals", "Failed", (x) => x.State],
+    ["RETRY", "stringEquals", "Pending", (x) => x.State],
+  ],
+});
+export const waitUntilFunctionActive = /* @__PURE__ */ orFail(
+  waitForFunctionActive,
+);
+export const waitForFunctionUpdated = /* @__PURE__ */ createWaiter({
+  Command: GetFunctionConfigurationCommand,
+  minDelay: 5,
+  maxDelay: 300,
+  acceptors: [
+    ["SUCCESS", "stringEquals", "Successful", (x) => x.LastUpdateStatus],
+    ["FAILURE", "stringEquals", "Failed", (x) => x.LastUpdateStatus],
+    ["RETRY", "stringEquals", "InProgress", (x) => x.LastUpdateStatus],
+  ],
+});
+export const waitUntilFunctionUpdated = /* @__PURE__ */ orFail(
+  waitForFunctionUpdated,
+);
+export const waitForPublishedVersionActive = /* @__PURE__ */ createWaiter({
+  Command: GetFunctionConfigurationCommand,
+  minDelay: 5,
+  maxDelay: 1560,
+  acceptors: [
+    ["SUCCESS", "stringEquals", "Active", (x) => x.State],
+    ["FAILURE", "stringEquals", "Failed", (x) => x.State],
+    ["RETRY", "stringEquals", "Pending", (x) => x.State],
+  ],
+});
+export const waitUntilPublishedVersionActive = /* @__PURE__ */ orFail(
+  waitForPublishedVersionActive,
+);
+export const waitForLayerActive = /* @__PURE__ */ createWaiter({
+  Command: GetLayerCommand,
+  minDelay: 1,
+  maxDelay: 300,
+  acceptors: [
+    ["SUCCESS", "stringEquals", "Active", (x) => x.State],
+    ["FAILURE", "stringEquals", "Failed", (x) => x.State],
+    ["RETRY", "stringEquals", "Pending", (x) => x.State],
+  ],
+});
+export const waitUntilLayerActive = /* @__PURE__ */ orFail(waitForLayerActive);
+export const waitForLayerUpdated = /* @__PURE__ */ createWaiter({
+  Command: GetLayerCommand,
+  minDelay: 1,
+  maxDelay: 300,
+  acceptors: [
+    ["SUCCESS", "stringEquals", "Successful", (x) => x.LastUpdateStatus],
+    ["FAILURE", "stringEquals", "Failed", (x) => x.LastUpdateStatus],
+    ["RETRY", "stringEquals", "InProgress", (x) => x.LastUpdateStatus],
+  ],
+});
+export const waitUntilLayerUpdated =
+  /* @__PURE__ */ orFail(waitForLayerUpdated);

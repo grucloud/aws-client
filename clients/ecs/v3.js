@@ -2,7 +2,10 @@
 import {
   createAggregate,
   createCommand,
+  createPaginator,
   createService,
+  createWaiter,
+  orFail,
 } from "@grucloud/aws-client-core/v3";
 import { ecs } from "./ecs.js";
 import * as operations from "./operations.js";
@@ -450,3 +453,305 @@ export const ECS = /* @__PURE__ */ createAggregate(service, [
   UpdateTaskProtectionCommand,
   UpdateTaskSetCommand,
 ]);
+export const paginateListAccountSettings = /* @__PURE__ */ createPaginator(
+  service,
+  ListAccountSettingsCommand,
+  "nextToken",
+  "nextToken",
+  "maxResults",
+);
+export const paginateListAttributes = /* @__PURE__ */ createPaginator(
+  service,
+  ListAttributesCommand,
+  "nextToken",
+  "nextToken",
+  "maxResults",
+);
+export const paginateListClusters = /* @__PURE__ */ createPaginator(
+  service,
+  ListClustersCommand,
+  "nextToken",
+  "nextToken",
+  "maxResults",
+);
+export const paginateListContainerInstances = /* @__PURE__ */ createPaginator(
+  service,
+  ListContainerInstancesCommand,
+  "nextToken",
+  "nextToken",
+  "maxResults",
+);
+export const paginateListGatewayClusterAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListGatewayClusterAssociationsCommand,
+    "nextToken",
+    "nextToken",
+    "maxResults",
+  );
+export const paginateListGatewayRoutes = /* @__PURE__ */ createPaginator(
+  service,
+  ListGatewayRoutesCommand,
+  "nextToken",
+  "nextToken",
+  "maxResults",
+);
+export const paginateListGateways = /* @__PURE__ */ createPaginator(
+  service,
+  ListGatewaysCommand,
+  "nextToken",
+  "nextToken",
+  "maxResults",
+);
+export const paginateListServices = /* @__PURE__ */ createPaginator(
+  service,
+  ListServicesCommand,
+  "nextToken",
+  "nextToken",
+  "maxResults",
+);
+export const paginateListServicesByNamespace = /* @__PURE__ */ createPaginator(
+  service,
+  ListServicesByNamespaceCommand,
+  "nextToken",
+  "nextToken",
+  "maxResults",
+);
+export const paginateListTaskDefinitionFamilies =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListTaskDefinitionFamiliesCommand,
+    "nextToken",
+    "nextToken",
+    "maxResults",
+  );
+export const paginateListTaskDefinitions = /* @__PURE__ */ createPaginator(
+  service,
+  ListTaskDefinitionsCommand,
+  "nextToken",
+  "nextToken",
+  "maxResults",
+);
+export const paginateListTasks = /* @__PURE__ */ createPaginator(
+  service,
+  ListTasksCommand,
+  "nextToken",
+  "nextToken",
+  "maxResults",
+);
+export const waitForDaemonActive = /* @__PURE__ */ createWaiter({
+  Command: DescribeDaemonCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "stringEquals", "ACTIVE", (x) => x.daemon.status],
+    ["FAILURE", "stringEquals", "DELETE_IN_PROGRESS", (x) => x.daemon.status],
+  ],
+});
+export const waitUntilDaemonActive =
+  /* @__PURE__ */ orFail(waitForDaemonActive);
+export const waitForDaemonDeploymentSuccessful = /* @__PURE__ */ createWaiter({
+  Command: DescribeDaemonDeploymentsCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "SUCCESSFUL",
+      (x) => x.daemonDeployments.flat().map((x1) => x1.status),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "STOPPED",
+      (x) => x.daemonDeployments.flat().map((x1) => x1.status),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "ROLLBACK_FAILED",
+      (x) => x.daemonDeployments.flat().map((x1) => x1.status),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "ROLLBACK_SUCCESSFUL",
+      (x) => x.daemonDeployments.flat().map((x1) => x1.status),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "MISSING",
+      (x) => x.failures.flat().map((x1) => x1.reason),
+    ],
+  ],
+});
+export const waitUntilDaemonDeploymentSuccessful = /* @__PURE__ */ orFail(
+  waitForDaemonDeploymentSuccessful,
+);
+export const waitForDaemonDeploymentStopped = /* @__PURE__ */ createWaiter({
+  Command: DescribeDaemonDeploymentsCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "STOPPED",
+      (x) => x.daemonDeployments.flat().map((x1) => x1.status),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "MISSING",
+      (x) => x.failures.flat().map((x1) => x1.reason),
+    ],
+  ],
+});
+export const waitUntilDaemonDeploymentStopped = /* @__PURE__ */ orFail(
+  waitForDaemonDeploymentStopped,
+);
+export const waitForDaemonTaskDefinitionActive = /* @__PURE__ */ createWaiter({
+  Command: DescribeDaemonTaskDefinitionCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "stringEquals", "ACTIVE", (x) => x.daemonTaskDefinition.status],
+    [
+      "FAILURE",
+      "stringEquals",
+      "DELETE_IN_PROGRESS",
+      (x) => x.daemonTaskDefinition.status,
+    ],
+    [
+      "FAILURE",
+      "stringEquals",
+      "DELETED",
+      (x) => x.daemonTaskDefinition.status,
+    ],
+  ],
+});
+export const waitUntilDaemonTaskDefinitionActive = /* @__PURE__ */ orFail(
+  waitForDaemonTaskDefinitionActive,
+);
+export const waitForDaemonTaskDefinitionDeleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeDaemonTaskDefinitionCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "stringEquals",
+      "DELETED",
+      (x) => x.daemonTaskDefinition.status,
+    ],
+  ],
+});
+export const waitUntilDaemonTaskDefinitionDeleted = /* @__PURE__ */ orFail(
+  waitForDaemonTaskDefinitionDeleted,
+);
+export const waitForServicesInactive = /* @__PURE__ */ createWaiter({
+  Command: DescribeServicesCommand,
+  minDelay: 15,
+  maxDelay: 600,
+  acceptors: [
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "MISSING",
+      (x) => x.failures.flat().map((x1) => x1.reason),
+    ],
+    [
+      "SUCCESS",
+      "anyStringEquals",
+      "INACTIVE",
+      (x) => x.services.flat().map((x1) => x1.status),
+    ],
+  ],
+});
+export const waitUntilServicesInactive = /* @__PURE__ */ orFail(
+  waitForServicesInactive,
+);
+export const waitForServicesStable = /* @__PURE__ */ createWaiter({
+  Command: DescribeServicesCommand,
+  minDelay: 15,
+  maxDelay: 600,
+  acceptors: [
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "MISSING",
+      (x) => x.failures.flat().map((x1) => x1.reason),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "DRAINING",
+      (x) => x.services.flat().map((x1) => x1.status),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "INACTIVE",
+      (x) => x.services.flat().map((x1) => x1.status),
+    ],
+    [
+      "SUCCESS",
+      "booleanEquals",
+      true,
+      (x) =>
+        x.services.filter(
+          (x1) =>
+            !(
+              x1.deployments.length === 1 && x1.runningCount === x1.desiredCount
+            ),
+        ).length === 0,
+    ],
+  ],
+});
+export const waitUntilServicesStable = /* @__PURE__ */ orFail(
+  waitForServicesStable,
+);
+export const waitForTasksRunning = /* @__PURE__ */ createWaiter({
+  Command: DescribeTasksCommand,
+  minDelay: 6,
+  maxDelay: 600,
+  acceptors: [
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "STOPPED",
+      (x) => x.tasks.flat().map((x1) => x1.lastStatus),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "MISSING",
+      (x) => x.failures.flat().map((x1) => x1.reason),
+    ],
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "RUNNING",
+      (x) => x.tasks.flat().map((x1) => x1.lastStatus),
+    ],
+  ],
+});
+export const waitUntilTasksRunning =
+  /* @__PURE__ */ orFail(waitForTasksRunning);
+export const waitForTasksStopped = /* @__PURE__ */ createWaiter({
+  Command: DescribeTasksCommand,
+  minDelay: 6,
+  maxDelay: 600,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "STOPPED",
+      (x) => x.tasks.flat().map((x1) => x1.lastStatus),
+    ],
+  ],
+});
+export const waitUntilTasksStopped =
+  /* @__PURE__ */ orFail(waitForTasksStopped);

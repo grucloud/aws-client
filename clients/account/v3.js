@@ -2,6 +2,7 @@
 import {
   createAggregate,
   createCommand,
+  createPaginator,
   createService,
 } from "@grucloud/aws-client-core/v3";
 import { account } from "./account.js";
@@ -120,3 +121,10 @@ export const Account = /* @__PURE__ */ createAggregate(service, [
   StartPrimaryEmailUpdateCommand,
   VerifyPhoneNumberCommand,
 ]);
+export const paginateListRegions = /* @__PURE__ */ createPaginator(
+  service,
+  ListRegionsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);

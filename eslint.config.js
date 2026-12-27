@@ -1,2 +1,20 @@
 import plugin from "eslint-plugin-riocuru";
-export default plugin.configs.recommended;
+
+// The JMESPath expressions of the waiters, which are generated
+const EXPRESSIONS = [
+  "no-inline-negation",
+  "no-logical-operators",
+  "no-strict-equality",
+  "prefer-get",
+  "prefer-is-empty",
+];
+
+export default [
+  ...plugin.configs.recommended,
+  {
+    files: ["clients/*/v3.js"],
+    rules: Object.fromEntries(
+      EXPRESSIONS.map((name) => ["riocuru/" + name, "off"]),
+    ),
+  },
+];

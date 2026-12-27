@@ -2,7 +2,10 @@
 import {
   createAggregate,
   createCommand,
+  createPaginator,
   createService,
+  createWaiter,
+  orFail,
 } from "@grucloud/aws-client-core/v3";
 import { NodeHttpHandler } from "@grucloud/node-http-handler";
 import { s3 } from "./s3.js";
@@ -495,3 +498,71 @@ export const S3 = /* @__PURE__ */ createAggregate(service, [
   UploadPartCommand,
   UploadPartCopyCommand,
 ]);
+export const paginateListBuckets = /* @__PURE__ */ createPaginator(
+  service,
+  ListBucketsCommand,
+  "ContinuationToken",
+  "ContinuationToken",
+  "MaxBuckets",
+);
+export const paginateListObjectAnnotations = /* @__PURE__ */ createPaginator(
+  service,
+  ListObjectAnnotationsCommand,
+  "ContinuationToken",
+  "NextContinuationToken",
+  "MaxAnnotationResults",
+);
+export const paginateListObjectsV2 = /* @__PURE__ */ createPaginator(
+  service,
+  ListObjectsV2Command,
+  "ContinuationToken",
+  "NextContinuationToken",
+  "MaxKeys",
+);
+export const paginateListParts = /* @__PURE__ */ createPaginator(
+  service,
+  ListPartsCommand,
+  "PartNumberMarker",
+  "NextPartNumberMarker",
+  "MaxParts",
+);
+export const waitForBucketExists = /* @__PURE__ */ createWaiter({
+  Command: HeadBucketCommand,
+  minDelay: 5,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "success", true],
+    ["RETRY", "errorType", "NotFound"],
+  ],
+});
+export const waitUntilBucketExists =
+  /* @__PURE__ */ orFail(waitForBucketExists);
+export const waitForBucketNotExists = /* @__PURE__ */ createWaiter({
+  Command: HeadBucketCommand,
+  minDelay: 5,
+  maxDelay: 120,
+  acceptors: [["SUCCESS", "errorType", "NotFound"]],
+});
+export const waitUntilBucketNotExists = /* @__PURE__ */ orFail(
+  waitForBucketNotExists,
+);
+export const waitForObjectExists = /* @__PURE__ */ createWaiter({
+  Command: HeadObjectCommand,
+  minDelay: 5,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "success", true],
+    ["RETRY", "errorType", "NotFound"],
+  ],
+});
+export const waitUntilObjectExists =
+  /* @__PURE__ */ orFail(waitForObjectExists);
+export const waitForObjectNotExists = /* @__PURE__ */ createWaiter({
+  Command: HeadObjectCommand,
+  minDelay: 5,
+  maxDelay: 120,
+  acceptors: [["SUCCESS", "errorType", "NotFound"]],
+});
+export const waitUntilObjectNotExists = /* @__PURE__ */ orFail(
+  waitForObjectNotExists,
+);

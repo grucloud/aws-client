@@ -1,3 +1,4 @@
+import { paginators, waiters } from "./traits.js";
 import { operationsSource } from "./operations.js";
 import { v3Source } from "./v3.js";
 import { compact } from "./compact.js";
@@ -309,7 +310,13 @@ export const compile = (service) =>
         pipe(describeJson, errorShapes),
         () => ({}),
       ),
-      v3: all({ serviceId: sdkName, exceptions, tokens }),
+      v3: all({
+        serviceId: sdkName,
+        exceptions,
+        tokens,
+        paginators,
+        waiters,
+      }),
       xmlNamespace,
       operations: compileOperations(service),
     }),

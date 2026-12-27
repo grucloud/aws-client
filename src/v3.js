@@ -5,6 +5,7 @@ import {
   and,
   assign,
   eq,
+  find,
   forEach,
   get,
   isFunction,
@@ -14,10 +15,12 @@ import {
   or,
   pipe,
   reject,
+  some,
   switchCase,
   tap,
   tryCatch,
   unless,
+  values,
   when,
 } from "riocuru";
 import { resolveConfig } from "./v3Config.js";
@@ -25,7 +28,17 @@ import { correctedDate, createClock, markSkew, withClock } from "./v3Clock.js";
 import { createQuota, withRetries } from "./v3Retry.js";
 import { computeChecksum } from "./v3Checksum.js";
 import { convertOutput, prepareInput } from "./v3S3.js";
-import { explainNetworkErrors, fromRequestHandler } from "./v3Transport.js";
+import {
+  explainNetworkErrors,
+  fromFetch,
+  fromRequestHandler,
+  isIterable,
+} from "./v3Transport.js";
+import { encodeUpload } from "./v3Upload.js";
+import { abortError } from "./v3Body.js";
+
+export { createPaginator } from "./v3Paginator.js";
+export { createWaiter, orFail } from "./v3Waiter.js";
 
 // The API of the clients of the AWS SDK, for the operations of aws-client:
 // SNSClient, SNS, ListTopicsCommand, NotFoundException…
@@ -98,7 +111,10 @@ const toException = (service) =>
 const transportOf = switchCase(
   get("requestHandler.handle"),
   pipe(get("requestHandler"), fromRequestHandler),
-  get("fetch", () => globalThis.fetch),
+  pipe(
+    get("fetch", () => globalThis.fetch),
+    fromFetch,
+  ),
 );
 
 const connect = pipe(
@@ -169,13 +185,40 @@ const send = ({ connection, command, input, signal, isDefault }) =>
   connection.invoke(command.operation, input, {
     abortSignal: signal,
     streaming: true,
-    checksum: { isDefault, compute: computeChecksum },
+    checksum: { isDefault, compute: computeChecksum, encodeUpload },
   });
 
 const invoke = pipe(assign({ isDefault: isChecksumDefault }), send);
 
-const explainErrors = tryCatch(
+const isCancelled = and(get("signal.aborted"), not(get("error.$metadata")));
+
+// A transport hides the error of the stream that it reads.
+const streamError = pipe(
+  get("input"),
+  values,
+  find(isIterable),
+  get("errored"),
+);
+
+// The AWS SDK has the same error for all the ways to cancel a request.
+const explainCancel = tryCatch(
   explainNetworkErrors(invoke),
+  (error, { signal, input }) =>
+    pipe(
+      { error, signal, input },
+      switchCase(
+        isCancelled,
+        abortError,
+        streamError,
+        streamError,
+        get("error"),
+      ),
+      reject,
+    ),
+);
+
+const explainErrors = tryCatch(
+  explainCancel,
   (error, { service, connection, offset }) =>
     pipe(
       error,
@@ -193,6 +236,9 @@ const createSend = (context) => () =>
     explainErrors,
   );
 
+// A stream is read once.
+const hasStream = pipe(get("input"), values, some(isIterable));
+
 const run = pipe(
   assign({
     input: pipe(
@@ -208,7 +254,7 @@ const run = pipe(
   }),
   assign({
     send: createSend,
-    maxAttempts: get("connection.maxAttempts"),
+    maxAttempts: switchCase(hasStream, 1, get("connection.maxAttempts")),
     quota: get("connection.quota"),
     baseDelay: get("service.baseDelay"),
     convert: pipe(

@@ -57,7 +57,8 @@ The first three do not apply to the `v3` entry point.
 - `Expires` is a `Date` in an input, a string in an output.
 - The only checksum computed is SHA-256, when S3 needs one or with `ChecksumAlgorithm: "SHA256"`.
   For another algorithm, pass its value, `ChecksumCRC32` for instance.
-- A stream to upload is read before the request is sent, by the `v3` entry point: the object is in memory.
+- With the `v3` entry point, a stream is sent as it is read when its length is known: pass `ContentLength`
+  if it is not a file. Otherwise it is read before, and the object is in memory.
 - Only the `v3` entry point verifies the checksum of an object. It does not for XXHASH.
 - An object with a `Content-Encoding` such as `gzip` is given as it is by the `v3` entry point, and
   decompressed by the other one, which uses `fetch`. With the option `fetch`, `v3` decompresses it too, and

@@ -12,6 +12,7 @@ import {
   map,
   not,
   or,
+  pick,
   pipe,
   prepend,
   some,
@@ -92,9 +93,14 @@ const rawBody = pipe(
   ({ value, convert }) => convert(value),
 );
 
+const isStream = (value) => Symbol.asyncIterator in Object(value);
+
 const toBody = switchCase(
   pipe(payloadOf, missing),
   undefined,
+  // Only the v3 clients send a stream.
+  and(get("checksum"), pipe(payloadOf, isStream)),
+  payloadOf,
   isXml,
   xmlBody,
   rawBody,
@@ -156,11 +162,13 @@ const algorithmOf = switchCase(
   undefined,
 );
 
+const algorithmToCompute = switchCase(hasOwnChecksum, undefined, algorithmOf);
+
 // The v3 clients give the function which computes the checksums.
 const addAnyChecksum = pipe(
-  assign({ algorithm: algorithmOf }),
+  assign({ algorithm: algorithmToCompute }),
   unless(
-    or(not(get("algorithm")), hasOwnChecksum),
+    not(get("algorithm")),
     pipe(
       assign({
         computed: ({ algorithm, body = "", checksum }) =>
@@ -188,18 +196,36 @@ const addChecksum = when(
   }),
 );
 
+const withBytes = pipe(
+  assign({ digest: ({ body = "" }) => sha256(body) }),
+  switchCase(get("checksum"), addAnyChecksum, addChecksum),
+  ({ headers, body, digest }) => ({
+    headers: { ...headers, "x-amz-content-sha256": digest.toHex() },
+    body,
+  }),
+);
+
+const withStream = pipe(
+  assign({
+    algorithm: algorithmToCompute,
+    contentLength: get("input.ContentLength"),
+  }),
+  ({ checksum, ...request }) => checksum.encodeUpload(request),
+  pick(["headers", "body"]),
+);
+
 export const toRequest = pipe(
   assign({ template: get("operation.http.1"), query: toQuery, body: toBody }),
   assign({
     url: toUrl,
     headers: toHeaders,
-    digest: ({ body = "" }) => sha256(body),
   }),
-  switchCase(get("checksum"), addAnyChecksum, addChecksum),
-  ({ operation, url, headers, body, digest }) => ({
+  assign({
+    signable: switchCase(pipe(get("body"), isStream), withStream, withBytes),
+  }),
+  ({ operation, url, signable }) => ({
     method: operation.http[0],
     url,
-    body,
-    headers: { ...headers, "x-amz-content-sha256": digest.toHex() },
+    ...signable,
   }),
 );

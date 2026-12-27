@@ -1,10 +1,7 @@
 import "../../test/fakeAwsEnv.js";
 import assert from "node:assert/strict";
-import { once } from "node:events";
-import http from "node:http";
 import { Readable } from "node:stream";
 import { describe, mock, test } from "node:test";
-import { setTimeout as delay } from "node:timers/promises";
 import {
   all,
   assign,
@@ -14,12 +11,10 @@ import {
   forEach,
   get,
   identity,
-  lte,
   map,
   pick,
   pipe,
   pluck,
-  tap,
   tryCatch,
 } from "riocuru";
 import * as sdkEc2 from "@aws-sdk/client-ec2";
@@ -32,6 +27,7 @@ import * as lambda from "@grucloud/aws-client-lambda/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import * as sns from "@grucloud/aws-client-sns/v3";
 import { config, expect } from "../../test/mock.js";
+import { withServer } from "../../test/server.js";
 
 // The same request with our client and with the AWS SDK
 const LIBRARIES = {
@@ -343,144 +339,15 @@ test("the ids of the headers are in $metadata", () =>
     ),
   ));
 
-const listen = callProp("listen", 0, "127.0.0.1");
-
-const waitForServer = (server) => once(server, "listening");
-
-// A server which keeps the URLs and the size of the bodies
-const createServer = pipe(
-  assign({
-    server: ({ requests }) =>
-      http.createServer((request, response) =>
-        pipe(
-          request,
-          callProp("toArray"),
-          (chunks) => {
-            requests.push({
-              url: request.url,
-              size: Buffer.concat(chunks).length,
-            });
-          },
-          () => response.end(),
-        ),
-      ),
-  }),
-  tap(pipe(get("server"), listen, waitForServer)),
-  assign({
-    endpoint: ({ server }) => `http://127.0.0.1:${server.address().port}`,
-  }),
-);
-
-const withServer = (run) =>
-  pipe(
-    { requests: [] },
-    createServer,
-    tryCatch(run, undefined, ({ server }) => {
-      server.closeAllConnections();
-      server.close();
-    }),
-  );
-
 test("NodeHttpHandler sends the query which is signed", () =>
-  withServer(({ endpoint, requests }) =>
-    pipe(
-      { ...config, endpoint },
-      assign({ requestHandler: () => new NodeHttpHandler() }),
-      (options) => new lambda.Lambda(options),
-      callProp("untagResource", UNTAG.input),
-      () => requests[0].url.split("?")[1],
-      expect("tagKeys=a%20b&tagKeys=c%2Fd%2B%C3%A9"),
-    ),
-  ));
-
-const CHUNKS = Array(250).fill(Buffer.alloc(10));
-
-// 5 seconds of data. The progress has the number of chunks which are read.
-const slowChunks = async function* (progress) {
-  for (const chunk of CHUNKS) {
-    // eslint-disable-next-line riocuru/no-imperative-control-flow -- A slow source of a stream
-    await delay(20);
-    progress.count += 1;
-    yield chunk;
-  }
-};
-
-const slowStream = pipe(get("progress"), slowChunks, Readable.from);
-
-const upload = ({ endpoint, signal, Body }) =>
-  new s3.S3({ ...config, endpoint, forcePathStyle: true }).putObject(
-    { ...OBJECT, Body },
-    { abortSignal: signal },
-  );
-
-const ABORTED = { name: "AbortError", message: "Request aborted" };
-
-const isCancelled = ({ createSignal, max }) =>
-  withServer(({ endpoint, requests }) =>
-    pipe(
-      { endpoint, progress: { count: 0 } },
-      assign({ Body: slowStream, signal: () => createSignal() }),
-      tap((context) => assert.rejects(() => upload(context), ABORTED)),
-      tap(({ Body, progress }) => {
-        assert.ok(lte(progress.count, max)());
-        assert.equal(Body.destroyed, false);
-        assert.deepEqual(requests, []);
-      }),
-      get("Body"),
-      callProp("destroy"),
-    ),
-  );
-
-const abortLater = pipe(
-  () => new AbortController(),
-  tap((controller) => {
-    setTimeout(() => controller.abort(), 100);
-  }),
-  get("signal"),
-);
-
-const WORDS = ["abc", "def"].map((word) => Buffer.from(word));
-
-const failingStream = () =>
-  new Readable({
-    read() {
-      this.destroy(new Error("disk"));
-    },
-  });
-
-const uploadWithSignal = ({ endpoint, createBody }) =>
-  pipe(
-    { endpoint },
-    assign({
-      Body: () => createBody(),
-      signal: () => new AbortController().signal,
-    }),
-    upload,
-  );
-
-describe("the upload of a stream to S3", () => {
-  test("is not started when it is already cancelled", () =>
-    isCancelled({ createSignal: () => AbortSignal.abort(), max: 1 }));
-
-  test("stops when it is cancelled", () =>
-    isCancelled({ createSignal: abortLater, max: 20 }));
-
-  test("ends with a signal which is not aborted", () =>
-    withServer(({ endpoint, requests }) =>
+  withServer({
+    run: ({ endpoint, requests }) =>
       pipe(
-        { endpoint, createBody: () => Readable.from(WORDS) },
-        uploadWithSignal,
-        () => requests,
-        pluck("size"),
-        expect([6]),
+        { ...config, endpoint },
+        assign({ requestHandler: () => new NodeHttpHandler() }),
+        (options) => new lambda.Lambda(options),
+        callProp("untagResource", UNTAG.input),
+        () => requests[0].url.split("?")[1],
+        expect("tagKeys=a%20b&tagKeys=c%2Fd%2B%C3%A9"),
       ),
-    ));
-
-  test("fails with the error of the stream", () =>
-    withServer(({ endpoint }) =>
-      assert.rejects(
-        () => uploadWithSignal({ endpoint, createBody: failingStream }),
-        { message: "disk" },
-      ),
-    ));
-});
+  }));

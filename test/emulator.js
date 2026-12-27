@@ -37,3 +37,12 @@ export const emulator = (service) =>
     region: "us-east-1",
     credentials,
   });
+
+// The same for a class of the v3 clients
+export const emulatorClient = (Client) =>
+  new Client({
+    endpoint,
+    region: "us-east-1",
+    credentials,
+    forcePathStyle: true,
+  });

@@ -1,6 +1,8 @@
+import { Readable } from "node:stream";
 import {
   all,
   and,
+  assign,
   callProp,
   eq,
   first,
@@ -10,9 +12,12 @@ import {
   isEmpty,
   isIn,
   map,
+  not,
+  omit,
   pipe,
   pluck,
   reject,
+  set,
   size,
   switchCase,
   tryCatch,
@@ -106,7 +111,41 @@ const locationOf = all({
   query: queryOf,
 });
 
-const toRequest = ({ url, ...request }) => ({ ...request, ...locationOf(url) });
+const isStream = pipe(get("body"), isIterable);
+
+const isChunked = and(isStream, not(get("headers.content-length")));
+
+const addChunked = when(
+  isChunked,
+  assign({
+    headers: pipe(get("headers"), set("transfer-encoding", "chunked")),
+  }),
+);
+
+const toRequest = pipe(addChunked, ({ url, ...request }) => ({
+  ...request,
+  ...locationOf(url),
+}));
+
+// fetch wants a web stream, and refuses the header expect.
+const toFetchStream = pipe(
+  assign({
+    headers: pipe(get("headers"), omit(["expect"])),
+    body: pipe(get("body"), Readable.toWeb),
+  }),
+  set("duplex", "half"),
+);
+
+export const fromFetch =
+  (fetch) =>
+  // eslint-disable-next-line riocuru/no-multiple-params -- The API of fetch.
+  (url, options) =>
+    pipe(
+      options,
+      when(isStream, toFetchStream),
+      // eslint-disable-next-line riocuru/prefer-curried-function -- The API of fetch.
+      (options) => fetch(url, options),
+    );
 
 // The requestHandler of the AWS SDK => fetch
 export const fromRequestHandler =

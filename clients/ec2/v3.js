@@ -2,7 +2,10 @@
 import {
   createAggregate,
   createCommand,
+  createPaginator,
   createService,
+  createWaiter,
+  orFail,
 } from "@grucloud/aws-client-core/v3";
 import { ec2 } from "./ec2.js";
 import * as operations from "./operations.js";
@@ -3619,3 +3622,2714 @@ export const EC2 = /* @__PURE__ */ createAggregate(service, [
   ValidateSecurityGroupQuotasForInterfaceCommand,
   WithdrawByoipCidrCommand,
 ]);
+export const paginateDescribeAddressTransfers = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeAddressTransfersCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeAddressesAttribute =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeAddressesAttributeCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeAwsNetworkPerformanceMetricSubscriptions =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeAwsNetworkPerformanceMetricSubscriptionsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeByoipCidrs = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeByoipCidrsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeCapacityBlockExtensionHistory =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeCapacityBlockExtensionHistoryCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeCapacityBlockExtensionOfferings =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeCapacityBlockExtensionOfferingsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeCapacityBlockOfferings =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeCapacityBlockOfferingsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeCapacityBlockStatus =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeCapacityBlockStatusCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeCapacityBlocks = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeCapacityBlocksCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeCapacityManagerDataExports =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeCapacityManagerDataExportsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeCapacityReservationBillingRequests =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeCapacityReservationBillingRequestsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeCapacityReservationDateChangeQuotes =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeCapacityReservationDateChangeQuotesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeCapacityReservationFleets =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeCapacityReservationFleetsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeCapacityReservations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeCapacityReservationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeCarrierGateways = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeCarrierGatewaysCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeClassicLinkInstances =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeClassicLinkInstancesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeClientVpnAuthorizationRules =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeClientVpnAuthorizationRulesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeClientVpnConnections =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeClientVpnConnectionsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeClientVpnEndpoints =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeClientVpnEndpointsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeClientVpnRoutes = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeClientVpnRoutesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeClientVpnTargetNetworks =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeClientVpnTargetNetworksCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeCoipPools = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeCoipPoolsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeDhcpOptions = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeDhcpOptionsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeEgressOnlyInternetGateways =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeEgressOnlyInternetGatewaysCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeExportImageTasks = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeExportImageTasksCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeFastLaunchImages = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeFastLaunchImagesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeFastSnapshotRestores =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeFastSnapshotRestoresCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeFleets = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeFleetsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeFlowLogs = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeFlowLogsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeFpgaImages = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeFpgaImagesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeHostReservationOfferings =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeHostReservationOfferingsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeHostReservations = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeHostReservationsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeHosts = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeHostsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeIamInstanceProfileAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeIamInstanceProfileAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeImageReferences = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeImageReferencesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeImageUsageReportEntries =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeImageUsageReportEntriesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeImageUsageReports =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeImageUsageReportsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeImages = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeImagesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeImportImageTasks = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeImportImageTasksCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeImportSnapshotTasks =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeImportSnapshotTasksCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeInstanceConnectEndpoints =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeInstanceConnectEndpointsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeInstanceCreditSpecifications =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeInstanceCreditSpecificationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeInstanceEventWindows =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeInstanceEventWindowsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeInstanceImageMetadata =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeInstanceImageMetadataCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeInstanceStatus = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeInstanceStatusCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeInstanceTopology = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeInstanceTopologyCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeInstanceTypeOfferings =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeInstanceTypeOfferingsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeInstanceTypes = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeInstanceTypesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeInstances = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeInstancesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeInternetGateways = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeInternetGatewaysCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeIpamPoolAllocations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeIpamPoolAllocationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeIpamPools = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeIpamPoolsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeIpamPrefixListResolverTargets =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeIpamPrefixListResolverTargetsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeIpamPrefixListResolvers =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeIpamPrefixListResolversCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeIpamResourceDiscoveries =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeIpamResourceDiscoveriesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeIpamResourceDiscoveryAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeIpamResourceDiscoveryAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeIpamScopes = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeIpamScopesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeIpams = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeIpamsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeIpv6Pools = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeIpv6PoolsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeLaunchTemplateVersions =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeLaunchTemplateVersionsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeLaunchTemplates = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeLaunchTemplatesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeLocalGatewayRouteTableVpcAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeLocalGatewayRouteTableVpcAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeLocalGatewayRouteTables =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeLocalGatewayRouteTablesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeLocalGatewayVirtualInterfaceGroups =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeLocalGatewayVirtualInterfaceGroupsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeLocalGatewayVirtualInterfaces =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeLocalGatewayVirtualInterfacesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeLocalGateways = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeLocalGatewaysCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeMacHosts = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeMacHostsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeMacModificationTasks =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeMacModificationTasksCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeManagedPrefixLists =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeManagedPrefixListsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeMetricCategories = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeMetricCategoriesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeMovingAddresses = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeMovingAddressesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeNatGateways = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeNatGatewaysCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeNetworkAcls = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeNetworkAclsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeNetworkInsightsAccessScopeAnalyses =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeNetworkInsightsAccessScopeAnalysesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeNetworkInsightsAccessScopes =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeNetworkInsightsAccessScopesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeNetworkInsightsAnalyses =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeNetworkInsightsAnalysesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeNetworkInsightsPaths =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeNetworkInsightsPathsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeNetworkInterfacePermissions =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeNetworkInterfacePermissionsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeNetworkInterfaces =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeNetworkInterfacesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeNetworkingFlexCostAllocationPolicies =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeNetworkingFlexCostAllocationPoliciesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeNetworkingFlexCostAllocationPolicyAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeNetworkingFlexCostAllocationPolicyAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribePrefixLists = /* @__PURE__ */ createPaginator(
+  service,
+  DescribePrefixListsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribePrincipalIdFormat =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribePrincipalIdFormatCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribePublicIpv4Pools = /* @__PURE__ */ createPaginator(
+  service,
+  DescribePublicIpv4PoolsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeReplaceRootVolumeTasks =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeReplaceRootVolumeTasksCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeReservedInstancesModifications =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeReservedInstancesModificationsCommand,
+    "NextToken",
+    "NextToken",
+  );
+export const paginateDescribeReservedInstancesOfferings =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeReservedInstancesOfferingsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeRouteServerEndpoints =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeRouteServerEndpointsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeRouteServerPeers = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeRouteServerPeersCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeRouteServers = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeRouteServersCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeRouteTables = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeRouteTablesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeScheduledInstanceAvailability =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeScheduledInstanceAvailabilityCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeScheduledInstances =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeScheduledInstancesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSecondaryInterfaces =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeSecondaryInterfacesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSecondaryNetworkAclAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeSecondaryNetworkAclAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSecondaryNetworkAclEntries =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeSecondaryNetworkAclEntriesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSecondaryNetworkAcls =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeSecondaryNetworkAclsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSecondaryNetworks =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeSecondaryNetworksCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSecondarySubnets = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeSecondarySubnetsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeSecurityGroupRules =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeSecurityGroupRulesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSecurityGroupVpcAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeSecurityGroupVpcAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSecurityGroups = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeSecurityGroupsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeSnapshotTierStatus =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeSnapshotTierStatusCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSnapshots = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeSnapshotsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeSpotFleetRequests =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeSpotFleetRequestsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSpotInstanceRequests =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeSpotInstanceRequestsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeSpotPriceHistory = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeSpotPriceHistoryCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeStaleSecurityGroups =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeStaleSecurityGroupsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeStoreImageTasks = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeStoreImageTasksCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeSubnets = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeSubnetsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeTags = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeTagsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeTrafficMirrorFilters =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTrafficMirrorFiltersCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTrafficMirrorSessions =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTrafficMirrorSessionsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTrafficMirrorTargets =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTrafficMirrorTargetsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTransitGatewayAttachments =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTransitGatewayAttachmentsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTransitGatewayConnectPeers =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTransitGatewayConnectPeersCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTransitGatewayConnects =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTransitGatewayConnectsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTransitGatewayMulticastDomains =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTransitGatewayMulticastDomainsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTransitGatewayPeeringAttachments =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTransitGatewayPeeringAttachmentsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTransitGatewayPolicyTables =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTransitGatewayPolicyTablesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTransitGatewayRouteTableAnnouncements =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTransitGatewayRouteTableAnnouncementsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTransitGatewayRouteTables =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTransitGatewayRouteTablesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTransitGatewayVpcAttachments =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTransitGatewayVpcAttachmentsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeTransitGateways = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeTransitGatewaysCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeTrunkInterfaceAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeTrunkInterfaceAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVerifiedAccessEndpoints =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVerifiedAccessEndpointsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVerifiedAccessGroups =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVerifiedAccessGroupsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVerifiedAccessInstanceLoggingConfigurations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVerifiedAccessInstanceLoggingConfigurationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVerifiedAccessInstances =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVerifiedAccessInstancesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVerifiedAccessTrustProviders =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVerifiedAccessTrustProvidersCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVirtualEdgeNetworkGatewayAllowedAdvertisements =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVirtualEdgeNetworkGatewayRouteTableAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVirtualEdgeNetworkGatewayRouteTableFib =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVirtualEdgeNetworkGatewayRouteTableRib =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVirtualEdgeNetworkGatewayRouteTables =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVirtualEdgeNetworkGatewayRouteTablesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVirtualEdgeNetworkGatewayRoutes =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVirtualEdgeNetworkGatewayRoutesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVirtualEdgeNetworkGateways =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVirtualEdgeNetworkGatewaysCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVirtualEdgeNetworkRouteServerPeers =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVirtualEdgeNetworkRouteServerPeersCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVolumeStatus = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeVolumeStatusCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeVolumes = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeVolumesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeVolumesModifications =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVolumesModificationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVpcClassicLinkDnsSupport =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVpcClassicLinkDnsSupportCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVpcEndpointConnectionNotifications =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVpcEndpointConnectionNotificationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVpcEndpointConnections =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVpcEndpointConnectionsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVpcEndpointServiceConfigurations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVpcEndpointServiceConfigurationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVpcEndpointServicePermissions =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVpcEndpointServicePermissionsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVpcEndpoints = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeVpcEndpointsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeVpcPeeringConnections =
+  /* @__PURE__ */ createPaginator(
+    service,
+    DescribeVpcPeeringConnectionsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateDescribeVpcs = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeVpcsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateDescribeVpnConcentrators = /* @__PURE__ */ createPaginator(
+  service,
+  DescribeVpnConcentratorsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateGetAssociatedIpv6PoolCidrs =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetAssociatedIpv6PoolCidrsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetAwsNetworkPerformanceData =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetAwsNetworkPerformanceDataCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetCapacityManagerMetricData =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetCapacityManagerMetricDataCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetCapacityManagerMetricDimensions =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetCapacityManagerMetricDimensionsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetCapacityManagerMonitoredTagKeys =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetCapacityManagerMonitoredTagKeysCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetGroupsForCapacityReservation =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetGroupsForCapacityReservationCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetImageFindings = /* @__PURE__ */ createPaginator(
+  service,
+  GetImageFindingsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateGetInstanceTypesFromInstanceRequirements =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetInstanceTypesFromInstanceRequirementsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetIpamAddressHistory = /* @__PURE__ */ createPaginator(
+  service,
+  GetIpamAddressHistoryCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateGetIpamDiscoveredAccounts =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetIpamDiscoveredAccountsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetIpamDiscoveredResourceCidrs =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetIpamDiscoveredResourceCidrsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetIpamPoolAllocations = /* @__PURE__ */ createPaginator(
+  service,
+  GetIpamPoolAllocationsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateGetIpamPoolCidrs = /* @__PURE__ */ createPaginator(
+  service,
+  GetIpamPoolCidrsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateGetIpamPrefixListResolverRules =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetIpamPrefixListResolverRulesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetIpamPrefixListResolverVersionEntries =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetIpamPrefixListResolverVersionEntriesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetIpamPrefixListResolverVersions =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetIpamPrefixListResolverVersionsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetIpamResourceCidrs = /* @__PURE__ */ createPaginator(
+  service,
+  GetIpamResourceCidrsCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateGetManagedPrefixListAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetManagedPrefixListAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetManagedPrefixListEntries =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetManagedPrefixListEntriesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetNetworkInsightsAccessScopeAnalysisFindings =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetNetworkInsightsAccessScopeAnalysisFindingsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetSecurityGroupsForVpc = /* @__PURE__ */ createPaginator(
+  service,
+  GetSecurityGroupsForVpcCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateGetSpotPlacementScores = /* @__PURE__ */ createPaginator(
+  service,
+  GetSpotPlacementScoresCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateGetTransitGatewayAttachmentPropagations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetTransitGatewayAttachmentPropagationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetTransitGatewayMulticastDomainAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetTransitGatewayMulticastDomainAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetTransitGatewayPolicyTableAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetTransitGatewayPolicyTableAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetTransitGatewayPolicyTableEntries =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetTransitGatewayPolicyTableEntriesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetTransitGatewayPrefixListReferences =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetTransitGatewayPrefixListReferencesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetTransitGatewayRouteTableAssociations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetTransitGatewayRouteTableAssociationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetTransitGatewayRouteTablePropagations =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetTransitGatewayRouteTablePropagationsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateGetVpnConnectionDeviceTypes =
+  /* @__PURE__ */ createPaginator(
+    service,
+    GetVpnConnectionDeviceTypesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateListImagesInRecycleBin = /* @__PURE__ */ createPaginator(
+  service,
+  ListImagesInRecycleBinCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateListSnapshotsInRecycleBin =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListSnapshotsInRecycleBinCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateSearchLocalGatewayRoutes = /* @__PURE__ */ createPaginator(
+  service,
+  SearchLocalGatewayRoutesCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateSearchTransitGatewayMulticastGroups =
+  /* @__PURE__ */ createPaginator(
+    service,
+    SearchTransitGatewayMulticastGroupsCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateSearchTransitGatewayRoutes =
+  /* @__PURE__ */ createPaginator(
+    service,
+    SearchTransitGatewayRoutesCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const waitForBundleTaskComplete = /* @__PURE__ */ createWaiter({
+  Command: DescribeBundleTasksCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "complete",
+      (x) => x.BundleTasks.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "failed",
+      (x) => x.BundleTasks.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilBundleTaskComplete = /* @__PURE__ */ orFail(
+  waitForBundleTaskComplete,
+);
+export const waitForConversionTaskCancelled = /* @__PURE__ */ createWaiter({
+  Command: DescribeConversionTasksCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "cancelled",
+      (x) => x.ConversionTasks.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilConversionTaskCancelled = /* @__PURE__ */ orFail(
+  waitForConversionTaskCancelled,
+);
+export const waitForConversionTaskCompleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeConversionTasksCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "completed",
+      (x) => x.ConversionTasks.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "cancelled",
+      (x) => x.ConversionTasks.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "cancelling",
+      (x) => x.ConversionTasks.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilConversionTaskCompleted = /* @__PURE__ */ orFail(
+  waitForConversionTaskCompleted,
+);
+export const waitForConversionTaskDeleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeConversionTasksCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "deleted",
+      (x) => x.ConversionTasks.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilConversionTaskDeleted = /* @__PURE__ */ orFail(
+  waitForConversionTaskDeleted,
+);
+export const waitForCustomerGatewayAvailable = /* @__PURE__ */ createWaiter({
+  Command: DescribeCustomerGatewaysCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "available",
+      (x) => x.CustomerGateways.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "deleted",
+      (x) => x.CustomerGateways.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "deleting",
+      (x) => x.CustomerGateways.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilCustomerGatewayAvailable = /* @__PURE__ */ orFail(
+  waitForCustomerGatewayAvailable,
+);
+export const waitForExportTaskCancelled = /* @__PURE__ */ createWaiter({
+  Command: DescribeExportTasksCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "cancelled",
+      (x) => x.ExportTasks.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilExportTaskCancelled = /* @__PURE__ */ orFail(
+  waitForExportTaskCancelled,
+);
+export const waitForExportTaskCompleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeExportTasksCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "completed",
+      (x) => x.ExportTasks.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilExportTaskCompleted = /* @__PURE__ */ orFail(
+  waitForExportTaskCompleted,
+);
+export const waitForImageUsageReportAvailable = /* @__PURE__ */ createWaiter({
+  Command: DescribeImageUsageReportsCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "available",
+      (x) => x.ImageUsageReports.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "failed",
+      (x) => x.ImageUsageReports.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilImageUsageReportAvailable = /* @__PURE__ */ orFail(
+  waitForImageUsageReportAvailable,
+);
+export const waitForImageAvailable = /* @__PURE__ */ createWaiter({
+  Command: DescribeImagesCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "available",
+      (x) => x.Images.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "failed",
+      (x) => x.Images.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilImageAvailable = /* @__PURE__ */ orFail(
+  waitForImageAvailable,
+);
+export const waitForImageExists = /* @__PURE__ */ createWaiter({
+  Command: DescribeImagesCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "booleanEquals", true, (x) => x.Images.flat().length > 0],
+    ["RETRY", "errorType", "InvalidAMIID.NotFound"],
+  ],
+});
+export const waitUntilImageExists = /* @__PURE__ */ orFail(waitForImageExists);
+export const waitForSnapshotImported = /* @__PURE__ */ createWaiter({
+  Command: DescribeImportSnapshotTasksCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "completed",
+      (x) =>
+        x.ImportSnapshotTasks.flat().map((x1) => x1.SnapshotTaskDetail.Status),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "error",
+      (x) =>
+        x.ImportSnapshotTasks.flat().map((x1) => x1.SnapshotTaskDetail.Status),
+    ],
+  ],
+});
+export const waitUntilSnapshotImported = /* @__PURE__ */ orFail(
+  waitForSnapshotImported,
+);
+export const waitForInstanceStatusOk = /* @__PURE__ */ createWaiter({
+  Command: DescribeInstanceStatusCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "ok",
+      (x) => x.InstanceStatuses.flat().map((x1) => x1.InstanceStatus.Status),
+    ],
+    ["RETRY", "errorType", "InvalidInstanceID.NotFound"],
+  ],
+});
+export const waitUntilInstanceStatusOk = /* @__PURE__ */ orFail(
+  waitForInstanceStatusOk,
+);
+export const waitForSystemStatusOk = /* @__PURE__ */ createWaiter({
+  Command: DescribeInstanceStatusCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "ok",
+      (x) => x.InstanceStatuses.flat().map((x1) => x1.SystemStatus.Status),
+    ],
+  ],
+});
+export const waitUntilSystemStatusOk = /* @__PURE__ */ orFail(
+  waitForSystemStatusOk,
+);
+export const waitForInstanceExists = /* @__PURE__ */ createWaiter({
+  Command: DescribeInstancesCommand,
+  minDelay: 5,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "booleanEquals", true, (x) => x.Reservations.flat().length > 0],
+    ["RETRY", "errorType", "InvalidInstanceID.NotFound"],
+  ],
+});
+export const waitUntilInstanceExists = /* @__PURE__ */ orFail(
+  waitForInstanceExists,
+);
+export const waitForInstanceRunning = /* @__PURE__ */ createWaiter({
+  Command: DescribeInstancesCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "running",
+      (x) =>
+        x.Reservations.flat()
+          .map((x1) => x1.Instances)
+          .flat()
+          .map((x2) => x2.State.Name),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "shutting-down",
+      (x) =>
+        x.Reservations.flat()
+          .map((x1) => x1.Instances)
+          .flat()
+          .map((x2) => x2.State.Name),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "terminated",
+      (x) =>
+        x.Reservations.flat()
+          .map((x1) => x1.Instances)
+          .flat()
+          .map((x2) => x2.State.Name),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "stopping",
+      (x) =>
+        x.Reservations.flat()
+          .map((x1) => x1.Instances)
+          .flat()
+          .map((x2) => x2.State.Name),
+    ],
+    ["RETRY", "errorType", "InvalidInstanceID.NotFound"],
+  ],
+});
+export const waitUntilInstanceRunning = /* @__PURE__ */ orFail(
+  waitForInstanceRunning,
+);
+export const waitForInstanceStopped = /* @__PURE__ */ createWaiter({
+  Command: DescribeInstancesCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "stopped",
+      (x) =>
+        x.Reservations.flat()
+          .map((x1) => x1.Instances)
+          .flat()
+          .map((x2) => x2.State.Name),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "pending",
+      (x) =>
+        x.Reservations.flat()
+          .map((x1) => x1.Instances)
+          .flat()
+          .map((x2) => x2.State.Name),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "terminated",
+      (x) =>
+        x.Reservations.flat()
+          .map((x1) => x1.Instances)
+          .flat()
+          .map((x2) => x2.State.Name),
+    ],
+  ],
+});
+export const waitUntilInstanceStopped = /* @__PURE__ */ orFail(
+  waitForInstanceStopped,
+);
+export const waitForInstanceTerminated = /* @__PURE__ */ createWaiter({
+  Command: DescribeInstancesCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "terminated",
+      (x) =>
+        x.Reservations.flat()
+          .map((x1) => x1.Instances)
+          .flat()
+          .map((x2) => x2.State.Name),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "pending",
+      (x) =>
+        x.Reservations.flat()
+          .map((x1) => x1.Instances)
+          .flat()
+          .map((x2) => x2.State.Name),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "stopping",
+      (x) =>
+        x.Reservations.flat()
+          .map((x1) => x1.Instances)
+          .flat()
+          .map((x2) => x2.State.Name),
+    ],
+  ],
+});
+export const waitUntilInstanceTerminated = /* @__PURE__ */ orFail(
+  waitForInstanceTerminated,
+);
+export const waitForInternetGatewayExists = /* @__PURE__ */ createWaiter({
+  Command: DescribeInternetGatewaysCommand,
+  minDelay: 5,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "booleanEquals",
+      true,
+      (x) =>
+        x.InternetGateways.flat().map((x1) => x1.InternetGatewayId).length > 0,
+    ],
+    ["RETRY", "errorType", "InvalidInternetGateway.NotFound"],
+  ],
+});
+export const waitUntilInternetGatewayExists = /* @__PURE__ */ orFail(
+  waitForInternetGatewayExists,
+);
+export const waitForKeyPairExists = /* @__PURE__ */ createWaiter({
+  Command: DescribeKeyPairsCommand,
+  minDelay: 5,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "booleanEquals",
+      true,
+      (x) => x.KeyPairs.flat().map((x1) => x1.KeyName).length > 0,
+    ],
+    ["RETRY", "errorType", "InvalidKeyPair.NotFound"],
+  ],
+});
+export const waitUntilKeyPairExists =
+  /* @__PURE__ */ orFail(waitForKeyPairExists);
+export const waitForNatGatewayAvailable = /* @__PURE__ */ createWaiter({
+  Command: DescribeNatGatewaysCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "available",
+      (x) => x.NatGateways.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "failed",
+      (x) => x.NatGateways.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "deleting",
+      (x) => x.NatGateways.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "deleted",
+      (x) => x.NatGateways.flat().map((x1) => x1.State),
+    ],
+    ["RETRY", "errorType", "NatGatewayNotFound"],
+  ],
+});
+export const waitUntilNatGatewayAvailable = /* @__PURE__ */ orFail(
+  waitForNatGatewayAvailable,
+);
+export const waitForNatGatewayDeleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeNatGatewaysCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "deleted",
+      (x) => x.NatGateways.flat().map((x1) => x1.State),
+    ],
+    ["SUCCESS", "errorType", "NatGatewayNotFound"],
+  ],
+});
+export const waitUntilNatGatewayDeleted = /* @__PURE__ */ orFail(
+  waitForNatGatewayDeleted,
+);
+export const waitForNetworkInterfaceAvailable = /* @__PURE__ */ createWaiter({
+  Command: DescribeNetworkInterfacesCommand,
+  minDelay: 20,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "available",
+      (x) => x.NetworkInterfaces.flat().map((x1) => x1.Status),
+    ],
+    ["FAILURE", "errorType", "InvalidNetworkInterfaceID.NotFound"],
+  ],
+});
+export const waitUntilNetworkInterfaceAvailable = /* @__PURE__ */ orFail(
+  waitForNetworkInterfaceAvailable,
+);
+export const waitForSecondaryNetworkAclAssociationCreateComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeSecondaryNetworkAclAssociationsCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "create-complete",
+        (x) => x.SecondaryNetworkAclAssociations.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "create-failed",
+        (x) => x.SecondaryNetworkAclAssociations.flat().map((x1) => x1.State),
+      ],
+      [
+        "RETRY",
+        "errorType",
+        "InvalidSecondaryNetworkAclAssociationId.NotFound",
+      ],
+    ],
+  });
+export const waitUntilSecondaryNetworkAclAssociationCreateComplete =
+  /* @__PURE__ */ orFail(waitForSecondaryNetworkAclAssociationCreateComplete);
+export const waitForSecondaryNetworkAclAssociationDeleteComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeSecondaryNetworkAclAssociationsCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "delete-complete",
+        (x) => x.SecondaryNetworkAclAssociations.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "delete-failed",
+        (x) => x.SecondaryNetworkAclAssociations.flat().map((x1) => x1.State),
+      ],
+    ],
+  });
+export const waitUntilSecondaryNetworkAclAssociationDeleteComplete =
+  /* @__PURE__ */ orFail(waitForSecondaryNetworkAclAssociationDeleteComplete);
+export const waitForSecondaryNetworkAclCreateComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeSecondaryNetworkAclsCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "create-complete",
+        (x) => x.SecondaryNetworkAcls.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "create-failed",
+        (x) => x.SecondaryNetworkAcls.flat().map((x1) => x1.State),
+      ],
+      ["RETRY", "errorType", "InvalidSecondaryNetworkAclId.NotFound"],
+    ],
+  });
+export const waitUntilSecondaryNetworkAclCreateComplete =
+  /* @__PURE__ */ orFail(waitForSecondaryNetworkAclCreateComplete);
+export const waitForSecondaryNetworkAclDeleteComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeSecondaryNetworkAclsCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "delete-complete",
+        (x) => x.SecondaryNetworkAcls.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "delete-failed",
+        (x) => x.SecondaryNetworkAcls.flat().map((x1) => x1.State),
+      ],
+    ],
+  });
+export const waitUntilSecondaryNetworkAclDeleteComplete =
+  /* @__PURE__ */ orFail(waitForSecondaryNetworkAclDeleteComplete);
+export const waitForSecondaryNetworkCreateComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeSecondaryNetworksCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "create-complete",
+        (x) => x.SecondaryNetworks.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "create-failed",
+        (x) => x.SecondaryNetworks.flat().map((x1) => x1.State),
+      ],
+      ["RETRY", "errorType", "InvalidSecondaryNetworkId.NotFound"],
+    ],
+  });
+export const waitUntilSecondaryNetworkCreateComplete = /* @__PURE__ */ orFail(
+  waitForSecondaryNetworkCreateComplete,
+);
+export const waitForSecondaryNetworkDeleteComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeSecondaryNetworksCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "delete-complete",
+        (x) => x.SecondaryNetworks.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "delete-failed",
+        (x) => x.SecondaryNetworks.flat().map((x1) => x1.State),
+      ],
+    ],
+  });
+export const waitUntilSecondaryNetworkDeleteComplete = /* @__PURE__ */ orFail(
+  waitForSecondaryNetworkDeleteComplete,
+);
+export const waitForSecondarySubnetCreateComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeSecondarySubnetsCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "create-complete",
+        (x) => x.SecondarySubnets.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "create-failed",
+        (x) => x.SecondarySubnets.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "delete-failed",
+        (x) => x.SecondarySubnets.flat().map((x1) => x1.State),
+      ],
+      ["RETRY", "errorType", "InvalidSecondarySubnetId.NotFound"],
+    ],
+  });
+export const waitUntilSecondarySubnetCreateComplete = /* @__PURE__ */ orFail(
+  waitForSecondarySubnetCreateComplete,
+);
+export const waitForSecondarySubnetDeleteComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeSecondarySubnetsCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "delete-complete",
+        (x) => x.SecondarySubnets.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "delete-failed",
+        (x) => x.SecondarySubnets.flat().map((x1) => x1.State),
+      ],
+    ],
+  });
+export const waitUntilSecondarySubnetDeleteComplete = /* @__PURE__ */ orFail(
+  waitForSecondarySubnetDeleteComplete,
+);
+export const waitForSecurityGroupVpcAssociationAssociated =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeSecurityGroupVpcAssociationsCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "associated",
+        (x) => x.SecurityGroupVpcAssociations.flat().map((x1) => x1.State),
+      ],
+      [
+        "RETRY",
+        "anyStringEquals",
+        "associating",
+        (x) => x.SecurityGroupVpcAssociations.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "association-failed",
+        (x) => x.SecurityGroupVpcAssociations.flat().map((x1) => x1.State),
+      ],
+    ],
+  });
+export const waitUntilSecurityGroupVpcAssociationAssociated =
+  /* @__PURE__ */ orFail(waitForSecurityGroupVpcAssociationAssociated);
+export const waitForSecurityGroupVpcAssociationDisassociated =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeSecurityGroupVpcAssociationsCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "disassociated",
+        (x) => x.SecurityGroupVpcAssociations.flat().map((x1) => x1.State),
+      ],
+      [
+        "RETRY",
+        "anyStringEquals",
+        "disassociating",
+        (x) => x.SecurityGroupVpcAssociations.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "disassociation-failed",
+        (x) => x.SecurityGroupVpcAssociations.flat().map((x1) => x1.State),
+      ],
+      [
+        "SUCCESS",
+        "booleanEquals",
+        true,
+        (x) => x.SecurityGroupVpcAssociations.flat().length === 0,
+      ],
+    ],
+  });
+export const waitUntilSecurityGroupVpcAssociationDisassociated =
+  /* @__PURE__ */ orFail(waitForSecurityGroupVpcAssociationDisassociated);
+export const waitForSecurityGroupExists = /* @__PURE__ */ createWaiter({
+  Command: DescribeSecurityGroupsCommand,
+  minDelay: 5,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "booleanEquals",
+      true,
+      (x) => x.SecurityGroups.flat().map((x1) => x1.GroupId).length > 0,
+    ],
+    ["RETRY", "errorType", "InvalidGroup.NotFound"],
+  ],
+});
+export const waitUntilSecurityGroupExists = /* @__PURE__ */ orFail(
+  waitForSecurityGroupExists,
+);
+export const waitForSnapshotCompleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeSnapshotsCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "completed",
+      (x) => x.Snapshots.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "error",
+      (x) => x.Snapshots.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilSnapshotCompleted = /* @__PURE__ */ orFail(
+  waitForSnapshotCompleted,
+);
+export const waitForSpotInstanceRequestFulfilled = /* @__PURE__ */ createWaiter(
+  {
+    Command: DescribeSpotInstanceRequestsCommand,
+    minDelay: 15,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "fulfilled",
+        (x) => x.SpotInstanceRequests.flat().map((x1) => x1.Status.Code),
+      ],
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "request-canceled-and-instance-running",
+        (x) => x.SpotInstanceRequests.flat().map((x1) => x1.Status.Code),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "schedule-expired",
+        (x) => x.SpotInstanceRequests.flat().map((x1) => x1.Status.Code),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "canceled-before-fulfillment",
+        (x) => x.SpotInstanceRequests.flat().map((x1) => x1.Status.Code),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "bad-parameters",
+        (x) => x.SpotInstanceRequests.flat().map((x1) => x1.Status.Code),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "system-error",
+        (x) => x.SpotInstanceRequests.flat().map((x1) => x1.Status.Code),
+      ],
+      ["RETRY", "errorType", "InvalidSpotInstanceRequestID.NotFound"],
+    ],
+  },
+);
+export const waitUntilSpotInstanceRequestFulfilled = /* @__PURE__ */ orFail(
+  waitForSpotInstanceRequestFulfilled,
+);
+export const waitForStoreImageTaskComplete = /* @__PURE__ */ createWaiter({
+  Command: DescribeStoreImageTasksCommand,
+  minDelay: 5,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "Completed",
+      (x) => x.StoreImageTaskResults.flat().map((x1) => x1.StoreTaskState),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "Failed",
+      (x) => x.StoreImageTaskResults.flat().map((x1) => x1.StoreTaskState),
+    ],
+    [
+      "RETRY",
+      "anyStringEquals",
+      "InProgress",
+      (x) => x.StoreImageTaskResults.flat().map((x1) => x1.StoreTaskState),
+    ],
+  ],
+});
+export const waitUntilStoreImageTaskComplete = /* @__PURE__ */ orFail(
+  waitForStoreImageTaskComplete,
+);
+export const waitForSubnetAvailable = /* @__PURE__ */ createWaiter({
+  Command: DescribeSubnetsCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "available",
+      (x) => x.Subnets.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilSubnetAvailable = /* @__PURE__ */ orFail(
+  waitForSubnetAvailable,
+);
+export const waitForVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "create-complete",
+        (x) =>
+          x.VirtualEdgeNetworkGatewayRouteTableAssociations.flat().map(
+            (x1) => x1.State,
+          ),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "create-failed",
+        (x) =>
+          x.VirtualEdgeNetworkGatewayRouteTableAssociations.flat().map(
+            (x1) => x1.State,
+          ),
+      ],
+      [
+        "RETRY",
+        "errorType",
+        "InvalidVirtualEdgeNetworkGatewayRouteTableAssociationId.NotFound",
+      ],
+    ],
+  });
+export const waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete =
+  /* @__PURE__ */ orFail(
+    waitForVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete,
+  );
+export const waitForVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "delete-complete",
+        (x) =>
+          x.VirtualEdgeNetworkGatewayRouteTableAssociations.flat().map(
+            (x1) => x1.State,
+          ),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "delete-failed",
+        (x) =>
+          x.VirtualEdgeNetworkGatewayRouteTableAssociations.flat().map(
+            (x1) => x1.State,
+          ),
+      ],
+    ],
+  });
+export const waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete =
+  /* @__PURE__ */ orFail(
+    waitForVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete,
+  );
+export const waitForVirtualEdgeNetworkGatewayRouteTableCreateComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeVirtualEdgeNetworkGatewayRouteTablesCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "create-complete",
+        (x) =>
+          x.VirtualEdgeNetworkGatewayRouteTables.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "create-failed",
+        (x) =>
+          x.VirtualEdgeNetworkGatewayRouteTables.flat().map((x1) => x1.State),
+      ],
+      [
+        "RETRY",
+        "errorType",
+        "InvalidVirtualEdgeNetworkGatewayRouteTableId.NotFound",
+      ],
+    ],
+  });
+export const waitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete =
+  /* @__PURE__ */ orFail(
+    waitForVirtualEdgeNetworkGatewayRouteTableCreateComplete,
+  );
+export const waitForVirtualEdgeNetworkGatewayRouteTableDeleteComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeVirtualEdgeNetworkGatewayRouteTablesCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "delete-complete",
+        (x) =>
+          x.VirtualEdgeNetworkGatewayRouteTables.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "delete-failed",
+        (x) =>
+          x.VirtualEdgeNetworkGatewayRouteTables.flat().map((x1) => x1.State),
+      ],
+    ],
+  });
+export const waitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete =
+  /* @__PURE__ */ orFail(
+    waitForVirtualEdgeNetworkGatewayRouteTableDeleteComplete,
+  );
+export const waitForVirtualEdgeNetworkGatewayCreateComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeVirtualEdgeNetworkGatewaysCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "create-complete",
+        (x) => x.VirtualEdgeNetworkGateways.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "create-failed",
+        (x) => x.VirtualEdgeNetworkGateways.flat().map((x1) => x1.State),
+      ],
+      ["RETRY", "errorType", "InvalidVirtualEdgeNetworkGatewayId.NotFound"],
+    ],
+  });
+export const waitUntilVirtualEdgeNetworkGatewayCreateComplete =
+  /* @__PURE__ */ orFail(waitForVirtualEdgeNetworkGatewayCreateComplete);
+export const waitForVirtualEdgeNetworkGatewayDeleteComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeVirtualEdgeNetworkGatewaysCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "delete-complete",
+        (x) => x.VirtualEdgeNetworkGateways.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "delete-failed",
+        (x) => x.VirtualEdgeNetworkGateways.flat().map((x1) => x1.State),
+      ],
+    ],
+  });
+export const waitUntilVirtualEdgeNetworkGatewayDeleteComplete =
+  /* @__PURE__ */ orFail(waitForVirtualEdgeNetworkGatewayDeleteComplete);
+export const waitForVirtualEdgeNetworkRouteServerPeerCreateComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeVirtualEdgeNetworkRouteServerPeersCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "create-complete",
+        (x) =>
+          x.VirtualEdgeNetworkRouteServerPeers.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "create-failed",
+        (x) =>
+          x.VirtualEdgeNetworkRouteServerPeers.flat().map((x1) => x1.State),
+      ],
+      [
+        "RETRY",
+        "errorType",
+        "InvalidVirtualEdgeNetworkRouteServerPeerId.NotFound",
+      ],
+    ],
+  });
+export const waitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete =
+  /* @__PURE__ */ orFail(
+    waitForVirtualEdgeNetworkRouteServerPeerCreateComplete,
+  );
+export const waitForVirtualEdgeNetworkRouteServerPeerDeleteComplete =
+  /* @__PURE__ */ createWaiter({
+    Command: DescribeVirtualEdgeNetworkRouteServerPeersCommand,
+    minDelay: 10,
+    maxDelay: 120,
+    acceptors: [
+      [
+        "SUCCESS",
+        "allStringEquals",
+        "delete-complete",
+        (x) =>
+          x.VirtualEdgeNetworkRouteServerPeers.flat().map((x1) => x1.State),
+      ],
+      [
+        "FAILURE",
+        "anyStringEquals",
+        "delete-failed",
+        (x) =>
+          x.VirtualEdgeNetworkRouteServerPeers.flat().map((x1) => x1.State),
+      ],
+    ],
+  });
+export const waitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete =
+  /* @__PURE__ */ orFail(
+    waitForVirtualEdgeNetworkRouteServerPeerDeleteComplete,
+  );
+export const waitForVolumeAvailable = /* @__PURE__ */ createWaiter({
+  Command: DescribeVolumesCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "available",
+      (x) => x.Volumes.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "deleted",
+      (x) => x.Volumes.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilVolumeAvailable = /* @__PURE__ */ orFail(
+  waitForVolumeAvailable,
+);
+export const waitForVolumeDeleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeVolumesCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "deleted",
+      (x) => x.Volumes.flat().map((x1) => x1.State),
+    ],
+    ["SUCCESS", "errorType", "InvalidVolume.NotFound"],
+  ],
+});
+export const waitUntilVolumeDeleted =
+  /* @__PURE__ */ orFail(waitForVolumeDeleted);
+export const waitForVolumeInUse = /* @__PURE__ */ createWaiter({
+  Command: DescribeVolumesCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "in-use",
+      (x) => x.Volumes.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "deleted",
+      (x) => x.Volumes.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilVolumeInUse = /* @__PURE__ */ orFail(waitForVolumeInUse);
+export const waitForVpcPeeringConnectionDeleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeVpcPeeringConnectionsCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "deleted",
+      (x) => x.VpcPeeringConnections.flat().map((x1) => x1.Status.Code),
+    ],
+    ["SUCCESS", "errorType", "InvalidVpcPeeringConnectionID.NotFound"],
+  ],
+});
+export const waitUntilVpcPeeringConnectionDeleted = /* @__PURE__ */ orFail(
+  waitForVpcPeeringConnectionDeleted,
+);
+export const waitForVpcPeeringConnectionExists = /* @__PURE__ */ createWaiter({
+  Command: DescribeVpcPeeringConnectionsCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "success", true],
+    ["RETRY", "errorType", "InvalidVpcPeeringConnectionID.NotFound"],
+  ],
+});
+export const waitUntilVpcPeeringConnectionExists = /* @__PURE__ */ orFail(
+  waitForVpcPeeringConnectionExists,
+);
+export const waitForVpcAvailable = /* @__PURE__ */ createWaiter({
+  Command: DescribeVpcsCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "available",
+      (x) => x.Vpcs.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilVpcAvailable =
+  /* @__PURE__ */ orFail(waitForVpcAvailable);
+export const waitForVpcExists = /* @__PURE__ */ createWaiter({
+  Command: DescribeVpcsCommand,
+  minDelay: 1,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "success", true],
+    ["RETRY", "errorType", "InvalidVpcID.NotFound"],
+  ],
+});
+export const waitUntilVpcExists = /* @__PURE__ */ orFail(waitForVpcExists);
+export const waitForVpnConnectionAvailable = /* @__PURE__ */ createWaiter({
+  Command: DescribeVpnConnectionsCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "available",
+      (x) => x.VpnConnections.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "deleting",
+      (x) => x.VpnConnections.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "deleted",
+      (x) => x.VpnConnections.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilVpnConnectionAvailable = /* @__PURE__ */ orFail(
+  waitForVpnConnectionAvailable,
+);
+export const waitForVpnConnectionDeleted = /* @__PURE__ */ createWaiter({
+  Command: DescribeVpnConnectionsCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    [
+      "SUCCESS",
+      "allStringEquals",
+      "deleted",
+      (x) => x.VpnConnections.flat().map((x1) => x1.State),
+    ],
+    [
+      "FAILURE",
+      "anyStringEquals",
+      "pending",
+      (x) => x.VpnConnections.flat().map((x1) => x1.State),
+    ],
+  ],
+});
+export const waitUntilVpnConnectionDeleted = /* @__PURE__ */ orFail(
+  waitForVpnConnectionDeleted,
+);
+export const waitForPasswordDataAvailable = /* @__PURE__ */ createWaiter({
+  Command: GetPasswordDataCommand,
+  minDelay: 15,
+  maxDelay: 120,
+  acceptors: [
+    ["SUCCESS", "booleanEquals", true, (x) => x.PasswordData.length > 0],
+  ],
+});
+export const waitUntilPasswordDataAvailable = /* @__PURE__ */ orFail(
+  waitForPasswordDataAvailable,
+);

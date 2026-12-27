@@ -1,0 +1,285 @@
+import "../../test/fakeAwsEnv.js";
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import { setTimeout as delay } from "node:timers/promises";
+import {
+  applyTo,
+  callProp,
+  filter,
+  first,
+  flatMap,
+  forEach,
+  get,
+  keys,
+  map,
+  pick,
+  pipe,
+  reject,
+  tap,
+  tryCatch,
+} from "riocuru";
+import * as sdkDynamodb from "@aws-sdk/client-dynamodb";
+import * as sdkEc2 from "@aws-sdk/client-ec2";
+import * as sdkEcs from "@aws-sdk/client-ecs";
+import * as sdkIam from "@aws-sdk/client-iam";
+import * as sdkLambda from "@aws-sdk/client-lambda";
+import * as sdkS3 from "@aws-sdk/client-s3";
+import * as dynamodb from "@grucloud/aws-client-dynamodb/v3";
+import * as ec2 from "@grucloud/aws-client-ec2/v3";
+import * as ecs from "@grucloud/aws-client-ecs/v3";
+import * as iam from "@grucloud/aws-client-iam/v3";
+import * as lambda from "@grucloud/aws-client-lambda/v3";
+import * as s3 from "@grucloud/aws-client-s3/v3";
+import { expect } from "../../test/mock.js";
+
+const failWith =
+  ({ name, status: httpStatusCode }) =>
+  () =>
+    reject(
+      Object.assign(new Error("reason"), {
+        name,
+        $metadata: { httpStatusCode },
+      }),
+    );
+
+const answer = (output) => () => ({
+  ...output,
+  $metadata: { httpStatusCode: 200 },
+});
+
+const nextAnswer = ({ answers, state }) =>
+  answers.at(Math.min(state.count++, answers.length - 1));
+
+// A client which gives the answers in order, then the last one again
+const createClient = pipe(
+  (answers) => ({ answers, state: { count: 0 } }),
+  (context) => ({ send: () => pipe(context, nextAnswer, applyTo()) }),
+);
+
+const FAST = { minDelay: 0.001, maxDelay: 0.002, maxWaitTime: 2 };
+
+const errorOf = tryCatch(applyTo(), pick(["name", "message"]));
+const waitWith =
+  ({ name, answers, options, input = {} }) =>
+  (library) =>
+    errorOf(() =>
+      library[name](
+        { client: createClient(answers), ...FAST, ...options },
+        input,
+      ),
+    );
+
+const isSame = ({ libraries, expected, ...context }) =>
+  pipe(libraries, map(waitWith(context)), ([own, sdk]) => {
+    assert.deepEqual(own, sdk);
+    assert.partialDeepStrictEqual(own, expected);
+  });
+
+const S3 = [s3, sdkS3];
+const EC2 = [ec2, sdkEc2];
+const DYNAMODB = [dynamodb, sdkDynamodb];
+const IAM = [iam, sdkIam];
+
+const instances = (...names) =>
+  answer({
+    Reservations: names.map((Name) => ({ Instances: [{ State: { Name } }] })),
+  });
+
+const missing = failWith({ name: "NotFound", status: 404 });
+
+const table = (TableStatus) => answer({ Table: { TableStatus } });
+
+const CASES = {
+  "ends with an output": {
+    libraries: S3,
+    name: "waitUntilBucketExists",
+    answers: [missing, missing, answer()],
+    expected: {
+      state: "SUCCESS",
+      observedResponses: { "404: reason": 2, "200: OK": 1 },
+    },
+  },
+  "ends with an error": {
+    libraries: S3,
+    name: "waitForBucketNotExists",
+    answers: [answer(), missing],
+    expected: { state: "SUCCESS" },
+  },
+  "tries again after another error": {
+    libraries: IAM,
+    name: "waitUntilUserExists",
+    answers: [failWith({ name: "AccessDenied", status: 403 }), answer()],
+    expected: { state: "SUCCESS" },
+  },
+  "compares a field": {
+    libraries: DYNAMODB,
+    name: "waitUntilTableExists",
+    answers: [table("CREATING"), table("ACTIVE")],
+    expected: { state: "SUCCESS" },
+  },
+  "compares all the items": {
+    libraries: EC2,
+    name: "waitUntilInstanceRunning",
+    answers: [
+      instances(),
+      instances("running", "pending"),
+      instances("running", "running"),
+    ],
+    expected: { state: "SUCCESS" },
+  },
+  "compares an expression": {
+    libraries: EC2,
+    name: "waitUntilInstanceExists",
+    answers: [answer(), instances(), instances("pending")],
+    expected: { state: "SUCCESS", observedResponses: { "200: OK": 3 } },
+  },
+  "stops with any item": {
+    libraries: EC2,
+    name: "waitForInstanceRunning",
+    answers: [instances("running", "terminated")],
+    expected: { state: "FAILURE" },
+  },
+  "rejects after a failure": {
+    libraries: EC2,
+    name: "waitUntilInstanceRunning",
+    answers: [instances("terminated")],
+    expected: { name: "Error" },
+  },
+  "needs an answer of a client without metadata": {
+    libraries: S3,
+    name: "waitUntilBucketExists",
+    answers: [
+      () => reject(new Error("socket")),
+      () => reject(new Error("")),
+      answer(),
+    ],
+    expected: { observedResponses: { socket: 1, "200: OK": 1 } },
+  },
+};
+
+describe("a waiter", () => {
+  pipe(
+    CASES,
+    Object.entries,
+    forEach(([name, context]) => test(name, () => isSame(context))),
+  );
+
+  test("checks its options", () =>
+    pipe(
+      [
+        { maxWaitTime: 0 },
+        { minDelay: 0 },
+        { maxDelay: 0 },
+        { maxWaitTime: 4 },
+        { maxWaitTime: 60, minDelay: 9, maxDelay: 5 },
+      ],
+      map((options) => ({
+        libraries: S3,
+        name: "waitUntilBucketExists",
+        answers: [answer()],
+        options: { minDelay: 5, maxDelay: 120, ...options },
+        expected: { name: "Error" },
+      })),
+      forEach(isSame),
+    ));
+});
+
+const outcomeOf = pipe(waitWith, applyTo(s3));
+
+const LATE = {
+  name: "TimeoutError",
+  state: "TIMEOUT",
+  reason: "Waiter has timed out",
+};
+
+const slowly = pipe(() => 20, delay, missing);
+
+test("a waiter ends in time, without a series of attempts", () =>
+  pipe(
+    [
+      { minDelay: 0.01, maxDelay: 0.01, maxWaitTime: 0.011 },
+      // The last attempt is 500 ms before the end.
+      { minDelay: 0.55, maxDelay: 1, maxWaitTime: 0.56 },
+    ],
+    map((options) => ({
+      name: "waitUntilBucketExists",
+      options,
+      answers: [slowly],
+    })),
+    map(outcomeOf),
+    map(({ name, message }) => ({ name, ...JSON.parse(message) })),
+    expect([
+      { ...LATE, observedResponses: { "404: reason": 1 } },
+      { ...LATE, observedResponses: { "404: reason": 2 } },
+    ]),
+  ));
+
+const cancelSoon = pipe(
+  () => new AbortController(),
+  tap((controller) => {
+    setImmediate(() => controller.abort());
+  }),
+);
+
+const SLOW = { minDelay: 30, maxDelay: 30, maxWaitTime: 60 };
+
+test("a waiter is cancelled at once", () =>
+  pipe(
+    [
+      () => ({ abortSignal: AbortSignal.abort() }),
+      () => ({ abortSignal: cancelSoon().signal }),
+      () => ({ abortController: cancelSoon() }),
+    ],
+    map((create) => ({
+      name: "waitUntilBucketExists",
+      options: { ...SLOW, ...create() },
+      answers: [missing],
+    })),
+    map(outcomeOf),
+    forEach(({ name }) => assert.equal(name, "AbortError")),
+  ));
+
+// A list which has itself as its only item, and as the value of all its other fields:
+// an expression of any waiter reads it to its end.
+const ANYTHING = [];
+
+const anything = new Proxy(ANYTHING, {
+  get: (...[list, key]) => Reflect.get(list, key) ?? anything,
+});
+
+ANYTHING.push(anything);
+
+const namesOf = pipe(keys, filter(callProp("startsWith", "waitFor")));
+
+const once = { minDelay: 0.001, maxDelay: 0.001, maxWaitTime: 0.0011 };
+
+const stateWith = ({ name, answers }) =>
+  pipe(
+    waitWith({ name, answers, options: once }),
+    // The state only: the time decides the number of attempts.
+    get("state"),
+  );
+
+const isSameState = ({ libraries, ...context }) =>
+  pipe(libraries, map(stateWith(context)), ([own, sdk]) =>
+    assert.equal(own, sdk, context.name),
+  );
+
+const ANSWERS = [() => anything, answer()];
+
+const toCases = (libraries) =>
+  pipe(
+    libraries,
+    first,
+    namesOf,
+    flatMap((name) =>
+      ANSWERS.map((answer) => ({ libraries, name, answers: [answer] })),
+    ),
+  );
+
+test("all the waiters read the same fields as the AWS SDK", () =>
+  pipe(
+    [S3, EC2, DYNAMODB, IAM, [ecs, sdkEcs], [lambda, sdkLambda]],
+    flatMap(toCases),
+    forEach(isSameState),
+  ));

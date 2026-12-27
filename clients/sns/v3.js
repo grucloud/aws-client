@@ -2,6 +2,7 @@
 import {
   createAggregate,
   createCommand,
+  createPaginator,
   createService,
 } from "@grucloud/aws-client-core/v3";
 import { sns } from "./sns.js";
@@ -267,3 +268,55 @@ export const SNS = /* @__PURE__ */ createAggregate(service, [
   UntagResourceCommand,
   VerifySMSSandboxPhoneNumberCommand,
 ]);
+export const paginateListEndpointsByPlatformApplication =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListEndpointsByPlatformApplicationCommand,
+    "NextToken",
+    "NextToken",
+  );
+export const paginateListOriginationNumbers = /* @__PURE__ */ createPaginator(
+  service,
+  ListOriginationNumbersCommand,
+  "NextToken",
+  "NextToken",
+  "MaxResults",
+);
+export const paginateListPhoneNumbersOptedOut = /* @__PURE__ */ createPaginator(
+  service,
+  ListPhoneNumbersOptedOutCommand,
+  "nextToken",
+  "nextToken",
+);
+export const paginateListPlatformApplications = /* @__PURE__ */ createPaginator(
+  service,
+  ListPlatformApplicationsCommand,
+  "NextToken",
+  "NextToken",
+);
+export const paginateListSMSSandboxPhoneNumbers =
+  /* @__PURE__ */ createPaginator(
+    service,
+    ListSMSSandboxPhoneNumbersCommand,
+    "NextToken",
+    "NextToken",
+    "MaxResults",
+  );
+export const paginateListSubscriptions = /* @__PURE__ */ createPaginator(
+  service,
+  ListSubscriptionsCommand,
+  "NextToken",
+  "NextToken",
+);
+export const paginateListSubscriptionsByTopic = /* @__PURE__ */ createPaginator(
+  service,
+  ListSubscriptionsByTopicCommand,
+  "NextToken",
+  "NextToken",
+);
+export const paginateListTopics = /* @__PURE__ */ createPaginator(
+  service,
+  ListTopicsCommand,
+  "NextToken",
+  "NextToken",
+);

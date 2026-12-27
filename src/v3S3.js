@@ -20,6 +20,7 @@ import {
 import { askChecksum, verifier } from "./v3Checksum.js";
 import { readBody } from "./v3Body.js";
 import { isIterable, toChunks } from "./v3Transport.js";
+import { lengthOf } from "./v3Upload.js";
 
 // What the AWS SDK does for S3 only: the bodies are streams, Expires is a Date, and
 // a bucket is created in the region of the client. The other bodies, of Lambda for
@@ -40,24 +41,52 @@ const readStream = pipe(
   callProp("bytes"),
 );
 
-// The bytes of a stream: a request may be sent again.
-const readField = ({ operation: { field }, input, signal }) =>
+const toReadBytes = ({ body, signal }) =>
+  readBody({ body, signal, read: readStream });
+
+const setBody = (toBytes) => (context) => ({
+  ...context.input,
+  [context.operation.field]: toBytes(context),
+});
+
+const withLength = ({ input, ContentLength }) => ({ ...input, ContentLength });
+
+// S3 needs the length of a stream. It has no MD5 after the bytes.
+const uploadLength = switchCase(
+  and(
+    eq(get("operation.service"), "s3"),
+    not(eq(get("input.ChecksumAlgorithm"), "MD5")),
+  ),
   pipe(
-    input,
-    when(
-      pipe(get([field]), or(isBlob, isIterable)),
-      assign({
-        [field]: pipe(
-          get([field]),
-          switchCase(
-            isBlob,
-            callProp("bytes"),
-            pipe((body) => ({ body, signal, read: readStream }), readBody),
-          ),
-        ),
-      }),
+    all({ body: get("body"), ContentLength: get("input.ContentLength") }),
+    lengthOf,
+  ),
+  undefined,
+);
+
+// A stream with a length is sent as it is read. The other ones are read before.
+const prepareStream = pipe(
+  assign({ ContentLength: uploadLength }),
+  switchCase(
+    eq(get("ContentLength"), undefined),
+    pipe(assign({ bytes: toReadBytes }), setBody(get("bytes"))),
+    withLength,
+  ),
+);
+
+const prepareBody = pipe(
+  assign({ body: ({ input, operation }) => input[operation.field] }),
+  switchCase(
+    pipe(get("body"), isBlob),
+    pipe(
+      assign({ bytes: pipe(get("body"), callProp("bytes")) }),
+      setBody(get("bytes")),
     ),
-  );
+    pipe(get("body"), isIterable),
+    prepareStream,
+    get("input"),
+  ),
+);
 
 const isS3 = eq(get("service"), "s3");
 
@@ -92,7 +121,7 @@ export const prepareInput = pipe(
       field: bodyField(operation.schema.input),
     }),
   }),
-  switchCase(get("operation.field"), readField, get("input")),
+  switchCase(get("operation.field"), prepareBody, get("input")),
 );
 
 const toText = (bytes) => (encoding) => Buffer.from(bytes).toString(encoding);
