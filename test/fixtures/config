@@ -90,6 +90,15 @@ aws_account_id = 123456789012
 [profile process-permanent]
 credential_process = echo '{"Version":1,"AccessKeyId":"PERMANENT","SecretAccessKey":"p"}'
 
+[profile process-scoped]
+credential_process = echo '{"Version":1,"AccessKeyId":"SCOPED","SecretAccessKey":"p","AccountId":"123456789012","CredentialScope":"us-west-2"}'
+
+[profile scoped]
+aws_access_key_id = SCOPED
+aws_secret_access_key = s
+aws_account_id = 123456789012
+aws_credential_scope = us-west-2
+
 [profile process-version]
 credential_process = echo '{"Version":2}'
 

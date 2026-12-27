@@ -71,6 +71,7 @@ const tokens = {
   shared: { ...client, accessToken: "OLD", expiresAt: inMinutes(1) },
   refused: { ...client, accessToken: "OLD", expiresAt: inMinutes(-1) },
   soon: { ...client, accessToken: "SOON", expiresAt: inMinutes(4) },
+  cooldown: { ...client, accessToken: "SOON", expiresAt: inMinutes(4) },
 };
 
 const login = (key) => writeFile(fileOf(key), JSON.stringify(tokens[key]));
@@ -284,6 +285,28 @@ test("a token which cannot be renewed is used until it expires", () =>
     get("requests"),
     pluck("token"),
     expect([undefined, "SOON"]),
+  ));
+
+const COOLDOWN = { profile: "cooldown", answer: refuse };
+
+const hostsOf = pipe(compare, get("requests"), pluck("host"));
+
+test("a renewal which fails is tried again after 30 seconds", (t) =>
+  pipe(
+    [0, 10e3, 25e3],
+    tap(() => t.mock.timers.enable({ apis: ["Date"], now: Date.now() })),
+    map.series((time) =>
+      pipe(
+        COOLDOWN,
+        tap(() => t.mock.timers.tick(time)),
+        hostsOf,
+      ),
+    ),
+    expect([
+      ["oidc.eu-west-1.amazonaws.com", "portal.sso.eu-west-1.amazonaws.com"],
+      ["portal.sso.eu-west-1.amazonaws.com"],
+      ["oidc.eu-west-1.amazonaws.com", "portal.sso.eu-west-1.amazonaws.com"],
+    ]),
   ));
 
 const fails = ({ message, ...options }) =>

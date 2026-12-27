@@ -107,6 +107,7 @@ const compareIni = pipe(
 const profiles = [
   undefined,
   "static",
+  "scoped",
   "both",
   "token",
   "quoted",
@@ -116,6 +117,7 @@ const profiles = [
   "__proto__",
   "process",
   "process-permanent",
+  "process-scoped",
   "process-version",
   "process-invalid",
   "process-expired",

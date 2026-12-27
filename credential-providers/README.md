@@ -85,12 +85,21 @@ between clients to call STS once. Create a new one to read the files again.
 ## Differences with the AWS SDK
 
 - `aws login` (`login_session`) is not supported.
+- The requests of SSO are sent once. The AWS SDK sends them again after a temporary error, such as 429 or 500.
+- An expired SSO session gives a `CredentialsProviderError` in both, but the message can differ: the AWS SDK also
+  uses "Token is expired."
 - A role without `role_session_name` gets a session named `grucloud-<time>`, where the
   AWS SDK uses `aws-sdk-js-<time>`.
 - When the role of a container or of an instance cannot be read, the error is always a `CredentialsProviderError`,
   without the answer or the token. The AWS SDK may give a `SyntaxError`, a `TypeError` or an `ENOENT`, with
   a part of them.
 - The token of a container may end with a new line, which the AWS SDK refuses.
+
+As in the AWS SDK:
+
+- The `sso_region` and `sso_start_url` of an `sso_session` win over the ones of the profile, without an error when they differ.
+- A renewal of the token which fails is not tried again for 30 seconds.
+- The credentials of SSO have no `accountId`. The other sources give the `accountId` and `credentialScope` that they have.
 
 As in the AWS SDK, an `Expiration` which is not a date is only refused from a container. From an instance or a
 `credential_process`, it gives an invalid `Date`.

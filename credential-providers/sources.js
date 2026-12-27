@@ -45,6 +45,7 @@ export const fromStatic = pipe(
     secretAccessKey: get("aws_secret_access_key"),
     sessionToken: get("aws_session_token"),
     accountId: get("aws_account_id"),
+    credentialScope: get("aws_credential_scope"),
   }),
   compact,
 );
@@ -56,6 +57,7 @@ export const fromEnvironment = pipe(
     secretAccessKey: get("AWS_SECRET_ACCESS_KEY"),
     sessionToken: get("AWS_SESSION_TOKEN"),
     accountId: get("AWS_ACCOUNT_ID"),
+    credentialScope: get("AWS_CREDENTIAL_SCOPE"),
   }),
   compact,
   switchCase(
@@ -101,6 +103,7 @@ export const fromProcess = pipe(
       expiration: pipe(get("output.Expiration"), toDate),
       accountId: ({ output, profile }) =>
         output.AccountId ?? profile.aws_account_id,
+      credentialScope: get("output.CredentialScope"),
     }),
   ),
   compact,

@@ -10,6 +10,7 @@ import {
   callProp,
   filter,
   get,
+  gt,
   keys,
   gte,
   memoize,
@@ -167,10 +168,26 @@ const toToken =
 const saveToken = ({ key }) =>
   tap(
     tryCatch(
-      (token) => writeFile(fileOf(key), JSON.stringify(token, null, 2)),
+      (token) =>
+        // The mode is for a new file: an existing one keeps its own.
+        writeFile(fileOf(key), JSON.stringify(token, null, 2), { mode: 0o600 }),
       () => undefined,
     ),
   );
+
+// As in the AWS SDK, a renewal which fails is not tried again for 30 seconds.
+const COOLDOWN = 30e3;
+
+const failures = new Map();
+
+const hasFailed = gt(
+  ({ key }) => failures.get(key) ?? -Infinity,
+  () => Date.now() - COOLDOWN,
+);
+
+const keepFailure = tap(({ key }) => {
+  failures.set(key, Date.now());
+});
 
 // The profiles of a session share one renewal: a refresh token works once.
 const renew = memoize({ resolver: get("key") })((context) =>
@@ -179,7 +196,7 @@ const renew = memoize({ resolver: get("key") })((context) =>
     tryCatch(
       pipe(createToken, toToken(context), saveToken(context)),
       // Still valid for some minutes, or the next check rejects it
-      () => context.token,
+      () => pipe(context, keepFailure, get("token")),
       () => renew.cache.delete(context.key),
     ),
   ),
@@ -199,7 +216,7 @@ const getToken = pipe(
   }),
   assign({ token: tryCatch(readToken, () => ({})) }),
   when(isInvalid, invalid),
-  when(and(expiresSoon, canRenew), assign({ token: renew })),
+  when(and(expiresSoon, canRenew, not(hasFailed)), assign({ token: renew })),
   when(isExpired, expired),
 );
 

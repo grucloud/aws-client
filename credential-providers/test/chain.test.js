@@ -23,10 +23,12 @@ import { files, setEnv } from "../../test/fakeAwsEnv.js";
 
 const VARIABLES = [
   "AWS_ACCESS_KEY_ID",
+  "AWS_ACCOUNT_ID",
   "AWS_CONTAINER_AUTHORIZATION_TOKEN",
   "AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE",
   "AWS_CONTAINER_CREDENTIALS_FULL_URI",
   "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI",
+  "AWS_CREDENTIAL_SCOPE",
   "AWS_EC2_METADATA_DISABLED",
   "AWS_EC2_METADATA_SERVICE_ENDPOINT",
   "AWS_EC2_METADATA_SERVICE_ENDPOINT_MODE",
@@ -295,11 +297,26 @@ const credentialsOf = (chain) =>
     {},
     chain,
     call,
-    pick(["accessKeyId", "secretAccessKey", "sessionToken", "expiration"]),
+    pick([
+      "accessKeyId",
+      "secretAccessKey",
+      "sessionToken",
+      "expiration",
+      "accountId",
+      "credentialScope",
+    ]),
   );
 
 const comparisons = [
   ["the variables", keys],
+  [
+    "the variables, with a scope and an account",
+    {
+      ...keys,
+      AWS_ACCOUNT_ID: "123456789012",
+      AWS_CREDENTIAL_SCOPE: "us-west-2",
+    },
+  ],
   ["a container", ecs],
   ["an EC2 instance", {}],
 ];
