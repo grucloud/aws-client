@@ -79,7 +79,7 @@ const check = (expected) => (action) => (input) =>
     fetch: (...[, { body }]) =>
       pipe(
         body,
-        (s) => new URLSearchParams(s),
+        (body) => new URLSearchParams(body),
         Object.fromEntries,
         expect({ Action: action, Version: "2010-03-31", ...expected }),
         () => "",
@@ -178,7 +178,7 @@ const command = new ListTopicsCommand({});
 test("v3 send", () =>
   pipe(
     config,
-    (c) => new SNSClient(c),
+    (options) => new SNSClient(options),
     tap(callProp("destroy")),
     callProp("send", command),
     get("Topics"),
@@ -188,7 +188,7 @@ test("v3 send", () =>
 test("v3 aggregated API", () =>
   pipe(
     config,
-    (c) => new SNS(c),
+    (options) => new SNS(options),
     callProp("listTopics", {}),
     get("Topics"),
     expect([]),

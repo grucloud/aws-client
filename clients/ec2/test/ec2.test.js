@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { pipe } from "riocuru";
 import { ec2 } from "@grucloud/aws-client-ec2";
-import { config, expect, mock } from "../../../test-support/mock.js";
+import { config, expect, mock } from "../../../test/mock.js";
 
 const describe = ec2({
   ...config,

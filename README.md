@@ -65,10 +65,23 @@ Release `@grucloud/aws-client-core` before the service packages that depend on i
 ## Development
 
 Each client has its own `test/` directory. Run one suite with, for example,
-`node --test clients/ec2/test/*.test.js`. Shared mock helpers live in `test-support/`.
+`node --test clients/ec2/test/*.test.js`. Shared mock helpers live in `test/`.
 
 Run `npm ci`, `npm run lint` and `npm run test:coverage`. Tests use mock
 responses and fake credentials. Coverage thresholds apply to runtime JavaScript.
+
+### AWS Emulator integration tests
+
+Run `npm run test:emulator` from the workspace root. This requires Node.js 26
+and a running local Docker daemon. The suite uses `@grucloud/docker-client`
+to discover the Docker socket and manage containers. It uses the local `aws-emulator` image or
+builds it from `test/emulator/Dockerfile` on first use.
+
+The suite starts one AWS Emulator on `https://127.0.0.1:9297` and runs the
+EC2, IAM, SNS and STS tests sequentially. It reads the emulator credentials
+and CA certificate from `~/.aws/emulator/9297/`. Each test cleans up the
+resources it creates. Teardown stops the container even if a test fails.
+If an emulator was already running, the suite reuses it and leaves it running.
 
 ### Rebuild service schemas
 

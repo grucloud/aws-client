@@ -4,13 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "lint": "eslint src clients scripts test-support",
+    "test": "node --test '**/*.test.js'",
+    "lint": "eslint src clients scripts test",
     "download": "node scripts/download.js",
     "compile": "node scripts/compile.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 '**/*.test.js'",
+    "test:emulator": "node --test --test-global-setup=./test/setup.js --test-concurrency=1 --test-timeout=60000 './clients/*/integration/*.js'"
   },
   "devDependencies": {
+    "@grucloud/docker-client": "14.0.0",
     "eslint": "10.17.0",
     "eslint-plugin-riocuru": "0.60.0",
     "prettier": "^3.3.3",

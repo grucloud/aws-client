@@ -1,7 +1,7 @@
 import test from "node:test";
 import { pipe, get } from "riocuru";
 import { iam } from "@grucloud/aws-client-iam";
-import { config, expect, mock } from "../../../test-support/mock.js";
+import { config, expect, mock } from "../../../test/mock.js";
 
 const report = iam({
   ...config,
