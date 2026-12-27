@@ -146,7 +146,9 @@ As with the AWS SDK:
   before, where the AWS SDK fails.
 - `paginateListTopics({ client }, input)` gives the pages of an operation, and
   `waitUntilBucketExists({ client, maxWaitTime: 60 }, input)` waits for a resource. `waitForBucketExists`
-  gives the state instead of an error.
+  gives the state instead of an error. As in the AWS SDK, the waiters do not follow JMESPath for
+  a missing field: `waitUntilKeyPairExists` accepts a key pair without a name, and an answer that an expression
+  cannot read does not match, so the waiter tries again.
 
 ```js
 import { paginateListTopics, SNSClient } from "@grucloud/aws-client-sns/v3";
