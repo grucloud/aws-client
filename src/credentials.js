@@ -2,6 +2,7 @@ import {
   pipe,
   get,
   gt,
+  identity,
   and,
   or,
   not,
@@ -24,31 +25,44 @@ const isPermanent = and(get("value"), not(get("value.expiration")));
 
 // Promise.try: the cleanup must follow the assignment of pending, even when the
 // provider is synchronous.
-const load = ({ state, provider }) =>
+const load = ({ state, provider, options }) =>
   tryCatch(
     pipe(
-      () => Promise.try(provider),
+      () => Promise.try(provider, options),
       tap((value) => (state.value = value)),
     ),
     undefined,
     () => (state.pending = undefined),
   )();
 
-// Keeps what a provider returns until shortly before its expiration. Requests
-// sent at the same time share one call. An error is not kept. Credentials without
-// expiration are only kept with keepPermanent.
-export const cacheCredentials =
+const createCache =
   ({ clock, keepPermanent = false, state = {} }) =>
   (provider) =>
-  () =>
+  (options) =>
     pipe(
       state,
       switchCase(
-        or(
-          expiresLater(clock),
-          and(() => keepPermanent, isPermanent),
+        and(
+          not(() => options?.forceRefresh),
+          or(
+            expiresLater(clock),
+            and(() => keepPermanent, isPermanent),
+          ),
         ),
         get("value"),
-        () => (state.pending ??= load({ state, provider })),
+        () => (state.pending ??= load({ state, provider, options })),
       ),
     );
+
+// Keeps what a provider returns until shortly before its expiration, or until a call with
+// { forceRefresh: true }. Requests sent at the same time share one call. An error is not
+// kept. Credentials without expiration are only kept with keepPermanent.
+// As in the AWS SDK, memoized tells that a provider already does it.
+export const cacheCredentials = (options) =>
+  switchCase(
+    get("memoized"),
+    identity,
+    pipe(createCache(options), (provider) =>
+      Object.defineProperty(provider, "memoized", { value: true }),
+    ),
+  );

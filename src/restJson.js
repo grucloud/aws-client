@@ -26,6 +26,7 @@ import { toPairs, toText } from "./restXmlEncode.js";
 import { fromHeaders } from "./restXmlDecode.js";
 import { isDots } from "./restXmlUrl.js";
 import { encodeUri } from "./sign.js";
+import { joinPath } from "./url.js";
 
 // The REST-JSON protocol, when the fields are also in the path, the query string and
 // the headers. See README.md for the format of the operations.
@@ -142,7 +143,7 @@ export const toRequest = pipe(
   }),
   ({ operation, url, path, query, content, fields }) => ({
     method: operation.http[0],
-    url: new URL(withQuery({ path, query }), url),
+    url: joinPath({ url, path: withQuery({ path, query }) }),
     headers: { ...content.headers, ...fields },
     body: content.body,
   }),

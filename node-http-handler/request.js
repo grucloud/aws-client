@@ -3,6 +3,7 @@ import https from "node:https";
 import { once } from "node:events";
 import {
   pipe,
+  all,
   assign,
   callProp,
   first,
@@ -57,6 +58,39 @@ const limitConnection = pipe(
   ({ request, listener }) => request.once("socket", listener),
 );
 
+const requestTimeoutMessage =
+  (level) =>
+  ({ requestTimeout }) =>
+    `@grucloud/node-http-handler - [${level}] a request has exceeded the configured ${requestTimeout} ms requestTimeout.`;
+
+const requestTimeoutError = (options) =>
+  Object.assign(new Error(requestTimeoutMessage("ERROR")(options)), {
+    name: "TimeoutError",
+    code: "ETIMEDOUT",
+  });
+
+// As in the AWS SDK, a warning unless throwOnRequestTimeout is true
+const onRequestTimeout = switchCase(
+  get("throwOnRequestTimeout"),
+  (options) => options.request.destroy(requestTimeoutError(options)),
+  (options) =>
+    options.logger.warn?.(
+      `${requestTimeoutMessage("WARN")(options)} Init client requestHandler with throwOnRequestTimeout=true to turn this into an error.`,
+    ),
+);
+
+const startRequestTimer = (options) =>
+  setTimeout(() => onRequestTimeout(options), options.requestTimeout);
+
+// The time until the answer, without its body. The time to wait for a free connection counts.
+const limitRequest = pipe(
+  all({ request: get("request"), timer: startRequestTimer }),
+  ({ request, timer }) =>
+    ["response", "close"].forEach((event) =>
+      request.once(event, () => clearTimeout(timer)),
+    ),
+);
+
 const waitForResponse = (request) => once(request, "response");
 
 const createRequest = ({ protocol, options }) =>
@@ -68,6 +102,7 @@ export const sendRequest = pipe(
   assign({ request: createRequest }),
   tap(pipe(get("request"), callProp("on", "error", noop))),
   tap(limitConnection),
+  tap(when(get("requestTimeout"), limitRequest)),
   tap(({ write, request }) => {
     write(request);
   }),

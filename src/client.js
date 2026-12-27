@@ -35,6 +35,7 @@ import * as xml from "./xml.js";
 import { sign, signUrl } from "./sign.js";
 import { cacheCredentials } from "./credentials.js";
 import { partition } from "./partitions.js";
+import { joinPath } from "./url.js";
 
 export { cacheCredentials, partition };
 
@@ -44,10 +45,10 @@ const headersFor = switchCase(get("unsigned"), get("headers"), sign);
 
 const post =
   ({ contentType, encode }) =>
-  ({ path = "/", url, ...request }) =>
+  ({ path, url, ...request }) =>
     pipe(request, encode, (body) => ({
       method: "POST",
-      url: new URL(path, url),
+      url: joinPath({ url, path }),
       headers: { "content-type": contentType },
       body,
     }));
@@ -115,7 +116,14 @@ const readWith = (read) =>
     pipe(error, addResponse(response), reject),
   );
 
-const encodeAndSend = ({ protocol, transport, clock, signal, ...config }) =>
+const encodeAndSend = ({
+  protocol,
+  transport,
+  clock,
+  signal,
+  handlerOptions,
+  ...config
+}) =>
   pipe(
     config,
     protocol.toRequest,
@@ -126,7 +134,12 @@ const encodeAndSend = ({ protocol, transport, clock, signal, ...config }) =>
       ),
     }),
     ({ url, ...request }) =>
-      transport(url, { ...request, signal, redirect: protocol.redirect }),
+      transport(url, {
+        ...request,
+        handlerOptions,
+        signal,
+        redirect: protocol.redirect,
+      }),
     pipe(config, protocol.read, readWith),
   );
 
@@ -257,6 +270,7 @@ const invoke =
               namespace: model.xmlNamespace,
               errors: model.errors,
               signal: options.abortSignal,
+              handlerOptions: options.handlerOptions,
               streaming: options.streaming,
               checksum: options.checksum,
               expiresIn: options.expiresIn ?? 900,
@@ -286,14 +300,15 @@ export const byName = ({ factory, actions }) =>
 
 const noRegion = invalid("Missing AWS region");
 
-const badEndpoint = invalid("Expected an HTTP(S) endpoint origin");
+const badEndpoint = invalid(
+  "Expected an HTTP(S) endpoint, without query string nor credentials",
+);
 
 const invalidUrl = or(
   get("search"),
   get("hash"),
   get("username"),
   get("password"),
-  not(eq(get("pathname"), "/")),
   pipe(get("protocol"), not(isIn(["https:", "http:"]))),
 );
 

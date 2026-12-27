@@ -10,3 +10,11 @@ endpoint_url = https://files.example.com
 [services local]
 sns =
   endpoint_url = https://sns.example.com
+
+[profile ignored]
+ignore_configured_endpoint_urls = true
+endpoint_url = https://files.example.com
+
+[profile unclear]
+ignore_configured_endpoint_urls = yes
+endpoint_url = https://files.example.com

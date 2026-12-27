@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "@grucloud/aws-client-core": "^0.1.5",
-    "@grucloud/node-http-handler": "^0.1.1",
+    "@grucloud/node-http-handler": "^0.1.2",
     "riocuru": "0.12.1"
   },
   "peerDependencies": {

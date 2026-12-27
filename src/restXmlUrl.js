@@ -19,6 +19,7 @@ import {
   when,
 } from "riocuru";
 import { encodeUri } from "./sign.js";
+import { prefixOf } from "./url.js";
 
 // The URL of a request to S3
 
@@ -67,7 +68,16 @@ const labelOf = ({ label, field, check }) =>
     "",
   );
 
-const inHost = and(not(get("isCustom")), pipe(get("bucket"), isHostName));
+// 127.0.0.1 or [::1]: an address cannot have a bucket before it.
+const isAddress = pipe(get("url.hostname"), (name) =>
+  /^\[|^\d+(\.\d+){3}$/.test(name),
+);
+
+const inHost = and(
+  not(get("isCustom")),
+  not(isAddress),
+  pipe(get("bucket"), isHostName),
+);
 
 const toHost = switchCase(
   inHost,
@@ -81,7 +91,21 @@ const bucketPath = switchCase(
   pipe(get("bucket"), encodeUri, prepend("/")),
 );
 
+const withBucketPath = and(not(inHost), not(pipe(get("bucket"), isEmpty)));
+
+// The one of the endpoint. As in the AWS SDK, it only loses its last / before a bucket.
+const prefixPath = pipe(
+  all({ prefix: pipe(get("url"), prefixOf), isTrimmed: withBucketPath }),
+  switchCase(
+    get("isTrimmed"),
+    ({ prefix }) => prefix.replace(/\/$/, ""),
+    get("prefix"),
+  ),
+);
+
 const keyPath = pipe(get("key"), unless(isEmpty, encodePath));
+
+const pathOf = pipe(({ bucket, key }) => bucket + key, when(isEmpty, "/"));
 
 // { template: "/{Bucket}/{Key+}", input, url, isCustom, query } => URL
 export const toUrl = pipe(
@@ -92,10 +116,11 @@ export const toUrl = pipe(
   all({
     protocol: get("url.protocol"),
     host: toHost,
+    prefix: prefixPath,
     bucket: bucketPath,
     key: keyPath,
     query: pipe(get("query"), unless(isEmpty, prepend("?"))),
   }),
-  ({ protocol, host, bucket, key, query }) =>
-    new URL(`${protocol}//${host}${bucket}${key}${query}`),
+  ({ protocol, host, prefix, bucket, key, query }) =>
+    new URL(`${protocol}//${host}${prefix}${pathOf({ bucket, key })}${query}`),
 );

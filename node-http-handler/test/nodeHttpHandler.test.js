@@ -16,6 +16,7 @@ import {
   noop,
   omit,
   pick,
+  pluck,
   tap,
 } from "riocuru";
 import { SNSClient, ListTopicsCommand } from "@aws-sdk/client-sns";
@@ -275,6 +276,55 @@ test(
     tap(handleEach(["a", "b", "c", "d"])),
     connectionCount,
     expect(2),
+  ),
+);
+
+const createLogger = () => ({ warn: test.mock.fn() });
+
+const warningsOf = pipe(
+  get("handler.config.logger.warn.mock.calls"),
+  pluck(["arguments", 0]),
+);
+
+const EXCEEDED = "a request has exceeded the configured 50 ms requestTimeout.";
+
+test(
+  "warns when the answer takes longer than requestTimeout, as the AWS SDK",
+  pipe(
+    start(answer({ wait: 150 })),
+    withHandler({ requestTimeout: 50, logger: createLogger() }),
+    assign({ body: pipe(handle(), readBody) }),
+    all({ body: get("body"), warnings: warningsOf }),
+    expect({
+      body: "ok",
+      warnings: [
+        `@grucloud/node-http-handler - [WARN] ${EXCEEDED} Init client requestHandler with throwOnRequestTimeout=true to turn this into an error.`,
+      ],
+    }),
+  ),
+);
+
+test(
+  "rejects after requestTimeout with throwOnRequestTimeout",
+  pipe(
+    start(answer({ wait: 300 })),
+    withHandler({ requestTimeout: 50, throwOnRequestTimeout: true }),
+    rejects({
+      name: "TimeoutError",
+      code: "ETIMEDOUT",
+      message: `@grucloud/node-http-handler - [ERROR] ${EXCEEDED}`,
+    }),
+  ),
+);
+
+test(
+  "prefers the requestTimeout of the request",
+  pipe(
+    start(answer({ wait: 150 })),
+    withHandler({ requestTimeout: 50, throwOnRequestTimeout: true }),
+    handle({ createOptions: () => ({ requestTimeout: 5000 }) }),
+    readBody,
+    expect("ok"),
   ),
 );
 

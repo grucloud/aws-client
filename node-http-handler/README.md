@@ -16,6 +16,9 @@ const client = new SNSClient({ requestHandler });
 | ------------------------- | ----------------------------------------------------------------------------------- |
 | `connectionTimeout`       | 30000                                                                               |
 | `httpAgent`, `httpsAgent` | An `Agent` with `maxSockets: 50`, and `timeout: 4000` to close the idle connections |
+| `requestTimeout`          | None                                                                                |
+| `throwOnRequestTimeout`   | `false`: a warning after `requestTimeout`, as `@smithy/node-http-handler`           |
+| `logger`                  | `console`, for this warning                                                         |
 
 The connection timeout, in milliseconds, is the time to open a connection, TLS
 handshake included. It does not include the time to wait for a free connection,
@@ -29,5 +32,7 @@ A lost connection is named `TimeoutError`, so that the AWS SDK tries again.
 With `Expect: 100-continue`, the body is sent once the server agrees, or after a
 second without an answer.
 
-Other options of the Smithy handler, such as `requestTimeout` and `socketTimeout`,
-are ignored. HTTP/2 is not supported.
+`requestTimeout`, in milliseconds, is the time until the answer, without its body. It includes the time
+to wait for a free connection. A request may have its own: `client.send(command, { requestTimeout: 1e3 })`.
+
+Other options of the Smithy handler, such as `socketTimeout`, are ignored. HTTP/2 is not supported.

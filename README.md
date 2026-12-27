@@ -126,6 +126,13 @@ As with the AWS SDK:
 
 - `region`, `credentials`, `endpoint` and `maxAttempts` come from the configuration, a value
   or a function, then from the environment, then from the files of AWS.
+- `endpoint` may have a path, for a proxy. `ignoreConfiguredEndpointUrls`,
+  `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS` or `ignore_configured_endpoint_urls` in a profile ignore the
+  endpoint of the environment and of the files.
+- The credentials are kept until 5 minutes before their expiration.
+  `client.config.credentials({ forceRefresh: true })` loads them again, for the next requests too.
+- `send(command, { requestTimeout: 1000 })` gives its options to the `requestHandler`. With `fetch`, each
+  attempt has this time to get an answer. A `NodeHttpHandler` only warns, unless it has `throwOnRequestTimeout: true`.
 - The errors are instances of `NotFoundException`, `SNSServiceException`… with `$fault`,
   `$metadata` and `Code`.
 - A request is sent again after a temporary error, 3 attempts by default, 4 for DynamoDB, with the same

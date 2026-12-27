@@ -1,6 +1,5 @@
 import {
   all,
-  and,
   applyTo,
   assign,
   callProp,
@@ -12,6 +11,7 @@ import {
   or,
   pipe,
   reject,
+  set,
   switchCase,
   tryCatch,
   when,
@@ -112,14 +112,18 @@ const requestChecksumCalculation = checksumSetting({
   name: "request_checksum_calculation",
 });
 
-// An endpoint of the AWS SDK: a URL, { url }, or { protocol, hostname, port }
-const toOrigin = switchCase(
-  or(isString, (value) => value instanceof URL),
-  String,
-  get("url"),
-  pipe(get("url"), String),
-  ({ protocol = "https:", hostname, port = "" }) =>
-    `${protocol}//${hostname}:${port}`,
+// An endpoint of the AWS SDK: a URL, { url }, or { protocol, hostname, port, path }.
+// The AWS SDK ignores its query string.
+const toEndpoint = pipe(
+  switchCase(
+    or(isString, (value) => value instanceof URL),
+    String,
+    get("url"),
+    pipe(get("url"), String),
+    ({ protocol = "https:", hostname, port = "", path = "" }) =>
+      `${protocol}//${hostname}:${port}${path}`,
+  ),
+  callProp("replace", /[?#].*$/, ""),
 );
 
 // AWS_ENDPOINT_URL_SNS, AWS_ENDPOINT_URL, or endpoint_url in the files
@@ -133,19 +137,43 @@ const endpointSelectors = ({ serviceId }) => ({
     ] ?? profile.endpoint_url,
 });
 
-const isIgnored = and(
-  eq(() => process.env.AWS_IGNORE_CONFIGURED_ENDPOINT_URLS, "true"),
-  eq(get("config.endpoint"), undefined),
+// true, false, or undefined for another text: the next source is read
+const toBoolean = (text) => pipe({ true: true, false: false }, get([text]));
+
+// Only the endpoint of the code is used, with ignoreConfiguredEndpointUrls: true, or this
+// setting in the environment or in the profile.
+const readIsIgnored = pipe(
+  assign({
+    selectors: () => ({
+      environmentVariableSelector: pipe(
+        get("AWS_IGNORE_CONFIGURED_ENDPOINT_URLS"),
+        toBoolean,
+      ),
+      configFileSelector: pipe(
+        get("ignore_configured_endpoint_urls"),
+        toBoolean,
+      ),
+      default: false,
+    }),
+  }),
+  readSettings,
 );
 
-const endpoint = switchCase(
-  isIgnored,
-  undefined,
-  pipe(
-    assign({ field: () => "endpoint", selectors: endpointSelectors }),
-    setting,
-    when(Boolean, toOrigin),
+const configuredEndpoint = pipe(
+  assign({ isIgnored: readIsIgnored, selectors: endpointSelectors }),
+  switchCase(get("isIgnored"), undefined, readSettings),
+);
+
+const endpoint = pipe(
+  set("field", "endpoint"),
+  switchCase(
+    isGiven,
+    pipe(get("config.endpoint"), when(isFunction, applyTo())),
+    get("config.ignoreConfiguredEndpointUrls"),
+    undefined,
+    configuredEndpoint,
   ),
+  when(Boolean, toEndpoint),
 );
 
 const defaultCredentials = ({ config, loadDefaults }) =>

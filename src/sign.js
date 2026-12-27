@@ -109,11 +109,17 @@ export const encodeUri = pipe(
   callProp("replace", /[!'()*]/g, (character) => percentEncode(character)),
 );
 
-// The path is already encoded, and all the services but S3 encode it again.
+// The path is already encoded, and all the services but S3 encode it again, without the
+// empty segments.
 const canonicalPath = switchCase(
   eq(get("service"), "s3"),
   get("url.pathname"),
-  pipe(get("url.pathname"), encodeUri, callProp("replaceAll", "%2F", "/")),
+  pipe(
+    get("url.pathname"),
+    callProp("replace", /\/{2,}/g, "/"),
+    encodeUri,
+    callProp("replaceAll", "%2F", "/"),
+  ),
 );
 
 // The signature of { method, service, url, headers, names, payloadHash, time, scope, signedHeaders, signDigest }

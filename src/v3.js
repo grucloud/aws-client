@@ -38,6 +38,7 @@ import {
 import { followRedirect } from "./v3Redirect.js";
 import { encodeUpload } from "./v3Upload.js";
 import { abortError } from "./v3Body.js";
+import { cacheCredentials } from "./credentials.js";
 
 export { createPaginator } from "./v3Paginator.js";
 export { createWaiter, orFail } from "./v3Waiter.js";
@@ -131,12 +132,30 @@ const connect = pipe(
     ),
     transport: pipe(get("config"), transportOf),
   }),
+  // One cache for the requests of all the regions, and for config.credentials()
+  assign({
+    cache: pipe(
+      all({
+        clock: pipe(get("clock"), correctedDate),
+        keepPermanent: () => true,
+      }),
+      cacheCredentials,
+    ),
+  }),
+  assign({
+    credentials: switchCase(
+      pipe(get("resolved.credentials"), isFunction),
+      ({ cache, resolved }) => cache(resolved.credentials),
+      get("resolved.credentials"),
+    ),
+  }),
   assign({
     options: ({
       config,
       clock,
       transport,
-      resolved: { region, credentials, endpoint },
+      credentials,
+      resolved: { region, endpoint },
     }) => ({
       region,
       credentials,
@@ -146,8 +165,9 @@ const connect = pipe(
       fetch: withClock({ clock, transport }),
     }),
   }),
-  ({ config, factory, clock, options, resolved }) => ({
+  ({ config, factory, clock, options, resolved, credentials }) => ({
     ...resolved,
+    credentials,
     clock,
     quota: createQuota(),
     // fetch decompresses the answers, a requestHandler does not.
@@ -186,9 +206,17 @@ const isChecksumDefault = eq(
   "WHEN_SUPPORTED",
 );
 
-const send = ({ connection, command, input, signal, isDefault }) =>
+const send = ({
+  connection,
+  command,
+  input,
+  signal,
+  handlerOptions,
+  isDefault,
+}) =>
   connection.invoke(command.operation, input, {
     abortSignal: signal,
+    handlerOptions,
     streaming: true,
     checksum: { isDefault, compute: computeChecksum, encodeUpload },
   });
@@ -276,8 +304,9 @@ const run = pipe(
   followRedirect(sendAndConvert),
 );
 
-const toProvider = (connect) => (name) =>
-  pipe(connect, get(name), when(isFunction, applyTo()));
+// The options are the ones of the credentials: { forceRefresh: true }
+const toProvider = (connect) => (name) => (options) =>
+  pipe({}, connect, get(name), when(isFunction, applyTo(options)));
 
 const settings = pipe(
   toProvider,
@@ -309,9 +338,11 @@ const createClient = (service) =>
         this.config = { ...config, ...settings(this.connect) };
       }
 
-      send(command, { abortSignal: signal } = {}) {
+      // The requestHandler gets all the options, requestTimeout for example.
+      send(command, handlerOptions = {}) {
+        const { abortSignal: signal } = handlerOptions;
         return pipe(
-          { service, command, signal },
+          { service, command, signal, handlerOptions },
           assign({ connection: this.connect }),
           run,
         );

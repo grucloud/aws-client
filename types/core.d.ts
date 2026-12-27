@@ -7,6 +7,11 @@ export type Provider<T> = () => Promise<T>;
 
 export type Setting<T> = T | Provider<T>;
 
+/** forceRefresh: true loads the credentials again. */
+export type CredentialProvider = (
+  options?: Record<string, any>,
+) => Promise<AwsCredentialIdentity>;
+
 export interface AwsCredentialIdentity {
   readonly accessKeyId: string;
   readonly secretAccessKey: string;
@@ -24,6 +29,7 @@ export interface Endpoint {
   protocol: string;
   hostname: string;
   port?: number;
+  /** The start of the paths: "/aws" */
   path: string;
 }
 
@@ -32,10 +38,12 @@ export type ChecksumMode = "WHEN_SUPPORTED" | "WHEN_REQUIRED";
 /** The missing settings come from the environment, then from the files of AWS. */
 export interface ClientConfig {
   region?: Setting<string>;
-  credentials?: Setting<AwsCredentialIdentity>;
+  credentials?: AwsCredentialIdentity | CredentialProvider;
   /** The profile of the files of AWS */
   profile?: string;
   endpoint?: Setting<string | URL | { url: string | URL } | Endpoint>;
+  /** Ignores the endpoint of the environment and of the files */
+  ignoreConfiguredEndpointUrls?: boolean;
   /** 3 by default, 4 for DynamoDB */
   maxAttempts?: Setting<number>;
   requestHandler?: RequestHandler;
@@ -46,7 +54,7 @@ export interface ClientConfig {
 
 export interface ResolvedClientConfig {
   region: Provider<string>;
-  credentials: Provider<AwsCredentialIdentity>;
+  credentials: CredentialProvider;
   maxAttempts: Provider<number>;
   requestHandler?: RequestHandler;
 }
@@ -68,6 +76,8 @@ export interface MetadataBearer {
 
 export interface SendOptions {
   abortSignal?: AbortSignal;
+  /** In milliseconds, for each attempt. A NodeHttpHandler only warns without throwOnRequestTimeout. */
+  requestTimeout?: number;
 }
 
 /** Service is the name of a service, and refuses the commands of the other ones. */

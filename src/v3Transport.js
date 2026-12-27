@@ -141,25 +141,61 @@ const toFetchStream = pipe(
   set("duplex", "half"),
 );
 
+// As fetch-http-handler of the AWS SDK
+const timeoutError = (requestTimeout) =>
+  Object.assign(
+    new Error(`Request did not complete within ${requestTimeout} ms`),
+    { name: "TimeoutError" },
+  );
+
+const startTimer = ({ controller, requestTimeout }) =>
+  setTimeout(
+    () => controller.abort(timeoutError(requestTimeout)),
+    requestTimeout,
+  );
+
+const anySignal = ({ controller, options: { signal } }) =>
+  AbortSignal.any([controller.signal, signal].filter(Boolean));
+
+// { send, options, requestTimeout }: the time until the answer, without its body
+const sendWithTimeout = pipe(
+  assign({ controller: () => new AbortController() }),
+  assign({ timer: startTimer, signal: anySignal }),
+  tryCatch(
+    ({ send, options, signal }) => send({ ...options, signal }),
+    reject,
+    pipe(get("timer"), clearTimeout),
+  ),
+);
+
 export const fromFetch =
   (fetch) =>
   // eslint-disable-next-line riocuru/no-multiple-params -- The API of fetch.
   (url, options) =>
     pipe(
       options,
-      when(isStream, toFetchStream),
-      // eslint-disable-next-line riocuru/prefer-curried-function -- The API of fetch.
-      (options) => fetch(url, options),
+      all({
+        requestTimeout: get("handlerOptions.requestTimeout"),
+        options: pipe(omit(["handlerOptions"]), when(isStream, toFetchStream)),
+        send: () => (options) => fetch(url, options),
+      }),
+      switchCase(get("requestTimeout"), sendWithTimeout, ({ send, options }) =>
+        send(options),
+      ),
     );
 
 // The requestHandler of the AWS SDK => fetch
 export const fromRequestHandler =
   (requestHandler) =>
   // eslint-disable-next-line riocuru/no-multiple-params -- The API of fetch.
-  (url, { signal, ...request }) =>
+  (url, { signal, handlerOptions, ...request }) =>
     pipe(
       { url, ...request },
       toRequest,
-      (request) => requestHandler.handle(request, { abortSignal: signal }),
+      (request) =>
+        requestHandler.handle(request, {
+          ...handlerOptions,
+          abortSignal: signal,
+        }),
       toResponse,
     );

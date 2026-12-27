@@ -173,7 +173,7 @@ test("unexpected envelope", () =>
 
 test("invalid endpoint", () =>
   assert.rejects(
-    sns({ ...base, endpoint: "https://example.org/path" })("ListTopics"),
+    sns({ ...base, endpoint: "https://example.org/?path" })("ListTopics"),
     /endpoint/,
   ));
 

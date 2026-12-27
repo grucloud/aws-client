@@ -167,6 +167,8 @@ const send = tryCatch(
     assign({
       protocol: get("request.protocol"),
       connectionTimeout: get("config.connectionTimeout"),
+      throwOnRequestTimeout: get("config.throwOnRequestTimeout"),
+      logger: get("config.logger"),
       options: toOptions,
       write: toWrite,
     }),
@@ -180,7 +182,17 @@ const toConfig = ({
   connectionTimeout = CONNECTION_TIMEOUT,
   httpAgent = new http.Agent(agentOptions),
   httpsAgent = new https.Agent(agentOptions),
-} = {}) => ({ connectionTimeout, httpAgent, httpsAgent });
+  requestTimeout,
+  throwOnRequestTimeout = false,
+  logger = console,
+} = {}) => ({
+  connectionTimeout,
+  httpAgent,
+  httpsAgent,
+  requestTimeout,
+  throwOnRequestTimeout,
+  logger,
+});
 
 // The requestHandler of the AWS SDK clients
 /* eslint-disable riocuru/no-class, riocuru/no-multiple-params -- The API of @smithy/node-http-handler. */
@@ -191,8 +203,16 @@ export class NodeHttpHandler {
     this.config = toConfig(options);
   }
 
-  handle(request, { abortSignal } = {}) {
-    return send({ request, config: this.config, signal: abortSignal });
+  handle(
+    request,
+    { abortSignal, requestTimeout = this.config.requestTimeout } = {},
+  ) {
+    return send({
+      request,
+      config: this.config,
+      signal: abortSignal,
+      requestTimeout,
+    });
   }
 
   destroy() {

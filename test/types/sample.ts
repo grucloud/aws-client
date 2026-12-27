@@ -49,6 +49,7 @@ export const settings = async () => {
     credentials: { accessKeyId: "id", secretAccessKey: "secret" },
     endpoint: "https://127.0.0.1:9297",
     maxAttempts: 5,
+    ignoreConfiguredEndpointUrls: true,
   });
   new S3Client({
     forcePathStyle: true,
@@ -62,7 +63,9 @@ export const settings = async () => {
 
   const client = new SNSClient({ region: "us-east-1" });
   const region: string = await client.config.region();
-  const { accessKeyId } = await client.config.credentials();
+  const { accessKeyId } = await client.config.credentials({
+    forceRefresh: true,
+  });
   client.destroy();
   return [region, accessKeyId];
 };
@@ -70,6 +73,7 @@ export const settings = async () => {
 export const commands = async (client: SNSClient, s3: S3Client) => {
   const output = await client.send(new ListTopicsCommand({}), {
     abortSignal: AbortSignal.timeout(1000),
+    requestTimeout: 1000,
   });
   isTrue<
     Equal<(typeof output)["$metadata"]["httpStatusCode"], number | undefined>
