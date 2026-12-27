@@ -5,10 +5,12 @@ import {
   assign,
   callProp,
   eq,
+  filterOut,
   first,
   groupBy,
   get,
   identity,
+  includes,
   isEmpty,
   isIn,
   map,
@@ -21,6 +23,7 @@ import {
   size,
   some,
   switchCase,
+  tap,
   tryCatch,
   unless,
   values,
@@ -77,8 +80,18 @@ export const toChunks = (body) => ({
 // The Response of fetch refuses a body with these ones.
 const isEmptyStatus = pipe(get("statusCode"), isIn([204, 205, 304]));
 
+// Until it is read, even an empty body keeps its connection.
+const drain = tap.if(
+  and(isEmptyStatus, pipe(get("body"), isIterable)),
+  pipe(get("body"), toChunks, Array.fromAsync),
+);
+
+// HTTP/2 has its status in the headers too, as ":status".
+const isPseudoHeader = pipe(first, callProp("startsWith", ":"));
+
 const toResponse = pipe(
   get("response"),
+  drain,
   all({
     // Bytes, a Blob or a stream, which is not read here
     body: switchCase(
@@ -87,7 +100,12 @@ const toResponse = pipe(
       pipe(get("body"), when(isIterable, toChunks)),
     ),
     status: get("statusCode"),
-    headers: get("headers"),
+    headers: pipe(
+      get("headers", {}),
+      Object.entries,
+      filterOut(isPseudoHeader),
+      Object.fromEntries,
+    ),
   }),
   ({ body, ...options }) => new Response(body, options),
 );
@@ -118,7 +136,17 @@ const locationOf = all({
 
 const isStream = pipe(get("body"), isIterable);
 
-const isChunked = and(isStream, not(get("headers.content-length")));
+const isHttp2 = pipe(
+  get("requestHandler.metadata.handlerProtocol", ""),
+  includes("h2"),
+);
+
+// HTTP/2 has its own frames, and refuses this header.
+const isChunked = and(
+  isStream,
+  not(get("headers.content-length")),
+  not(isHttp2),
+);
 
 const addChunked = when(
   isChunked,
@@ -127,10 +155,14 @@ const addChunked = when(
   }),
 );
 
-const toRequest = pipe(addChunked, ({ url, ...request }) => ({
-  ...request,
-  ...locationOf(url),
-}));
+const toRequest = pipe(
+  addChunked,
+  omit(["requestHandler"]),
+  ({ url, ...request }) => ({
+    ...request,
+    ...locationOf(url),
+  }),
+);
 
 // fetch wants a web stream, and refuses the header expect.
 const toFetchStream = pipe(
@@ -190,7 +222,7 @@ export const fromRequestHandler =
   // eslint-disable-next-line riocuru/no-multiple-params -- The API of fetch.
   (url, { signal, handlerOptions, ...request }) =>
     pipe(
-      { url, ...request },
+      { url, requestHandler, ...request },
       toRequest,
       (request) =>
         requestHandler.handle(request, {

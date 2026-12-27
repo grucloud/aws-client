@@ -209,6 +209,8 @@ These are different on purpose:
 - A waiter makes its last attempt 500 ms before the end of `maxWaitTime`, where the AWS SDK sends requests without
   a pause. It does not log a warning when the answers are 403.
 - `abortSignal` has to be an `AbortSignal` of Node.js, not the one of a package such as `abort-controller`.
+- With an HTTP/2 handler, `NodeHttp2Handler`, a stream with a checksum can be sent. The AWS SDK fails: it adds
+  `transfer-encoding`, which HTTP/2 refuses.
 - An `endpoint` in parts may be `{ protocol: "https", hostname, path: "v1" }`. The AWS SDK needs `https:`, and adds
   a path without `/` to the hostname: the request goes to another host.
 - An error of AWS without a message has `HTTP 403` as its message, where the AWS SDK has `UnknownError`.
