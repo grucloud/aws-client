@@ -1,6 +1,7 @@
 import http from "node:http";
 import https from "node:https";
 import { once } from "node:events";
+import { finished, Readable } from "node:stream";
 import {
   pipe,
   all,
@@ -91,22 +92,50 @@ const limitRequest = pipe(
     ),
 );
 
-const waitForResponse = (request) => once(request, "response");
+const rejectWith = ({ request, reject }) =>
+  when(
+    Boolean,
+    tap((error) => {
+      reject(error);
+      request.destroy(error);
+    }),
+  );
+
+// Rejects with the error of the body. The request alone would not give it: it may wait for a
+// free connection, and pipeline destroys it without the error.
+// In an array: a pipeline would wait for the promise.
+const failureOf = pipe(
+  assign({ failure: () => [Promise.withResolvers()] }),
+  tap(({ body, request, failure: [{ reject }] }) => {
+    finished(body, { writable: false }, rejectWith({ request, reject }));
+  }),
+  ({ failure: [{ promise }] }) => [promise],
+);
+
+const watchBody = switchCase(
+  ({ body }) => body instanceof Readable,
+  failureOf,
+  () => [],
+);
+
+const waitForResponse = ({ request, failures }) =>
+  Promise.race([once(request, "response"), ...failures]);
 
 const createRequest = ({ protocol, options }) =>
   modules[protocol].request(options);
 
 // Send with node:http or node:https, and return the response with its stream.
+// body: the stream which write sends, if there is one
 // write: sends the body and ends the request
 export const sendRequest = pipe(
   assign({ request: createRequest }),
   tap(pipe(get("request"), callProp("on", "error", noop))),
   tap(limitConnection),
   tap(when(get("requestTimeout"), limitRequest)),
+  assign({ failures: watchBody }),
   tap(({ write, request }) => {
     write(request);
   }),
-  get("request"),
   waitForResponse,
   first,
 );

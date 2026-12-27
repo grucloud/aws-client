@@ -32,6 +32,9 @@ A lost connection is named `TimeoutError`, so that the AWS SDK tries again.
 With `Expect: 100-continue`, the body is sent once the server agrees, or after a
 second without an answer.
 
+When the stream of a body fails or is closed, the request is rejected at once with its error.
+`@smithy/node-http-handler` 4.14.2 never answers.
+
 `requestTimeout`, in milliseconds, is the time until the answer, without its body. It includes the time
 to wait for a free connection. A request may have its own: `client.send(command, { requestTimeout: 1e3 })`.
 

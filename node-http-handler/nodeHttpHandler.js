@@ -170,6 +170,7 @@ const send = tryCatch(
       throwOnRequestTimeout: get("config.throwOnRequestTimeout"),
       logger: get("config.logger"),
       options: toOptions,
+      body: get("request.body"),
       write: toWrite,
     }),
     sendRequest,

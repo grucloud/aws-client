@@ -10,14 +10,17 @@ import {
   all,
   assign,
   callProp,
+  flatMap,
   forEach,
   get,
+  identity,
   map,
   noop,
   omit,
   pick,
   pluck,
   tap,
+  tryCatch,
 } from "riocuru";
 import { SNSClient, ListTopicsCommand } from "@aws-sdk/client-sns";
 import { NodeHttpHandler as SmithyHandler } from "@smithy/node-http-handler";
@@ -404,6 +407,71 @@ test(
     handle(upload),
     readBody,
     expect("abc"),
+  ),
+);
+
+const boom = new Error("boom");
+
+const streamOf = (chunks) => Readable.from(chunks);
+
+const failLater = pipe(
+  () => [Buffer.from("a"), Promise.reject(boom)],
+  streamOf,
+);
+
+// An error which was already given, when the request starts
+const failBefore = pipe(
+  () => new Readable({ read: noop }),
+  tap(callProp("on", "error", noop)),
+  tap(callProp("destroy", boom)),
+);
+
+const close = pipe(() => ["a"], streamOf, tap(callProp("destroy")));
+
+const FAILURES = {
+  "fails while it is sent": [failLater, boom],
+  "has failed before": [failBefore, boom],
+  "is closed": [close, { code: "ERR_STREAM_PREMATURE_CLOSE" }],
+};
+
+// The only connection is taken by a request without an answer.
+const takeConnection = tap((context) => {
+  pipe(context, tryCatch(handle(), noop));
+});
+
+const PREPARATIONS = {
+  "": identity,
+  ", without a free connection": takeConnection,
+};
+
+pipe(
+  FAILURES,
+  Object.entries,
+  flatMap(([name, [createBody, expected]]) =>
+    Object.entries(PREPARATIONS).map(([detail, prepare]) => ({
+      name: `gives the error of a body which ${name}${detail}`,
+      createBody,
+      expected,
+      prepare,
+    })),
+  ),
+  forEach(({ name, createBody, expected, prepare }) =>
+    test(
+      name,
+      { timeout: 5e3 },
+      pipe(
+        start(silent),
+        withHandler({
+          httpAgent: new http.Agent({ keepAlive: true, maxSockets: 1 }),
+        }),
+        prepare,
+        (context) =>
+          assert.rejects(
+            () => handle({ method: "PUT", body: createBody() })(context),
+            expected,
+          ),
+      ),
+    ),
   ),
 );
 
