@@ -22,7 +22,7 @@ import { contentType, sign } from "./sign.js";
 import { cacheCredentials } from "./credentials.js";
 import { partition } from "./partitions.js";
 
-export { partition };
+export { cacheCredentials, partition };
 
 const invalid = (message) => () => reject(new TypeError(message));
 

@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "test": "node --test '**/*.test.js'",
-    "lint": "eslint src clients scripts test",
+    "lint": "eslint src clients credentials scripts test",
     "download": "node scripts/download.js",
     "compile": "node scripts/compile.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 '**/*.test.js'",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-include='credentials/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 '**/*.test.js'",
     "test:emulator": "node --test --test-global-setup=./test/setup.js --test-concurrency=1 --test-timeout=60000 './clients/*/integration/*.js'"
   },
   "devDependencies": {
@@ -16,7 +16,9 @@
     "@aws-sdk/client-iam": "3.1197.0",
     "@aws-sdk/client-sns": "3.1197.0",
     "@aws-sdk/client-sts": "3.1197.0",
+    "@aws-sdk/credential-providers": "3.1197.0",
     "@grucloud/docker-client": "14.0.0",
+    "@smithy/node-config-provider": "4.6.2",
     "eslint": "10.17.0",
     "eslint-plugin-riocuru": "0.60.0",
     "prettier": "^3.3.3",
@@ -24,6 +26,7 @@
   },
   "workspaces": [
     "src",
-    "clients/*"
+    "clients/*",
+    "credentials"
   ]
 }

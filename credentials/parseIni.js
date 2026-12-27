@@ -1,0 +1,100 @@
+import {
+  pipe,
+  get,
+  and,
+  eq,
+  reduce,
+  callProp,
+  switchCase,
+  first,
+  isIn,
+  append,
+  omit,
+  all,
+  when,
+  prepend,
+} from "riocuru";
+
+const types = ["profile", "sso-session", "services"];
+
+// [profile dev] is profile.dev, and [other dev] is ignored
+const typedSection = switchCase(
+  pipe(get(1), isIn(types)),
+  ([, type, , name]) => type + "." + name,
+  undefined,
+);
+
+const sectionName = (header) =>
+  pipe(
+    header,
+    callProp("match", /^([\w-]+)\s(["'])?([\w\-@+.%:/]+)\2$/),
+    switchCase(Boolean, typedSection, header),
+  );
+
+const readText = pipe(
+  callProp("split", /(?:^|\s)[;#]/),
+  first,
+  callProp("trim"),
+  all({
+    header: callProp("match", /^\[(.*)\]$/),
+    setting: callProp("match", /^([^=]+?)\s*=\s*(.*)$/),
+  }),
+);
+
+const openSection =
+  ({ settings }) =>
+  ({ header }) => ({ settings, section: sectionName(header[1]) });
+
+const openGroup =
+  (state) =>
+  ({ setting }) => ({ ...state, group: setting[1] });
+
+const addSetting =
+  ({ settings, section, group }) =>
+  ({ setting: [, name, value] }) => ({
+    section,
+    group,
+    settings: pipe(
+      settings,
+      append([
+        {
+          section,
+          value,
+          name: pipe(
+            name,
+            when(() => group, prepend(group + ".")),
+          ),
+        },
+      ]),
+    ),
+  });
+
+// The indented lines after "s3 =" are a group: s3.<name>
+const groupOf = ({ state, line }) =>
+  pipe(
+    state,
+    when(() => /^\S/.test(line), omit(["group"])),
+  );
+
+// eslint-disable-next-line riocuru/no-multiple-params -- The signature of a reducer.
+const readLine = (state, line) =>
+  pipe(
+    line,
+    readText,
+    switchCase(
+      get("header"),
+      openSection(state),
+      and(() => state.section, get("setting"), eq(get("setting.2"), "")),
+      openGroup(state),
+      and(() => state.section, get("setting")),
+      addSetting(groupOf({ state, line })),
+      () => state,
+    ),
+  );
+
+// The settings of a file: { section, name, value }
+export const parseIni = pipe(
+  callProp("split", /\r?\n/),
+  reduce(readLine, { settings: [] }),
+  get("settings"),
+);
