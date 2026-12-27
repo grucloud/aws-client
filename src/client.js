@@ -13,18 +13,26 @@ import {
   isIn,
   eq,
   prepend,
+  includes,
 } from "riocuru";
 
 import { encode } from "./query.js";
 import { read } from "./xml.js";
-import { sign } from "./sign.js";
+import { contentType, sign } from "./sign.js";
 import { partition } from "./partitions.js";
 
 export { partition };
 
 const invalid = (message) => () => reject(new TypeError(message));
 
+const headersFor = switchCase(
+  get("unsigned"),
+  () => ({ "content-type": contentType }),
+  sign,
+);
+
 const send = ({
+  unsigned,
   region,
   service,
   ec2Query,
@@ -38,9 +46,9 @@ const send = ({
   signal,
 }) =>
   pipe(
-    { region, url, credentials, body, service },
+    { unsigned, region, url, credentials, body, service },
     assign({ date: clock }),
-    sign,
+    headersFor,
     (headers) =>
       transport(url, {
         method: "POST",
@@ -52,7 +60,9 @@ const send = ({
     read({ action, shape: output, ec2Query }),
   );
 
-const request = pipe(
+const encodeAndSend = pipe(assign({ body: encode }), send);
+
+const signedRequest = pipe(
   assign({
     credentials: pipe(get("credentials"), when(isFunction, applyTo())),
   }),
@@ -62,9 +72,11 @@ const request = pipe(
       not(get("credentials.secretAccessKey")),
     ),
     invalid("Missing AWS credentials"),
-    pipe(assign({ body: encode }), send),
+    encodeAndSend,
   ),
 );
+
+const request = switchCase(get("unsigned"), encodeAndSend, signedRequest);
 
 const invoke =
   (model) =>
@@ -81,6 +93,7 @@ const invoke =
             action,
             input,
             version: model.version,
+            unsigned: pipe(model, get("unsigned", []), includes(action)),
             shape: model.operations[action][0],
             output: model.operations[action][1],
             signal: options.abortSignal,

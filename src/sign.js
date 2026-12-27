@@ -49,11 +49,13 @@ const signature =
       hex,
     );
 
+export const contentType = "application/x-www-form-urlencoded; charset=utf-8";
+
 const requestHeaders = ({ url, time, credentials }) =>
   pipe(
     url,
     all({
-      "content-type": "application/x-www-form-urlencoded; charset=utf-8",
+      "content-type": contentType,
       host: get("host"),
       "x-amz-date": time,
     }),

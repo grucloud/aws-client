@@ -20,6 +20,38 @@ const result = await client("GetCallerIdentity");
 Pass an input object as the second argument. You can also supply an async
 credentials provider. Pagination and retries are managed by the caller.
 
-Every request is signed, so credentials are always required. The AWS SDK can
-call `AssumeRoleWithWebIdentity` and `AssumeRoleWithSAML` without credentials.
-This client cannot.
+## Credentials from a web identity or SAML
+
+`AssumeRoleWithWebIdentity` and `AssumeRoleWithSAML` are sent without a
+signature, so they need no credentials. Use them as the credentials provider of
+another client, for example with the token of a Kubernetes service account:
+
+```js
+import { readFile } from "node:fs/promises";
+import { sts } from "@grucloud/aws-client-sts";
+
+const region = "us-east-1";
+
+const credentials = async () => {
+  const { Credentials } = await sts({ region })("AssumeRoleWithWebIdentity", {
+    RoleArn: process.env.AWS_ROLE_ARN,
+    RoleSessionName: "my-app",
+    WebIdentityToken: await readFile(
+      process.env.AWS_WEB_IDENTITY_TOKEN_FILE,
+      "utf8",
+    ),
+  });
+  return {
+    accessKeyId: Credentials.AccessKeyId,
+    secretAccessKey: Credentials.SecretAccessKey,
+    sessionToken: Credentials.SessionToken,
+  };
+};
+
+const client = sts({ region, credentials });
+
+const result = await client("GetCallerIdentity");
+```
+
+The provider is called for each request. Keep its result until
+`Credentials.Expiration` to avoid a call to STS each time.

@@ -111,7 +111,7 @@ const answer = ({ action, output, ec2Query, names = {} }) =>
     tag(action + "Response"),
   );
 
-// The region and the service of the signature
+// The region and the service of the signature, undefined without signature
 const scope = pipe(
   get("headers.authorization", ""),
   callProp("match", /Credential=TEST\/\d+\/([^,]+)/),
@@ -168,7 +168,7 @@ const run =
       summary,
     );
 
-const compare = ({ sdk, name, action, ignore, ...options }) =>
+const compare = ({ sdk, name, action, ...options }) =>
   pipe(
     [ours, theirs],
     map((send) =>
@@ -179,12 +179,10 @@ const compare = ({ sdk, name, action, ignore, ...options }) =>
         Command: sdk[action + "Command"],
       })(send),
     ),
-    map(omit(ignore)),
     ([actual, expected]) => assert.deepEqual(actual, expected, action),
   );
 
-// Every operation, with all the fields of its input and of its output. The SDK
-// does not sign AssumeRoleWithSAML and AssumeRoleWithWebIdentity.
+// Every operation, with all the fields of its input and of its output
 export const compareOperations = ({
   model,
   ec2Query,
@@ -201,7 +199,6 @@ export const compareOperations = ({
         region: config.region,
         action,
         input: sample(input),
-        ignore: ["scope"],
         reply: answer({ action, output, ec2Query, names: names[action] }),
       }),
     ),
@@ -233,7 +230,6 @@ export const compareRegions = ({ action, ec2Query, ...options }) =>
         region,
         action,
         input: {},
-        ignore: [],
         reply: answer({ action, output: {}, ec2Query }),
       }),
     ),

@@ -19,6 +19,8 @@ import {
   not,
   prepend,
   reject,
+  isEmpty,
+  omit,
 } from "riocuru";
 
 const type = (name) => eq(get("type"), name);
@@ -94,6 +96,15 @@ const operations = (inputName) => (shapes) =>
     Object.fromEntries,
   );
 
+// The operations which AWS accepts without a signature
+const unsigned = pipe(
+  Object.entries,
+  filter(([, { traits }]) =>
+    pipe({ ...traits }, get(["smithy.api#auth"], ["sigv4"]), isEmpty),
+  ),
+  map(([id]) => id.split("#")[1]),
+);
+
 const inputName = switchCase(
   eq("ec2"),
   () => requestName,
@@ -105,8 +116,10 @@ export const compile = (service) =>
     validate(service),
     all({
       version: pipe(values, find(type("service")), get("version")),
+      unsigned,
       operations: operations(inputName(service)),
     }),
+    when(pipe(get("unsigned"), isEmpty), omit(["unsigned"])),
     JSON.stringify,
     (json) => format(json, { parser: "json" }),
   );

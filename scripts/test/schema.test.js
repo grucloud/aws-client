@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pipe, get, tap, size } from "riocuru";
 import { select } from "../schema.js";
-import { build } from "../compile.js";
+import { build, compile } from "../compile.js";
 import { fetchModel, downloadModels } from "../download.js";
 
 const expect = (expected) => (value) => assert.deepEqual(value, expected);
@@ -114,3 +114,32 @@ test(
     expect({ version: "2010-03-31", operations: {} }),
   ),
 );
+
+const operation = {
+  type: "operation",
+  input: { target: "smithy.api#Unit" },
+  output: { target: "smithy.api#Unit" },
+};
+
+const mixed = {
+  shapes: {
+    ...model.shapes,
+    "com.amazonaws.sns#Signed": operation,
+    "com.amazonaws.sns#Open": {
+      ...operation,
+      traits: { "smithy.api#auth": [] },
+    },
+  },
+};
+
+test("compile lists the operations sent without a signature", () =>
+  pipe(
+    mixed,
+    compile("sns"),
+    JSON.parse,
+    expect({
+      version: "2010-03-31",
+      unsigned: ["Open"],
+      operations: { Signed: [{}, {}], Open: [{}, {}] },
+    }),
+  ));
