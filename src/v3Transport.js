@@ -19,9 +19,11 @@ import {
   reject,
   set,
   size,
+  some,
   switchCase,
   tryCatch,
   unless,
+  values,
   when,
 } from "riocuru";
 
@@ -49,6 +51,9 @@ export const explainNetworkErrors = (send) =>
   tryCatch(send, pipe(when(isNetworkError, toNetworkError), reject));
 
 export const isIterable = (value) => Symbol.asyncIterator in Object(value);
+
+// A request with a stream
+export const hasStream = pipe(get("input"), values, some(isIterable));
 
 const toIterator = ({ body, iterator }) => ({
   next: explainNetworkErrors(() => iterator.next()),

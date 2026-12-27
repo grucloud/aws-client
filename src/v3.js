@@ -11,11 +11,11 @@ import {
   isFunction,
   lte,
   map,
+  memoize,
   not,
   or,
   pipe,
   reject,
-  some,
   switchCase,
   tap,
   tryCatch,
@@ -32,8 +32,10 @@ import {
   explainNetworkErrors,
   fromFetch,
   fromRequestHandler,
+  hasStream,
   isIterable,
 } from "./v3Transport.js";
+import { followRedirect } from "./v3Redirect.js";
 import { encodeUpload } from "./v3Upload.js";
 import { abortError } from "./v3Body.js";
 
@@ -150,7 +152,10 @@ const connect = pipe(
     quota: createQuota(),
     // fetch decompresses the answers, a requestHandler does not.
     isRaw: Boolean(config.requestHandler?.handle),
+    followRegionRedirects: config.followRegionRedirects,
     invoke: factory(options),
+    // A client for each region, which keeps its credentials
+    inRegion: memoize()((region) => factory({ ...options, region })),
   }),
 );
 
@@ -236,8 +241,24 @@ const createSend = (context) => () =>
     explainErrors,
   );
 
-// A stream is read once.
-const hasStream = pipe(get("input"), values, some(isIterable));
+const sendAndConvert = pipe(
+  assign({
+    send: createSend,
+    // A stream is read once.
+    maxAttempts: switchCase(hasStream, 1, get("connection.maxAttempts")),
+    quota: get("connection.quota"),
+    baseDelay: get("service.baseDelay"),
+    convert: pipe(
+      all({
+        operation: get("command.operation"),
+        isRaw: get("connection.isRaw"),
+        input: get("input"),
+      }),
+      convertOutput,
+    ),
+  }),
+  ({ convert, ...options }) => pipe(options, withRetries, convert),
+);
 
 const run = pipe(
   assign({
@@ -252,21 +273,7 @@ const run = pipe(
       prepareInput,
     ),
   }),
-  assign({
-    send: createSend,
-    maxAttempts: switchCase(hasStream, 1, get("connection.maxAttempts")),
-    quota: get("connection.quota"),
-    baseDelay: get("service.baseDelay"),
-    convert: pipe(
-      all({
-        operation: get("command.operation"),
-        isRaw: get("connection.isRaw"),
-        input: get("input"),
-      }),
-      convertOutput,
-    ),
-  }),
-  ({ convert, ...options }) => pipe(options, withRetries, convert),
+  followRedirect(sendAndConvert),
 );
 
 const toProvider = (connect) => (name) =>

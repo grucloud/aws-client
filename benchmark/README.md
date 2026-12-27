@@ -2,10 +2,10 @@
 
 | Service | Size in bytes |  GruCloud | AWS SDK v3 |   GruCloud vs AWS |
 | ------- | ------------- | --------: | ---------: | ----------------: |
-| EC2     | Installed     | 1,134,309 | 24,517,198 | **95.4% smaller** |
+| EC2     | Installed     | 1,136,215 | 24,517,198 | **95.4% smaller** |
 | EC2     | Bundled       |    67,661 |    902,153 | **92.5% smaller** |
 | EC2     | Gzipped       |    21,983 |    242,850 | **90.9% smaller** |
-| S3      | Installed     |   529,064 |  8,574,674 | **93.8% smaller** |
+| S3      | Installed     |   531,133 |  8,574,674 | **93.8% smaller** |
 | S3      | Bundled       |    61,130 |    432,943 | **85.9% smaller** |
 | S3      | Gzipped       |    20,252 |    133,068 | **84.8% smaller** |
 

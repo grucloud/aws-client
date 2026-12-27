@@ -64,7 +64,9 @@ The first three do not apply to the `v3` entry point.
   decompressed by the other one, which uses `fetch`. With the option `fetch`, `v3` decompresses it too, and
   does not verify its checksum.
 - With a customer key, pass `SSECustomerKey` in base64 and its `SSECustomerKeyMD5`.
-- The client has to be in the region of the bucket. Otherwise, S3 answers `PermanentRedirect`.
+- The client has to be in the region of the bucket. Otherwise, S3 answers `PermanentRedirect`. With the `v3`
+  entry point and `followRegionRedirects: true`, the request is sent again to the region of the bucket,
+  except for a stream which is already read.
 - A key with a segment `.` or `..` is refused, since a URL cannot have one.
 
 Access points, directory buckets, S3 Object Lambda and `SelectObjectContent` are not supported.
