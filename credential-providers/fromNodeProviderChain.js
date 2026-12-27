@@ -72,8 +72,12 @@ const load = switchCase(
   ),
 );
 
+const CACHE = {
+  clock: () => new Date(),
+  keepPermanent: true,
+  canInvalidate: true,
+};
+
 // Like fromNodeProviderChain of @aws-sdk/credential-providers: the credentials of the first source found.
 export const fromNodeProviderChain = (options = {}) =>
-  cacheCredentials({ clock: () => new Date(), keepPermanent: true })(() =>
-    load(options),
-  );
+  cacheCredentials(CACHE)(() => load(options));

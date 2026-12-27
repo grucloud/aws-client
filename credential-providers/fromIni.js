@@ -153,9 +153,13 @@ export const loadProfile = (options) =>
     resolve,
   );
 
+const CACHE = {
+  clock: () => new Date(),
+  keepPermanent: true,
+  canInvalidate: true,
+};
+
 // Like fromIni of @aws-sdk/credential-providers: a function which returns the
 // credentials of a profile. They are kept until shortly before they expire.
 export const fromIni = (options = {}) =>
-  cacheCredentials({ clock: () => new Date(), keepPermanent: true })(() =>
-    loadProfile(options),
-  );
+  cacheCredentials(CACHE)(() => loadProfile(options));

@@ -1,10 +1,12 @@
 import {
   pipe,
   assign,
+  eq,
   get,
   gt,
   identity,
   lt,
+  noop,
   and,
   or,
   not,
@@ -53,7 +55,7 @@ const load = pipe(
 );
 
 const createCache =
-  ({ clock, keepPermanent = false, margin = MARGIN, state = {} }) =>
+  ({ clock, keepPermanent = false, margin = MARGIN, state }) =>
   (provider) =>
   (options) =>
     pipe(
@@ -80,15 +82,60 @@ const createCache =
       ),
     );
 
+// AWS refused this key before its expiration: the next call loads the credentials again.
+// A source which gives the same key again is not asked at each request.
+const PAUSE = 60e3;
+
+const isRefusedAgain = and(
+  eq(get("state.refused.accessKeyId"), get("accessKeyId")),
+  lt(get("time"), ({ state }) => state.refused.time + PAUSE),
+);
+
+const refuse = ({ state, accessKeyId, time }) => {
+  state.refused = { accessKeyId, time };
+  state.value = { ...state.value, expiration: new Date(0) };
+};
+
+const invalidate = ({ state, clock }) =>
+  pipe(
+    ({ accessKeyId }) => ({ state, accessKeyId, time: Number(clock()) }),
+    when(
+      and(
+        eq(get("state.value.accessKeyId"), get("accessKeyId")),
+        not(isRefusedAgain),
+      ),
+      refuse,
+    ),
+    noop,
+  );
+
+// As in the AWS SDK, only the credentials which can be renewed have invalidate.
+const addInvalidate = (options) => (provider) =>
+  Object.defineProperty(provider, "invalidate", {
+    get: () =>
+      pipe(
+        options,
+        switchCase(
+          and(get("canInvalidate"), get("state.value.expiration")),
+          () => invalidate(options),
+          undefined,
+        ),
+      ),
+  });
+
 // Keeps what a provider returns until shortly before its expiration, or until a call with
 // { forceRefresh: true }. Requests sent at the same time share one call. An error is not
 // kept. Credentials without expiration are only kept with keepPermanent.
+// canInvalidate: its invalidate({ accessKeyId }) forgets the credentials that AWS refuses.
 // As in the AWS SDK, memoized tells that a provider already does it.
-export const cacheCredentials = (options) =>
+export const cacheCredentials = ({ state = {}, ...options }) =>
   switchCase(
     get("memoized"),
     identity,
-    pipe(createCache(options), (provider) =>
-      Object.defineProperty(provider, "memoized", { value: true }),
+    pipe(
+      createCache({ ...options, state }),
+      addInvalidate({ ...options, state }),
+      (provider) =>
+        Object.defineProperty(provider, "memoized", { value: true }),
     ),
   );

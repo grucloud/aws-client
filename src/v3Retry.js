@@ -48,6 +48,7 @@ const isThrottling = or(
 const isTransient = or(
   get("$retryable"),
   get("$metadata.clockSkewCorrected"),
+  get("$metadata.credentialsInvalidated"),
   pipe(get("$metadata.httpStatusCode"), isIn([500, 502, 503, 504])),
   pipe(
     get("name"),

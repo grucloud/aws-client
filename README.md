@@ -124,6 +124,9 @@ As with the AWS SDK:
   endpoint of the environment and of the files.
 - The credentials are kept until 5 minutes before their expiration.
   `client.config.credentials({ forceRefresh: true })` loads them again, for the next requests too.
+- When AWS refuses them before, with `ExpiredToken` or `ExpiredTokenException`, `invalidate` of the provider forgets them
+  and the request is sent again. `fromIni` and `fromNodeProviderChain` have it, unless their credentials have no
+  expiration. As in the AWS SDK, a function of yours is not called again: use `forceRefresh`.
 - `send(command, { requestTimeout: 1000 })` gives its options to the `requestHandler`. With `fetch`, each
   attempt has this time to get an answer. A `NodeHttpHandler` only warns, unless it has `throwOnRequestTimeout: true`.
 - The errors are instances of `NotFoundException`, `SNSServiceException`… with `$fault`,

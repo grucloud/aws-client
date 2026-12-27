@@ -9,6 +9,7 @@ import {
   forEach,
   get,
   isFunction,
+  isIn,
   lte,
   map,
   memoize,
@@ -221,10 +222,14 @@ const send = ({
   signal,
   handlerOptions,
   isDefault,
+  signed,
 }) =>
   connection.invoke(command.operation, input, {
     abortSignal: signal,
     handlerOptions,
+    onCredentials: ({ accessKeyId }) => {
+      signed.accessKeyId = accessKeyId;
+    },
     streaming: true,
     checksum: { isDefault, compute: computeChecksum, encodeUpload },
   });
@@ -258,13 +263,35 @@ const explainCancel = tryCatch(
     ),
 );
 
+// The errors that a service models itself, such as ExpiredTokenException of STS, are about
+// a token of the input.
+const isRefused = and(
+  pipe(get("error.name"), isIn(["ExpiredToken", "ExpiredTokenException"])),
+  not(({ service, error }) => error.name in service.exceptions),
+  get("signed.accessKeyId"),
+  get("connection.credentials.invalidate"),
+);
+
+// AWS refuses the credentials: the next attempt has other ones.
+const invalidateRefused = (context) =>
+  tap((error) =>
+    pipe(
+      { ...context, error },
+      when(isRefused, ({ connection, signed }) => {
+        connection.credentials.invalidate(signed);
+        error.$metadata = { ...error.$metadata, credentialsInvalidated: true };
+      }),
+    ),
+  );
+
 const explainErrors = tryCatch(
   explainCancel,
-  (error, { service, connection, offset }) =>
+  (error, { service, connection, offset, signed }) =>
     pipe(
       error,
       markSkew({ clock: connection.clock, offset }),
       toException(service),
+      invalidateRefused({ service, connection, signed }),
       reject,
     ),
 );
@@ -273,7 +300,7 @@ const explainErrors = tryCatch(
 const createSend = (context) => () =>
   pipe(
     context,
-    assign({ offset: get("connection.clock.offset") }),
+    assign({ offset: get("connection.clock.offset"), signed: () => ({}) }),
     explainErrors,
   );
 

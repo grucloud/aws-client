@@ -193,7 +193,10 @@ const withCredentials = (send) =>
         not(get("credentials.secretAccessKey")),
       ),
       invalid("Missing AWS credentials"),
-      withAdapter(send),
+      pipe(
+        tap(({ onCredentials, credentials }) => onCredentials?.(credentials)),
+        withAdapter(send),
+      ),
     ),
   );
 
@@ -282,6 +285,8 @@ const invoke =
               errors: model.errors,
               signal: options.abortSignal,
               handlerOptions: options.handlerOptions,
+              // In a function: assign would call it.
+              onCredentials: () => options.onCredentials,
               streaming: options.streaming,
               checksum: options.checksum,
               expiresIn: options.expiresIn ?? 900,

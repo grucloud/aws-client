@@ -73,3 +73,46 @@ test("forceRefresh does not take the answer of a call already sent", () =>
 
 test("a late answer does not replace the one of forceRefresh", () =>
   pipe([1, 0], race, expect(EXPECTED)));
+
+const SAME = { accessKeyId: "SAME", expiration: new Date(Date.now() + 1e9) };
+
+// The provider is in a function: a pipeline would call it.
+const createSame = pipe(
+  () => ({ time: 0, calls: [] }),
+  (state) => ({
+    state,
+    provider: pipe(
+      { clock: () => state.time, canInvalidate: true },
+      cacheCredentials,
+      applyTo(
+        pipe(
+          () => state.calls.push("call"),
+          () => SAME,
+        ),
+      ),
+    ),
+  }),
+);
+
+// Loads the credentials, then AWS refuses them. Gives the number of calls of the source.
+const refuseAt =
+  ({ state, provider }) =>
+  (time) =>
+    pipe(
+      { state, provider },
+      tap(({ state }) => {
+        state.time = time;
+      }),
+      tap(({ provider }) => provider()),
+      tap(({ provider }) => provider.invalidate({ accessKeyId: "OTHER" })),
+      tap(({ provider }) => provider.invalidate({ accessKeyId: "SAME" })),
+      get("state.calls.length"),
+    );
+
+test("a source which gives the refused key again is asked once a minute", () =>
+  pipe(
+    {},
+    createSame,
+    (context) => pipe([0, 0, 30e3, 61e3, 61e3], map.series(refuseAt(context))),
+    expect([1, 2, 2, 2, 3]),
+  ));

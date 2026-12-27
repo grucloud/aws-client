@@ -82,12 +82,22 @@ The roles of a container and of an instance have the settings of the AWS SDK:
 The credentials are kept until 5 minutes before they expire. Share one `fromIni`
 between clients to call STS once. Create a new one to read the files again.
 
+When AWS refuses credentials before they expire, for example because the sessions of a role were revoked, the
+`v3` clients call `invalidate({ accessKeyId })` of the provider, then try again: the source is read again. If it gives the
+same key, it is not asked again for a minute.
+
 ## Differences with the AWS SDK
 
 - `aws login` (`login_session`) is not supported.
 - The requests of SSO are sent once. The AWS SDK sends them again after a temporary error, such as 429 or 500.
 - An expired SSO session gives a `CredentialsProviderError` in both, but the message can differ: the AWS SDK also
   uses "Token is expired."
+- The credentials are renewed 5 minutes before they expire, and the requests wait for them. The AWS SDK renews the ones of
+  a role, of SSO, of a container or of an instance in the background, up to one hour before. When this fails, it goes on
+  with the old ones until they expire, where the error is given here.
+- When AWS refuses credentials and new ones cannot be loaded, the error is the one of the source. The AWS SDK may keep the
+  old ones, and give `ExpiredToken`.
+- A `credential_process` with an `Expiration` is run again when AWS refuses its credentials. The AWS SDK does not do it.
 - A role without `role_session_name` gets a session named `grucloud-<time>`, where the
   AWS SDK uses `aws-sdk-js-<time>`.
 - When the role of a container or of an instance cannot be read, the error is always a `CredentialsProviderError`,
