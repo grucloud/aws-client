@@ -12,9 +12,9 @@ import {
 } from "riocuru";
 
 // Renew the credentials before they expire, as the AWS SDK does.
-const margin = 5 * 60e3;
+const MARGIN = 5 * 60e3;
 
-const expiresLater = (clock) =>
+const expiresLater = ({ clock, margin }) =>
   pipe(
     get("value.expiration"),
     (expiration) => new Date(expiration),
@@ -36,7 +36,7 @@ const load = ({ state, provider, options }) =>
   )();
 
 const createCache =
-  ({ clock, keepPermanent = false, state = {} }) =>
+  ({ clock, keepPermanent = false, margin = MARGIN, state = {} }) =>
   (provider) =>
   (options) =>
     pipe(
@@ -45,7 +45,7 @@ const createCache =
         and(
           not(() => options?.forceRefresh),
           or(
-            expiresLater(clock),
+            expiresLater({ clock, margin }),
             and(() => keepPermanent, isPermanent),
           ),
         ),

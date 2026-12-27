@@ -351,15 +351,19 @@ const shape55 = {
   query: { "ContinuationToken:continuation-token": 0 },
   headers: shape9,
 };
-const shape56 = { ID: 0, DisplayName: 0 };
-const shape57 = [{ Prefix: 0 }, ""];
-const shape58 = { IsRestoreInProgress: 2, RestoreExpiryDate: 5 };
-const shape59 = {
+const shape56 = [
+  { Name: 0, CreationDate: 5, BucketRegion: 0, BucketArn: 0 },
+  "Bucket",
+];
+const shape57 = { ID: 0, DisplayName: 0 };
+const shape58 = [{ Prefix: 0 }, ""];
+const shape59 = { IsRestoreInProgress: 2, RestoreExpiryDate: 5 };
+const shape60 = {
   "RequestPayer:x-amz-request-payer": 0,
   "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
   "OptionalObjectAttributes:x-amz-optional-object-attributes": [0],
 };
-const shape60 = [
+const shape61 = [
   {
     Key: 0,
     LastModified: 5,
@@ -369,17 +373,17 @@ const shape60 = [
     Size: 1,
     StorageClass: 0,
     Owner: shape18,
-    RestoreStatus: shape58,
+    RestoreStatus: shape59,
   },
   "",
 ];
-const shape61 = [
+const shape62 = [
   "AccessControlPolicy",
   { "Grants:AccessControlList": shape19, Owner: shape18 },
   "AccessControlPolicy",
 ];
-const shape62 = ["Tagging", shape43, "Tagging"];
-const shape63 = {
+const shape63 = ["Tagging", shape43, "Tagging"];
+const shape64 = {
   CSV: {
     FileHeaderInfo: 0,
     Comments: 0,
@@ -393,7 +397,7 @@ const shape63 = {
   JSON: { Type: 0 },
   Parquet: {},
 };
-const shape64 = {
+const shape65 = {
   CSV: {
     QuoteFields: 0,
     QuoteEscapeCharacter: 0,
@@ -403,11 +407,11 @@ const shape64 = {
   },
   JSON: { RecordDelimiter: 0 },
 };
-const shape65 = [
+const shape66 = [
   "Details",
   { BytesScanned: 1, BytesProcessed: 1, BytesReturned: 1 },
 ];
-const shape66 = { "PartNumber:partNumber": 1, "UploadId:uploadId": 0 };
+const shape67 = { "PartNumber:partNumber": 1, "UploadId:uploadId": 0 };
 export const AbortMultipartUpload = {
   service: "s3",
   action: "AbortMultipartUpload",
@@ -597,6 +601,7 @@ export const CopyObject = {
         "CopyObjectResult",
       ],
     },
+    directory: "credentials",
   },
 };
 export const CreateBucket = {
@@ -628,6 +633,7 @@ export const CreateBucket = {
       ],
     },
     output: { headers: { Location: 0, "BucketArn:x-amz-bucket-arn": 0 } },
+    directory: "control",
   },
 };
 export const CreateBucketMetadataConfiguration = {
@@ -652,6 +658,7 @@ export const CreateBucketMetadataConfiguration = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const CreateBucketMetadataTableConfiguration = {
@@ -669,6 +676,7 @@ export const CreateBucketMetadataTableConfiguration = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const CreateMultipartUpload = {
@@ -731,6 +739,39 @@ export const CreateMultipartUpload = {
     },
   },
 };
+export const CreateSession = {
+  service: "s3",
+  action: "CreateSession",
+  schema: {
+    http: ["GET", "/{Bucket}", "session"],
+    input: {
+      headers: {
+        "SessionMode:x-amz-create-session-mode": 0,
+        "ServerSideEncryption:x-amz-server-side-encryption": 0,
+        "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+        "SSEKMSEncryptionContext:x-amz-server-side-encryption-context": 0,
+        "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+      },
+    },
+    output: {
+      headers: {
+        "ServerSideEncryption:x-amz-server-side-encryption": 0,
+        "SSEKMSKeyId:x-amz-server-side-encryption-aws-kms-key-id": 0,
+        "SSEKMSEncryptionContext:x-amz-server-side-encryption-context": 0,
+        "BucketKeyEnabled:x-amz-server-side-encryption-bucket-key-enabled": 2,
+      },
+      body: {
+        Credentials: {
+          AccessKeyId: 0,
+          SecretAccessKey: 0,
+          SessionToken: 0,
+          Expiration: 5,
+        },
+      },
+    },
+    directory: "credentials",
+  },
+};
 export const DeleteBucket = {
   service: "s3",
   action: "DeleteBucket",
@@ -738,6 +779,7 @@ export const DeleteBucket = {
     http: ["DELETE", "/{Bucket}"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketAnalyticsConfiguration = {
@@ -747,6 +789,7 @@ export const DeleteBucketAnalyticsConfiguration = {
     http: ["DELETE", "/{Bucket}", "analytics"],
     input: shape10,
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketCors = {
@@ -756,6 +799,7 @@ export const DeleteBucketCors = {
     http: ["DELETE", "/{Bucket}", "cors"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketEncryption = {
@@ -765,6 +809,7 @@ export const DeleteBucketEncryption = {
     http: ["DELETE", "/{Bucket}", "encryption"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketIntelligentTieringConfiguration = {
@@ -774,6 +819,7 @@ export const DeleteBucketIntelligentTieringConfiguration = {
     http: ["DELETE", "/{Bucket}", "intelligent-tiering"],
     input: shape10,
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketInventoryConfiguration = {
@@ -783,6 +829,7 @@ export const DeleteBucketInventoryConfiguration = {
     http: ["DELETE", "/{Bucket}", "inventory"],
     input: shape10,
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketLifecycle = {
@@ -792,6 +839,7 @@ export const DeleteBucketLifecycle = {
     http: ["DELETE", "/{Bucket}", "lifecycle"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketMetadataConfiguration = {
@@ -801,6 +849,7 @@ export const DeleteBucketMetadataConfiguration = {
     http: ["DELETE", "/{Bucket}", "metadataConfiguration"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketMetadataTableConfiguration = {
@@ -810,6 +859,7 @@ export const DeleteBucketMetadataTableConfiguration = {
     http: ["DELETE", "/{Bucket}", "metadataTable"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketMetricsConfiguration = {
@@ -819,6 +869,7 @@ export const DeleteBucketMetricsConfiguration = {
     http: ["DELETE", "/{Bucket}", "metrics"],
     input: shape10,
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketOwnershipControls = {
@@ -828,6 +879,7 @@ export const DeleteBucketOwnershipControls = {
     http: ["DELETE", "/{Bucket}", "ownershipControls"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketPolicy = {
@@ -837,6 +889,7 @@ export const DeleteBucketPolicy = {
     http: ["DELETE", "/{Bucket}", "policy"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketReplication = {
@@ -846,6 +899,7 @@ export const DeleteBucketReplication = {
     http: ["DELETE", "/{Bucket}", "replication"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketTagging = {
@@ -855,6 +909,7 @@ export const DeleteBucketTagging = {
     http: ["DELETE", "/{Bucket}", "tagging"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteBucketWebsite = {
@@ -864,6 +919,7 @@ export const DeleteBucketWebsite = {
     http: ["DELETE", "/{Bucket}", "website"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const DeleteObject = {
@@ -962,6 +1018,7 @@ export const DeletePublicAccessBlock = {
     http: ["DELETE", "/{Bucket}", "publicAccessBlock"],
     input: { headers: shape9 },
     output: {},
+    directory: "control",
   },
 };
 export const GetBucketAbac = {
@@ -980,6 +1037,7 @@ export const GetBucketAccelerateConfiguration = {
     http: ["GET", "/{Bucket}", "accelerate"],
     input: { headers: shape17 },
     output: { headers: shape15, body: { Status: 0 } },
+    directory: "control",
   },
 };
 export const GetBucketAcl = {
@@ -989,6 +1047,7 @@ export const GetBucketAcl = {
     http: ["GET", "/{Bucket}", "acl"],
     input: { headers: shape9 },
     output: { body: shape20 },
+    directory: "control",
   },
 };
 export const GetBucketAnalyticsConfiguration = {
@@ -1002,6 +1061,7 @@ export const GetBucketAnalyticsConfiguration = {
     ],
     input: shape10,
     output: { payload: shape23 },
+    directory: "control",
   },
 };
 export const GetBucketCors = {
@@ -1011,6 +1071,7 @@ export const GetBucketCors = {
     http: ["GET", "/{Bucket}", "cors"],
     input: { headers: shape9 },
     output: { body: shape24 },
+    directory: "control",
   },
 };
 export const GetBucketDefaultStorageClass = {
@@ -1020,6 +1081,7 @@ export const GetBucketDefaultStorageClass = {
     http: ["GET", "/{Bucket}", "default-storage-class"],
     input: { headers: shape9 },
     output: { payload: shape25 },
+    directory: "control",
   },
 };
 export const GetBucketEncryption = {
@@ -1029,6 +1091,7 @@ export const GetBucketEncryption = {
     http: ["GET", "/{Bucket}", "encryption"],
     input: { headers: shape9 },
     output: { payload: shape26 },
+    directory: "control",
   },
 };
 export const GetBucketIntelligentTieringConfiguration = {
@@ -1042,6 +1105,7 @@ export const GetBucketIntelligentTieringConfiguration = {
     ],
     input: shape10,
     output: { payload: shape28 },
+    directory: "control",
   },
 };
 export const GetBucketInventoryConfiguration = {
@@ -1055,6 +1119,7 @@ export const GetBucketInventoryConfiguration = {
     ],
     input: shape10,
     output: { payload: shape30 },
+    directory: "control",
   },
 };
 export const GetBucketLifecycleConfiguration = {
@@ -1064,6 +1129,7 @@ export const GetBucketLifecycleConfiguration = {
     http: ["GET", "/{Bucket}", "lifecycle"],
     input: { headers: shape9 },
     output: { headers: shape31, body: shape32 },
+    directory: "control",
   },
 };
 export const GetBucketLocation = {
@@ -1073,6 +1139,7 @@ export const GetBucketLocation = {
     http: ["GET", "/{Bucket}", "location"],
     input: { headers: shape9 },
     output: { body: { LocationConstraint: 0 } },
+    directory: "control",
     unwrapped: true,
   },
 };
@@ -1083,6 +1150,7 @@ export const GetBucketLogging = {
     http: ["GET", "/{Bucket}", "logging"],
     input: { headers: shape9 },
     output: { body: shape33 },
+    directory: "control",
   },
 };
 export const GetBucketMetadataConfiguration = {
@@ -1128,6 +1196,7 @@ export const GetBucketMetadataConfiguration = {
         "GetBucketMetadataConfigurationResult",
       ],
     },
+    directory: "control",
   },
 };
 export const GetBucketMetadataTableConfiguration = {
@@ -1154,6 +1223,7 @@ export const GetBucketMetadataTableConfiguration = {
         "GetBucketMetadataTableConfigurationResult",
       ],
     },
+    directory: "control",
   },
 };
 export const GetBucketMetricsConfiguration = {
@@ -1163,6 +1233,7 @@ export const GetBucketMetricsConfiguration = {
     http: ["GET", "/{Bucket}", "metrics&x-id=GetBucketMetricsConfiguration"],
     input: shape10,
     output: { payload: shape36 },
+    directory: "control",
   },
 };
 export const GetBucketNotificationConfiguration = {
@@ -1172,6 +1243,7 @@ export const GetBucketNotificationConfiguration = {
     http: ["GET", "/{Bucket}", "notification"],
     input: { headers: shape9 },
     output: { body: shape39 },
+    directory: "control",
   },
 };
 export const GetBucketOwnershipControls = {
@@ -1181,6 +1253,7 @@ export const GetBucketOwnershipControls = {
     http: ["GET", "/{Bucket}", "ownershipControls"],
     input: { headers: shape9 },
     output: { payload: shape40 },
+    directory: "control",
   },
 };
 export const GetBucketPolicy = {
@@ -1190,6 +1263,7 @@ export const GetBucketPolicy = {
     http: ["GET", "/{Bucket}", "policy"],
     input: { headers: shape9 },
     output: { payload: ["Policy", 0] },
+    directory: "control",
   },
 };
 export const GetBucketPolicyStatus = {
@@ -1199,6 +1273,7 @@ export const GetBucketPolicyStatus = {
     http: ["GET", "/{Bucket}", "policyStatus"],
     input: { headers: shape9 },
     output: { payload: ["PolicyStatus", { IsPublic: 2 }, "PolicyStatus"] },
+    directory: "control",
   },
 };
 export const GetBucketReplication = {
@@ -1208,6 +1283,7 @@ export const GetBucketReplication = {
     http: ["GET", "/{Bucket}", "replication"],
     input: { headers: shape9 },
     output: { payload: shape42 },
+    directory: "control",
   },
 };
 export const GetBucketRequestPayment = {
@@ -1217,6 +1293,7 @@ export const GetBucketRequestPayment = {
     http: ["GET", "/{Bucket}", "requestPayment"],
     input: { headers: shape9 },
     output: { body: { Payer: 0 } },
+    directory: "control",
   },
 };
 export const GetBucketTagging = {
@@ -1226,6 +1303,7 @@ export const GetBucketTagging = {
     http: ["GET", "/{Bucket}", "tagging"],
     input: { headers: shape9 },
     output: { body: shape43 },
+    directory: "control",
   },
 };
 export const GetBucketVersioning = {
@@ -1235,6 +1313,7 @@ export const GetBucketVersioning = {
     http: ["GET", "/{Bucket}", "versioning"],
     input: { headers: shape9 },
     output: { body: { Status: 0, "MFADelete:MfaDelete": 0 } },
+    directory: "control",
   },
 };
 export const GetBucketWebsite = {
@@ -1251,6 +1330,7 @@ export const GetBucketWebsite = {
         RoutingRules: shape45,
       },
     },
+    directory: "control",
   },
 };
 export const GetObject = {
@@ -1522,6 +1602,7 @@ export const GetPublicAccessBlock = {
     http: ["GET", "/{Bucket}", "publicAccessBlock"],
     input: { headers: shape9 },
     output: { payload: shape54 },
+    directory: "control",
   },
 };
 export const HeadBucket = {
@@ -1617,6 +1698,7 @@ export const ListBucketAnalyticsConfigurations = {
         "AnalyticsConfigurationList:AnalyticsConfiguration": [shape22, ""],
       },
     },
+    directory: "control",
   },
 };
 export const ListBucketIntelligentTieringConfigurations = {
@@ -1640,6 +1722,7 @@ export const ListBucketIntelligentTieringConfigurations = {
         ],
       },
     },
+    directory: "control",
   },
 };
 export const ListBucketInventoryConfigurations = {
@@ -1660,6 +1743,7 @@ export const ListBucketInventoryConfigurations = {
         NextContinuationToken: 0,
       },
     },
+    directory: "control",
   },
 };
 export const ListBucketMetricsConfigurations = {
@@ -1676,6 +1760,7 @@ export const ListBucketMetricsConfigurations = {
         "MetricsConfigurationList:MetricsConfiguration": [shape35, ""],
       },
     },
+    directory: "control",
   },
 };
 export const ListBuckets = {
@@ -1693,15 +1778,27 @@ export const ListBuckets = {
     },
     output: {
       body: {
-        Buckets: [
-          { Name: 0, CreationDate: 5, BucketRegion: 0, BucketArn: 0 },
-          "Bucket",
-        ],
+        Buckets: shape56,
         Owner: shape18,
         ContinuationToken: 0,
         Prefix: 0,
       },
     },
+  },
+};
+export const ListDirectoryBuckets = {
+  service: "s3",
+  action: "ListDirectoryBuckets",
+  schema: {
+    http: ["GET", "/", "x-id=ListDirectoryBuckets"],
+    input: {
+      query: {
+        "ContinuationToken:continuation-token": 0,
+        "MaxDirectoryBuckets:max-directory-buckets": 1,
+      },
+    },
+    output: { body: { Buckets: shape56, ContinuationToken: 0 } },
+    directory: "control",
   },
 };
 export const ListMultipartUploads = {
@@ -1739,14 +1836,14 @@ export const ListMultipartUploads = {
             Initiated: 5,
             StorageClass: 0,
             Owner: shape18,
-            Initiator: shape56,
+            Initiator: shape57,
             ChecksumAlgorithm: 0,
             ChecksumType: 0,
             VersionId: 0,
           },
           "",
         ],
-        CommonPrefixes: shape57,
+        CommonPrefixes: shape58,
         EncodingType: 0,
       },
     },
@@ -1831,7 +1928,7 @@ export const ListObjectVersions = {
             IsLatest: 2,
             LastModified: 5,
             Owner: shape18,
-            RestoreStatus: shape58,
+            RestoreStatus: shape59,
           },
           "",
         ],
@@ -1849,7 +1946,7 @@ export const ListObjectVersions = {
         Prefix: 0,
         Delimiter: 0,
         MaxKeys: 1,
-        CommonPrefixes: shape57,
+        CommonPrefixes: shape58,
         EncodingType: 0,
       },
     },
@@ -1868,7 +1965,7 @@ export const ListObjects = {
         "MaxKeys:max-keys": 1,
         "Prefix:prefix": 0,
       },
-      headers: shape59,
+      headers: shape60,
     },
     output: {
       headers: shape15,
@@ -1876,12 +1973,12 @@ export const ListObjects = {
         IsTruncated: 2,
         Marker: 0,
         NextMarker: 0,
-        Contents: shape60,
+        Contents: shape61,
         Name: 0,
         Prefix: 0,
         Delimiter: 0,
         MaxKeys: 1,
-        CommonPrefixes: shape57,
+        CommonPrefixes: shape58,
         EncodingType: 0,
       },
     },
@@ -1902,18 +1999,18 @@ export const ListObjectsV2 = {
         "FetchOwner:fetch-owner": 2,
         "StartAfter:start-after": 0,
       },
-      headers: shape59,
+      headers: shape60,
     },
     output: {
       headers: shape15,
       body: {
         IsTruncated: 2,
-        Contents: shape60,
+        Contents: shape61,
         Name: 0,
         Prefix: 0,
         Delimiter: 0,
         MaxKeys: 1,
-        CommonPrefixes: shape57,
+        CommonPrefixes: shape58,
         EncodingType: 0,
         KeyCount: 1,
         ContinuationToken: 0,
@@ -1976,7 +2073,7 @@ export const ListParts = {
           },
           "",
         ],
-        Initiator: shape56,
+        Initiator: shape57,
         Owner: shape18,
         StorageClass: 0,
         ChecksumAlgorithm: 0,
@@ -2011,6 +2108,7 @@ export const PutBucketAccelerateConfiguration = {
       ],
     },
     output: {},
+    directory: "control",
   },
 };
 export const PutBucketAcl = {
@@ -2030,10 +2128,11 @@ export const PutBucketAcl = {
         "GrantWriteACP:x-amz-grant-write-acp": 0,
         "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
       },
-      payload: shape61,
+      payload: shape62,
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketAnalyticsConfiguration = {
@@ -2043,6 +2142,7 @@ export const PutBucketAnalyticsConfiguration = {
     http: ["PUT", "/{Bucket}", "analytics"],
     input: { query: { "Id:id": 0 }, headers: shape9, payload: shape23 },
     output: {},
+    directory: "control",
   },
 };
 export const PutBucketCors = {
@@ -2056,6 +2156,7 @@ export const PutBucketCors = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketDefaultStorageClass = {
@@ -2066,6 +2167,7 @@ export const PutBucketDefaultStorageClass = {
     input: { headers: shape4, payload: shape25 },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketEncryption = {
@@ -2076,6 +2178,7 @@ export const PutBucketEncryption = {
     input: { headers: shape4, payload: shape26 },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketIntelligentTieringConfiguration = {
@@ -2085,6 +2188,7 @@ export const PutBucketIntelligentTieringConfiguration = {
     http: ["PUT", "/{Bucket}", "intelligent-tiering"],
     input: { query: { "Id:id": 0 }, headers: shape9, payload: shape28 },
     output: {},
+    directory: "control",
   },
 };
 export const PutBucketInventoryConfiguration = {
@@ -2094,6 +2198,7 @@ export const PutBucketInventoryConfiguration = {
     http: ["PUT", "/{Bucket}", "inventory"],
     input: { query: { "Id:id": 0 }, headers: shape9, payload: shape30 },
     output: {},
+    directory: "control",
   },
 };
 export const PutBucketLifecycleConfiguration = {
@@ -2111,6 +2216,7 @@ export const PutBucketLifecycleConfiguration = {
     },
     output: { headers: shape31 },
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketLogging = {
@@ -2124,6 +2230,7 @@ export const PutBucketLogging = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketMetricsConfiguration = {
@@ -2133,6 +2240,7 @@ export const PutBucketMetricsConfiguration = {
     http: ["PUT", "/{Bucket}", "metrics"],
     input: { query: { "Id:id": 0 }, headers: shape9, payload: shape36 },
     output: {},
+    directory: "control",
   },
 };
 export const PutBucketNotificationConfiguration = {
@@ -2152,6 +2260,7 @@ export const PutBucketNotificationConfiguration = {
       ],
     },
     output: {},
+    directory: "control",
   },
 };
 export const PutBucketOwnershipControls = {
@@ -2169,6 +2278,7 @@ export const PutBucketOwnershipControls = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketPolicy = {
@@ -2187,6 +2297,7 @@ export const PutBucketPolicy = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketReplication = {
@@ -2205,6 +2316,7 @@ export const PutBucketReplication = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketRequestPayment = {
@@ -2222,6 +2334,7 @@ export const PutBucketRequestPayment = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketTagging = {
@@ -2229,9 +2342,10 @@ export const PutBucketTagging = {
   action: "PutBucketTagging",
   schema: {
     http: ["PUT", "/{Bucket}", "tagging"],
-    input: { headers: shape4, payload: shape62 },
+    input: { headers: shape4, payload: shape63 },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketVersioning = {
@@ -2254,6 +2368,7 @@ export const PutBucketVersioning = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutBucketWebsite = {
@@ -2276,6 +2391,7 @@ export const PutBucketWebsite = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const PutObject = {
@@ -2381,7 +2497,7 @@ export const PutObjectAcl = {
         "RequestPayer:x-amz-request-payer": 0,
         "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
       },
-      payload: shape61,
+      payload: shape62,
     },
     output: { headers: shape15 },
     checksum: true,
@@ -2506,7 +2622,7 @@ export const PutObjectTagging = {
         "ExpectedBucketOwner:x-amz-expected-bucket-owner": 0,
         "RequestPayer:x-amz-request-payer": 0,
       },
-      payload: shape62,
+      payload: shape63,
     },
     output: { headers: shape14 },
     checksum: true,
@@ -2520,6 +2636,7 @@ export const PutPublicAccessBlock = {
     input: { headers: shape4, payload: shape54 },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const RenameObject = {
@@ -2565,10 +2682,10 @@ export const RestoreObject = {
           Tier: 0,
           Description: 0,
           SelectParameters: {
-            InputSerialization: shape63,
+            InputSerialization: shape64,
             ExpressionType: 0,
             Expression: 0,
-            OutputSerialization: shape64,
+            OutputSerialization: shape65,
           },
           OutputLocation: {
             S3: {
@@ -2610,8 +2727,8 @@ export const SelectObjectContent = {
         Expression: 0,
         ExpressionType: 0,
         RequestProgress: { Enabled: 2 },
-        InputSerialization: shape63,
-        OutputSerialization: shape64,
+        InputSerialization: shape64,
+        OutputSerialization: shape65,
         ScanRange: { Start: 1, End: 1 },
       },
       root: "SelectObjectContentRequest",
@@ -2621,8 +2738,8 @@ export const SelectObjectContent = {
         "Payload",
         {
           Records: ["Payload", 4],
-          Stats: shape65,
-          Progress: shape65,
+          Stats: shape66,
+          Progress: shape66,
           Cont: {},
           End: {},
         },
@@ -2645,6 +2762,7 @@ export const UpdateBucketMetadataAnnotationTableConfiguration = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const UpdateBucketMetadataInventoryTableConfiguration = {
@@ -2662,6 +2780,7 @@ export const UpdateBucketMetadataInventoryTableConfiguration = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const UpdateBucketMetadataJournalTableConfiguration = {
@@ -2679,6 +2798,7 @@ export const UpdateBucketMetadataJournalTableConfiguration = {
     },
     output: {},
     checksum: true,
+    directory: "control",
   },
 };
 export const UpdateObjectEncryption = {
@@ -2710,7 +2830,7 @@ export const UploadPart = {
   schema: {
     http: ["PUT", "/{Bucket}/{Key+}", "x-id=UploadPart"],
     input: {
-      query: shape66,
+      query: shape67,
       headers: {
         "ContentLength:Content-Length": 1,
         "ContentMD5:Content-MD5": 0,
@@ -2763,7 +2883,7 @@ export const UploadPartCopy = {
   schema: {
     http: ["PUT", "/{Bucket}/{Key+}", "x-id=UploadPartCopy"],
     input: {
-      query: shape66,
+      query: shape67,
       headers: {
         "CopySource:x-amz-copy-source": 0,
         "CopySourceIfMatch:x-amz-copy-source-if-match": 0,
@@ -2812,5 +2932,6 @@ export const UploadPartCopy = {
         "CopyPartResult",
       ],
     },
+    directory: "credentials",
   },
 };

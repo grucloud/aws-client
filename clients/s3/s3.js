@@ -1,8 +1,13 @@
 import { client, presigner } from "@grucloud/aws-client-core";
-import { model } from "./operations.js";
+import { directoryBuckets } from "@grucloud/aws-client-core/directoryBuckets";
+import { CreateSession, model } from "./operations.js";
 export * from "./operations.js";
 
-const definition = { service: "s3", model };
+const definition = {
+  service: "s3",
+  model,
+  directory: directoryBuckets(CreateSession),
+};
 
 export const s3 = client(definition);
 

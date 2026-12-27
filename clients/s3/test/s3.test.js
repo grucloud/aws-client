@@ -47,7 +47,7 @@ const requestOf = ({ options = {}, action, input, requests = [] }) =>
   );
 
 test("S3 lists its operations", () => {
-  assert.equal(operations.length, 112);
+  assert.equal(operations.length, 114);
   assert.ok(Object.isFrozen(operations));
 });
 
@@ -170,7 +170,6 @@ const wrongInputs = [
   ["DeleteBucket", {}, /a value for Bucket/],
   ["GetObject", { Bucket: 1, Key }, /a value for Bucket/],
   ["GetObject", { Bucket: "arn:aws:s3:::name", Key }, /access points/],
-  ["GetObject", { Bucket: "name--use1-az4--x-s3", Key }, /access points/],
   ["GetObject", { Bucket: "a/b", Key }, /access points/],
   ["GetObject", { Bucket: "..", Key }, /access points/],
   ["GetObject", { Bucket, Key: "a/../b" }, /segments/],

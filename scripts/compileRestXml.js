@@ -282,6 +282,18 @@ const inputOf = (shapes) =>
     expiresAsDate,
   );
 
+const contextParameter = (name) =>
+  get(["traits", "smithy.rules#staticContextParams", name, "value"]);
+
+// For a directory bucket: the endpoint of the region, or the one of the zone without a session
+const directoryOf = switchCase(
+  contextParameter("UseS3ExpressControlEndpoint"),
+  "control",
+  contextParameter("DisableS3ExpressSessionAuth"),
+  "credentials",
+  undefined,
+);
+
 const compileOperation = (shapes) =>
   pipe(
     all({
@@ -292,6 +304,7 @@ const compileOperation = (shapes) =>
       input: pipe(get("input"), inputOf(shapes)),
       output: pipe(get("output"), sections(shapes)),
       checksum: get(["traits", CHECKSUM, "requestChecksumRequired"]),
+      directory: directoryOf,
       unwrapped: pipe(
         get(["traits", UNWRAPPED]),
         switchCase(Boolean, true, undefined),
@@ -299,13 +312,8 @@ const compileOperation = (shapes) =>
     }),
   );
 
-// These operations are only for the directory buckets, which have other endpoints and sessions.
-const DIRECTORY = ["CreateSession", "ListDirectoryBuckets"];
-
-const isUnsupported = or(
-  pipe(first, nameOf, isIn(DIRECTORY)),
-  pipe(last, hasTrait("endpoint")),
-);
+// WriteGetObjectResponse, which has the endpoint of S3 Object Lambda
+const isUnsupported = pipe(last, hasTrait("endpoint"));
 
 export const restXmlOperations = (shapes) =>
   pipe(

@@ -74,6 +74,20 @@ const maxAttempts = pipe(
   Number,
 );
 
+// The usual credentials for the directory buckets of S3, without a session
+const disableS3ExpressSessionAuth = pipe(
+  readSetting({
+    field: "disableS3ExpressSessionAuth",
+    selectors: {
+      environmentVariableSelector: get("AWS_S3_DISABLE_EXPRESS_SESSION_AUTH"),
+      configFileSelector: get("s3_disable_express_session_auth"),
+      default: "false",
+    },
+  }),
+  String,
+  eq("true"),
+);
+
 const disableClockSkewCorrection = pipe(
   readSetting({
     field: "disableClockSkewCorrection",
@@ -198,6 +212,11 @@ export const resolveConfig = pipe(
     maxAttempts,
     endpoint,
     disableClockSkewCorrection,
+    disableS3ExpressSessionAuth: switchCase(
+      eq(get("serviceId"), "S3"),
+      disableS3ExpressSessionAuth,
+      false,
+    ),
     responseChecksumValidation,
     requestChecksumCalculation,
   }),

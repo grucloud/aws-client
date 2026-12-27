@@ -18,6 +18,7 @@ import {
   or,
   tryCatch,
   not,
+  noop,
   identity,
   isIn,
   eq,
@@ -171,6 +172,15 @@ const encodeAndSignUrl = ({ protocol, clock, ...config }) =>
     signUrl,
   );
 
+// The directory buckets of S3 have their own endpoints and credentials.
+const withDirectory = (send) =>
+  pipe(
+    when(get("toDirectory"), (context) =>
+      context.toDirectory(encodeAndSend)(context),
+    ),
+    send,
+  );
+
 const withCredentials = (send) =>
   pipe(
     assign({
@@ -182,7 +192,7 @@ const withCredentials = (send) =>
         not(get("credentials.secretAccessKey")),
       ),
       invalid("Missing AWS credentials"),
-      send,
+      withDirectory(send),
     ),
   );
 
@@ -328,6 +338,7 @@ const create =
     ec2Query = false,
     endpointForRegion = endpointFor(service),
     signingRegion = identity,
+    directory = noop,
   }) =>
   ({
     region,
@@ -336,6 +347,7 @@ const create =
     forcePathStyle = Boolean(endpoint),
     fetch: transport = globalThis.fetch,
     clock = () => new Date(),
+    disableS3ExpressSessionAuth = false,
   }) =>
     pipe(
       { service, ec2Query, region, credentials, transport, clock },
@@ -347,6 +359,9 @@ const create =
         ),
         url: () => new URL(endpoint ?? endpointForRegion(region)),
         isCustom: () => forcePathStyle,
+        isEndpoint: () => Boolean(endpoint),
+        isSessionDisabled: () => disableS3ExpressSessionAuth,
+        toDirectory: directory,
       }),
       switchCase(
         pipe(get("url"), invalidUrl),

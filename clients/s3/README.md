@@ -72,6 +72,25 @@ for await (const { Records } of Payload) {
 }
 ```
 
+## Directory buckets
+
+The buckets of S3 Express One Zone, such as `my-bucket--use1-az4--x-s3`, work as the other ones: the client
+finds their endpoint, and creates the session which signs the requests for their objects. A session is kept for
+the next requests, and replaced a minute before it expires.
+
+```js
+import { GetObject, ListDirectoryBuckets } from "@grucloud/aws-client-s3";
+
+const { Buckets } = await client(ListDirectoryBuckets, {});
+const { Body } = await client(GetObject, {
+  Bucket: "my-bucket--use1-az4--x-s3",
+  Key,
+});
+```
+
+`disableS3ExpressSessionAuth: true` signs with your credentials instead, without a session. The `v3` entry point
+also reads `AWS_S3_DISABLE_EXPRESS_SESSION_AUTH`, and `s3_disable_express_session_auth` in the profile.
+
 ## Differences with the AWS SDK
 
 The first three do not apply to the `v3` entry point.
@@ -93,7 +112,7 @@ The first three do not apply to the `v3` entry point.
   except for a stream which is already read.
 - A key with a segment `.` or `..` is refused, since a URL cannot have one.
 
-Access points, directory buckets and S3 Object Lambda are not supported.
+Access points and S3 Object Lambda are not supported.
 
 For string action names and the full `operations` list, import from
 `@grucloud/aws-client-s3/all`. This includes the full schema.

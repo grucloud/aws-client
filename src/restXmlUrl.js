@@ -35,8 +35,8 @@ const encodePath = pipe(
 // The certificate of S3 does not cover a bucket with a dot in its name.
 const isHostName = (bucket) => /^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket);
 
-// An ARN, or the name of a directory bucket, needs another endpoint.
-const isUnsupported = (bucket) => /[:/?#@\\]|--x-s3$|^\.{1,2}$/.test(bucket);
+// An ARN needs another endpoint.
+const isUnsupported = (bucket) => /[:/?#@\\]|^\.{1,2}$/.test(bucket);
 
 export const isDots = (segment) => /^\.{1,2}$/.test(segment);
 
@@ -105,7 +105,9 @@ const prefixPath = pipe(
 
 const keyPath = pipe(get("key"), unless(isEmpty, encodePath));
 
-const pathOf = pipe(({ bucket, key }) => bucket + key, when(isEmpty, "/"));
+// As in the AWS SDK: /bucket/ without a key
+const pathOf = ({ bucket, key }) =>
+  pipe(key, when(isEmpty, "/"), prepend(bucket));
 
 // { template: "/{Bucket}/{Key+}", input, url, isCustom, query } => URL
 export const toUrl = pipe(

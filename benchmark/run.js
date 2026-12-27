@@ -65,8 +65,10 @@ const remainingOperations = (service, contents, treeShaking) => {
   const retained = names.filter((name) =>
     code.includes('action:"' + name + '"'),
   );
-  const expected = service === "ec2" ? "DescribeInstances" : "ListObjectsV2";
-  if (treeShaking && (retained.length !== 1 || retained[0] !== expected))
+  // As in the AWS SDK, the client of S3 needs CreateSession for the directory buckets.
+  const expected =
+    service === "ec2" ? "DescribeInstances" : "CreateSession,ListObjectsV2";
+  if (treeShaking && retained.sort().join() !== expected)
     throw new Error("Unexpected retained operations: " + retained.join(", "));
   return retained.length + "/" + names.length + " operations";
 };

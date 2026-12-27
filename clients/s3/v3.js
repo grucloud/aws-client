@@ -90,6 +90,9 @@ export const CreateBucketMetadataTableConfigurationCommand =
 export const CreateMultipartUploadCommand = /* @__PURE__ */ createCommand(
   operations.CreateMultipartUpload,
 );
+export const CreateSessionCommand = /* @__PURE__ */ createCommand(
+  operations.CreateSession,
+);
 export const DeleteBucketCommand = /* @__PURE__ */ createCommand(
   operations.DeleteBucket,
 );
@@ -261,6 +264,9 @@ export const ListBucketMetricsConfigurationsCommand =
 export const ListBucketsCommand = /* @__PURE__ */ createCommand(
   operations.ListBuckets,
 );
+export const ListDirectoryBucketsCommand = /* @__PURE__ */ createCommand(
+  operations.ListDirectoryBuckets,
+);
 export const ListMultipartUploadsCommand = /* @__PURE__ */ createCommand(
   operations.ListMultipartUploads,
 );
@@ -396,6 +402,7 @@ export const S3 = /* @__PURE__ */ createAggregate(service, [
   CreateBucketMetadataConfigurationCommand,
   CreateBucketMetadataTableConfigurationCommand,
   CreateMultipartUploadCommand,
+  CreateSessionCommand,
   DeleteBucketCommand,
   DeleteBucketAnalyticsConfigurationCommand,
   DeleteBucketCorsCommand,
@@ -458,6 +465,7 @@ export const S3 = /* @__PURE__ */ createAggregate(service, [
   ListBucketInventoryConfigurationsCommand,
   ListBucketMetricsConfigurationsCommand,
   ListBucketsCommand,
+  ListDirectoryBucketsCommand,
   ListMultipartUploadsCommand,
   ListObjectAnnotationsCommand,
   ListObjectVersionsCommand,
@@ -508,6 +516,13 @@ export const paginateListBuckets = /* @__PURE__ */ createPaginator(
   "ContinuationToken",
   "ContinuationToken",
   "MaxBuckets",
+);
+export const paginateListDirectoryBuckets = /* @__PURE__ */ createPaginator(
+  service,
+  ListDirectoryBucketsCommand,
+  "ContinuationToken",
+  "ContinuationToken",
+  "MaxDirectoryBuckets",
 );
 export const paginateListObjectAnnotations = /* @__PURE__ */ createPaginator(
   service,

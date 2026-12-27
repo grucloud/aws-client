@@ -2,15 +2,16 @@
 
 | Service | Size in bytes |  GruCloud | AWS SDK v3 |   GruCloud vs AWS |
 | ------- | ------------- | --------: | ---------: | ----------------: |
-| EC2     | Installed     | 1,149,682 | 24,517,198 | **95.3% smaller** |
-| EC2     | Bundled       |    71,600 |    902,153 | **92.1% smaller** |
-| EC2     | Gzipped       |    23,523 |    242,850 | **90.3% smaller** |
-| S3      | Installed     |   548,516 |  8,574,674 | **93.6% smaller** |
-| S3      | Bundled       |    65,069 |    432,943 | **85.0% smaller** |
-| S3      | Gzipped       |    21,787 |    133,068 | **83.6% smaller** |
+| EC2     | Installed     | 1,155,580 | 24,517,198 | **95.3% smaller** |
+| EC2     | Bundled       |    71,881 |    902,153 | **92.0% smaller** |
+| EC2     | Gzipped       |    23,661 |    242,850 | **90.3% smaller** |
+| S3      | Installed     |   559,099 |  8,574,674 | **93.5% smaller** |
+| S3      | Bundled       |    67,970 |    432,943 | **84.3% smaller** |
+| S3      | Gzipped       |    22,769 |    133,068 | **82.9% smaller** |
 
-Tree shaking keeps one GruCloud operation per example. The EC2 bundle retains
-`DescribeInstances` (1 of 869) and S3 retains `ListObjectsV2` (1 of 112).
+Tree shaking keeps the GruCloud operations of each example. The EC2 bundle retains
+`DescribeInstances` (1 of 869), S3 retains `ListObjectsV2` and `CreateSession` (2 of 114), which its
+client needs for the directory buckets, as the one of the AWS SDK.
 The benchmark fails if another operation survives.
 
 ## Run the benchmark

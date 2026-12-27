@@ -68,6 +68,11 @@ const signature =
       hex,
     );
 
+// A session of S3 Express has another name for its token.
+const TOKEN = "X-Amz-Security-Token";
+
+const tokenHeader = pipe(get("tokenName", TOKEN), callProp("toLowerCase"));
+
 const requestHeaders = ({ url, headers, time, credentials }) =>
   pipe(
     url,
@@ -78,7 +83,9 @@ const requestHeaders = ({ url, headers, time, credentials }) =>
     (signed) => ({ ...headers, ...signed }),
     when(
       () => credentials.sessionToken,
-      assign({ "x-amz-security-token": credentials.sessionToken }),
+      assign({
+        [tokenHeader(credentials)]: credentials.sessionToken,
+      }),
     ),
   );
 
@@ -112,7 +119,7 @@ export const encodeUri = pipe(
 // The path is already encoded, and all the services but S3 encode it again, without the
 // empty segments.
 const canonicalPath = switchCase(
-  eq(get("service"), "s3"),
+  pipe(get("service"), isIn(["s3", "s3express"])),
   get("url.pathname"),
   pipe(
     get("url.pathname"),
@@ -228,7 +235,7 @@ const urlParameters = ({ credentials, scope, time, expiresIn }) => ({
   "X-Amz-Credential": `${credentials.accessKeyId}/${scope}`,
   "X-Amz-Date": time,
   "X-Amz-Expires": expiresIn,
-  "X-Amz-Security-Token": credentials.sessionToken,
+  [credentials.tokenName ?? TOKEN]: credentials.sessionToken,
   "X-Amz-SignedHeaders": "host",
 });
 

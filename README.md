@@ -7,7 +7,7 @@ The workspace root is private.
 
 | Import                        | Factory  | Operations |
 | ----------------------------- | -------- | ---------: |
-| @grucloud/aws-client-s3       | s3       |        112 |
+| @grucloud/aws-client-s3       | s3       |        114 |
 | @grucloud/aws-client-sns      | sns      |         42 |
 | @grucloud/aws-client-ec2      | ec2      |        869 |
 | @grucloud/aws-client-iam      | iam      |        210 |
@@ -324,6 +324,8 @@ An operation of the REST-XML protocol is an object, which tells where each field
 - `payload`: the field which is the whole body, its shape and the name of the root element.
 - `body`: the shape of the root element. In an input, `root` is the name of this element.
 - `checksum`: S3 refuses the request without a checksum.
+- `directory`: for a directory bucket, `control` is an operation at the endpoint of the region, and
+  `credentials` one at the endpoint of the zone, without a session.
 - `unwrapped`: the text of the root element is the value.
 
 A list has the name of its elements, empty when they have no parent element. The name of an XML

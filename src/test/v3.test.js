@@ -570,6 +570,6 @@ describe("S3 v3", () => {
       callS3,
       get("requests.0.url"),
       ({ host, pathname }) => host + pathname,
-      expect("s3.eu-west-1.amazonaws.com/b"),
+      expect("s3.eu-west-1.amazonaws.com/b/"),
     ));
 });

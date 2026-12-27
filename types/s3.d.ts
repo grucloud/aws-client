@@ -206,6 +206,21 @@ export interface CreateMultipartUploadOutput {
   ChecksumType?: ChecksumType | undefined;
   VersionId?: string | undefined;
 }
+export interface CreateSessionRequest {
+  SessionMode?: SessionMode | undefined;
+  Bucket: string | undefined;
+  ServerSideEncryption?: ServerSideEncryption | undefined;
+  SSEKMSKeyId?: string | undefined;
+  SSEKMSEncryptionContext?: string | undefined;
+  BucketKeyEnabled?: boolean | undefined;
+}
+export interface CreateSessionOutput {
+  ServerSideEncryption?: ServerSideEncryption | undefined;
+  SSEKMSKeyId?: string | undefined;
+  SSEKMSEncryptionContext?: string | undefined;
+  BucketKeyEnabled?: boolean | undefined;
+  Credentials: SessionCredentials | undefined;
+}
 export interface DeleteBucketRequest {
   Bucket: string | undefined;
   ExpectedBucketOwner?: string | undefined;
@@ -887,6 +902,14 @@ export interface ListBucketsOutput {
   Owner?: Owner | undefined;
   ContinuationToken?: string | undefined;
   Prefix?: string | undefined;
+}
+export interface ListDirectoryBucketsRequest {
+  ContinuationToken?: string | undefined;
+  MaxDirectoryBuckets?: number | undefined;
+}
+export interface ListDirectoryBucketsOutput {
+  Buckets?: Bucket[] | undefined;
+  ContinuationToken?: string | undefined;
 }
 export interface ListMultipartUploadsRequest {
   Bucket: string | undefined;
@@ -1645,6 +1668,13 @@ export interface MetadataConfiguration {
 }
 export interface MetadataTableConfiguration {
   S3TablesDestination: S3TablesDestination | undefined;
+}
+export type SessionMode = "ReadOnly" | "ReadWrite";
+export interface SessionCredentials {
+  AccessKeyId: string | undefined;
+  SecretAccessKey: string | undefined;
+  SessionToken: string | undefined;
+  Expiration: Date | undefined;
 }
 export interface Delete {
   Objects: ObjectIdentifier[] | undefined;
@@ -2771,6 +2801,8 @@ export type UseSourceMultiRegionKeyStatus = "Enabled" | "Disabled";
 
 export interface S3ClientConfig extends core.ClientConfig {
   forcePathStyle?: boolean;
+  /** Signs the requests for the directory buckets without a session */
+  disableS3ExpressSessionAuth?: core.Setting<boolean>;
   /** Sends a request again to the region of its bucket */
   followRegionRedirects?: boolean;
   requestChecksumCalculation?: core.Setting<core.ChecksumMode>;
@@ -3019,6 +3051,18 @@ export declare class CreateMultipartUploadCommand extends core.Command<
   CreateMultipartUploadCommandOutput
 > {
   constructor(input: CreateMultipartUploadCommandInput);
+}
+
+export interface CreateSessionCommandInput extends CreateSessionRequest {}
+export interface CreateSessionCommandOutput
+  extends CreateSessionOutput,
+    core.MetadataBearer {}
+export declare class CreateSessionCommand extends core.Command<
+  "S3",
+  CreateSessionCommandInput,
+  CreateSessionCommandOutput
+> {
+  constructor(input: CreateSessionCommandInput);
 }
 
 export interface DeleteBucketCommandInput extends DeleteBucketRequest {}
@@ -3787,6 +3831,19 @@ export declare class ListBucketsCommand extends core.Command<
   constructor(input?: ListBucketsCommandInput);
 }
 
+export interface ListDirectoryBucketsCommandInput
+  extends ListDirectoryBucketsRequest {}
+export interface ListDirectoryBucketsCommandOutput
+  extends ListDirectoryBucketsOutput,
+    core.MetadataBearer {}
+export declare class ListDirectoryBucketsCommand extends core.Command<
+  "S3",
+  ListDirectoryBucketsCommandInput,
+  ListDirectoryBucketsCommandOutput
+> {
+  constructor(input?: ListDirectoryBucketsCommandInput);
+}
+
 export interface ListMultipartUploadsCommandInput
   extends ListMultipartUploadsRequest {}
 export interface ListMultipartUploadsCommandOutput
@@ -4330,6 +4387,10 @@ export declare class S3 extends S3Client {
     input: CreateMultipartUploadCommandInput,
     options?: core.SendOptions,
   ): Promise<CreateMultipartUploadCommandOutput>;
+  createSession(
+    input: CreateSessionCommandInput,
+    options?: core.SendOptions,
+  ): Promise<CreateSessionCommandOutput>;
   deleteBucket(
     input: DeleteBucketCommandInput,
     options?: core.SendOptions,
@@ -4578,6 +4639,10 @@ export declare class S3 extends S3Client {
     input?: ListBucketsCommandInput,
     options?: core.SendOptions,
   ): Promise<ListBucketsCommandOutput>;
+  listDirectoryBuckets(
+    input?: ListDirectoryBucketsCommandInput,
+    options?: core.SendOptions,
+  ): Promise<ListDirectoryBucketsCommandOutput>;
   listMultipartUploads(
     input: ListMultipartUploadsCommandInput,
     options?: core.SendOptions,
@@ -4758,6 +4823,11 @@ export declare const paginateListBuckets: (
   input: ListBucketsCommandInput,
   options?: core.SendOptions,
 ) => core.Paginator<ListBucketsCommandOutput>;
+export declare const paginateListDirectoryBuckets: (
+  config: S3PaginationConfiguration,
+  input: ListDirectoryBucketsCommandInput,
+  options?: core.SendOptions,
+) => core.Paginator<ListDirectoryBucketsCommandOutput>;
 export declare const paginateListObjectAnnotations: (
   config: S3PaginationConfiguration,
   input: ListObjectAnnotationsCommandInput,
