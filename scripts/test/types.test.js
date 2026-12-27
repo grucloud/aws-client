@@ -18,6 +18,11 @@ const shapes = {
     input: member("a#GetInput"),
     output: member("smithy.api#Unit"),
   },
+  "a#Write": {
+    type: "operation",
+    input: member("a#WriteInput"),
+    output: member("a#WriteOutput"),
+  },
   "a#Old": {
     type: "operation",
     input: member("a#Unused"),
@@ -33,6 +38,19 @@ const shapes = {
       Sizes: member("a#Sizes"),
       Node: member("a#Object"),
       Choice: member("a#Choice"),
+    },
+  },
+  "a#Stream": { type: "blob", traits: { "smithy.api#streaming": {} } },
+  "a#WriteInput": {
+    type: "structure",
+    members: {
+      Body: member("a#Stream", { ...required, "smithy.api#httpPayload": {} }),
+    },
+  },
+  "a#WriteOutput": {
+    type: "structure",
+    members: {
+      Payload: member("smithy.api#Blob", { "smithy.api#httpPayload": {} }),
     },
   },
   "a#Values": {
@@ -72,11 +90,22 @@ const shapes = {
     },
     traits: { "smithy.api#error": "client" },
   },
+  "a#Busy": {
+    type: "structure",
+    members: {},
+    traits: { "smithy.api#error": "server" },
+  },
+  "a#Slow": {
+    type: "structure",
+    members: {},
+    traits: { "smithy.api#error": "client" },
+  },
 };
 
 const data = {
-  operations: { Get: [] },
+  operations: { Get: [], Write: [] },
   v3: {
+    retryable: { Busy: {}, Slow: { throttling: true } },
     serviceId: "Test",
     paginators: { Get: [], Old: [] },
     waiters: { Ready: { action: "Get" }, OldReady: { action: "Old" } },
@@ -92,6 +121,12 @@ export interface GetInput {
   Sizes?: Partial<Record<ColorType, Level>> | undefined;
   Node?: _Object | undefined;
   Choice?: Choice | undefined;
+}
+export interface WriteInput {
+  Body: core.StreamingBlob | undefined;
+}
+export interface WriteOutput {
+  Payload?: Uint8Array | undefined;
 }
 export interface _Object {
   Child?: _Object | undefined;
@@ -129,6 +164,22 @@ export declare class Gone extends TestServiceException {
   constructor(options: core.ExceptionOptions<Gone>);
 }
 
+export declare class Busy extends TestServiceException {
+  readonly name: "Busy";
+  readonly $fault: "server";
+  readonly $retryable: {};
+
+  constructor(options: core.ExceptionOptions<Busy>);
+}
+
+export declare class Slow extends TestServiceException {
+  readonly name: "Slow";
+  readonly $fault: "client";
+  readonly $retryable: { throttling: boolean };
+
+  constructor(options: core.ExceptionOptions<Slow>);
+}
+
 export interface GetCommandInput extends GetInput {}
 export interface GetCommandOutput extends core.MetadataBearer {}
 export declare class GetCommand extends core.Command<
@@ -139,11 +190,31 @@ export declare class GetCommand extends core.Command<
   constructor(input: GetCommandInput);
 }
 
+export interface WriteCommandInput extends Omit<WriteInput, "Body"> {
+  Body: core.StreamInput;
+}
+export interface WriteCommandOutput
+  extends Omit<WriteOutput, "Payload">,
+    core.MetadataBearer {
+  Payload?: core.BlobOutput;
+}
+export declare class WriteCommand extends core.Command<
+  "Test",
+  WriteCommandInput,
+  WriteCommandOutput
+> {
+  constructor(input: WriteCommandInput);
+}
+
 export declare class Test extends TestClient {
   get(
     input: GetCommandInput,
     options?: core.SendOptions,
   ): Promise<GetCommandOutput>;
+  write(
+    input: WriteCommandInput,
+    options?: core.SendOptions,
+  ): Promise<WriteCommandOutput>;
 }
 export interface TestPaginationConfiguration
   extends core.PaginationConfiguration<TestClient> {}

@@ -33,7 +33,14 @@ points, such as `@grucloud/aws-client-sns`, have none.
 ## Differences with the AWS SDK
 
 - An enumeration is a type only: write `"private"`, not `BucketCannedACL.private`.
-- There is no `middlewareStack`, no callback, no `paginateListTopics` and `waitUntilBucketExists` as methods of
-  `SNS` and `S3`, and no `$retryable` on the errors: the clients do not have them.
+- There is no `middlewareStack`, no callback, and no `paginateListTopics` and `waitUntilBucketExists` as methods of
+  `SNS` and `S3`: the clients do not have them.
+- The options of a client leave out [the ones that it ignores](../README.md#differences-with-the-aws-sdk).
 - The `Body` that S3 answers is a `Readable`, never a `Blob`.
 - The declarations have no documentation.
+
+As in the AWS SDK:
+
+- The constructor of an exception requires a `message` and refuses a `cause`.
+- `PutObjectCommandInput` accepts a text as its `Body`, but not `PutObjectRequest`, whose `Body` is a stream. In
+  `InvocationRequest`, the `Payload` is a `Uint8Array`.

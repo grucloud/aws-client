@@ -565,7 +565,7 @@ export interface InvocationRequest {
   LogType?: LogType | undefined;
   ClientContext?: string | undefined;
   DurableExecutionName?: string | undefined;
-  Payload?: core.BlobInput | undefined;
+  Payload?: Uint8Array | undefined;
   Qualifier?: string | undefined;
   TenantId?: string | undefined;
 }
@@ -573,13 +573,13 @@ export interface InvocationResponse {
   StatusCode?: number | undefined;
   FunctionError?: string | undefined;
   LogResult?: string | undefined;
-  Payload?: core.BlobOutput | undefined;
+  Payload?: Uint8Array | undefined;
   ExecutedVersion?: string | undefined;
   DurableExecutionArn?: string | undefined;
 }
 export interface InvokeAsyncRequest {
   FunctionName: string | undefined;
-  InvokeArgs: core.BlobInput | undefined;
+  InvokeArgs: core.StreamingBlob | undefined;
 }
 export interface InvokeAsyncResponse {
   Status?: number | undefined;
@@ -589,7 +589,7 @@ export interface InvokeWithResponseStreamRequest {
   LogType?: LogType | undefined;
   ClientContext?: string | undefined;
   Qualifier?: string | undefined;
-  Payload?: core.BlobInput | undefined;
+  Payload?: Uint8Array | undefined;
   TenantId?: string | undefined;
   InvocationType?: ResponseStreamingInvocationType | undefined;
 }
@@ -893,7 +893,7 @@ export interface SendDurableExecutionCallbackHeartbeatRequest {
 export interface SendDurableExecutionCallbackHeartbeatResponse {}
 export interface SendDurableExecutionCallbackSuccessRequest {
   CallbackId: string | undefined;
-  Result?: core.BlobInput | undefined;
+  Result?: Uint8Array | undefined;
 }
 export interface SendDurableExecutionCallbackSuccessResponse {}
 export interface StopDurableExecutionRequest {
@@ -3097,10 +3097,14 @@ export declare class GetRuntimeManagementConfigCommand extends core.Command<
   constructor(input: GetRuntimeManagementConfigCommandInput);
 }
 
-export interface InvokeCommandInput extends InvocationRequest {}
+export interface InvokeCommandInput extends Omit<InvocationRequest, "Payload"> {
+  Payload?: core.BlobInput;
+}
 export interface InvokeCommandOutput
-  extends InvocationResponse,
-    core.MetadataBearer {}
+  extends Omit<InvocationResponse, "Payload">,
+    core.MetadataBearer {
+  Payload?: core.BlobOutput;
+}
 export declare class InvokeCommand extends core.Command<
   "Lambda",
   InvokeCommandInput,
@@ -3109,7 +3113,10 @@ export declare class InvokeCommand extends core.Command<
   constructor(input: InvokeCommandInput);
 }
 
-export interface InvokeAsyncCommandInput extends InvokeAsyncRequest {}
+export interface InvokeAsyncCommandInput
+  extends Omit<InvokeAsyncRequest, "InvokeArgs"> {
+  InvokeArgs: core.StreamInput;
+}
 export interface InvokeAsyncCommandOutput
   extends InvokeAsyncResponse,
     core.MetadataBearer {}
@@ -3122,7 +3129,9 @@ export declare class InvokeAsyncCommand extends core.Command<
 }
 
 export interface InvokeWithResponseStreamCommandInput
-  extends InvokeWithResponseStreamRequest {}
+  extends Omit<InvokeWithResponseStreamRequest, "Payload"> {
+  Payload?: core.BlobInput;
+}
 export interface InvokeWithResponseStreamCommandOutput
   extends InvokeWithResponseStreamResponse,
     core.MetadataBearer {}
@@ -3542,7 +3551,9 @@ export declare class SendDurableExecutionCallbackHeartbeatCommand extends core.C
 }
 
 export interface SendDurableExecutionCallbackSuccessCommandInput
-  extends SendDurableExecutionCallbackSuccessRequest {}
+  extends Omit<SendDurableExecutionCallbackSuccessRequest, "Result"> {
+  Result?: core.BlobInput;
+}
 export interface SendDurableExecutionCallbackSuccessCommandOutput
   extends SendDurableExecutionCallbackSuccessResponse,
     core.MetadataBearer {}

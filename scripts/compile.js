@@ -257,6 +257,20 @@ const exceptions = pipe(
   Object.fromEntries,
 );
 
+// The AWS SDK tries this one again too, without a trait in the model.
+const RETRYABLE = { "com.amazonaws.sts#IDPCommunicationErrorException": {} };
+
+// { TooManyRequestsException: { throttling: true } }, the errors which the client tries again
+const retryable = pipe(
+  Object.entries,
+  map(([id, { traits }]) => [
+    id.split("#")[1],
+    traits?.["smithy.api#retryable"] ?? RETRYABLE[id],
+  ]),
+  filter(get(1)),
+  Object.fromEntries,
+);
+
 const hasToken = get(["1", "traits", "smithy.api#idempotencyToken"]);
 
 // { RunInstances: "ClientToken" }, the field that the AWS SDK fills when it is missing
@@ -307,6 +321,7 @@ export const compile = (service) =>
       v3: all({
         serviceId: sdkName,
         exceptions,
+        retryable,
         tokens,
         paginators,
         waiters,

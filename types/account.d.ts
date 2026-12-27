@@ -250,6 +250,7 @@ export declare class ConflictException extends AccountServiceException {
 export declare class InternalServerException extends AccountServiceException {
   readonly name: "InternalServerException";
   readonly $fault: "server";
+  readonly $retryable: {};
   errorType?: string | undefined;
   constructor(options: core.ExceptionOptions<InternalServerException>);
 }
@@ -271,6 +272,7 @@ export declare class ResourceUnavailableException extends AccountServiceExceptio
 export declare class TooManyRequestsException extends AccountServiceException {
   readonly name: "TooManyRequestsException";
   readonly $fault: "client";
+  readonly $retryable: { throttling: boolean };
   errorType?: string | undefined;
   constructor(options: core.ExceptionOptions<TooManyRequestsException>);
 }

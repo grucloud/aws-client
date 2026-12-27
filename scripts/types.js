@@ -8,6 +8,7 @@ import {
   eq,
   filter,
   filterOut,
+  find,
   first,
   flatMap,
   flatten,
@@ -111,28 +112,19 @@ const describeType = switchCase(
   scalarType,
 );
 
-const isInput = eq(get("direction"), "input");
-
 const isOutput = eq(get("direction"), "output");
 
 const isS3 = eq(get("service"), "s3");
 
-// The whole body of a request or of an answer
-const isBody = and(
-  get("direction"),
-  pipe(get("member"), has("httpPayload")),
-  pipe(findShape, type("blob")),
-);
+const isBlob = pipe(findShape, type("blob"));
+
+const isStreaming = pipe(findShape, has("streaming"));
 
 const memberType = pipe(
   assign({ target: get("member.target") }),
   switchCase(
-    and(isBody, isInput),
-    "core.BlobInput",
-    and(isBody, isS3),
-    "core.StreamOutput",
-    isBody,
-    "core.BlobOutput",
+    and(isBlob, isStreaming),
+    "core.StreamingBlob",
     // The model has a text, and the AWS SDK a date.
     eq(get("target"), "com.amazonaws.s3#Expires"),
     "Date",
@@ -344,7 +336,16 @@ export interface ${serviceId}ClientConfig extends ${CONFIGS[service] ?? "core.Cl
 export declare class ${serviceId}Client extends core.Client<"${serviceId}", ${serviceId}ClientConfig> {}
 export declare class ${serviceId}ServiceException extends core.ServiceException {}`;
 
-const exceptionSource = ({ shapes, serviceId, name, shape }) =>
+const retryableSource = switchCase(
+  Boolean,
+  pipe(
+    switchCase(get("throttling"), "{ throttling: boolean }", "{}"),
+    (text) => `\n  readonly $retryable: ${text};`,
+  ),
+  "",
+);
+
+const exceptionSource = ({ shapes, serviceId, retryable, name, shape }) =>
   pipe(
     { shapes, shape },
     membersOf,
@@ -354,7 +355,7 @@ const exceptionSource = ({ shapes, serviceId, name, shape }) =>
     (properties) => `
 export declare class ${name} extends ${serviceId}ServiceException {
   readonly name: "${name}";
-  readonly $fault: "${traitOf("error")(shape)}";
+  readonly $fault: "${traitOf("error")(shape)}";${retryableSource(retryable[name])}
   ${properties}
   constructor(options: core.ExceptionOptions<${name}>);
 }`,
@@ -366,9 +367,48 @@ const heritage = pipe(
   switchCase(isEmpty, "", pipe(callProp("join", ", "), prepend("extends "))),
 );
 
-const operationSource = ({ serviceId, action, mark, input, output }) => `
-export interface ${action}CommandInput ${heritage([input.target])} {}
-export interface ${action}CommandOutput ${heritage([output.target, "core.MetadataBearer"])} {}
+// The type of a body depends on the direction, in the commands only: a text can be sent, not received.
+const BODIES = {
+  input: switchCase(isStreaming, "core.StreamInput", "core.BlobInput"),
+  output: switchCase(isStreaming, "core.StreamOutput", "core.BlobOutput"),
+};
+
+const isBody = and(pipe(get("member"), has("httpPayload")), isBlob);
+
+const bodyOf = pipe(
+  assign({ shape: findShape }),
+  membersOf,
+  map(assign({ target: get("member.target") })),
+  find(isBody),
+);
+
+const bodyProperty =
+  (direction) =>
+  ({ name, member, ...context }) =>
+    `${name}${pipe(member, switchCase(isRequired, "", "?"))}: ${pipe(context, BODIES[direction])};`;
+
+// { shapes, target, others } => what follows the name of the interface of a command
+const commandBody = (direction) =>
+  pipe(
+    assign({ body: bodyOf }),
+    switchCase(
+      get("body"),
+      ({ target, others, body }) =>
+        `extends ${[`Omit<${typeName(target)}, "${body.name}">`, ...others]} { ${bodyProperty(direction)(body)} }`,
+      ({ target, others }) => `${heritage([target, ...others])} {}`,
+    ),
+  );
+
+const operationSource = ({
+  shapes,
+  serviceId,
+  action,
+  mark,
+  input,
+  output,
+}) => `
+export interface ${action}CommandInput ${commandBody("input")({ shapes, target: input.target, others: [] })}
+export interface ${action}CommandOutput ${commandBody("output")({ shapes, target: output.target, others: ["core.MetadataBearer"] })}
 export declare class ${action}Command extends core.Command<"${serviceId}", ${action}CommandInput, ${action}CommandOutput> {
   constructor(input${mark}: ${action}CommandInput);
 }`;

@@ -559,7 +559,7 @@ export interface GetObjectRequest {
   ChecksumMode?: ChecksumMode | undefined;
 }
 export interface GetObjectOutput {
-  Body?: core.StreamOutput | undefined;
+  Body?: core.StreamingBlob | undefined;
   DeleteMarker?: boolean | undefined;
   AcceptRanges?: string | undefined;
   Expiration?: string | undefined;
@@ -629,7 +629,7 @@ export interface GetObjectAnnotationRequest {
   ChecksumMode?: ChecksumMode | undefined;
 }
 export interface GetObjectAnnotationOutput {
-  AnnotationPayload?: core.StreamOutput | undefined;
+  AnnotationPayload?: core.StreamingBlob | undefined;
   ObjectVersionId?: string | undefined;
   LastModified?: Date | undefined;
   ContentLength?: number | undefined;
@@ -718,7 +718,7 @@ export interface GetObjectTorrentRequest {
   ExpectedBucketOwner?: string | undefined;
 }
 export interface GetObjectTorrentOutput {
-  Body?: core.StreamOutput | undefined;
+  Body?: core.StreamingBlob | undefined;
   RequestCharged?: RequestCharged | undefined;
 }
 export interface GetPartRequest {
@@ -732,7 +732,7 @@ export interface GetPartRequest {
   ChecksumMode?: ChecksumMode | undefined;
 }
 export interface GetPartOutput {
-  Body?: core.StreamOutput | undefined;
+  Body?: core.StreamingBlob | undefined;
   AcceptRanges?: string | undefined;
   ContentLength?: number | undefined;
   ETag?: string | undefined;
@@ -1226,7 +1226,7 @@ export interface PutBucketWebsiteRequest {
 }
 export interface PutObjectRequest {
   ACL?: ObjectCannedACL | undefined;
-  Body?: core.BlobInput | undefined;
+  Body?: core.StreamingBlob | undefined;
   Bucket: string | undefined;
   CacheControl?: string | undefined;
   ContentDisposition?: string | undefined;
@@ -1323,7 +1323,7 @@ export interface PutObjectAnnotationRequest {
   Key: string | undefined;
   VersionId?: string | undefined;
   AnnotationName: string | undefined;
-  AnnotationPayload: core.BlobInput | undefined;
+  AnnotationPayload: core.StreamingBlob | undefined;
   ObjectIfMatch?: string | undefined;
   ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
   ChecksumCRC32?: string | undefined;
@@ -1498,7 +1498,7 @@ export interface UpdateObjectEncryptionResponse {
   RequestCharged?: RequestCharged | undefined;
 }
 export interface UploadPartRequest {
-  Body?: core.BlobInput | undefined;
+  Body?: core.StreamingBlob | undefined;
   Bucket: string | undefined;
   ContentLength?: number | undefined;
   ContentMD5?: string | undefined;
@@ -3607,8 +3607,10 @@ export declare class GetBucketWebsiteCommand extends core.Command<
 
 export interface GetObjectCommandInput extends GetObjectRequest {}
 export interface GetObjectCommandOutput
-  extends GetObjectOutput,
-    core.MetadataBearer {}
+  extends Omit<GetObjectOutput, "Body">,
+    core.MetadataBearer {
+  Body?: core.StreamOutput;
+}
 export declare class GetObjectCommand extends core.Command<
   "S3",
   GetObjectCommandInput,
@@ -3632,8 +3634,10 @@ export declare class GetObjectAclCommand extends core.Command<
 export interface GetObjectAnnotationCommandInput
   extends GetObjectAnnotationRequest {}
 export interface GetObjectAnnotationCommandOutput
-  extends GetObjectAnnotationOutput,
-    core.MetadataBearer {}
+  extends Omit<GetObjectAnnotationOutput, "AnnotationPayload">,
+    core.MetadataBearer {
+  AnnotationPayload?: core.StreamOutput;
+}
 export declare class GetObjectAnnotationCommand extends core.Command<
   "S3",
   GetObjectAnnotationCommandInput,
@@ -3708,8 +3712,10 @@ export declare class GetObjectTaggingCommand extends core.Command<
 
 export interface GetObjectTorrentCommandInput extends GetObjectTorrentRequest {}
 export interface GetObjectTorrentCommandOutput
-  extends GetObjectTorrentOutput,
-    core.MetadataBearer {}
+  extends Omit<GetObjectTorrentOutput, "Body">,
+    core.MetadataBearer {
+  Body?: core.StreamOutput;
+}
 export declare class GetObjectTorrentCommand extends core.Command<
   "S3",
   GetObjectTorrentCommandInput,
@@ -3720,8 +3726,10 @@ export declare class GetObjectTorrentCommand extends core.Command<
 
 export interface GetPartCommandInput extends GetPartRequest {}
 export interface GetPartCommandOutput
-  extends GetPartOutput,
-    core.MetadataBearer {}
+  extends Omit<GetPartOutput, "Body">,
+    core.MetadataBearer {
+  Body?: core.StreamOutput;
+}
 export declare class GetPartCommand extends core.Command<
   "S3",
   GetPartCommandInput,
@@ -4144,7 +4152,9 @@ export declare class PutBucketWebsiteCommand extends core.Command<
   constructor(input: PutBucketWebsiteCommandInput);
 }
 
-export interface PutObjectCommandInput extends PutObjectRequest {}
+export interface PutObjectCommandInput extends Omit<PutObjectRequest, "Body"> {
+  Body?: core.StreamInput;
+}
 export interface PutObjectCommandOutput
   extends PutObjectOutput,
     core.MetadataBearer {}
@@ -4169,7 +4179,9 @@ export declare class PutObjectAclCommand extends core.Command<
 }
 
 export interface PutObjectAnnotationCommandInput
-  extends PutObjectAnnotationRequest {}
+  extends Omit<PutObjectAnnotationRequest, "AnnotationPayload"> {
+  AnnotationPayload: core.StreamInput;
+}
 export interface PutObjectAnnotationCommandOutput
   extends PutObjectAnnotationOutput,
     core.MetadataBearer {}
@@ -4334,7 +4346,10 @@ export declare class UpdateObjectEncryptionCommand extends core.Command<
   constructor(input: UpdateObjectEncryptionCommandInput);
 }
 
-export interface UploadPartCommandInput extends UploadPartRequest {}
+export interface UploadPartCommandInput
+  extends Omit<UploadPartRequest, "Body"> {
+  Body?: core.StreamInput;
+}
 export interface UploadPartCommandOutput
   extends UploadPartOutput,
     core.MetadataBearer {}

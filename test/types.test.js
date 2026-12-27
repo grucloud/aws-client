@@ -137,54 +137,27 @@ test("the declared values are the ones of the clients", () =>
   pipe(SERVICES, map(sameValues), (checks) => Promise.all(checks)));
 
 // The other types are the same in both directions.
-const DIFFERENCES = {
-  // The body of an answer of S3 is always a Readable, and the one of Lambda has transformToString.
-  sdkToOurs: [
-    "s3.GetObjectAnnotationCommandOutput",
-    "s3.GetObjectAnnotationOutput",
-    "s3.GetObjectCommandOutput",
-    "s3.GetObjectOutput",
-    "s3.GetObjectTorrentCommandOutput",
-    "s3.GetObjectTorrentOutput",
-    "s3.GetPartCommandOutput",
-    "s3.GetPartOutput",
-    "lambda.InvocationResponse",
-  ],
-  // The inputs accept more bodies, and the errors have no $retryable.
-  oursToSdk: [
-    "sts.IDPCommunicationErrorException",
-    "account.InternalServerException",
-    "lambda.InvocationRequest",
-    "lambda.InvokeAsyncCommandInput",
-    "lambda.InvokeAsyncRequest",
-    "lambda.InvokeWithResponseStreamRequest",
-    "s3.PutObjectAnnotationCommandInput",
-    "s3.PutObjectAnnotationRequest",
-    "s3.PutObjectCommandInput",
-    "s3.PutObjectRequest",
-    "dynamodb.ReplicatedWriteConflictException",
-    "lambda.SendDurableExecutionCallbackSuccessRequest",
-    "account.TooManyRequestsException",
-    "s3.UploadPartCommandInput",
-    "s3.UploadPartRequest",
-  ],
-};
+// The body of an answer of S3 is always a Readable.
+const NARROWER = [
+  "s3.GetObjectAnnotationCommandOutput",
+  "s3.GetObjectCommandOutput",
+  "s3.GetObjectTorrentCommandOutput",
+  "s3.GetPartCommandOutput",
+];
 
-const expectError = (names) =>
-  switchCase(isIn(names), "// @ts-expect-error\n", "");
+const expectError = switchCase(isIn(NARROWER), "// @ts-expect-error\n", "");
 
 const idOf = ({ service, name }) => `${service}.${name}`;
 
-// Both lines are refused when a type cannot replace the other one.
+// A line is refused when a type cannot replace the other one.
 const comparisonOf = pipe(
   all({
     name: get("name"),
-    sdkToOurs: pipe(idOf, expectError(DIFFERENCES.sdkToOurs)),
-    oursToSdk: pipe(idOf, expectError(DIFFERENCES.oursToSdk)),
+    refused: pipe(idOf, expectError),
   }),
-  ({ name, sdkToOurs, oursToSdk }) => `
-${sdkToOurs}export type SdkToOurs_${name} = Assign<Ours.${name}, Sdk.${name}>;
-${oursToSdk}export type OursToSdk_${name} = Assign<Sdk.${name}, Ours.${name}>;`,
+  ({ name, refused }) => `
+${refused}export type SdkToOurs_${name} = Assign<Ours.${name}, Sdk.${name}>;
+export type OursToSdk_${name} = Assign<Sdk.${name}, Ours.${name}>;`,
 );
 
 const comparisonsOf = (service) =>

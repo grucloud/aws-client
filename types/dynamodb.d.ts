@@ -2022,6 +2022,7 @@ export declare class ReplicaNotFoundException extends DynamoDBServiceException {
 export declare class ReplicatedWriteConflictException extends DynamoDBServiceException {
   readonly name: "ReplicatedWriteConflictException";
   readonly $fault: "client";
+  readonly $retryable: {};
 
   constructor(options: core.ExceptionOptions<ReplicatedWriteConflictException>);
 }

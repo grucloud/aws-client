@@ -124,6 +124,10 @@ export declare class Client<
   destroy(): void;
 }
 
+export interface RetryableTrait {
+  readonly throttling?: boolean;
+}
+
 export interface ServiceExceptionOptions extends MetadataBearer {
   name: string;
   $fault: "client" | "server";
@@ -138,6 +142,8 @@ export declare class ServiceException extends Error implements MetadataBearer {
     statusCode: number;
     headers: Record<string, string>;
   };
+  /** For the errors which the client tries again */
+  readonly $retryable?: RetryableTrait;
   /** The code of AWS, which the name may differ from */
   readonly Code?: string;
   constructor(options: ServiceExceptionOptions);
@@ -193,6 +199,7 @@ export type DocumentType =
   | DocumentType[]
   | { [key: string]: DocumentType };
 
+/** The body of a request, sent by a command */
 export type BlobInput =
   | string
   | ArrayBuffer
@@ -200,6 +207,17 @@ export type BlobInput =
   | Blob
   | Readable
   | ReadableStream;
+
+/** The body of a request which may be a stream, sent by a command */
+export type StreamInput =
+  | string
+  | Uint8Array
+  | Blob
+  | Readable
+  | ReadableStream;
+
+/** A stream in a structure. The commands have StreamInput and StreamOutput. */
+export type StreamingBlob = Blob | Readable | ReadableStream;
 
 /** The bytes of an answer */
 export type BlobOutput = Uint8Array & {

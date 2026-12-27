@@ -129,7 +129,8 @@ As with the AWS SDK:
 - The errors are instances of `NotFoundException`, `SNSServiceException`… with `$fault`,
   `$metadata` and `Code`.
 - A request is sent again after a temporary error, 3 attempts by default, 4 for DynamoDB, with the same
-  idempotency token. It waits as long as `Retry-After` asks, up to 5 seconds more than usual.
+  idempotency token. The errors that AWS marks as temporary, such as `ReplicatedWriteConflictException`,
+  have `$retryable`. It waits as long as `Retry-After` asks, up to 5 seconds more than usual.
   Each client has a quota of retries, which stops them when a service is down.
 - The clock is corrected with the date of the answers, unless `disableClockSkewCorrection` is `true`.
 - `requestHandler` accepts a `NodeHttpHandler`. The default one is `fetch`, and a `NodeHttpHandler` for S3,
@@ -213,6 +214,8 @@ These are different on purpose:
   `transfer-encoding`, which HTTP/2 refuses.
 - An `endpoint` in parts may be `{ protocol: "https", hostname, path: "v1" }`. The AWS SDK needs `https:`, and adds
   a path without `/` to the hostname: the request goes to another host.
+- The exceptions keep the `cause` of their options, where the AWS SDK drops it. The types refuse it, as the ones of the
+  AWS SDK.
 - An error of AWS without a message has `HTTP 403` as its message, where the AWS SDK has `UnknownError`.
 
 ## Workspaces

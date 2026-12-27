@@ -49,6 +49,7 @@ const service = createService({
     TransactionConflictException: "client",
     TransactionInProgressException: "client",
   },
+  retryable: { ReplicatedWriteConflictException: {} },
   loadDefaults: () => import("@grucloud/credential-providers"),
   maxAttempts: 4,
   baseDelay: 25,

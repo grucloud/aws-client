@@ -19,6 +19,10 @@ const service = createService({
     TooManyRequestsException: "client",
     ValidationException: "client",
   },
+  retryable: {
+    InternalServerException: {},
+    TooManyRequestsException: { throttling: true },
+  },
   loadDefaults: () => import("@grucloud/credential-providers"),
 });
 export const AccountClient = service.Client;

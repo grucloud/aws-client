@@ -62,15 +62,22 @@ const createBaseException = (name) =>
     },
   });
 
+// { $retryable: { throttling: true } }, for the errors which are tried again
+const retryableOf = switchCase(
+  Boolean,
+  ($retryable) => ({ $retryable: { ...$retryable } }),
+  () => ({}),
+);
+
 const createException =
-  (Base) =>
+  ({ Base, retryable = {} }) =>
   ([name, $fault]) => [
     name,
     named({
       name,
       definition: class extends Base {
         constructor(options) {
-          super({ ...options, name, $fault });
+          super({ ...options, name, $fault, ...retryableOf(retryable[name]) });
         }
       },
     }),
@@ -369,7 +376,7 @@ const createClient = (service) =>
   });
 
 // { serviceId: "SNS", exceptions: { NotFoundException: "client" }, factory, loadDefaults }
-// and what is specific to a service: { createHandler, maxAttempts, baseDelay }
+// and what is specific to a service: { retryable, createHandler, maxAttempts, baseDelay }
 // => { Client, Base, exceptions }
 export const createService = pipe(
   assign({
@@ -377,11 +384,11 @@ export const createService = pipe(
       createBaseException(serviceId + "ServiceException"),
   }),
   assign({
-    exceptions: ({ exceptions, Base }) =>
+    exceptions: ({ exceptions, ...options }) =>
       pipe(
         exceptions,
         Object.entries,
-        map(createException(Base)),
+        map(createException(options)),
         Object.fromEntries,
       ),
   }),

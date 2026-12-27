@@ -7,6 +7,7 @@ import {
   DynamoDBClient,
   PutItemCommand,
 } from "@grucloud/aws-client-dynamodb/v3";
+import { TooManyRequestsException } from "@grucloud/aws-client-account/v3";
 import {
   type Instance,
   paginateDescribeInstances,
@@ -33,6 +34,7 @@ import {
   NoSuchKey,
   PutObjectCommand,
   type PutObjectCommandInput,
+  type PutObjectRequest,
   S3,
   S3Client,
   S3ServiceException,
@@ -151,12 +153,14 @@ export const streams = async (client: S3Client) => {
   await client.send(new PutObjectCommand({ ...target, Body: bodies[0] }));
   // @ts-expect-error -- a number is not a body
   new PutObjectCommand({ ...target, Body: 1 });
+  // @ts-expect-error -- in the structure, a body is a stream
+  const request: PutObjectRequest = { ...target, Body: "text" };
   const { Body, Expires } = await client.send(new GetObjectCommand(target));
   const expires: Date | undefined = Expires;
   const text: string | undefined = await Body?.transformToString();
   const bytes: Uint8Array | undefined = await Body?.transformToByteArray();
   const stream = Body as Readable;
-  return { expires, text, bytes, stream };
+  return { expires, text, bytes, stream, request };
 };
 
 export const payloads = async (client: LambdaClient) => {
@@ -166,6 +170,17 @@ export const payloads = async (client: LambdaClient) => {
   const text: string | undefined = Payload?.transformToString();
   const bytes: Uint8Array | undefined = Payload;
   return { text, bytes };
+};
+
+export const exceptions = () => {
+  const $metadata = {};
+  // @ts-expect-error -- message is required
+  new TooManyRequestsException({ $metadata });
+  // @ts-expect-error -- the AWS SDK does not keep the cause
+  new TooManyRequestsException({ $metadata, message: "slow", cause: "quota" });
+  const error = new TooManyRequestsException({ $metadata, message: "slow" });
+  const throttling: boolean = error.$retryable.throttling;
+  return { error, throttling };
 };
 
 export const unions = async (client: DynamoDBClient) => {

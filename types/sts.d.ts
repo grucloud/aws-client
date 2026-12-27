@@ -278,6 +278,7 @@ export declare class ExpiredTradeInTokenException extends STSServiceException {
 export declare class IDPCommunicationErrorException extends STSServiceException {
   readonly name: "IDPCommunicationErrorException";
   readonly $fault: "client";
+  readonly $retryable: {};
 
   constructor(options: core.ExceptionOptions<IDPCommunicationErrorException>);
 }

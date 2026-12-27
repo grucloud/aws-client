@@ -22,6 +22,7 @@ import {
 // The standard mode of the AWS SDK
 
 const isThrottling = or(
+  get("$retryable.throttling"),
   eq(get("$metadata.httpStatusCode"), 429),
   pipe(
     get("name"),
@@ -45,6 +46,7 @@ const isThrottling = or(
 );
 
 const isTransient = or(
+  get("$retryable"),
   get("$metadata.clockSkewCorrected"),
   pipe(get("$metadata.httpStatusCode"), isIn([500, 502, 503, 504])),
   pipe(

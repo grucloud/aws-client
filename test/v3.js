@@ -30,7 +30,7 @@ const isException = (value) => value?.prototype instanceof Error;
 
 const fields = pipe(
   assign({ message: get("message") }),
-  pick(["name", "message", "$fault", "$metadata"]),
+  pick(["name", "message", "$fault", "$metadata", "$retryable"]),
 );
 
 const errorOptions = {

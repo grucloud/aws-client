@@ -32,6 +32,7 @@ const service = createService({
     SessionDurationEscalationException: "client",
     SignerNotConfiguredException: "client",
   },
+  retryable: { IDPCommunicationErrorException: {} },
   loadDefaults: () => import("@grucloud/credential-providers"),
 });
 export const STSClient = service.Client;
