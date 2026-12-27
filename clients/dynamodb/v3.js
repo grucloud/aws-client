@@ -47,6 +47,8 @@ const service = createService({
     TransactionInProgressException: "client",
   },
   loadDefaults: () => import("@grucloud/credential-providers"),
+  maxAttempts: 4,
+  baseDelay: 25,
 });
 export const DynamoDBClient = service.Client;
 export const DynamoDBServiceException = service.Base;

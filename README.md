@@ -128,11 +128,11 @@ As with the AWS SDK:
   or a function, then from the environment, then from the files of AWS.
 - The errors are instances of `NotFoundException`, `SNSServiceException`… with `$fault`,
   `$metadata` and `Code`.
-- A request is sent again after a temporary error, 3 attempts by default, with the same
+- A request is sent again after a temporary error, 3 attempts by default, 4 for DynamoDB, with the same
   idempotency token. It waits as long as `Retry-After` asks, up to 5 seconds more than usual.
   Each client has a quota of retries, which stops them when a service is down.
 - The clock is corrected with the date of the answers, unless `disableClockSkewCorrection` is `true`.
-- `requestHandler` accepts a `NodeHttpHandler`. The default one is `fetch`.
+- `requestHandler` accepts a `NodeHttpHandler`. The default one is `fetch`, and a `NodeHttpHandler` for S3.
 - In S3, `Body` is a stream with `transformToString`, and `Expires` is a `Date`. The stream is not read
   in advance: read it to the end or destroy it, to release its connection. Its checksum is verified
   at the end, unless `responseChecksumValidation` is `WHEN_REQUIRED`.

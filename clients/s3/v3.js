@@ -4,6 +4,7 @@ import {
   createCommand,
   createService,
 } from "@grucloud/aws-client-core/v3";
+import { NodeHttpHandler } from "@grucloud/node-http-handler";
 import { s3 } from "./s3.js";
 import * as operations from "./operations.js";
 const service = createService({
@@ -34,6 +35,7 @@ const service = createService({
     UnsupportedMediaType: "client",
   },
   loadDefaults: () => import("@grucloud/credential-providers"),
+  createHandler: () => new NodeHttpHandler(),
 });
 export const S3Client = service.Client;
 export const S3ServiceException = service.Base;

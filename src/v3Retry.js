@@ -93,7 +93,11 @@ const canRetry = and(
 
 const LONGEST = 20e3;
 
-const baseDelay = pipe(get("error"), switchCase(isThrottling, 500, 100));
+const baseOf = switchCase(
+  pipe(get("error"), isThrottling),
+  1e3,
+  get("baseDelay", 50),
+);
 
 // A random time, up to twice as long after each attempt
 const randomDelay = ({ base, attempts }) =>
@@ -133,7 +137,7 @@ const setMetadata = ({ error, attempts, totalRetryDelay }) => {
 };
 
 const tryAgain = pipe(
-  assign({ base: baseDelay, cost: costOf }),
+  assign({ base: baseOf, cost: costOf }),
   spend,
   assign({ delay: delayOf }),
   tap(({ delay, signal }) => wait(delay, undefined, { signal })),
@@ -168,7 +172,7 @@ const attempt = tryCatch(
   (error, options) => onError({ ...options, error }),
 );
 
-// { send, maxAttempts, signal, quota } => the output of send, with the number of attempts
+// { send, maxAttempts, signal, quota, baseDelay } => the output of send, with the number of attempts
 export const withRetries = pipe(
   assign({ attempts: () => 1, totalRetryDelay: () => 0 }),
   attempt,

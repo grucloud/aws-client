@@ -10,11 +10,14 @@ import {
   isFunction,
   lte,
   map,
+  not,
+  or,
   pipe,
   reject,
   switchCase,
   tap,
   tryCatch,
+  unless,
   when,
 } from "riocuru";
 import { resolveConfig } from "./v3Config.js";
@@ -197,6 +200,7 @@ const run = pipe(
     send: createSend,
     maxAttempts: get("connection.maxAttempts"),
     quota: get("connection.quota"),
+    baseDelay: get("service.baseDelay"),
     convert: pipe(
       all({
         operation: get("command.operation"),
@@ -221,11 +225,23 @@ const settings = pipe(
   }),
 );
 
+// The configuration of a client, with the requestHandler of its service if it has one
+const withHandler = ({ createHandler }) =>
+  unless(
+    or(
+      get("requestHandler"),
+      get("fetch"),
+      not(() => createHandler),
+    ),
+    assign({ requestHandler: () => createHandler() }),
+  );
+
 const createClient = (service) =>
   named({
     name: service.serviceId + "Client",
     definition: class {
-      constructor(config = {}) {
+      constructor(options = {}) {
+        const config = pipe(options, withHandler(service));
         this.connect = connectOnce({ ...service, config });
         this.config = { ...config, ...settings(this.connect) };
       }
@@ -245,6 +261,7 @@ const createClient = (service) =>
   });
 
 // { serviceId: "SNS", exceptions: { NotFoundException: "client" }, factory, loadDefaults }
+// and what is specific to a service: { createHandler, maxAttempts, baseDelay }
 // => { Client, Base, exceptions }
 export const createService = pipe(
   assign({

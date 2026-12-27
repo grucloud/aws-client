@@ -1,10 +1,13 @@
 import "../../test/fakeAwsEnv.js";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { once } from "node:events";
+import http from "node:http";
 import { promisify } from "node:util";
-import { gzip } from "node:zlib";
+import { gunzip, gzip } from "node:zlib";
 import { describe, mock, test } from "node:test";
 import {
+  all,
   assign,
   callProp,
   forEach,
@@ -14,6 +17,7 @@ import {
   map,
   objOf,
   pipe,
+  pluck,
   reject,
   set,
   switchCase,
@@ -21,9 +25,11 @@ import {
   tryCatch,
 } from "riocuru";
 import { S3 } from "@grucloud/aws-client-s3/v3";
+import { DynamoDB } from "@grucloud/aws-client-dynamodb/v3";
 import { SNS } from "@grucloud/aws-client-sns/v3";
 import { config, expect } from "../../test/mock.js";
-import { withRetries } from "../v3Retry.js";
+import { crc32 } from "../crc.js";
+import { createQuota, withRetries } from "../v3Retry.js";
 
 // The checksums of "hello", checked with the AWS SDK
 const CHECKSUMS = {
@@ -74,6 +80,37 @@ const hello = { text: "hello", mode: "ENABLED" };
 const WRONG = { "x-amz-checksum-crc32": "AAAAAA==" };
 
 const GZIP = { ...WRONG, "content-encoding": "gzip" };
+
+const checksumOf = (body) => crc32().update(body).digest("base64");
+
+const waitForServer = (server) => once(server, "listening");
+
+const listen = callProp("listen", 0, "127.0.0.1");
+
+// Gives an object which is stored with gzip
+const startServer = pipe(
+  assign({
+    server: ({ body }) =>
+      http.createServer((...[, response]) =>
+        response
+          .writeHead(200, {
+            "content-encoding": "gzip",
+            "x-amz-checksum-crc32": checksumOf(body),
+          })
+          .end(body),
+      ),
+  }),
+  tap(({ context, server }) => context.after(() => server.close())),
+  get("server"),
+  tap(pipe(listen, waitForServer)),
+  (server) => "http://127.0.0.1:" + server.address().port,
+);
+
+const readBytes = pipe(
+  callProp("getObject", OBJECT),
+  get("Body"),
+  callProp("transformToByteArray"),
+);
 
 describe("the checksum of an object", () => {
   test("is verified for each algorithm", () =>
@@ -130,6 +167,19 @@ describe("the checksum of an object", () => {
       (answer) => ({ options: { requestHandler: { handle: () => answer } } }),
       readObject,
       isMismatch,
+    ));
+
+  test("is verified by default, without fetch: the object stays compressed", (context) =>
+    pipe(
+      "hello",
+      promisify(gzip),
+      (body) => ({ context, body }),
+      startServer,
+      (endpoint) => new S3({ ...config, endpoint }),
+      tryCatch(readBytes, reject, callProp("destroy")),
+      promisify(gunzip),
+      String,
+      expect("hello"),
     ));
 
   test("is only verified on demand with WHEN_REQUIRED", () =>
@@ -290,6 +340,18 @@ const ok = () => ({});
 const retryOnce = ({ quota, answers }) =>
   withRetries({ quota, maxAttempts: 2, send: () => answers.shift()() });
 
+test("the clients use the fetch of Node.js by default, except S3", (context) =>
+  pipe(
+    config,
+    tap(() => context.mock.method(globalThis, "fetch", answerStatus(403))),
+    all({ sns: (config) => new SNS(config), s3: (config) => new S3(config) }),
+    tap(countAttempts),
+    tap(() => assert.equal(globalThis.fetch.mock.callCount(), 1)),
+    ({ sns, s3 }) => [sns.config.requestHandler, s3.config.requestHandler],
+    pluck("metadata.handlerProtocol"),
+    expect([undefined, "http/1.1"]),
+  ));
+
 describe("the quota of retries", () => {
   test("stops the retries of a service which is down", () =>
     pipe(
@@ -310,3 +372,38 @@ describe("the quota of retries", () => {
       expect(21),
     ));
 });
+
+const failWith = (status) => () =>
+  reject({ $metadata: { httpStatusCode: status } });
+
+// The longest delay before the second attempt
+const longestDelay = pipe(
+  ({ status, baseDelay }) => ({
+    quota: createQuota(),
+    maxAttempts: 2,
+    baseDelay,
+    send: failWith(status),
+  }),
+  tryCatch(withRetries, identity),
+  get("$metadata.totalRetryDelay"),
+);
+
+test("the delays are the ones of the AWS SDK", (context) =>
+  pipe(
+    [{ status: 503 }, { status: 503, baseDelay: 25 }, { status: 429 }],
+    tap(() => context.mock.method(Math, "random", () => 1)),
+    map(longestDelay),
+    expect([50, 25, 1000]),
+  ));
+
+test("DynamoDB has 4 attempts by default", () =>
+  pipe(
+    [{}, { maxAttempts: 2 }],
+    map(
+      (options) =>
+        new DynamoDB({ ...config, fetch: answerStatus(503), ...options }),
+    ),
+    map(tryCatch(callProp("listTables", {}), identity)),
+    pluck("$metadata.attempts"),
+    expect([4, 2]),
+  ));

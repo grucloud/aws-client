@@ -62,14 +62,15 @@ const region = readSetting({
 });
 
 const maxAttempts = pipe(
-  readSetting({
-    field: "maxAttempts",
-    selectors: {
-      environmentVariableSelector: get("AWS_MAX_ATTEMPTS"),
-      configFileSelector: get("max_attempts"),
-      default: "3",
-    },
+  assign({
+    field: () => "maxAttempts",
+    selectors: all({
+      environmentVariableSelector: () => get("AWS_MAX_ATTEMPTS"),
+      configFileSelector: () => get("max_attempts"),
+      default: pipe(get("maxAttempts", 3), String),
+    }),
   }),
+  setting,
   Number,
 );
 
