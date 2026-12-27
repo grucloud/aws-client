@@ -193,10 +193,11 @@ const addAnyChecksum = pipe(
           checksum.compute({ algorithm, body }),
       }),
       assign({
+        // The ContentMD5 of the input is kept, as the AWS SDK does.
         headers: ({ headers, algorithm, computed }) => ({
+          ...computed,
           ...headers,
           [ALGORITHM]: algorithm,
-          ...computed,
         }),
       }),
     ),

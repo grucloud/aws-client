@@ -154,6 +154,10 @@ const GIVEN = [
     input: { ...PUT, ContentMD5: "abc" },
     expected: { "content-md5": "abc", ...crc32("y/Q5Jg==") },
   },
+  {
+    input: { ...PUT, ContentMD5: "abc", ChecksumAlgorithm: "MD5" },
+    expected: { "content-md5": "abc", "x-amz-sdk-checksum-algorithm": "MD5" },
+  },
 ];
 
 const ON_DEMAND = [
