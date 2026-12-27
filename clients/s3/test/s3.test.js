@@ -357,7 +357,12 @@ const errors = [
   [
     "not modified",
     [null, { status: 304 }],
-    { name: "NotModified", message: "HTTP 304" },
+    { name: "ServiceError", message: "HTTP 304" },
+  ],
+  [
+    "no message, on several lines",
+    ["<Error>\n  <Code>Boom</Code>\n</Error>", { status: 400 }],
+    { name: "Boom", message: "HTTP 400" },
   ],
   [
     "another region",

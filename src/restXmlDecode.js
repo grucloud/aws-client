@@ -24,7 +24,7 @@ import { readEventStream } from "./eventStream.js";
 import { metadataOf } from "./metadata.js";
 import { field } from "./query.js";
 import { serviceError, unreadable } from "./serviceError.js";
-import { child, children, detailsOf, parse, text } from "./xml.js";
+import { child, children, detailsOf, messageOf, parse, text } from "./xml.js";
 
 // The answers of the REST-XML protocol. See README.md for the shapes.
 
@@ -126,13 +126,13 @@ const parseBody = ({ response, source }) =>
     unless(isEmpty, tryCatch(parse(), unreadable({ response, format: "XML" }))),
   );
 
-// The answers to HEAD have no body.
+// The answers to HEAD have no body. The AWS SDK only names this status.
 const nameOfStatus = ({ httpStatusCode }) =>
-  pipe({ 304: "NotModified", 404: "NotFound" }, get([httpStatusCode]));
+  pipe({ 404: "NotFound" }, get([httpStatusCode]));
 
 const failed = ({ root, metadata, code = text("Code")(root) }) =>
   serviceError({
-    message: text("Message")(root) ?? root.text,
+    message: messageOf({ node: root, root }),
     name: code ?? nameOfStatus(metadata),
     code,
     details: detailsOf(root),

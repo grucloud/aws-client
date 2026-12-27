@@ -262,6 +262,23 @@ test("an XML error response without a message shows the HTTP status", () =>
     { name: "ServiceError", message: "HTTP 503" },
   ));
 
+test("an error without a message does not have the blanks of its XML", () =>
+  assert.rejects(
+    pipe(
+      {
+        ...base,
+        fetch: () =>
+          new Response(
+            "<ErrorResponse>\n <Error>\n  <Code>Boom</Code>\n </Error>\n</ErrorResponse>",
+            { status: 400 },
+          ),
+      },
+      sns,
+      applyTo("ListTopics"),
+    ),
+    { name: "Boom", message: "HTTP 400" },
+  ));
+
 const publish = (BinaryValue) => ({
   Message: "hi",
   MessageAttributes: { file: { DataType: "Binary", BinaryValue } },

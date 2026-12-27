@@ -11,11 +11,14 @@ import {
   get,
   identity,
   isEmpty,
+  isIn,
   isPlainObject,
+  isString,
   last,
   map,
   not,
   omit,
+  or,
   prepend,
   switchCase,
   tryCatch,
@@ -49,12 +52,21 @@ const toSeconds = (date) => date.getTime() / 1000;
 
 const fromSeconds = (seconds) => new Date(seconds * 1000);
 
+// JSON has no such numbers: they are sent, and answered, as text.
+const NOT_FINITE = { NaN, Infinity, "-Infinity": -Infinity };
+
+const isNotFinite = or(Number.isNaN, isIn([Infinity, -Infinity]));
+
+const toNumber = when(isString, (text) => pipe(NOT_FINITE, get([text], text)));
+
 const encoding = {
   names: all({ from: get("key"), to: get("name"), type: get("type") }),
   whenMissing: expectedValue,
   seconds: (path) => switchCase(isDate, toSeconds, expectedDate(path)),
   dateTime: timestamp,
   binary,
+  isKept: not(missing),
+  number: when(isNotFinite, String),
 };
 
 const decoding = {
@@ -63,6 +75,8 @@ const decoding = {
   seconds: () => fromSeconds,
   dateTime: () => (text) => new Date(text),
   binary: () => (text) => Uint8Array.fromBase64(text),
+  isKept: () => true,
+  number: toNumber,
 };
 
 // The structure which contains the field: a value of DynamoDB contains other values.
@@ -90,7 +104,13 @@ const convertShape = ({ direction, shape, path = "", self }) =>
       ),
     ),
     () => Array.isArray(shape),
-    map((value) => convert({ direction, shape: shape[2], path, self })(value)),
+    // An entry without a value is left out, as the AWS SDK does.
+    pipe(
+      filter(direction.isKept),
+      map((value) =>
+        convert({ direction, shape: shape[2], path, self })(value),
+      ),
+    ),
     () => isPlainObject(shape),
     (input) =>
       pipe(
@@ -120,6 +140,8 @@ const convertShape = ({ direction, shape, path = "", self }) =>
     direction.dateTime(path),
     () => pipe(shape, eq(4)),
     direction.binary(path),
+    () => pipe(shape, eq(1)),
+    direction.number,
     identity,
   );
 

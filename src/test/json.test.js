@@ -72,7 +72,6 @@ const refused = [
   [{ Items: "a" }, "Expected a list for Items"],
   [{ Items: [null] }, "Expected a value for Items.1"],
   [{ Items: [{}, "a", null] }, "Expected a value for Items.3"],
-  [{ Tags: { a: null } }, "Expected a value for Tags"],
   [{ Date: "2026" }, "Expected a valid Date for Date"],
   [{ IsoDate: "2026" }, "Expected a valid Date for IsoDate"],
   [{ Data: 1 }, "Expected a string or binary data for Data"],
@@ -103,6 +102,8 @@ const errors = [
   },
 ];
 
+const NOT_FINITE = { NaN, Infinity, "-Infinity": -Infinity };
+
 describe("REST-JSON", () => {
   test("sends and decodes every type", () =>
     pipe(
@@ -123,6 +124,32 @@ describe("REST-JSON", () => {
       },
       exchange,
       expect({ $metadata: { httpStatusCode: 200, requestId: undefined } }),
+    ));
+
+  test("numbers which JSON does not have are sent as text", () =>
+    pipe(
+      NOT_FINITE,
+      Object.entries,
+      forEach(([text, Count]) =>
+        pipe(
+          { input: { Count }, body: { Count: text }, content: { Count: text } },
+          exchange,
+          get("Count"),
+          expect(Count),
+        ),
+      ),
+    ));
+
+  test("leaves out the entries of a map without a value", () =>
+    pipe(
+      {
+        input: { Tags: { a: undefined, b: null, c: "", d: "e" } },
+        body: { Tags: { c: "", d: "e" } },
+        content: { Tags: { a: null } },
+      },
+      exchange,
+      get("Tags"),
+      expect({ a: null }),
     ));
 
   test("an empty answer has no field", () =>

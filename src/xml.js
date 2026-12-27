@@ -117,6 +117,11 @@ export const detailsOf = pipe(
   Object.fromEntries,
 );
 
+// Without a message, the text of the document: a proxy may answer with <html>down</html>.
+// The blanks between the elements are not a message.
+export const messageOf = ({ node, root }) =>
+  text("Message")(node) ?? pipe(root, get("text", ""), callProp("trim"));
+
 const failed = ({
   root,
   metadata,
@@ -125,7 +130,7 @@ const failed = ({
   code = text("Code")(error),
 }) =>
   serviceError({
-    message: text("Message")(error) ?? root.text,
+    message: messageOf({ node: error, root }),
     name: errorName({ errors, code }),
     code,
     details: detailsOf(error),
