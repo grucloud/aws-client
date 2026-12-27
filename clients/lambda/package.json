@@ -24,6 +24,7 @@
     "LICENSE-AWS",
     "NOTICE",
     "v3.js",
+    "v3.d.ts",
     "all.js",
     "operations.js"
   ],
@@ -35,10 +36,14 @@
     "riocuru": "0.12.1"
   },
   "peerDependencies": {
-    "@grucloud/credential-providers": "^0.2.0"
+    "@grucloud/credential-providers": "^0.2.0",
+    "@grucloud/aws-client-types": "^0.1.0"
   },
   "peerDependenciesMeta": {
     "@grucloud/credential-providers": {
+      "optional": true
+    },
+    "@grucloud/aws-client-types": {
       "optional": true
     }
   },

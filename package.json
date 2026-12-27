@@ -29,10 +29,12 @@
     "eslint": "10.17.0",
     "eslint-plugin-riocuru": "0.61.0",
     "prettier": "^3.3.3",
-    "riocuru": "0.12.1"
+    "riocuru": "0.12.1",
+    "typescript": "7.1.2"
   },
   "workspaces": [
     "src",
+    "types",
     "clients/*",
     "node-config-provider",
     "credential-providers",

@@ -1,0 +1,28 @@
+{
+  "name": "@grucloud/aws-client-types",
+  "version": "0.1.0",
+  "description": "TypeScript declarations of the v3 clients of GruCloud for AWS",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "types"
+  },
+  "type": "module",
+  "exports": {
+    "./*": {
+      "types": "./*.d.ts"
+    }
+  },
+  "files": [
+    "*.d.ts",
+    "LICENSE-AWS",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@types/node": "*"
+  }
+}

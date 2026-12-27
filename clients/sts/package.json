@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-sts",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2011-06-15",
   "description": "AWS STS client for GruCloud",
   "license": "ISC",
@@ -25,7 +25,8 @@
     "NOTICE",
     "all.js",
     "operations.js",
-    "v3.js"
+    "v3.js",
+    "v3.d.ts"
   ],
   "publishConfig": {
     "access": "public"
@@ -35,10 +36,14 @@
     "riocuru": "0.12.1"
   },
   "peerDependencies": {
-    "@grucloud/credential-providers": "^0.2.0"
+    "@grucloud/credential-providers": "^0.2.0",
+    "@grucloud/aws-client-types": "^0.1.0"
   },
   "peerDependenciesMeta": {
     "@grucloud/credential-providers": {
+      "optional": true
+    },
+    "@grucloud/aws-client-types": {
       "optional": true
     }
   },

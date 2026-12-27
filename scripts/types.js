@@ -1,0 +1,483 @@
+import { format } from "prettier";
+import {
+  all,
+  and,
+  append,
+  assign,
+  callProp,
+  eq,
+  filter,
+  filterOut,
+  first,
+  flatMap,
+  flatten,
+  get,
+  identity,
+  isEmpty,
+  isIn,
+  keys,
+  last,
+  map,
+  not,
+  or,
+  pipe,
+  pluck,
+  prepend,
+  some,
+  switchCase,
+  unless,
+  values,
+  when,
+} from "riocuru";
+import { findShape, type } from "./shapes.js";
+
+// The declarations of the v3 clients, with the names of the AWS SDK
+
+const localName = pipe(callProp("split", "#"), last);
+
+// The names that TypeScript has too, as in the AWS SDK: _Object
+const GLOBALS = ["Error", "InstanceType", "Object"];
+
+const capitalize = (name) => name[0].toUpperCase() + name.slice(1);
+
+const typeName = pipe(localName, capitalize, when(isIn(GLOBALS), prepend("_")));
+
+const traitOf = (name) => get(["traits", "smithy.api#" + name]);
+
+const has = (name) => pipe(traitOf(name), not(eq(undefined)));
+
+const isStructure = or(type("structure"), type("union"));
+
+const isEnum = or(type("enum"), type("intEnum"), has("enum"));
+
+const isNamed = or(isStructure, isEnum);
+
+const UNIT = "smithy.api#Unit";
+
+const SCALARS = {
+  string: "string",
+  boolean: "boolean",
+  timestamp: "Date",
+  blob: "Uint8Array",
+  document: "core.DocumentType",
+};
+
+const scalarType = ({ shape }) => SCALARS[shape.type] ?? "number";
+
+// { shapes, target } => the text of a type
+const typeOf = pipe(
+  assign({ shape: findShape }),
+  // eslint-disable-next-line riocuru/no-passthrough-wrapper -- describeType is not defined yet.
+  (described) => describeType(described),
+);
+
+const itemOf =
+  (field) =>
+  ({ shapes, shape }) => ({ shapes, target: shape[field].target });
+
+// The type of a list or of a map, whose items may be null
+const itemType = (field) =>
+  switchCase(
+    pipe(get("shape"), has("sparse")),
+    pipe(itemOf(field), typeOf, (text) => `(${text} | null)`),
+    pipe(itemOf(field), typeOf),
+  );
+
+const listType = pipe(itemType("member"), append("[]"));
+
+const mapType = pipe(
+  all({
+    value: itemType("value"),
+    key: pipe(itemOf("key"), assign({ shape: findShape })),
+  }),
+  switchCase(
+    pipe(get("key.shape"), isEnum),
+    ({ value, key }) => `Partial<Record<${typeName(key.target)}, ${value}>>`,
+    ({ value }) => `Record<string, ${value}>`,
+  ),
+);
+
+const describeType = switchCase(
+  pipe(get("shape"), isNamed),
+  pipe(get("target"), typeName),
+  pipe(get("shape"), type("list")),
+  listType,
+  pipe(get("shape"), type("map")),
+  mapType,
+  scalarType,
+);
+
+const isInput = eq(get("direction"), "input");
+
+const isOutput = eq(get("direction"), "output");
+
+const isS3 = eq(get("service"), "s3");
+
+// The whole body of a request or of an answer
+const isBody = and(
+  get("direction"),
+  pipe(get("member"), has("httpPayload")),
+  pipe(findShape, type("blob")),
+);
+
+const memberType = pipe(
+  assign({ target: get("member.target") }),
+  switchCase(
+    and(isBody, isInput),
+    "core.BlobInput",
+    and(isBody, isS3),
+    "core.StreamOutput",
+    isBody,
+    "core.BlobOutput",
+    // The model has a text, and the AWS SDK a date.
+    eq(get("target"), "com.amazonaws.s3#Expires"),
+    "Date",
+    typeOf,
+  ),
+);
+
+// The client fills an idempotency token.
+const isRequired = and(has("required"), not(has("idempotencyToken")));
+
+const lines = callProp("join", "\n");
+
+const membersIn = pipe(get("shape.members", {}), Object.entries);
+
+// { shapes, shape, … } => the members of the structure, with these other fields
+const membersOf = (context) =>
+  pipe(
+    context,
+    membersIn,
+    map(([name, member]) => ({ ...context, name, member })),
+  );
+
+const property = pipe(
+  all({
+    name: get("name"),
+    mark: pipe(get("member"), switchCase(isRequired, "", "?")),
+    text: memberType,
+  }),
+  ({ name, mark, text }) => `${name}${mark}: ${text} | undefined;`,
+);
+
+// The text of a date which cannot be read
+const expiresString = switchCase(
+  and(isS3, isOutput, get("shape.members.Expires")),
+  ["ExpiresString?: string | undefined;"],
+  [],
+);
+
+const interfaceSource = pipe(
+  all({
+    typeName: get("typeName"),
+    properties: pipe(membersOf, map(property), lines),
+    extra: expiresString,
+  }),
+  ({ typeName, properties, extra }) =>
+    `export interface ${typeName} {${properties}${extra}}`,
+);
+
+// Only one of the members of a union has a value.
+const others = (names) => (name) =>
+  pipe(
+    names,
+    filterOut(eq(name)),
+    map(append("?: never;")),
+    callProp("join", ""),
+  );
+
+const unionMember = ({ names, name, text }) =>
+  `interface ${name}Member { ${name}: ${text}; ${others(names)(name)} $unknown?: never; }`;
+
+const unionSource = pipe(
+  all({
+    typeName: get("typeName"),
+    names: pipe(membersIn, map(first)),
+    members: pipe(membersOf, map(all({ name: get("name"), text: memberType }))),
+  }),
+  assign({
+    union: ({ typeName, names }) =>
+      pipe(
+        names,
+        map((name) => `${typeName}.${name}Member | `),
+        callProp("join", ""),
+      ),
+    interfaces: ({ names, members }) =>
+      members.map((member) => unionMember({ names, ...member })),
+  }),
+  ({ typeName, names, union, interfaces }) => [
+    `export type ${typeName} = ${union}${typeName}.$UnknownMember;`,
+    `export declare namespace ${typeName} {`,
+    ...interfaces,
+    `interface $UnknownMember { ${others(names)("$unknown")} $unknown: [string, any]; }`,
+    "}",
+  ],
+  lines,
+);
+
+const enumValues = switchCase(
+  has("enum"),
+  pipe(traitOf("enum"), pluck("value")),
+  pipe(
+    get("members"),
+    Object.entries,
+    map(([name, member]) => traitOf("enumValue")(member) ?? name),
+  ),
+);
+
+const enumSource = pipe(
+  all({
+    typeName: get("typeName"),
+    union: pipe(
+      get("shape"),
+      enumValues,
+      map((value) => JSON.stringify(value)),
+      callProp("join", " | "),
+    ),
+  }),
+  ({ typeName, union }) => `export type ${typeName} = ${union};`,
+);
+
+const declarationSource = switchCase(
+  pipe(get("shape"), type("structure")),
+  interfaceSource,
+  pipe(get("shape"), type("union")),
+  unionSource,
+  enumSource,
+);
+
+const targetsOf = pipe(
+  all([
+    pipe(get("members", {}), values),
+    get("member"),
+    get("key"),
+    get("value"),
+  ]),
+  flatten,
+  filter(Boolean),
+  pluck("target"),
+);
+
+const usedBy = pipe(findShape, targetsOf);
+
+const isNew = ({ seen }) => not((target) => seen.has(target));
+
+// The shapes that the targets use, themselves included: one level at each call
+const reach = ({ shapes, seen, targets }) =>
+  pipe(
+    targets,
+    filter(isNew({ seen })),
+    switchCase(
+      isEmpty,
+      [...seen],
+      pipe(
+        (targets) => ({
+          shapes,
+          seen: new Set([...seen, ...targets]),
+          targets: targets.flatMap((target) => usedBy({ shapes, target })),
+        }),
+        // eslint-disable-next-line riocuru/no-passthrough-wrapper -- reach is not defined yet.
+        (next) => reach(next),
+      ),
+    ),
+  );
+
+const directionsOf = pipe(
+  flatMap(({ input, output }) => [
+    [input.target, "input"],
+    [output.target, "output"],
+  ]),
+  Object.fromEntries,
+);
+
+const rootsOf = all([
+  pipe(get("directions"), keys),
+  pipe(get("exceptions"), flatMap(pipe(get("shape"), targetsOf))),
+]);
+
+const usedShapes = pipe(
+  all({
+    shapes: get("shapes"),
+    seen: () => new Set(),
+    targets: pipe(rootsOf, flatten),
+  }),
+  reach,
+  filterOut(eq(UNIT)),
+);
+
+const shapeSources = pipe(
+  assign({ directions: pipe(get("operations"), directionsOf) }),
+  assign({ targets: usedShapes }),
+  ({ targets, shapes, service, directions }) =>
+    targets.map((target) => ({
+      typeName: typeName(target),
+      direction: directions[target],
+      shape: findShape({ shapes, target }),
+      shapes,
+      service,
+    })),
+  filter(pipe(get("shape"), isNamed)),
+  map(declarationSource),
+);
+
+// The settings that only one service has
+const SETTINGS = {
+  s3: `
+  forcePathStyle?: boolean;
+  /** Sends a request again to the region of its bucket */
+  followRegionRedirects?: boolean;
+  requestChecksumCalculation?: core.Setting<core.ChecksumMode>;
+  responseChecksumValidation?: core.Setting<core.ChecksumMode>;`,
+};
+
+const clientSource = ({ service, serviceId }) => `
+export interface ${serviceId}ClientConfig extends core.ClientConfig {${SETTINGS[service] ?? ""}}
+export declare class ${serviceId}Client extends core.Client<"${serviceId}", ${serviceId}ClientConfig> {}
+export declare class ${serviceId}ServiceException extends core.ServiceException {}`;
+
+const exceptionSource = ({ shapes, serviceId, name, shape }) =>
+  pipe(
+    { shapes, shape },
+    membersOf,
+    filterOut(eq(get("name"), "message")),
+    map(property),
+    lines,
+    (properties) => `
+export declare class ${name} extends ${serviceId}ServiceException {
+  readonly name: "${name}";
+  readonly $fault: "${traitOf("error")(shape)}";
+  ${properties}
+  constructor(options: core.ExceptionOptions<${name}>);
+}`,
+  );
+
+const heritage = pipe(
+  filterOut(eq(UNIT)),
+  map(unless(callProp("startsWith", "core."), typeName)),
+  switchCase(isEmpty, "", pipe(callProp("join", ", "), prepend("extends "))),
+);
+
+const operationSource = ({ serviceId, action, mark, input, output }) => `
+export interface ${action}CommandInput ${heritage([input.target])} {}
+export interface ${action}CommandOutput ${heritage([output.target, "core.MetadataBearer"])} {}
+export declare class ${action}Command extends core.Command<"${serviceId}", ${action}CommandInput, ${action}CommandOutput> {
+  constructor(input${mark}: ${action}CommandInput);
+}`;
+
+const methodSource = ({ action, mark }) =>
+  `${action[0].toLowerCase()}${action.slice(1)}(input${mark}: ${action}CommandInput, options?: core.SendOptions): Promise<${action}CommandOutput>;`;
+
+const aggregateSource = ({ serviceId, operations }) => `
+export declare class ${serviceId} extends ${serviceId}Client {
+  ${pipe(operations, map(methodSource), lines)}
+}`;
+
+const paginatorSource = ({ serviceId, action }) =>
+  `export declare const paginate${action}: (config: ${serviceId}PaginationConfiguration, input: ${action}CommandInput, options?: core.SendOptions) => core.Paginator<${action}CommandOutput>;`;
+
+const paginationSource = ({ serviceId }) =>
+  `export interface ${serviceId}PaginationConfiguration extends core.PaginationConfiguration<${serviceId}Client> {}`;
+
+const waiterSource = ({ serviceId, name, action }) => `
+export declare const waitFor${name}: (config: core.WaiterConfiguration<${serviceId}Client>, input: ${action}CommandInput) => Promise<core.WaiterResult<${action}CommandOutput | ${serviceId}ServiceException>>;
+export declare const waitUntil${name}: (config: core.WaiterConfiguration<${serviceId}Client>, input: ${action}CommandInput) => Promise<core.WaiterResult<${action}CommandOutput>>;`;
+
+const actionsOf = pipe(get("operations"), pluck("action"));
+
+const paginatorSources = ({ serviceId, paginators, ...context }) =>
+  pipe(
+    context,
+    actionsOf,
+    filter((action) => action in paginators),
+    map((action) => paginatorSource({ serviceId, action })),
+    unless(isEmpty, (sources) => [paginationSource({ serviceId }), ...sources]),
+  );
+
+const waiterSources = ({ serviceId, waiters, ...context }) =>
+  pipe(context, actionsOf, (actions) =>
+    pipe(
+      waiters,
+      Object.entries,
+      filter(pipe(get("1.action"), isIn(actions))),
+      map(([name, { action }]) => waiterSource({ serviceId, name, action })),
+    ),
+  );
+
+const needsInput = pipe(
+  findShape,
+  get("members", {}),
+  values,
+  some(isRequired),
+);
+
+const operationOf = ([id, { input, output }]) => ({
+  action: localName(id),
+  input,
+  output,
+});
+
+const markOf = ({ shapes }) =>
+  pipe(
+    ({ input: { target } }) => ({ shapes, target }),
+    switchCase(needsInput, "", "?"),
+  );
+
+// The operations that the client has
+const operationsOf = ({ shapes, data: { operations } }) =>
+  pipe(
+    shapes,
+    Object.entries,
+    filter(pipe(get(1), type("operation"))),
+    map(operationOf),
+    filter(({ action }) => action in operations),
+    map(assign({ mark: markOf({ shapes }) })),
+  );
+
+const exceptionsOf = pipe(
+  get("shapes"),
+  Object.entries,
+  filter(pipe(get(1), has("error"))),
+  map(([id, shape]) => ({ name: localName(id), shape })),
+);
+
+// The source of each item of a field, with the other fields
+const each =
+  ({ field, source }) =>
+  ({ [field]: items, ...context }) =>
+    items.map((item) => source({ ...context, ...item }));
+
+// { service, raw: the model of Smithy } => the compiled model => a file .d.ts
+export const typesSource = ({ service, raw }) =>
+  pipe(
+    (data) => ({
+      ...data.v3,
+      service,
+      data,
+      shapes: JSON.parse(raw).shapes,
+    }),
+    assign({ operations: operationsOf, exceptions: exceptionsOf }),
+    all([
+      () => [
+        "// Generated by npm run compile. Do not edit.",
+        `import type * as core from "./core.js";`,
+      ],
+      shapeSources,
+      clientSource,
+      each({ field: "exceptions", source: exceptionSource }),
+      each({ field: "operations", source: operationSource }),
+      aggregateSource,
+      paginatorSources,
+      waiterSources,
+    ]),
+    flatten,
+    lines,
+    (source) => format(source, { parser: "typescript" }),
+  );
+
+// The entry point of a client: its declarations are in another package.
+export const linkSource = (
+  service,
+) => `// Generated by npm run compile. Do not edit.
+// They need: npm install --save-dev @grucloud/aws-client-types
+export * from "@grucloud/aws-client-types/${service}";
+`;

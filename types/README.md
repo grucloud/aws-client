@@ -1,0 +1,38 @@
+# @grucloud/aws-client-types
+
+The TypeScript declarations of the `v3` entry points of the AWS clients of GruCloud. They have the names
+of the AWS SDK v3.
+
+```sh
+npm install @grucloud/aws-client-sns @grucloud/credential-providers
+npm install --save-dev @grucloud/aws-client-types
+```
+
+There is nothing to import from this package, the clients refer to it:
+
+```ts
+import {
+  NotFoundException,
+  SNSClient,
+  ListTopicsCommand,
+  type Topic,
+} from "@grucloud/aws-client-sns/v3";
+
+const client = new SNSClient();
+const { Topics = [] } = await client.send(new ListTopicsCommand());
+const topics: Topic[] = Topics;
+```
+
+Without this package, TypeScript does not find the declarations of a client. With `skipLibCheck`, it does not
+say why. A library which exports types of a client needs this package in its `dependencies`.
+
+It has the declarations of Account, DynamoDB, EC2, ECS, IAM, Lambda, S3, SNS and STS. The main entry
+points, such as `@grucloud/aws-client-sns`, have none.
+
+## Differences with the AWS SDK
+
+- An enumeration is a type only: write `"private"`, not `BucketCannedACL.private`.
+- There is no `middlewareStack`, no callback, no `paginateListTopics` and `waitUntilBucketExists` as methods of
+  `SNS` and `S3`, and no `$retryable` on the errors: the clients do not have them.
+- The `Body` that S3 answers is a `Readable`, never a `Blob`.
+- The declarations have no documentation.

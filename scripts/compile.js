@@ -1,6 +1,7 @@
 import { paginators, waiters } from "./traits.js";
 import { operationsSource } from "./operations.js";
 import { v3Source } from "./v3.js";
+import { linkSource, typesSource } from "./types.js";
 import { compact } from "./compact.js";
 import { writeFile } from "node:fs/promises";
 import { clients, readText, select, validate, run } from "./schema.js";
@@ -353,17 +354,17 @@ export const build = pipe(
   }),
 );
 
-const saveCompiled = ({ service, data }) =>
+const saveCompiled = ({ service, raw, data }) =>
   pipe(
     data,
     all({
-      "operations.js": operationsSource(service),
-      "v3.js": v3Source(service),
+      [`${service}/operations.js`]: operationsSource(service),
+      [`${service}/v3.js`]: v3Source(service),
+      [`${service}/v3.d.ts`]: () => linkSource(service),
+      [`../types/${service}.d.ts`]: typesSource({ service, raw }),
     }),
     Object.entries,
-    map(([file, source]) =>
-      writeFile(new URL(`${service}/${file}`, clients), source),
-    ),
+    map(([file, source]) => writeFile(new URL(file, clients), source)),
     (files) => Promise.all(files),
   );
 

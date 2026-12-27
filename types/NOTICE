@@ -1,0 +1,5 @@
+The declarations are derived from the Amazon Web Services Smithy models,
+licensed under Apache-2.0 (see LICENSE-AWS).
+Changes: converted to TypeScript, without the documentation.
+
+https://github.com/aws/api-models-aws

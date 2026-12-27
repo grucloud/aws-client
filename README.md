@@ -158,8 +158,15 @@ for await (const { Topics } of paginateListTopics(
 }
 ```
 
-What is missing: `middlewareStack`, callbacks, the constants (`BucketCannedACL`), and the types of
-TypeScript. `CopySnapshot` of EC2 needs its `PresignedUrl`. See
+The types of TypeScript are in another package, for the `v3` entry points only. See
+[@grucloud/aws-client-types](types/README.md):
+
+```sh
+npm install --save-dev @grucloud/aws-client-types
+```
+
+What is missing: `middlewareStack`, callbacks, the constants (`BucketCannedACL`), and the paginators and
+waiters as methods of `SNS` or `S3`. `CopySnapshot` of EC2 needs its `PresignedUrl`. See
 also [the differences of S3](clients/s3/README.md#differences-with-the-aws-sdk).
 
 A bundler keeps the commands which are imported. `SNS`, with a method for each operation,
@@ -207,6 +214,9 @@ The `sdk.test.js` files compare each client with the AWS SDK, without network.
 Both send the same input and decode the same answer, for every operation. The
 endpoints and the signature scopes are compared in every AWS partition.
 
+`test/types.test.js` compares each type with the one of the AWS SDK, with the compiler of TypeScript. The
+differences are listed in the test. `test/types/sample.ts` has to compile with both.
+
 ### AWS Emulator integration tests
 
 Run `npm run test:emulator` from the workspace root. This requires Node.js 26
@@ -236,8 +246,8 @@ each client's `awsApiVersion`, fetches its model from
 `clients/<service>/smithy.json`, and updates SHA-256 checksums in `NOTICE`.
 Git and npm packages exclude the raw files.
 
-Compile writes `clients/<service>/operations.js` and `clients/<service>/v3.js`. The package has
-both, and the tests compare each operation of `operations.js` with the AWS SDK.
+Compile writes `operations.js`, `v3.js` and `v3.d.ts` in `clients/<service>/`, and the types in
+`types/<service>.d.ts`. The package of the client has the first three, and the tests compare each operation of `operations.js` with the AWS SDK.
 To use an alternative local file, run
 `npm run compile -- ec2 /path/to/ec2-2016-11-15.json`.
 

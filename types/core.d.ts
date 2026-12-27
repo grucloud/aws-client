@@ -1,0 +1,185 @@
+/// <reference types="node" />
+import type { Readable } from "node:stream";
+
+// What the v3 clients of all the services have in common
+
+export type Provider<T> = () => Promise<T>;
+
+export type Setting<T> = T | Provider<T>;
+
+export interface AwsCredentialIdentity {
+  readonly accessKeyId: string;
+  readonly secretAccessKey: string;
+  readonly sessionToken?: string;
+  readonly expiration?: Date;
+}
+
+/** A NodeHttpHandler for example */
+export interface RequestHandler {
+  handle(request: any, options?: any): Promise<{ response: any }>;
+  destroy?(): void;
+}
+
+export interface Endpoint {
+  protocol: string;
+  hostname: string;
+  port?: number;
+  path: string;
+}
+
+export type ChecksumMode = "WHEN_SUPPORTED" | "WHEN_REQUIRED";
+
+/** The missing settings come from the environment, then from the files of AWS. */
+export interface ClientConfig {
+  region?: Setting<string>;
+  credentials?: Setting<AwsCredentialIdentity>;
+  /** The profile of the files of AWS */
+  profile?: string;
+  endpoint?: Setting<string | URL | { url: string | URL } | Endpoint>;
+  /** 3 by default, 4 for DynamoDB */
+  maxAttempts?: Setting<number>;
+  requestHandler?: RequestHandler;
+  /** Used without a requestHandler */
+  fetch?: typeof globalThis.fetch;
+  disableClockSkewCorrection?: Setting<boolean>;
+}
+
+export interface ResolvedClientConfig {
+  region: Provider<string>;
+  credentials: Provider<AwsCredentialIdentity>;
+  maxAttempts: Provider<number>;
+  requestHandler?: RequestHandler;
+}
+
+export interface ResponseMetadata {
+  httpStatusCode?: number;
+  requestId?: string;
+  /** Of S3 */
+  extendedRequestId?: string;
+  /** Of CloudFront */
+  cfId?: string;
+  attempts?: number;
+  totalRetryDelay?: number;
+}
+
+export interface MetadataBearer {
+  $metadata: ResponseMetadata;
+}
+
+export interface SendOptions {
+  abortSignal?: AbortSignal;
+}
+
+/** Service is the name of a service, and refuses the commands of the other ones. */
+export declare class Command<
+  Service extends string,
+  Input extends object,
+  Output extends object,
+> {
+  readonly input: Input;
+  /** For the types only */
+  readonly $types?: { service: Service; output: Output };
+}
+
+export declare class Client<
+  Service extends string,
+  Config extends ClientConfig = ClientConfig,
+> {
+  constructor(config?: Config);
+  readonly config: ResolvedClientConfig &
+    Omit<Config, keyof ResolvedClientConfig>;
+  send<Input extends object, Output extends object>(
+    command: Command<Service, Input, Output>,
+    options?: SendOptions,
+  ): Promise<Output>;
+  destroy(): void;
+}
+
+export interface ServiceExceptionOptions extends MetadataBearer {
+  name: string;
+  $fault: "client" | "server";
+  message?: string;
+  cause?: unknown;
+}
+
+export declare class ServiceException extends Error implements MetadataBearer {
+  readonly $fault: "client" | "server";
+  readonly $metadata: ResponseMetadata;
+  readonly $response?: {
+    statusCode: number;
+    headers: Record<string, string>;
+  };
+  /** The code of AWS, which the name may differ from */
+  readonly Code?: string;
+  constructor(options: ServiceExceptionOptions);
+}
+
+/** The options of the constructor of an exception, which has its own name and $fault */
+export type ExceptionOptions<Exception extends ServiceException> = Omit<
+  Exception,
+  Exclude<keyof ServiceException, "$metadata" | "message">
+>;
+
+export interface PaginationConfiguration<PagedClient> {
+  client: PagedClient;
+  pageSize?: number;
+  startingToken?: any;
+  /** Ends when a page has the same token as the previous one */
+  stopOnSameToken?: boolean;
+  withCommand?: (command: any) => any;
+}
+
+export type Paginator<Output> = AsyncGenerator<Output, undefined, unknown>;
+
+export interface WaiterConfiguration<WaitingClient> {
+  client: WaitingClient;
+  /** In seconds, as the other delays */
+  maxWaitTime: number;
+  minDelay?: number;
+  maxDelay?: number;
+  abortSignal?: AbortSignal;
+  abortController?: AbortController;
+}
+
+export type WaiterState =
+  | "ABORTED"
+  | "FAILURE"
+  | "SUCCESS"
+  | "RETRY"
+  | "TIMEOUT";
+
+export interface WaiterResult<Reason = any> {
+  state: WaiterState;
+  reason?: Reason;
+  final?: Reason;
+  observedResponses?: Record<string, number>;
+}
+
+/** Any JSON value */
+export type DocumentType =
+  | null
+  | boolean
+  | number
+  | string
+  | DocumentType[]
+  | { [key: string]: DocumentType };
+
+export type BlobInput =
+  | string
+  | ArrayBuffer
+  | ArrayBufferView
+  | Blob
+  | Readable
+  | ReadableStream;
+
+/** The bytes of an answer */
+export type BlobOutput = Uint8Array & {
+  transformToString(encoding?: string): string;
+};
+
+/** The stream of an answer, which is read once */
+export type StreamOutput = Readable & {
+  transformToByteArray(): Promise<Uint8Array>;
+  transformToString(encoding?: string): Promise<string>;
+  transformToWebStream(): ReadableStream;
+};
