@@ -110,6 +110,9 @@ The first three do not apply to the `v3` entry point.
 - The client has to be in the region of the bucket. Otherwise, S3 answers `PermanentRedirect`. With the `v3`
   entry point and `followRegionRedirects: true`, the request is sent again to the region of the bucket,
   except for a stream which is already read.
+- S3 may answer 200, then fail: the body is an error, or nothing for `CopyObject`, `UploadPartCopy` and
+  `CompleteMultipartUpload`. The error has the status 503, and the `v3` entry point sends the request
+  again, as the AWS SDK does.
 - A key with a segment `.` or `..` is refused, since a URL cannot have one.
 
 Access points and S3 Object Lambda are not supported.

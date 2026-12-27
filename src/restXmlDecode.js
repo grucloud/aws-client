@@ -120,10 +120,9 @@ const withPrefix = ({ output, headers }) =>
 
 const fromPrefix = switchCase(get("output.prefix"), withPrefix, () => ({}));
 
-const parseBody = ({ response }) =>
+const parseBody = ({ response, source }) =>
   pipe(
-    response,
-    callProp("text"),
+    source,
     unless(isEmpty, tryCatch(parse(), unreadable({ response, format: "XML" }))),
   );
 
@@ -158,18 +157,56 @@ const fromRoot = switchCase(
   ({ output, root }) => fromNode(output.body)(root),
 );
 
-const fromXml = (context) =>
+const withRoot = assign({ root: parseBody });
+
+// S3 may answer 200 before the end of its work, then fail. As in the AWS SDK, the error
+// has the status 503, so the request is sent again.
+const isLateError = pipe(
+  get("source"),
+  callProp("trimEnd"),
+  callProp("endsWith", "</Error>"),
+);
+
+const asUnavailable = assign({
+  metadata: ({ metadata }) => ({ ...metadata, httpStatusCode: 503 }),
+});
+
+// These ones always answer with XML.
+const isAborted = and(
+  pipe(get("source"), isEmpty),
   pipe(
-    context,
-    parseBody,
-    (root) => ({ ...context, root }),
-    // CopyObject and CompleteMultipartUpload may fail after the status 200.
-    switchCase(
-      or(not(get("response.ok")), eq(get("root.name"), "Error")),
-      failed,
-      fromRoot,
-    ),
-  );
+    get("action"),
+    isIn(["CompleteMultipartUpload", "CopyObject", "UploadPartCopy"]),
+  ),
+);
+
+const aborted = ({ metadata }) =>
+  serviceError({
+    name: "InternalError",
+    message: "S3 aborted request",
+    metadata,
+  });
+
+const hasXml = or(
+  get("output.body"),
+  pipe(get("output.payload.1"), isPlainObject),
+);
+
+// Read to the end, the connection can be used again.
+const fromXml = pipe(
+  assign({ source: pipe(get("response"), callProp("text")) }),
+  switchCase(
+    not(get("response.ok")),
+    pipe(withRoot, failed),
+    isAborted,
+    pipe(asUnavailable, aborted),
+    isLateError,
+    pipe(asUnavailable, withRoot, failed),
+    hasXml,
+    pipe(withRoot, fromRoot),
+    () => ({}),
+  ),
+);
 
 const payloadAs = (method) => (context) =>
   pipe(context, get("response"), callProp(method), (value) => ({
@@ -186,13 +223,8 @@ const decode = ({ shape, text }) =>
 const eventsOf = ({ output, response }) =>
   readEventStream({ output, response, parse: decode });
 
-const hasXml = or(
-  get("output.body"),
-  pipe(get("output.payload.1"), isPlainObject),
-);
-
 const contentOf = switchCase(
-  or(not(get("response.ok")), hasXml),
+  not(get("response.ok")),
   fromXml,
   get("output.events"),
   eventsOf,
@@ -202,13 +234,13 @@ const contentOf = switchCase(
   payloadAs("bytes"),
   eq(get("output.payload.1"), 0),
   payloadAs("text"),
-  // Read to the end, the connection can be used again.
-  pipe(get("response"), callProp("text"), () => ({})),
+  fromXml,
 );
 
-export const read = ({ operation, streaming }) =>
+export const read = ({ action, operation, streaming }) =>
   pipe(
     all({
+      action: () => action,
       operation: () => operation,
       streaming: () => streaming,
       output: () => operation.output,

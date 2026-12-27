@@ -108,7 +108,10 @@ const restXml = {
 const addResponse = ({ status, headers }) =>
   tap((error) =>
     Object.defineProperty(error, "$response", {
-      value: { statusCode: status, headers: Object.fromEntries(headers) },
+      value: {
+        statusCode: pipe(error, get("$metadata.httpStatusCode", status)),
+        headers: Object.fromEntries(headers),
+      },
     }),
   );
 
