@@ -17,7 +17,7 @@ import {
 } from "riocuru";
 import * as sdk from "@smithy/node-config-provider";
 import { loadConfig } from "@grucloud/node-config-provider";
-import { files } from "./setup.js";
+import { files } from "../../test/fakeAwsEnv.js";
 
 // Compare with the AWS SDK: same files, same result.
 

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { pipe, applyTo, get, map } from "riocuru";
 import { loadConfig } from "@grucloud/node-config-provider";
-import { directory, files, setEnv } from "./setup.js";
+import { directory, files, setEnv } from "../../test/fakeAwsEnv.js";
 
 // In its own file: the environment is the one of the process.
 setEnv({

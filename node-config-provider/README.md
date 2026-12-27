@@ -30,5 +30,20 @@ The options are `profile`, `filepath`, `configFilepath` and `preferredFile`,
 `config` by default: when both files have the same setting, that file wins.
 Without any value, the result is `undefined`.
 
+## Get the whole profile
+
+Return the profile itself from `configFileSelector`:
+
+```js
+const { region, output } = await loadConfig(
+  { configFileSelector: (profile) => profile },
+  { profile: "dev" },
+)();
+```
+
+It has the settings of both files, secret keys included: do not log it. The
+variables of the environment, such as `AWS_REGION`, are not read. A profile which
+does not exist is an empty object.
+
 For the credentials of a profile, see
 [@grucloud/credential-providers](../credential-providers/README.md).

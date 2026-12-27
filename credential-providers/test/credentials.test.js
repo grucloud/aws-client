@@ -24,7 +24,7 @@ import * as sdk from "@aws-sdk/credential-providers";
 import { fromIni } from "@grucloud/credential-providers";
 import { loadConfig } from "@grucloud/node-config-provider";
 import { sts } from "@grucloud/aws-client-sts";
-import { files } from "../../node-config-provider/test/setup.js";
+import { files } from "../../test/fakeAwsEnv.js";
 
 const expect = (expected) => (value) => assert.deepEqual(value, expected);
 

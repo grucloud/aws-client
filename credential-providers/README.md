@@ -10,13 +10,14 @@ import { ec2 } from "@grucloud/aws-client-ec2";
 
 const options = { profile: "dev" };
 
-const client = ec2({
-  region: await loadConfig(
-    { configFileSelector: ({ region }) => region },
-    options,
-  )(),
-  credentials: fromIni(options),
-});
+const region = await loadConfig(
+  { configFileSelector: ({ region }) => region },
+  options,
+)();
+
+const credentials = fromIni(options);
+
+const client = ec2({ region, credentials });
 ```
 
 [@grucloud/node-config-provider](../node-config-provider/README.md) reads the region.

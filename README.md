@@ -49,13 +49,15 @@ import { fromIni } from "@grucloud/credential-providers";
 import { loadConfig } from "@grucloud/node-config-provider";
 
 const options = { profile: "dev" };
-const client = sns({
-  region: await loadConfig(
-    { configFileSelector: ({ region }) => region },
-    options,
-  )(),
-  credentials: fromIni(options),
-});
+
+const region = await loadConfig(
+  { configFileSelector: ({ region }) => region },
+  options,
+)();
+
+const credentials = fromIni(options);
+
+const client = sns({ region, credentials });
 ```
 
 For the clients of the AWS SDK, [@grucloud/node-http-handler](node-http-handler/README.md)

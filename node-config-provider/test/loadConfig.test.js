@@ -13,7 +13,7 @@ import {
   when,
 } from "riocuru";
 import { loadConfig } from "@grucloud/node-config-provider";
-import "./setup.js";
+import "../../test/fakeAwsEnv.js";
 
 const expect = (expected) => (value) => assert.deepEqual(value, expected);
 

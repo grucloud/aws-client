@@ -21,7 +21,7 @@ import {
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
 import { fromIni } from "@grucloud/credential-providers";
-import { files } from "../../node-config-provider/test/setup.js";
+import { files } from "../../test/fakeAwsEnv.js";
 
 // Compare with the AWS SDK, without network: same files, same result.
 
