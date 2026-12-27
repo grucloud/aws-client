@@ -88,7 +88,9 @@ const client = sns({ region, credentials });
 ```
 
 For the clients of the AWS SDK, [@grucloud/node-http-handler](node-http-handler/README.md)
-has a `NodeHttpHandler` with a connection timeout and a limit of connections.
+has a `NodeHttpHandler` with a connection timeout and a limit of connections. It also gives the error of
+[a stream which fails](node-http-handler/README.md#a-stream-which-fails), which stops the process with the
+handler of the AWS SDK.
 
 ## Replace the AWS SDK
 

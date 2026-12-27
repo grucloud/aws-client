@@ -38,10 +38,57 @@ A lost connection is named `TimeoutError`, so that the AWS SDK tries again.
 With `Expect: 100-continue`, the body is sent once the server agrees, or after a
 second without an answer.
 
-When the stream of a body fails or is closed, the request is rejected at once with its error.
-`@smithy/node-http-handler` 4.14.2 never answers.
+When the stream of a body fails or is closed, the request is rejected at once with its error, see
+[below](#a-stream-which-fails).
 
 `requestTimeout`, in milliseconds, is the time until the answer, without its body. It includes the time
 to wait for a free connection. A request may have its own: `client.send(command, { requestTimeout: 1e3 })`.
 
 Other options of the Smithy handler, such as `socketTimeout`, are ignored. HTTP/2 is not supported.
+
+## A stream which fails
+
+The stream of an upload may fail before its end, when a file cannot be read for example. With this
+handler, `send` is rejected with the error of the stream:
+
+```js
+import { Readable } from "node:stream";
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { NodeHttpHandler } from "@grucloud/node-http-handler";
+
+const client = new S3Client({ requestHandler: new NodeHttpHandler() });
+
+async function* chunks() {
+  yield Buffer.from("aaa");
+  throw new Error("boom");
+}
+
+try {
+  await client.send(
+    new PutObjectCommand({
+      Bucket: "my-bucket",
+      Key: "key",
+      Body: Readable.from(chunks()),
+      ContentLength: 10,
+    }),
+  );
+} catch (error) {
+  console.error(error.message); // boom
+}
+```
+
+With its own handler, the AWS SDK does not give this error. Tested with `@aws-sdk/client-s3` 3.1197.0,
+`@smithy/node-http-handler` 4.14.2 and Node.js 26.15.1, with a stream which fails after its first chunk:
+
+| `requestChecksumCalculation` | `error` listener on the stream | AWS SDK                                           | With this handler |
+| ---------------------------- | ------------------------------ | ------------------------------------------------- | ----------------- |
+| Default                      | No                             | The process stops with an unhandled `error` event | Rejected          |
+| Default                      | Yes                            | The process stops with an unhandled `error` event | Rejected          |
+| `WHEN_REQUIRED`              | No                             | The process stops with an unhandled `error` event | Rejected          |
+| `WHEN_REQUIRED`              | Yes                            | `send` never ends                                 | Rejected          |
+
+The handler of the AWS SDK sends the stream with `body.pipe(request)`, and `pipe` does not give the errors
+of its source to the request. It is reported in
+[aws-sdk-js-v3#5275](https://github.com/aws/aws-sdk-js-v3/issues/5275), and
+[smithy-typescript#2272](https://github.com/smithy-lang/smithy-typescript/issues/2272) is a similar one, in
+the checksum of a stream.
