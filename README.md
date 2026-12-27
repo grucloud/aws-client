@@ -40,13 +40,13 @@ const client = sns(config);
 const { Topics, NextToken } = await client(ListTopics);
 ```
 
-### Named operations and migration from 0.1
+### Named operations
 
-From 0.2, import each operation you use and pass it as the first argument.
+Import each operation you use and pass it as the first argument.
 The same convention applies to `s3Presigner`. Bundlers can discard unused
 operation descriptors and the shared shapes they alone reference.
 
-For dynamic names or existing string calls, add `/all` to the service import.
+To call an operation by its name, add `/all` to the service import.
 This entry point includes all operations and exports their names as a frozen array.
 
 ```js
@@ -56,16 +56,8 @@ const client = sns(config);
 await client("ListTopics");
 ```
 
-The errors of IAM, SNS and STS now have the names of the AWS SDK. Update the code that
-compares `error.name`, or compare `error.Code`, which is the code that AWS answers:
-
-| `error.name` in 0.1 | `error.name` in 0.2     | `error.Code`   |
-| ------------------- | ----------------------- | -------------- |
-| `NoSuchEntity`      | `NoSuchEntityException` | `NoSuchEntity` |
-| `NotFound`          | `NotFoundException`     | `NotFound`     |
-
-`@grucloud/credential-providers` 0.2 has the new names of STS too. The names of the other
-clients did not change.
+The errors have the names of the AWS SDK. `error.Code` is the code that AWS answers, which may differ:
+`NoSuchEntity` for a `NoSuchEntityException` of IAM.
 
 A field of type timestamp takes a `Date`. A binary field takes bytes or text,
 not base64: the client encodes it. Invalid input is refused before any request.
