@@ -24,6 +24,7 @@ import {
   fromStatic,
   fromWebIdentity,
 } from "./sources.js";
+import { fromSso } from "./sso.js";
 
 const has = (setting) => get(["profile", setting]);
 
@@ -120,7 +121,7 @@ const resolve = pipe(
     has("credential_process"),
     fromProcess,
     isSso,
-    unsupported("SSO"),
+    fromSso,
     has("login_session"),
     unsupported("aws login"),
     unknown,

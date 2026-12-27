@@ -45,5 +45,18 @@ It has the settings of both files, secret keys included: do not log it. The
 variables of the environment, such as `AWS_REGION`, are not read. A profile which
 does not exist is an empty object.
 
+## Save a profile
+
+```js
+import { saveProfile } from "@grucloud/node-config-provider/saveProfile.js";
+
+await saveProfile({ region: "eu-west-1" }, { profile: "dev" });
+```
+
+Like `aws configure set`, for several settings: `aws_access_key_id`,
+`aws_secret_access_key` and `aws_session_token` go to the credentials file, the others to
+the config file. The other lines stay as they are, comments included. A new file is only
+readable by its owner. The options are `profile`, `filepath` and `configFilepath`.
+
 For the credentials of a profile, see
 [@grucloud/credential-providers](../credential-providers/README.md).

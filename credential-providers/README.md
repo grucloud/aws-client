@@ -44,12 +44,17 @@ AWS SDK also accept both functions, without `await`.
 | `role_arn` with `web_identity_token_file`                         | yes       |
 | `credential_process`                                              | yes       |
 | `credential_source` `EcsContainer` or `Ec2InstanceMetadata`       | no        |
-| SSO (`sso_session`, `sso_start_url`)                              | no        |
+| SSO (`sso_session`, `sso_start_url`), after `aws sso login`       | yes       |
 | `aws login` (`login_session`)                                     | no        |
 
 A profile which is not supported is rejected with an error which says so. Use
 `fromIni` of `@aws-sdk/credential-providers` for it. Errors are named
 `CredentialsProviderError`, as in the AWS SDK.
+
+An SSO profile uses the token that `aws sso login` writes in `~/.aws/sso/cache`. The
+token of an `sso_session` is renewed 5 minutes before it expires, and saved in the same
+file. Once it cannot be renewed, the error asks to run `aws sso login` again.
+`fromIni` does not open the browser to log in.
 
 A role without `role_session_name` gets a session named `grucloud-<time>`, where the
 AWS SDK uses `aws-sdk-js-<time>`.

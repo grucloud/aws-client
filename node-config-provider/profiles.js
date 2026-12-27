@@ -35,7 +35,6 @@ const toObject = pipe(
 // The sections of a file, by name. A file which cannot be read has none.
 const readSections = tryCatch(
   pipe(
-    absolute,
     readText("utf8"),
     parseIni,
     groupBy("section"),
@@ -64,28 +63,35 @@ const pathOf = pipe(
     ({ name }) => join(homedir(), ".aws", name),
   ]),
   find(Boolean),
+  absolute,
 );
 
+export const configPath = ({ configFilepath }) =>
+  pathOf({
+    path: configFilepath,
+    variable: "AWS_CONFIG_FILE",
+    name: "config",
+  });
+
+export const credentialsPath = ({ filepath }) =>
+  pathOf({
+    path: filepath,
+    variable: "AWS_SHARED_CREDENTIALS_FILE",
+    name: "credentials",
+  });
+
 export const loadFiles = all({
-  config: ({ configFilepath }) =>
-    pipe(
-      { path: configFilepath, variable: "AWS_CONFIG_FILE", name: "config" },
-      pathOf,
-      readSections,
-      configSections,
-      (sections) => new Map(sections),
-    ),
-  credentials: ({ filepath }) =>
-    pipe(
-      {
-        path: filepath,
-        variable: "AWS_SHARED_CREDENTIALS_FILE",
-        name: "credentials",
-      },
-      pathOf,
-      readSections,
-      (sections) => new Map(sections),
-    ),
+  config: pipe(
+    configPath,
+    readSections,
+    configSections,
+    (sections) => new Map(sections),
+  ),
+  credentials: pipe(
+    credentialsPath,
+    readSections,
+    (sections) => new Map(sections),
+  ),
 });
 
 export const profileName = pipe(

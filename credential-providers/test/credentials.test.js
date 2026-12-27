@@ -35,7 +35,6 @@ const fails = ({ message, ...options }) =>
   });
 
 const unsupported = [
-  { profile: "sso", message: /^Profile sso uses SSO, .* does not support/ },
   { profile: "login", message: /^Profile login uses aws login/ },
   { profile: "container", message: /credential_source other than Environment/ },
 ];

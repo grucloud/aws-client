@@ -17,21 +17,23 @@ import {
 
 const types = ["profile", "sso-session", "services"];
 
-// [profile dev] is profile.dev, and [other dev] is ignored
+// [profile dev] is profile.dev. [my dev] is a profile of the credentials file, as for the
+// aws CLI, although the AWS SDK ignores it.
 const typedSection = switchCase(
   pipe(get(1), isIn(types)),
   ([, type, , name]) => type + "." + name,
-  undefined,
+  get("input"),
 );
 
-const sectionName = (header) =>
+export const sectionName = (header) =>
   pipe(
     header,
     callProp("match", /^([\w-]+)\s(["'])?([\w\-@+.%:/]+)\2$/),
     switchCase(Boolean, typedSection, header),
   );
 
-const readText = pipe(
+// The header or the setting of a line, both null for the other ones
+export const readText = pipe(
   callProp("split", /(?:^|\s)[;#]/),
   first,
   callProp("trim"),

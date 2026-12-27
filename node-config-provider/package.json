@@ -10,7 +10,8 @@
   "main": "./loadConfig.js",
   "exports": {
     ".": "./loadConfig.js",
-    "./profiles.js": "./profiles.js"
+    "./profiles.js": "./profiles.js",
+    "./saveProfile.js": "./saveProfile.js"
   },
   "files": [
     "*.js"

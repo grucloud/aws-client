@@ -1,0 +1,102 @@
+# Fake SSO profiles for the tests
+[sso-session corp]
+sso_start_url = https://corp.awsapps.com/start
+sso_region = eu-west-1
+sso_registration_scopes = sso:account:access
+
+[sso-session renewed]
+sso_start_url = https://corp.awsapps.com/start
+sso_region = cn-north-1
+
+[sso-session shared]
+sso_start_url = https://corp.awsapps.com/start
+sso_region = eu-west-1
+
+[sso-session refused]
+sso_start_url = https://corp.awsapps.com/start
+sso_region = eu-west-1
+
+[sso-session soon]
+sso_start_url = https://corp.awsapps.com/start
+sso_region = eu-west-1
+
+[sso-session never]
+sso_start_url = https://corp.awsapps.com/start
+sso_region = eu-west-1
+
+[profile corp]
+sso_session = corp
+sso_account_id = 123456789012
+sso_role_name = admin
+region = eu-west-3
+
+[profile legacy]
+sso_start_url = https://legacy.awsapps.com/start
+sso_region = us-east-1
+sso_account_id = 123456789012
+sso_role_name = read only
+
+[profile legacy-expired]
+sso_start_url = https://expired.awsapps.com/start
+sso_region = us-east-1
+sso_account_id = 123456789012
+sso_role_name = admin
+
+[profile legacy-never]
+sso_start_url = https://never.awsapps.com/start
+sso_region = us-east-1
+sso_account_id = 123456789012
+sso_role_name = admin
+
+[profile renewed]
+sso_session = renewed
+sso_account_id = 123456789012
+sso_role_name = admin
+
+[profile shared1]
+sso_session = shared
+sso_account_id = 123456789012
+sso_role_name = one
+
+[profile shared2]
+sso_session = shared
+sso_account_id = 123456789012
+sso_role_name = two
+
+[profile refused]
+sso_session = refused
+sso_account_id = 123456789012
+sso_role_name = admin
+
+[profile soon]
+sso_session = soon
+sso_account_id = 123456789012
+sso_role_name = admin
+
+[profile never]
+sso_session = never
+sso_account_id = 123456789012
+sso_role_name = admin
+
+[profile no-session]
+sso_session = missing
+sso_account_id = 123456789012
+sso_role_name = admin
+
+[profile no-role]
+sso_session = corp
+sso_account_id = 123456789012
+
+[profile assumed]
+role_arn = arn:aws:iam::123456789012:role/dev
+role_session_name = tests
+source_profile = corp
+
+[sso-session read-only]
+sso_start_url = https://corp.awsapps.com/start
+sso_region = eu-west-1
+
+[profile read-only]
+sso_session = read-only
+sso_account_id = 123456789012
+sso_role_name = admin
