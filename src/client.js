@@ -19,6 +19,7 @@ import {
 import { encode } from "./query.js";
 import { read } from "./xml.js";
 import { contentType, sign } from "./sign.js";
+import { cacheCredentials } from "./credentials.js";
 import { partition } from "./partitions.js";
 
 export { partition };
@@ -144,6 +145,10 @@ const create =
       { service, ec2Query, region, credentials, transport, clock },
       assign({
         region: pipe(get("region"), signingRegion),
+        credentials: pipe(
+          get("credentials"),
+          when(isFunction, cacheCredentials({ clock })),
+        ),
         url: () => new URL(endpoint),
       }),
       switchCase(

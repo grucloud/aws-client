@@ -34,7 +34,9 @@ const { Topics, NextToken } = await client("ListTopics");
 A field of type timestamp takes a `Date`. A binary field takes bytes or text,
 not base64: the client encodes it. Invalid input is refused before any request.
 
-Use a credentials object or an async provider called per request. Pass an optional
+Use a credentials object or an async provider. When the provider returns an
+`expiration`, a `Date` or an ISO string, the client keeps the credentials until 5
+minutes before. Otherwise, it calls the provider for each request. Pass an optional
 third argument `{ abortSignal }`. For local testing, supply a trusted endpoint
 origin or a custom fetch implementation. Each request sends credentials-related
 headers to that endpoint. Use HTTPS outside local tests.

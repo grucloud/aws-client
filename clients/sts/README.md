@@ -45,6 +45,7 @@ const credentials = async () => {
     accessKeyId: Credentials.AccessKeyId,
     secretAccessKey: Credentials.SecretAccessKey,
     sessionToken: Credentials.SessionToken,
+    expiration: Credentials.Expiration,
   };
 };
 
@@ -53,5 +54,5 @@ const client = sts({ region, credentials });
 const result = await client("GetCallerIdentity");
 ```
 
-The provider is called for each request. Keep its result until
-`Credentials.Expiration` to avoid a call to STS each time.
+The client keeps the credentials until 5 minutes before their `expiration`, so
+it does not call STS for each request.
