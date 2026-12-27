@@ -172,12 +172,39 @@ npm install --save-dev @grucloud/aws-client-types
 `@grucloud/aws-client-dynamodb/document` and `@grucloud/aws-client-dynamodb/util`, see
 [the document client](clients/dynamodb/README.md#document-client).
 
-What is missing: `middlewareStack`, callbacks, the constants (`BucketCannedACL`), and the paginators and
-waiters as methods of `SNS` or `S3`. `CopySnapshot` of EC2 needs its `PresignedUrl`. See
-also [the differences of S3](clients/s3/README.md#differences-with-the-aws-sdk).
-
 A bundler keeps the commands which are imported. `SNS`, with a method for each operation,
 keeps all of them.
+
+### Differences with the AWS SDK
+
+Compared with version 3.1196.0 of its clients. [S3](clients/s3/README.md#differences-with-the-aws-sdk),
+[DynamoDB](clients/dynamodb/README.md#differences-with-the-aws-sdk),
+[EC2](clients/ec2/README.md#values-the-aws-sdk-fills-in), the
+[credentials](credential-providers/README.md#differences-with-the-aws-sdk) and
+[NodeHttpHandler](node-http-handler/README.md) have their own ones.
+
+These options are **ignored, without an error**:
+
+| Option                                                      | What happens                                                       |
+| ----------------------------------------------------------- | ------------------------------------------------------------------ |
+| `useFipsEndpoint`, `AWS_USE_FIPS_ENDPOINT`                  | The usual endpoint is used, **not the FIPS one**: set `endpoint`   |
+| `useDualstackEndpoint`, `AWS_USE_DUALSTACK_ENDPOINT`        | The usual endpoint is used: set `endpoint`                         |
+| `retryStrategy`, `retryMode`                                | The retries are always the ones described above                    |
+| `logger`                                                    | Nothing is logged                                                  |
+| `customUserAgent`                                           | The requests do not have the user agent of the AWS SDK             |
+| The options of a handler in `requestHandler`, except for S3 | `{ requestTimeout: 1000 }` has no effect: pass a `NodeHttpHandler` |
+
+These are missing:
+
+- `middlewareStack`, callbacks, the constants (`BucketCannedACL`) and the schemas (`ListTopics$`)
+- The paginators and waiters as methods of `SNS` or `S3`: use the functions
+
+These are different on purpose:
+
+- A list with `undefined` or `null` is refused with a `TypeError`, before any request. The AWS SDK leaves them out:
+  `DescribeInstances` with `InstanceIds: [undefined]` would give all the instances. In a map, an entry
+  without a value is left out by both.
+- An error of AWS without a message has `HTTP 403` as its message, where the AWS SDK has `UnknownError`.
 
 ## Workspaces
 

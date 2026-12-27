@@ -79,13 +79,21 @@ The roles of a container and of an instance have the settings of the AWS SDK:
 | `AWS_EC2_METADATA_SERVICE_ENDPOINT_MODE`, `ec2_metadata_service_endpoint_mode`      | `IPv4`, or `IPv6`                         |
 | `ec2MetadataV1Disabled`, `AWS_EC2_METADATA_V1_DISABLED`, `ec2_metadata_v1_disabled` | IMDSv1 is used when IMDSv2 gives no token |
 
-Their errors never show the answer or the token, which the ones of the AWS SDK may do.
-
-A role without `role_session_name` gets a session named `grucloud-<time>`, where the
-AWS SDK uses `aws-sdk-js-<time>`.
-
 The credentials are kept until 5 minutes before they expire. Share one `fromIni`
 between clients to call STS once. Create a new one to read the files again.
+
+## Differences with the AWS SDK
+
+- `aws login` (`login_session`) is not supported.
+- A role without `role_session_name` gets a session named `grucloud-<time>`, where the
+  AWS SDK uses `aws-sdk-js-<time>`.
+- When the role of a container or of an instance cannot be read, the error is always a `CredentialsProviderError`,
+  without the answer or the token. The AWS SDK may give a `SyntaxError`, a `TypeError` or an `ENOENT`, with
+  a part of them.
+- The token of a container may end with a new line, which the AWS SDK refuses.
+
+As in the AWS SDK, an `Expiration` which is not a date is only refused from a container. From an instance or a
+`credential_process`, it gives an invalid `Date`.
 
 ## loadConfig
 

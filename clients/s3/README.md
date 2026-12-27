@@ -115,7 +115,20 @@ The first three do not apply to the `v3` entry point.
   again, as the AWS SDK does.
 - A key with a segment `.` or `..` is refused, since a URL cannot have one.
 
-Access points and S3 Object Lambda are not supported.
+With the `v3` entry point, these are also different from the AWS SDK:
+
+- `useAccelerateEndpoint` is ignored, without an error: the usual endpoint is used.
+- With an `endpoint`, the bucket is in the path, as with `forcePathStyle: true`. The AWS SDK puts it in the name of the host.
+- An operation without output, such as `DeleteBucket`, also fails when S3 answers 200 with an error.
+  The AWS SDK takes it for a success.
+
+These ones may be a surprise, and are the same as in the AWS SDK:
+
+- `Metadata: { a: undefined, b: null }` sends the texts `undefined` and `null`.
+- An answer without a body, as for `HeadObject`, is only named for 404: `NotFound`. The other ones, 403 or 304 for
+  instance, are named `Unknown`: read `error.$metadata.httpStatusCode`.
+
+Access points and S3 Object Lambda (`WriteGetObjectResponse`) are not supported.
 
 For string action names and the full `operations` list, import from
 `@grucloud/aws-client-s3/all`. This includes the full schema.
