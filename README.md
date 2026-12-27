@@ -56,6 +56,9 @@ const client = sns({
 });
 ```
 
+For the clients of the AWS SDK, [@grucloud/node-http-handler](node-http-handler/README.md)
+has a `NodeHttpHandler` with a connection timeout and a limit of connections.
+
 ## Optional SNS v3 adapter
 
 ```js

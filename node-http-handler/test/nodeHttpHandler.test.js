@@ -1,0 +1,355 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import http from "node:http";
+import net from "node:net";
+import { Readable } from "node:stream";
+import { setTimeout as delay } from "node:timers/promises";
+import { text } from "node:stream/consumers";
+import {
+  pipe,
+  all,
+  assign,
+  callProp,
+  forEach,
+  get,
+  map,
+  noop,
+  omit,
+  pick,
+  tap,
+} from "riocuru";
+import { SNSClient, ListTopicsCommand } from "@aws-sdk/client-sns";
+import { NodeHttpHandler as SmithyHandler } from "@smithy/node-http-handler";
+import { NodeHttpHandler } from "@grucloud/node-http-handler";
+import { agentOptions } from "../request.js";
+import { config, expect } from "../../test/mock.js";
+import {
+  answer,
+  connectionCount,
+  createCertificate,
+  deadSocket,
+  secure,
+  serve,
+  silent,
+  start,
+} from "./setup.js";
+
+const createHandler = ({ Handler = NodeHttpHandler, ...options } = {}) =>
+  pipe(
+    () => new Handler(options),
+    tap((handler) => test.after(() => handler.destroy())),
+  );
+
+const withHandler = (options) => assign({ handler: createHandler(options) });
+
+const toRequest = pipe(
+  ({ url }) => new URL(url),
+  pick(["protocol", "hostname", "port"]),
+  assign({ method: () => "GET", path: () => "/", headers: () => ({}) }),
+);
+
+const handle = ({ createOptions = noop, ...request } = {}) =>
+  pipe(
+    all({ handler: get("handler"), defaults: toRequest }),
+    ({ handler, defaults }) =>
+      handler.handle({ ...defaults, ...request }, createOptions()),
+  );
+
+const readBody = pipe(get("response.body"), text);
+
+const handleEach = (names) => (context) =>
+  pipe(
+    names,
+    map(() => pipe(context, handle(), readBody)),
+  );
+
+const rejects = (expected, createOptions) => (context) =>
+  assert.rejects(pipe(context, handle({ createOptions })), expected);
+
+const echo = serve((request, response) =>
+  pipe(
+    request,
+    all({
+      method: get("method"),
+      url: get("url"),
+      headers: pipe(get("headers"), omit(["host", "connection"])),
+      body: text,
+    }),
+    JSON.stringify,
+    (body) =>
+      response
+        .writeHead(200, "Fine", {
+          "x-reply": "1",
+          "set-cookie": ["a=1", "b=2"],
+          date: "now",
+        })
+        .end(body),
+  ),
+);
+
+const requests = {
+  "a GET": {},
+  "a path with a query": {
+    path: "/bucket/a%20b",
+    query: {
+      one: "1",
+      list: ["x", "y z"],
+      empty: "",
+      none: [],
+      missing: null,
+      "k é*": "(!')*/é",
+    },
+  },
+  "a text": { method: "POST", headers: { "x-test": "1" }, body: "é" },
+  "an empty text": { method: "POST", body: "" },
+  bytes: {
+    method: "PUT",
+    headers: { "content-length": "3" },
+    body: new Uint8Array([97, 98, 99]),
+  },
+  "a body after 100-continue": {
+    method: "PUT",
+    headers: { Expect: "100-continue", "content-length": "3" },
+    body: "abc",
+  },
+};
+
+// The same request with both handlers: the server and the caller see no
+// difference. Only the other handler closes the connection after 100-continue.
+const outcome = ({ Handler, request }) =>
+  pipe(
+    withHandler({ Handler }),
+    handle(request),
+    all({
+      status: get("response.statusCode"),
+      reason: get("response.reason"),
+      headers: pipe(
+        get("response.headers"),
+        omit(["connection", "keep-alive"]),
+      ),
+      request: pipe(readBody, JSON.parse),
+    }),
+  );
+
+pipe(
+  requests,
+  Object.entries,
+  forEach(([name, request]) =>
+    test(
+      `sends ${name} as the AWS SDK does`,
+      pipe(
+        start(echo),
+        all({
+          actual: outcome({ Handler: NodeHttpHandler, request }),
+          expected: outcome({ Handler: SmithyHandler, request }),
+        }),
+        ({ actual, expected }) => assert.deepEqual(actual, expected),
+      ),
+    ),
+  ),
+);
+
+const stream = () => Readable.from(["a", "b"]);
+
+test(
+  "sends a stream",
+  pipe(
+    start(echo),
+    withHandler(),
+    (context) => ({ context, send: handle({ method: "PUT", body: stream() }) }),
+    ({ context, send }) => send(context),
+    readBody,
+    JSON.parse,
+    get("body"),
+    expect("ab"),
+  ),
+);
+
+const listTopicsCommand = new ListTopicsCommand({});
+
+const listTopics = pipe(
+  ({ url, handler }) =>
+    new SNSClient({ ...config, endpoint: url, requestHandler: handler }),
+  callProp("send", listTopicsCommand),
+);
+
+const topics =
+  "<ListTopicsResponse><ListTopicsResult><Topics><member><TopicArn>arn</TopicArn></member></Topics></ListTopicsResult></ListTopicsResponse>";
+
+test(
+  "is the requestHandler of an AWS SDK client",
+  pipe(
+    start(answer({ body: topics })),
+    withHandler(),
+    listTopics,
+    get("Topics"),
+    expect([{ TopicArn: "arn" }]),
+  ),
+);
+
+const loseFirst = pipe(
+  () => test.mock.fn((...[, response]) => response.end(topics)),
+  tap((listener) =>
+    listener.mock.mockImplementationOnce(({ socket }) => socket.destroy()),
+  ),
+  (listener) => serve(listener)(),
+);
+
+test(
+  "lets the AWS SDK try again after a lost connection",
+  pipe(
+    start(loseFirst),
+    withHandler(),
+    tap(listTopics),
+    connectionCount,
+    expect(2),
+  ),
+);
+
+test(
+  "names a lost connection TimeoutError, not a refused one",
+  pipe(
+    start(() => net.createServer(callProp("destroy"))),
+    withHandler(),
+    tap(rejects({ name: "TimeoutError", code: "ECONNRESET" })),
+    tap(pipe(get("server"), callProp("close"))),
+    rejects({ name: "Error", code: "ECONNREFUSED" }),
+  ),
+);
+
+test(
+  "does not limit the time to wait for a free connection",
+  pipe(
+    start(answer({ wait: 200 })),
+    withHandler({
+      connectionTimeout: 50,
+      httpAgent: new http.Agent({ keepAlive: true, maxSockets: 1 }),
+    }),
+    assign({ bodies: handleEach(["a", "b", "c"]) }),
+    all({ bodies: get("bodies"), connections: connectionCount }),
+    expect({ bodies: ["ok", "ok", "ok"], connections: 1 }),
+  ),
+);
+
+test(
+  "rejects when the connection takes too long",
+  pipe(
+    tap((t) =>
+      t.mock.method(http.Agent.prototype, "createConnection", deadSocket),
+    ),
+    (t) => ({ t, url: "http://127.0.0.1:1" }),
+    withHandler({ connectionTimeout: 50 }),
+    rejects({ name: "TimeoutError", message: "No connection after 50 ms" }),
+  ),
+);
+
+test(
+  "counts the TLS handshake in the connection timeout",
+  pipe(
+    start(silent, "https"),
+    withHandler({ connectionTimeout: 50 }),
+    rejects({ name: "TimeoutError" }),
+  ),
+);
+
+test(
+  "opens as many connections as allowed",
+  pipe(
+    start(answer({ wait: 50 })),
+    withHandler({
+      httpAgent: new http.Agent({ maxSockets: 2, keepAlive: true }),
+    }),
+    tap(handleEach(["a", "b", "c", "d"])),
+    connectionCount,
+    expect(2),
+  ),
+);
+
+const pause = (time) => () => delay(time);
+
+test(
+  "closes the idle connections, not the slow ones",
+  pipe(
+    start(answer({ wait: 150 })),
+    withHandler({
+      httpAgent: new http.Agent({ ...agentOptions, timeout: 50 }),
+    }),
+    tap(handleEach(["a"])),
+    tap(pause(200)),
+    tap(handleEach(["a"])),
+    connectionCount,
+    expect(2),
+  ),
+);
+
+test(
+  "rejects with an AbortError when the signal is aborted",
+  pipe(
+    start(answer({ wait: 300 })),
+    withHandler(),
+    rejects({ name: "AbortError" }, () => ({
+      abortSignal: AbortSignal.timeout(50),
+    })),
+  ),
+);
+
+// It receives the requests with Expect: 100-continue
+const serveExpect = (listener) => () =>
+  http.createServer().on("checkContinue", listener);
+
+const refuse = serveExpect((...[, response]) =>
+  response.writeHead(307).end("elsewhere"),
+);
+
+// Without 100-continue
+const readSilently = serveExpect((request, response) =>
+  pipe(request, text, (body) => {
+    response.end(body);
+  }),
+);
+
+const upload = {
+  method: "PUT",
+  headers: { expect: "100-continue", "content-length": "3" },
+  body: "abc",
+};
+
+test(
+  "does not send the body when the server refuses it, and frees the connection",
+  pipe(
+    start(refuse),
+    withHandler({
+      httpAgent: new http.Agent({ keepAlive: true, maxSockets: 1 }),
+    }),
+    assign({
+      bodies: (context) =>
+        pipe(
+          ["a", "b"],
+          map(() => pipe(context, handle(upload), readBody)),
+        ),
+    }),
+    all({ bodies: get("bodies"), connections: connectionCount }),
+    expect({ bodies: ["elsewhere", "elsewhere"], connections: 2 }),
+  ),
+);
+
+test(
+  "sends the body after a second without 100-continue",
+  pipe(
+    start(readSilently),
+    withHandler(),
+    handle(upload),
+    readBody,
+    expect("abc"),
+  ),
+);
+
+test("checks the certificate of the server", (t) =>
+  pipe(t, createCertificate, (certificate) =>
+    pipe(
+      t,
+      start(secure(certificate), "https"),
+      withHandler(),
+      rejects({ code: "DEPTH_ZERO_SELF_SIGNED_CERT" }),
+    ),
+  ));

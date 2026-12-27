@@ -1,0 +1,26 @@
+{
+  "name": "@grucloud/node-http-handler",
+  "version": "0.1.0",
+  "description": "NodeHttpHandler for the AWS SDK clients: the connection timeout does not count the time to wait for a free connection",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "main": "./nodeHttpHandler.js",
+  "exports": {
+    ".": "./nodeHttpHandler.js"
+  },
+  "files": [
+    "*.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "riocuru": "0.12.1"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
