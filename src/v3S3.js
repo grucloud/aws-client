@@ -1,0 +1,122 @@
+import { Readable } from "node:stream";
+import {
+  and,
+  assign,
+  callProp,
+  eq,
+  identity,
+  get,
+  isString,
+  not,
+  or,
+  pipe,
+  switchCase,
+  unless,
+  when,
+} from "riocuru";
+
+// What the AWS SDK does for S3 only: the bodies are streams, Expires is a Date, and
+// a bucket is created in the region of the client.
+
+// The binary field which is the whole body of a request or of an answer
+const bodyField = switchCase(
+  eq(get("payload.1"), 4),
+  get("payload.0"),
+  undefined,
+);
+
+const isBlob = (value) => value instanceof Blob;
+
+const isIterable = (value) => Symbol.asyncIterator in Object(value);
+
+const readStream = pipe(
+  switchCase(isBlob, (blob) => [blob], Array.fromAsync),
+  (chunks) => new Blob(chunks),
+  callProp("bytes"),
+);
+
+// The bytes of a stream: a request may be sent again.
+const readBody = ({ operation, input, field = operation.field }) =>
+  pipe(
+    input,
+    when(
+      pipe(get([field]), or(isBlob, isIterable)),
+      assign({ [field]: pipe(get([field]), readStream) }),
+    ),
+  );
+
+const addLocation = (region) =>
+  assign({
+    CreateBucketConfiguration: ({ CreateBucketConfiguration }) => ({
+      LocationConstraint: region,
+      ...CreateBucketConfiguration,
+    }),
+  });
+
+const hasLocation = or(
+  get("input.CreateBucketConfiguration.LocationConstraint"),
+  get("input.CreateBucketConfiguration.Location"),
+);
+
+const isElsewhere = and(
+  eq(get("operation.action"), "CreateBucket"),
+  not(eq(get("region"), "us-east-1")),
+  not(hasLocation),
+);
+
+export const prepareInput = pipe(
+  when(
+    isElsewhere,
+    assign({ input: ({ input, region }) => addLocation(region)(input) }),
+  ),
+  assign({
+    operation: ({ operation }) => ({
+      ...operation,
+      field: bodyField(operation.schema.input),
+    }),
+  }),
+  switchCase(get("operation.field"), readBody, get("input")),
+);
+
+const toText = (bytes) => (encoding) => Buffer.from(bytes).toString(encoding);
+
+// As the streams of the AWS SDK
+const readers = (bytes) => ({
+  transformToByteArray: { value: () => Promise.resolve(bytes) },
+  transformToString: {
+    value: (encoding) => Promise.try(toText(bytes), encoding),
+  },
+  transformToWebStream: { value: () => new Blob([bytes]).stream() },
+});
+
+const toStream = (bytes) =>
+  Object.defineProperties(
+    Readable.from([bytes], { objectMode: false }),
+    readers(bytes),
+  );
+
+const toDate = pipe(
+  (text) => new Date(text),
+  unless(callProp("getTime"), undefined),
+);
+
+export const convertOutput = (operation) =>
+  pipe(
+    when(
+      pipe(get("Expires"), isString),
+      assign({
+        Expires: pipe(get("Expires"), toDate),
+        ExpiresString: get("Expires"),
+      }),
+    ),
+    pipe(
+      operation,
+      get("schema.output"),
+      bodyField,
+      switchCase(
+        Boolean,
+        (field) => assign({ [field]: pipe(get([field]), toStream) }),
+        () => identity,
+      ),
+    ),
+  );

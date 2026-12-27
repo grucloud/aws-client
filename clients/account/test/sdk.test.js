@@ -1,8 +1,14 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-account";
-import { account } from "@grucloud/aws-client-account";
+import { account } from "@grucloud/aws-client-account/all";
 import model from "../account.json" with { type: "json" };
 import { compareOperations, compareRegions } from "../../../test/sdk.js";
+import * as v3 from "@grucloud/aws-client-account/v3";
+import {
+  asClient,
+  compareExceptions,
+  compareDefaults,
+} from "../../../test/v3.js";
 
 const options = { client: account, sdk, name: "AccountClient" };
 
@@ -11,3 +17,18 @@ test("Account sends and decodes every operation as the AWS SDK does", () =>
 
 test("Account uses the endpoints of the AWS SDK in every partition", () =>
   compareRegions({ ...options, action: "ListRegions", path: "/listRegions" }));
+
+const v3Options = {
+  ...options,
+  v3,
+  client: asClient({ v3, name: options.name }),
+};
+
+test("ACCOUNT v3 sends and decodes every operation as the AWS SDK does", () =>
+  compareOperations({ ...v3Options, model }));
+
+test("ACCOUNT v3 has the exceptions of the AWS SDK", () =>
+  compareExceptions(v3Options));
+
+test("ACCOUNT v3 fills the same missing fields as the AWS SDK", () =>
+  compareDefaults({ ...v3Options, model }));

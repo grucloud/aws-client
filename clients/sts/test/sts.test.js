@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pipe, tap, get, all, callProp, reject } from "riocuru";
-import { sts } from "@grucloud/aws-client-sts";
+import { sts } from "@grucloud/aws-client-sts/all";
 import { config, expect, mock } from "../../../test/mock.js";
 
 const identity = sts({

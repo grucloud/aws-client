@@ -1,6 +1,6 @@
 import test from "node:test";
 import { pipe, all, applyTo, get, forEach } from "riocuru";
-import { iam } from "@grucloud/aws-client-iam";
+import { iam } from "@grucloud/aws-client-iam/all";
 import { config, expect, mock } from "../../../test/mock.js";
 
 const report = iam({

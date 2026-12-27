@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pipe, applyTo, get, reject } from "riocuru";
-import { ec2 } from "@grucloud/aws-client-ec2";
+import {
+  ec2,
+  DescribeInstances,
+  DescribeRegions,
+  DescribeSpotPriceHistory,
+  GetLaunchTemplateData,
+} from "@grucloud/aws-client-ec2";
+import { ListObjectsV2 } from "@grucloud/aws-client-s3";
 import { config, expect, mock } from "../../../test/mock.js";
 
 const describe = ec2({
@@ -23,7 +30,7 @@ const describe = ec2({
 
 test("EC2 flattened lists, XML aliases and numeric values", () =>
   pipe(
-    "DescribeInstances",
+    DescribeInstances,
     (action) =>
       describe(action, {
         InstanceIds: ["i-1"],
@@ -50,7 +57,7 @@ test("EC2 errors", () =>
           ),
       },
       ec2,
-      applyTo("DescribeInstances"),
+      applyTo(DescribeInstances),
     ),
     {
       name: "UnauthorizedOperation",
@@ -75,7 +82,7 @@ const regions = ec2({
 
 test("EC2 DescribeRegions returns multiple regions in order", () =>
   pipe(
-    "DescribeRegions",
+    DescribeRegions,
     (action) => regions(action, { AllRegions: true }),
     expect({
       Regions: [{ RegionName: "eu-west-1" }, { RegionName: "us-east-1" }],
@@ -89,7 +96,7 @@ const unsent = ec2({
 });
 
 const refuses = ({ InstanceIds, message }) =>
-  assert.rejects(unsent("DescribeInstances", { InstanceIds }), {
+  assert.rejects(unsent(DescribeInstances, { InstanceIds }), {
     name: "TypeError",
     message,
   });
@@ -116,7 +123,7 @@ const prices = ({ StartTime, params }) =>
       },
       xml: "<DescribeSpotPriceHistoryResponse/>",
     }),
-  })("DescribeSpotPriceHistory", { StartTime });
+  })(DescribeSpotPriceHistory, { StartTime });
 
 test("EC2 sends a date", () =>
   prices({
@@ -137,7 +144,7 @@ test("EC2 refuses an invalid date", () =>
 
 test("EC2 decodes the security groups of a launch template", () =>
   pipe(
-    "GetLaunchTemplateData",
+    GetLaunchTemplateData,
     ec2({
       ...config,
       fetch: () =>
@@ -147,4 +154,13 @@ test("EC2 decodes the security groups of a launch template", () =>
     }),
     get("LaunchTemplateData.NetworkInterfaces.0.Groups"),
     expect(["sg-1", "sg-2"]),
+  ));
+
+test("EC2 refuses an operation belonging to S3 before sending", () =>
+  assert.rejects(unsent(ListObjectsV2), /Unknown ec2 action: ListObjectsV2/));
+
+test("the named client rejects string actions", () =>
+  assert.rejects(
+    unsent("DescribeInstances"),
+    /Unknown ec2 action: DescribeInstances/,
   ));

@@ -3,7 +3,7 @@
 AWS EC2 client for Node.js. Tested on Node.js 26.
 
 ```js
-import { ec2 } from "@grucloud/aws-client-ec2";
+import { ec2, DescribeRegions } from "@grucloud/aws-client-ec2";
 
 const client = ec2({
   region: "us-east-1",
@@ -14,7 +14,7 @@ const client = ec2({
   },
 });
 
-const result = await client("DescribeRegions");
+const result = await client(DescribeRegions);
 ```
 
 Pass an input object as the second argument. You can also supply an async
@@ -31,3 +31,9 @@ This client only sends what it is given:
   `StartNetworkInsightsAccessScopeAnalysis`.
 - `PresignedUrl` is needed by `CopySnapshot` to copy an encrypted snapshot.
   The AWS SDK generates it. Here, the caller must sign and pass it.
+
+For string action names and the full `operations` list, import from
+`@grucloud/aws-client-ec2/all`. This includes the full schema.
+
+To replace `@aws-sdk/client-ec2`, import `EC2`, `EC2Client` and the commands from
+`@grucloud/aws-client-ec2/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

@@ -22,7 +22,7 @@ import {
 } from "riocuru";
 import { field } from "./query.js";
 import { serviceError, unreadable } from "./serviceError.js";
-import { child, children, parse, text } from "./xml.js";
+import { child, children, detailsOf, parse, text } from "./xml.js";
 
 // The answers of the REST-XML protocol. See README.md for the shapes.
 
@@ -132,10 +132,12 @@ const parseBody = ({ response }) =>
 const nameOfStatus = ({ httpStatusCode }) =>
   pipe({ 304: "NotModified", 404: "NotFound" }, get([httpStatusCode]));
 
-const failed = ({ root, metadata }) =>
+const failed = ({ root, metadata, code = text("Code")(root) }) =>
   serviceError({
     message: text("Message")(root) ?? root.text,
-    name: text("Code")(root) ?? nameOfStatus(metadata),
+    name: code ?? nameOfStatus(metadata),
+    code,
+    details: detailsOf(root),
     metadata,
   });
 

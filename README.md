@@ -22,7 +22,7 @@ model coverage. Only representative operations have been tested for S3, EC2, IAM
 See [the README of S3](clients/s3/README.md) for what its client does not support.
 
 ```js
-import { sns } from "@grucloud/aws-client-sns";
+import { sns, ListTopics } from "@grucloud/aws-client-sns";
 
 const config = {
   region: "us-east-1",
@@ -33,8 +33,35 @@ const config = {
   },
 };
 const client = sns(config);
-const { Topics, NextToken } = await client("ListTopics");
+const { Topics, NextToken } = await client(ListTopics);
 ```
+
+### Named operations and migration from 0.1
+
+From 0.2, import each operation you use and pass it as the first argument.
+The same convention applies to `s3Presigner`. Bundlers can discard unused
+operation descriptors and the shared shapes they alone reference.
+
+For dynamic names or existing string calls, add `/all` to the service import.
+This entry point includes all operations and exports their names as a frozen array.
+
+```js
+import { sns, operations } from "@grucloud/aws-client-sns/all";
+
+const client = sns(config);
+await client("ListTopics");
+```
+
+The errors of IAM, SNS and STS now have the names of the AWS SDK. Update the code that
+compares `error.name`, or compare `error.Code`, which is the code that AWS answers:
+
+| `error.name` in 0.1 | `error.name` in 0.2     | `error.Code`   |
+| ------------------- | ----------------------- | -------------- |
+| `NoSuchEntity`      | `NoSuchEntityException` | `NoSuchEntity` |
+| `NotFound`          | `NotFoundException`     | `NotFound`     |
+
+`@grucloud/credential-providers` 0.2 has the new names of STS too. The names of the other
+clients did not change.
 
 A field of type timestamp takes a `Date`. A binary field takes bytes or text,
 not base64: the client encodes it. Invalid input is refused before any request.
@@ -68,20 +95,47 @@ const client = sns({ region, credentials });
 For the clients of the AWS SDK, [@grucloud/node-http-handler](node-http-handler/README.md)
 has a `NodeHttpHandler` with a connection timeout and a limit of connections.
 
-## Optional SNS v3 adapter
+## Replace the AWS SDK
 
-```js
-import { SNS, SNSClient, ListTopicsCommand } from "@grucloud/aws-client-sns/v3";
+Each client has a `v3` entry point with the classes of the AWS SDK v3. Install it with
+`@grucloud/credential-providers`, which finds the region and the credentials:
 
-await new SNS(config).listTopics({});
-await new SNSClient(config).send(new ListTopicsCommand({}));
+```sh
+npm install @grucloud/aws-client-sns @grucloud/credential-providers
 ```
 
-The adapter provides promise-based methods and command constructors for all
-42 operations. It does not implement SDK middleware, automatic retries, the
-default credential chain, paginators, or specialized endpoint resolution.
-Pass pagination tokens explicitly. Errors expose the wire code as name.
-Browser support depends on runtime APIs and endpoint CORS and is untested.
+Then only the name of the package changes:
+
+```js
+import {
+  SNS,
+  SNSClient,
+  ListTopicsCommand,
+  NotFoundException,
+} from "@grucloud/aws-client-sns/v3";
+
+await new SNS({}).listTopics({});
+await new SNSClient({}).send(new ListTopicsCommand({}));
+```
+
+As with the AWS SDK:
+
+- `region`, `credentials`, `endpoint` and `maxAttempts` come from the configuration, a value
+  or a function, then from the environment, then from the files of AWS.
+- The errors are instances of `NotFoundException`, `SNSServiceException`… with `$fault`,
+  `$metadata` and `Code`.
+- A request is sent again after a temporary error, 3 attempts by default, with the same
+  idempotency token.
+- `requestHandler` accepts a `NodeHttpHandler`. The default one is `fetch`.
+- In S3, `Body` is a stream with `transformToString`, and `Expires` is a `Date`.
+
+What is missing: the paginators (`paginateListTopics`), the waiters (`waitUntilBucketExists`),
+`middlewareStack`, callbacks, the constants (`BucketCannedACL`), the types of TypeScript,
+the correction of the clock, and the quota of retries. `CopySnapshot` of EC2 needs its `PresignedUrl`. See
+also [the differences of S3](clients/s3/README.md#differences-with-the-aws-sdk).
+
+A bundler keeps the commands which are imported. `SNS`, with a method for each operation,
+keeps all of them.
 
 ## Workspaces
 
@@ -111,6 +165,9 @@ npm trust github @grucloud/aws-client-core --repo grucloud/aws-client --file pub
 ```
 
 ## Development
+
+See the [EC2 and S3 size benchmark](benchmark/README.md) for isolated install sizes,
+bundled examples and tree shaking results.
 
 Each client has its own `test/` directory. Run one suite with, for example,
 `node --test clients/ec2/test/*.test.js`. Shared mock helpers live in `test/`.
@@ -151,8 +208,9 @@ each client's `awsApiVersion`, fetches its model from
 `clients/<service>/smithy.json`, and updates SHA-256 checksums in `NOTICE`.
 Git and npm packages exclude the raw files.
 
-Compile reads the local files and writes formatted, tracked schemas to
-`clients/<service>/<service>.json`. To use an alternative local file, run
+Compile writes `clients/<service>/operations.js` for the package and keeps
+`clients/<service>/<service>.json` as a reference for SDK comparisons.
+Only the JavaScript representation ships in the package. To use an alternative local file, run
 `npm run compile -- ec2 /path/to/ec2-2016-11-15.json`.
 
 ### Schema format
@@ -160,7 +218,7 @@ Compile reads the local files and writes formatted, tracked schemas to
 The compiler stores repeated structures in an optional `shapes` array.
 Negative integers refer to entries in this array (`-1` selects the first,
 `-2` the second). A reference can replace a whole operation or a nested
-structure. The runtime resolves and caches these as operations are used.
+structure. The compiler converts references to private JavaScript constants in dependency order.
 Small values such as `[0]` stay inline.
 
 A field labeled `Key:wireName`

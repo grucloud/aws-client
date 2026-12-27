@@ -3,6 +3,7 @@ import { serviceError, unreadable } from "./serviceError.js";
 import { SaxesParser } from "saxes";
 import {
   pipe,
+  assign,
   eq,
   get,
   map,
@@ -15,7 +16,9 @@ import {
   find,
   last,
   size,
+  isEmpty,
   and,
+  not,
 } from "riocuru";
 
 const element = ({ name, attributes }) => ({
@@ -102,18 +105,33 @@ const decode = switchCase(
   () => get("text"),
 );
 
+// The name that the AWS SDK gives to an error, the code of AWS when it has none
+const errorName = ({ errors, code }) => pipe({ ...errors }, get([code], code));
+
+// { Type: "Sender", BucketName: "my-bucket" }, the fields of an error besides its message
+export const detailsOf = pipe(
+  get("children", []),
+  filter(and(pipe(get("children"), isEmpty), not(eq(get("name"), "Message")))),
+  map(({ name, text }) => [name, text]),
+  Object.fromEntries,
+);
+
 const failed = ({
   root,
   metadata,
+  errors,
   error = child("Error")(child("Errors")(root) ?? root),
+  code = text("Code")(error),
 }) =>
   serviceError({
     message: text("Message")(error) ?? root.text,
-    name: text("Code")(error),
+    name: errorName({ errors, code }),
+    code,
+    details: detailsOf(error),
     metadata,
   });
 
-const result = ({ response, action, shape, ec2Query }) =>
+const result = ({ response, action, shape, ec2Query, errors }) =>
   switchCase(
     and(() => response.ok, eq(get("root.name"), action + "Response")),
     ({ root, metadata }) => ({
@@ -127,11 +145,11 @@ const result = ({ response, action, shape, ec2Query }) =>
       ),
       $metadata: metadata,
     }),
-    failed,
+    pipe(assign({ errors: () => errors }), failed),
   );
 
 export const read =
-  ({ action, output: shape, ec2Query }) =>
+  ({ action, output: shape, ec2Query, errors }) =>
   (response) =>
     pipe(
       response,
@@ -148,5 +166,5 @@ export const read =
             text("RequestID")(root),
         },
       }),
-      result({ response, action, shape, ec2Query }),
+      result({ response, action, shape, ec2Query, errors }),
     );

@@ -1,0 +1,12 @@
+[default]
+region = eu-west-3
+max_attempts = 2
+endpoint_url = https://files.example.com
+
+[profile services]
+services = local
+endpoint_url = https://files.example.com
+
+[services local]
+sns =
+  endpoint_url = https://sns.example.com

@@ -12,7 +12,7 @@ import {
   switchCase,
   reject,
 } from "riocuru";
-import { sts } from "@grucloud/aws-client-sts";
+import { sts } from "@grucloud/aws-client-sts/all";
 import { config, expect } from "../../../test/mock.js";
 
 const start = Date.parse("2026-01-01T00:00:00Z");

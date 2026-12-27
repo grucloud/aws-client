@@ -3,7 +3,7 @@
 AWS S3 client for Node.js. Tested on Node.js 26.
 
 ```js
-import { s3 } from "@grucloud/aws-client-s3";
+import { s3, GetObject, PutObject } from "@grucloud/aws-client-s3";
 
 const client = s3({
   region: "us-east-1",
@@ -17,14 +17,14 @@ const client = s3({
 const Bucket = "my-bucket";
 const Key = "docs/hello.txt";
 
-await client("PutObject", {
+await client(PutObject, {
   Bucket,
   Key,
   Body: "hello",
   ContentType: "text/plain",
 });
 
-const { Body } = await client("GetObject", { Bucket, Key });
+const { Body } = await client(GetObject, { Bucket, Key });
 
 const text = new TextDecoder().decode(Body);
 ```
@@ -39,16 +39,18 @@ Anyone with the URL can make the request, for `expiresIn` seconds, 900 by defaul
 604800, one week, at most:
 
 ```js
-import { s3Presigner } from "@grucloud/aws-client-s3";
+import { s3Presigner, GetObject } from "@grucloud/aws-client-s3";
 
 const presign = s3Presigner({ region, credentials });
 
-const url = await presign("GetObject", { Bucket, Key }, { expiresIn: 3600 });
+const url = await presign(GetObject, { Bucket, Key }, { expiresIn: 3600 });
 ```
 
 The input cannot have a field sent in the body or in a header, `Range` for instance.
 
 ## Differences with the AWS SDK
+
+The first two do not apply to the `v3` entry point.
 
 - `Body` is a string or bytes in an input, a `Uint8Array` in an output. There are no streams:
   the object is in memory. Use the multipart operations for large objects.
@@ -61,3 +63,9 @@ The input cannot have a field sent in the body or in a header, `Range` for insta
 - A key with a segment `.` or `..` is refused, since a URL cannot have one.
 
 Access points, directory buckets, S3 Object Lambda and `SelectObjectContent` are not supported.
+
+For string action names and the full `operations` list, import from
+`@grucloud/aws-client-s3/all`. This includes the full schema.
+
+To replace `@aws-sdk/client-s3`, import `S3`, `S3Client` and the commands from
+`@grucloud/aws-client-s3/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

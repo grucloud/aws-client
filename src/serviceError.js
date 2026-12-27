@@ -1,9 +1,12 @@
 import { isEmpty, pipe, reject, when } from "riocuru";
 
-// The error of AWS: its code is the name.
+// The error of AWS, as the AWS SDK gives it: its name, the code of AWS in Code, and
+// the other fields of the answer in details.
 export const serviceError = ({
   message,
   name = "ServiceError",
+  code,
+  details,
   metadata,
   cause,
 }) =>
@@ -12,8 +15,10 @@ export const serviceError = ({
     when(isEmpty, "HTTP " + metadata.httpStatusCode),
     (message) =>
       Object.assign(new Error(message, { cause }), {
+        ...details,
         name,
         $metadata: metadata,
+        ...(code && { Code: code }),
       }),
     reject,
   );

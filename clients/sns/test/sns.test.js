@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pipe, tap, applyTo, get, map, callProp, reject } from "riocuru";
-import { sns, operations } from "@grucloud/aws-client-sns";
+import { sns, operations } from "@grucloud/aws-client-sns/all";
+import { sns as namedSns } from "@grucloud/aws-client-sns";
 import { SNS, SNSClient, ListTopicsCommand } from "@grucloud/aws-client-sns/v3";
 
 const credentials = { accessKeyId: "TEST", secretAccessKey: "secret" };
@@ -327,4 +328,11 @@ test("the missing values of a map are not sent", () =>
       "Attributes.entry.1.key": "b",
       "Attributes.entry.1.value": "c",
     },
+  }));
+
+test("a name without the /all entry point tells what to do", () =>
+  assert.rejects(pipe("ListTopics", namedSns(base)), {
+    name: "TypeError",
+    message:
+      "Unknown sns action: ListTopics. Import the operation from @grucloud/aws-client-sns, or use its name with @grucloud/aws-client-sns/all.",
   }));

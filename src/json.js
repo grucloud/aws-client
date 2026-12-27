@@ -14,6 +14,7 @@ import {
   last,
   map,
   not,
+  omit,
   prepend,
   switchCase,
   tryCatch,
@@ -130,6 +131,7 @@ const failed = ({ response, content, metadata }) =>
   serviceError({
     message: content.message ?? content.Message,
     name: errorName({ response, content }),
+    details: pipe(content, omit(["message", "Message", "code", "__type"])),
     metadata,
   });
 

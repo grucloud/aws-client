@@ -1,6 +1,7 @@
-import { eq, get, keys, pipe, when } from "riocuru";
+import { eq, get, pipe, when } from "riocuru";
 import { client, endpointFor, partition } from "@grucloud/aws-client-core";
-import model from "./account.json" with { type: "json" };
+import { model } from "./operations.js";
+export * from "./operations.js";
 
 // Account Management is global: one region serves and signs all the regions of a partition.
 const signingRegion = pipe(
@@ -8,8 +9,6 @@ const signingRegion = pipe(
   get("globalRegion"),
   when(eq("cn-north-1"), "cn-northwest-1"),
 );
-
-export const operations = Object.freeze(keys(model.operations));
 
 export const account = client({
   service: "account",

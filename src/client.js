@@ -1,4 +1,5 @@
 import {
+  and,
   filterOut,
   isEmpty,
   keys,
@@ -153,32 +154,67 @@ const describe = switchCase(
   }),
 );
 
+// Earlier clients supply a compact model and call by name.
+const resolveOperation = switchCase(
+  get("operations"),
+  pipe(operationOf, (lookup) => all({ action: identity, schema: lookup })),
+  () => identity,
+);
+
+// A name only works with the /all entry point.
+const unknownAction = ({ operation, service }) =>
+  `Unknown ${service} action: ${operation?.action ?? operation}. ` +
+  `Import the operation from @grucloud/aws-client-${service}, or use its name with @grucloud/aws-client-${service}/all.`;
+
 const invoke =
-  ({ model, send, lookup = operationOf(model) }) =>
+  ({ model, send, resolve = resolveOperation(model) }) =>
   (config) =>
   // eslint-disable-next-line riocuru/no-multiple-params -- Public operation, input and optional transport settings.
-  (action, input = {}, options = {}) =>
+  (operation, input = {}, options = {}) =>
     pipe(
-      action,
+      operation,
       switchCase(
-        (action) => Object.hasOwn(model.operations, action),
-        pipe(
-          () => config,
-          assign({
-            action,
-            input,
-            version: model.version,
-            unsigned: pipe(model, get("unsigned", []), includes(action)),
-            ...describe(lookup(action)),
-            namespace: model.xmlNamespace,
-            signal: options.abortSignal,
-            expiresIn: options.expiresIn ?? 900,
-          }),
-          send,
+        switchCase(
+          () => model.operations,
+          (action) => Object.hasOwn(model.operations, action),
+          and(eq(get("service"), config.service), get("action"), get("schema")),
         ),
-        invalid("Unknown " + config.service + " action: " + action),
+        pipe(resolve, ({ action, schema }) =>
+          pipe(
+            config,
+            assign({
+              action,
+              input,
+              version: model.version,
+              unsigned: pipe(model, get("unsigned", []), includes(action)),
+              ...describe(schema),
+              namespace: model.xmlNamespace,
+              errors: model.errors,
+              signal: options.abortSignal,
+              expiresIn: options.expiresIn ?? 900,
+            }),
+            send,
+          ),
+        ),
+        invalid(unknownAction({ operation, ...config })),
       ),
     );
+
+// Only the /all entry point imports the complete operation registry.
+export const byName = ({ factory, actions }) =>
+  pipe(
+    factory,
+    (invoke) =>
+      (...[action, ...args]) =>
+        pipe(
+          action,
+          when(
+            (name) => Object.hasOwn(actions, name),
+            () => actions[action],
+          ),
+          (operation) => invoke(operation, ...args),
+        ),
+  );
 
 const noRegion = invalid("Missing AWS region");
 
@@ -214,6 +250,7 @@ const create =
     region,
     credentials,
     endpoint,
+    forcePathStyle = Boolean(endpoint),
     fetch: transport = globalThis.fetch,
     clock = () => new Date(),
   }) =>
@@ -226,7 +263,7 @@ const create =
           when(isFunction, cacheCredentials({ clock })),
         ),
         url: () => new URL(endpoint ?? endpointForRegion(region)),
-        isCustom: () => Boolean(endpoint),
+        isCustom: () => forcePathStyle,
       }),
       switchCase(
         pipe(get("url"), invalidUrl),

@@ -1,3 +1,5 @@
+import { operationsSource } from "./operations.js";
+import { v3Source } from "./v3.js";
 import { compact } from "./compact.js";
 import { writeFile } from "node:fs/promises";
 import { clients, readText, select, validate, run } from "./schema.js";
@@ -35,6 +37,7 @@ import {
   reject,
   isEmpty,
   omit,
+  first,
 } from "riocuru";
 
 const upper = (name) => name[0].toUpperCase() + name.slice(1);
@@ -126,6 +129,54 @@ const inputName = switchCase(
   () => wire,
 );
 
+// AWS Query answers a code, NotFound, for the error that the model and the AWS SDK
+// name NotFoundException. Keep the names that differ: { NotFound: "NotFoundException" }
+const errors = pipe(
+  Object.entries,
+  map(([id, { traits }]) => [
+    traits?.["aws.protocols#awsQueryError"]?.code,
+    id.split("#")[1],
+  ]),
+  filter(and(first, ([code, name]) => not(eq(code, name))())),
+  Object.fromEntries,
+);
+
+const sdkName = pipe(
+  values,
+  find(type("service")),
+  get(["traits", "aws.api#service", "sdkId"]),
+);
+
+// { NotFoundException: "client" }, or "server"
+const exceptions = pipe(
+  Object.entries,
+  filter(get(["1", "traits", "smithy.api#error"])),
+  map(([id, { traits }]) => [id.split("#")[1], traits["smithy.api#error"]]),
+  Object.fromEntries,
+);
+
+const hasToken = get(["1", "traits", "smithy.api#idempotencyToken"]);
+
+// { RunInstances: "ClientToken" }, the field that the AWS SDK fills when it is missing
+const tokens = (shapes) =>
+  pipe(
+    shapes,
+    Object.entries,
+    filter(([, def]) => type("operation")(def)),
+    map(([id, { input }]) => [
+      id.split("#")[1],
+      pipe(
+        shapes,
+        get([input?.target, "members"], {}),
+        Object.entries,
+        find(hasToken),
+        first,
+      ),
+    ]),
+    filter(get(1)),
+    Object.fromEntries,
+  );
+
 // The XML namespace of the bodies of REST-XML
 const xmlNamespace = switchCase(
   hasProtocol("restXml"),
@@ -143,6 +194,8 @@ export const compile = (service) =>
     all({
       version: pipe(values, find(type("service")), get("version")),
       unsigned,
+      errors,
+      v3: all({ serviceId: sdkName, exceptions, tokens }),
       xmlNamespace,
       operations: switchCase(
         hasProtocol("restXml"),
@@ -154,6 +207,8 @@ export const compile = (service) =>
       ),
     }),
     when(pipe(get("unsigned"), isEmpty), omit(["unsigned"])),
+    when(pipe(get("errors"), isEmpty), omit(["errors"])),
+    when(not(get("v3.serviceId")), omit(["v3"])),
     compact,
     JSON.stringify,
     (json) => format(json, { parser: "json" }),
@@ -183,7 +238,20 @@ export const build = pipe(
 );
 
 const saveCompiled = ({ service, data }) =>
-  writeFile(new URL(`${service}/${service}.json`, clients), data);
+  pipe(
+    data,
+    JSON.parse,
+    all({
+      [service + ".json"]: () => data,
+      "operations.js": operationsSource(service),
+      "v3.js": v3Source(service),
+    }),
+    Object.entries,
+    map(([file, source]) =>
+      writeFile(new URL(`${service}/${file}`, clients), source),
+    ),
+    (files) => Promise.all(files),
+  );
 
 const compileModels = pipe(select, map(build), map(saveCompiled));
 

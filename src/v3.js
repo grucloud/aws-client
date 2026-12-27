@@ -1,0 +1,247 @@
+/* eslint-disable riocuru/no-class, riocuru/no-multiple-params -- The classes of the AWS SDK. */
+import {
+  applyTo,
+  all,
+  and,
+  assign,
+  eq,
+  forEach,
+  get,
+  isFunction,
+  lte,
+  map,
+  pipe,
+  reject,
+  switchCase,
+  tap,
+  tryCatch,
+  when,
+} from "riocuru";
+import { resolveConfig } from "./v3Config.js";
+import { withRetries } from "./v3Retry.js";
+import { convertOutput, prepareInput } from "./v3S3.js";
+import { explainNetworkErrors, fromRequestHandler } from "./v3Transport.js";
+
+// The API of the clients of the AWS SDK, for the operations of aws-client:
+// SNSClient, SNS, ListTopicsCommand, NotFoundException…
+
+// A class with a name which is only known here
+const named = ({ name, definition }) =>
+  Object.defineProperty(definition, "name", { value: name });
+
+const createBaseException = (name) =>
+  named({
+    name,
+    definition: class extends Error {
+      constructor({ message, cause, ...fields }) {
+        super(message, { cause });
+        // eslint-disable-next-line riocuru/no-object-assign-mutation -- The fields of an error.
+        Object.assign(this, { name }, fields);
+      }
+    },
+  });
+
+const createException =
+  (Base) =>
+  ([name, $fault]) => [
+    name,
+    named({
+      name,
+      definition: class extends Base {
+        constructor(options) {
+          super({ ...options, name, $fault });
+        }
+      },
+    }),
+  ];
+
+const faultOf = switchCase(
+  pipe(get("$metadata.httpStatusCode"), lte(500)),
+  "server",
+  "client",
+);
+
+const toOptions = (error) => ({
+  $fault: faultOf(error),
+  ...error,
+  name: pipe(error, get("name"), when(eq("ServiceError"), "Unknown")),
+  message: error.message,
+  cause: error.cause,
+});
+
+const instantiate =
+  ({ exceptions, Base }) =>
+  (options) =>
+    pipe(
+      exceptions,
+      get([options.name], () => Base),
+      (Exception) => new Exception(options),
+    );
+
+// An error of aws-client => an instance of the class of the AWS SDK. The other ones,
+// a wrong input for example, do not come from the service.
+const toException = (service) =>
+  when(get("$metadata.httpStatusCode"), pipe(toOptions, instantiate(service)));
+
+const transportOf = switchCase(
+  get("requestHandler.handle"),
+  pipe(get("requestHandler"), fromRequestHandler),
+  get("fetch"),
+);
+
+const connect = pipe(
+  assign({ resolved: resolveConfig }),
+  assign({
+    options: ({ config, resolved: { region, credentials, endpoint } }) => ({
+      region,
+      credentials,
+      endpoint,
+      clock: config.clock,
+      forcePathStyle: config.forcePathStyle,
+      fetch: transportOf(config),
+    }),
+  }),
+  ({ factory, options, resolved }) => ({
+    ...resolved,
+    invoke: factory(options),
+  }),
+);
+
+// The configuration is read once, and again after an error.
+const connectOnce = (options, state = {}) =>
+  tryCatch(
+    () => (state.pending ??= connect(options)),
+    pipe(
+      tap(() => (state.pending = undefined)),
+      reject,
+    ),
+  );
+
+const isWithoutToken = and(
+  get("token"),
+  eq(({ token, input }) => input[token], undefined),
+);
+
+// The same token for all the attempts: AWS runs the operation once.
+const addToken = switchCase(
+  isWithoutToken,
+  ({ token, input }) => ({ ...input, [token]: crypto.randomUUID() }),
+  get("input"),
+);
+
+const explainErrors = ({ service, connection, command, input, signal }) =>
+  tryCatch(
+    explainNetworkErrors(() =>
+      connection.invoke(command.operation, input, { abortSignal: signal }),
+    ),
+    pipe(toException(service), reject),
+  );
+
+const run = pipe(
+  assign({
+    input: pipe(
+      all({
+        region: get("connection.region"),
+        operation: get("command.operation"),
+        input: pipe(get("command"), addToken),
+      }),
+      prepareInput,
+    ),
+  }),
+  assign({
+    send: explainErrors,
+    maxAttempts: get("connection.maxAttempts"),
+    convert: pipe(get("command.operation"), convertOutput),
+  }),
+  ({ convert, ...options }) => pipe(options, withRetries, convert),
+);
+
+const toProvider = (connect) => (name) =>
+  pipe(connect, get(name), when(isFunction, applyTo()));
+
+const settings = pipe(
+  toProvider,
+  all({
+    region: applyTo("region"),
+    maxAttempts: applyTo("maxAttempts"),
+    credentials: applyTo("credentials"),
+  }),
+);
+
+const createClient = (service) =>
+  named({
+    name: service.serviceId + "Client",
+    definition: class {
+      constructor(config = {}) {
+        this.connect = connectOnce({ ...service, config });
+        this.config = { ...config, ...settings(this.connect) };
+      }
+
+      send(command, { abortSignal: signal } = {}) {
+        return pipe(
+          { service, command, signal },
+          assign({ connection: this.connect }),
+          run,
+        );
+      }
+
+      destroy() {
+        this.config.requestHandler?.destroy?.();
+      }
+    },
+  });
+
+// { serviceId: "SNS", exceptions: { NotFoundException: "client" }, factory, loadDefaults }
+// => { Client, Base, exceptions }
+export const createService = pipe(
+  assign({
+    Base: ({ serviceId }) =>
+      createBaseException(serviceId + "ServiceException"),
+  }),
+  assign({
+    exceptions: ({ exceptions, Base }) =>
+      pipe(
+        exceptions,
+        Object.entries,
+        map(createException(Base)),
+        Object.fromEntries,
+      ),
+  }),
+  assign({ Client: createClient }),
+);
+
+// The operation ListTopics => the class ListTopicsCommand
+// token: the field that AWS uses to recognize a request which is sent again
+export const createCommand = (operation, token) =>
+  named({
+    name: operation.action + "Command",
+    definition: class {
+      operation = operation;
+      token = token;
+
+      constructor(input = {}) {
+        this.input = input;
+      }
+    },
+  });
+
+const toMethodName = (action) => action[0].toLowerCase() + action.slice(1);
+
+const addMethod = (Aggregate) => (Command) =>
+  Object.defineProperty(
+    Aggregate.prototype,
+    toMethodName(Command.name.slice(0, -"Command".length)),
+    {
+      value(input, options) {
+        return this.send(new Command(input), options);
+      },
+    },
+  );
+
+// SNSClient and all the commands => SNS, with a method for each operation
+export const createAggregate = ({ serviceId, Client }, commands) =>
+  pipe(
+    { name: serviceId, definition: class extends Client {} },
+    tap(({ definition }) => pipe(commands, forEach(addMethod(definition)))),
+    named,
+  );

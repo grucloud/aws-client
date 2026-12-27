@@ -1,5 +1,33 @@
 {
   "version": "2006-03-01",
+  "v3": {
+    "serviceId": "S3",
+    "exceptions": {
+      "AccessDenied": "client",
+      "AnnotationLimitExceeded": "client",
+      "AnnotationNameTooLong": "client",
+      "BucketAlreadyExists": "client",
+      "BucketAlreadyOwnedByYou": "client",
+      "EncryptionTypeMismatch": "client",
+      "IdempotencyParameterMismatch": "client",
+      "InvalidAnnotationName": "client",
+      "InvalidObjectState": "client",
+      "InvalidPrefix": "client",
+      "InvalidRequest": "client",
+      "InvalidWriteOffset": "client",
+      "NoSuchAnnotation": "client",
+      "NoSuchBucket": "client",
+      "NoSuchKey": "client",
+      "NoSuchPart": "client",
+      "NoSuchUpload": "client",
+      "NotFound": "client",
+      "ObjectAlreadyInActiveTierError": "client",
+      "ObjectNotInActiveTierError": "client",
+      "TooManyParts": "client",
+      "UnsupportedMediaType": "client"
+    },
+    "tokens": { "RenameObject": "ClientToken" }
+  },
   "xmlNamespace": "http://s3.amazonaws.com/doc/2006-03-01/",
   "operations": {
     "AbortMultipartUpload": {

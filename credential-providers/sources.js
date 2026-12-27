@@ -19,7 +19,11 @@ import {
   tryCatch,
   when,
 } from "riocuru";
-import { sts } from "@grucloud/aws-client-sts";
+import {
+  sts,
+  AssumeRole,
+  AssumeRoleWithWebIdentity,
+} from "@grucloud/aws-client-sts";
 import { fail } from "./fail.js";
 
 // Every source gets { name, profile, region, options }.
@@ -159,7 +163,7 @@ export const fromWebIdentity = pipe(
   switchCase(
     get("options.roleAssumerWithWebIdentity"),
     ({ options, params }) => options.roleAssumerWithWebIdentity(params),
-    callSts("AssumeRoleWithWebIdentity"),
+    callSts(AssumeRoleWithWebIdentity),
   ),
 );
 
@@ -190,6 +194,6 @@ export const assumeRole = pipe(
     get("options.roleAssumer"),
     ({ options, credentials, params }) =>
       options.roleAssumer(credentials, params),
-    callSts("AssumeRole"),
+    callSts(AssumeRole),
   ),
 );

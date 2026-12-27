@@ -3,7 +3,7 @@
 AWS Account Management client for Node.js. Tested on Node.js 26.
 
 ```js
-import { account } from "@grucloud/aws-client-account";
+import { account, GetContactInformation } from "@grucloud/aws-client-account";
 
 const client = account({
   region: "us-east-1",
@@ -14,8 +14,14 @@ const client = account({
   },
 });
 
-const result = await client("GetContactInformation");
+const result = await client(GetContactInformation);
 ```
 
 Pass an input object as the second argument. You can also supply an async
 credentials provider. Pagination and retries are managed by the caller.
+
+For string action names and the full `operations` list, import from
+`@grucloud/aws-client-account/all`. This includes the full schema.
+
+To replace `@aws-sdk/client-account`, import `Account`, `AccountClient` and the commands from
+`@grucloud/aws-client-account/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

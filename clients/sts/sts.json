@@ -1,6 +1,45 @@
 {
   "version": "2011-06-15",
   "unsigned": ["AssumeRoleWithSAML", "AssumeRoleWithWebIdentity"],
+  "errors": {
+    "IDPCommunicationError": "IDPCommunicationErrorException",
+    "IDPRejectedClaim": "IDPRejectedClaimException",
+    "InsufficientSessionLifetime": "InsufficientSessionLifetimeException",
+    "InvalidAttestationDocument": "InvalidAttestationDocumentException",
+    "InvalidContextAssertion": "InvalidContextAssertionException",
+    "InvalidIdentityToken": "InvalidIdentityTokenException",
+    "InvalidSubjectCredentials": "InvalidSubjectCredentialsException",
+    "InvalidWorkloadIdentityConfiguration": "InvalidWorkloadIdentityConfigurationException",
+    "MalformedPolicyDocument": "MalformedPolicyDocumentException",
+    "PackedPolicyTooLarge": "PackedPolicyTooLargeException"
+  },
+  "v3": {
+    "serviceId": "STS",
+    "exceptions": {
+      "ExpiredTokenException": "client",
+      "ExpiredTradeInTokenException": "client",
+      "IDPCommunicationErrorException": "client",
+      "IDPRejectedClaimException": "client",
+      "InsufficientSessionLifetimeException": "client",
+      "InvalidAttestationDocumentException": "client",
+      "InvalidAuthorizationMessageException": "client",
+      "InvalidContextAssertionException": "client",
+      "InvalidIdentityTokenException": "client",
+      "InvalidSubjectCredentialsException": "client",
+      "InvalidWorkloadIdentityConfigurationException": "client",
+      "JWTPayloadSizeExceededException": "client",
+      "MalformedCertificateSigningRequestException": "client",
+      "MalformedPolicyDocumentException": "client",
+      "OutboundWebIdentityFederationDisabledException": "client",
+      "PackedPolicyTooLargeException": "client",
+      "RegionDisabledException": "client",
+      "RegionalSignerUnavailableException": "client",
+      "ResourceNotFoundException": "client",
+      "SessionDurationEscalationException": "client",
+      "SignerNotConfiguredException": "client"
+    },
+    "tokens": {}
+  },
   "operations": {
     "AssumeRole": [
       {

@@ -74,3 +74,8 @@ AWS SDK uses `aws-sdk-js-<time>`.
 
 The credentials are kept until 5 minutes before they expire. Share one `fromIni`
 between clients to call STS once. Create a new one to read the files again.
+
+## loadConfig
+
+`loadConfig` of [@grucloud/node-config-provider](../node-config-provider/README.md) is also exported, for the
+`v3` entry point of the clients.

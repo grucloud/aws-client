@@ -1,0 +1,11 @@
+{
+  "name": "aws-client-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "node run.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

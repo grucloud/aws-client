@@ -12,10 +12,15 @@ import {
   isPlainObject,
   switchCase,
   eq,
-  and,
   size,
   omit,
   callProp,
+  filter,
+  flatMap,
+  tryCatch,
+  pick,
+  and,
+  not,
 } from "riocuru";
 import { field } from "../src/query.js";
 import { config } from "./mock.js";
@@ -167,7 +172,7 @@ const summary = ({ request, output }) =>
     assign({ output: () => pipe(output, omit(["$metadata"])) }),
   );
 
-const ours = ({ client, region, action, input, reply, keep }) =>
+const ours = ({ client, region, action, input, reply, status, keep }) =>
   client({
     ...config,
     region,
@@ -175,26 +180,29 @@ const ours = ({ client, region, action, input, reply, keep }) =>
       pipe(
         { host, path: pathname, ...options },
         keep,
-        () => new Response(reply),
+        () => new Response(reply, { status }),
       ),
   })(action, input);
 
-const sdkResponse = (reply) => ({
+const sdkResponse = ({ reply, status = 200 }) => ({
   response: {
-    statusCode: 200,
+    statusCode: status,
     headers: {},
     body: Readable.from([Buffer.from(reply)]),
   },
 });
 
-const theirs = ({ Client, Command, region, input, reply, keep }) =>
+const theirs = ({ Client, Command, region, input, reply, status, keep }) =>
   new Client({
     ...config,
     region,
     requestHandler: {
       handle: ({ hostname, path, headers, body }) =>
-        pipe({ host: hostname, path, headers, body }, keep, () =>
-          sdkResponse(reply),
+        pipe(
+          { host: hostname, path, headers, body },
+          keep,
+          () => ({ reply, status }),
+          sdkResponse,
         ),
     },
   }).send(new Command(input));
@@ -280,4 +288,52 @@ export const compareRegions = ({ action, path, ec2Query, ...options }) =>
         reply: answer({ action, output: {}, path, ec2Query }),
       }),
     ),
+  );
+
+const failure = pipe(
+  tag("Code"),
+  (code) => code + tag("Message")("reason"),
+  tag("Error"),
+  tag("ErrorResponse"),
+);
+
+const errorOf = (options) => (send) =>
+  pipe({ ...options, send }, tryCatch(run, pick(["name", "message", "Code"])));
+
+const compareError =
+  ({ sdk, name, action, ...options }) =>
+  (code) =>
+    pipe(
+      [ours, theirs],
+      map(
+        errorOf({
+          ...options,
+          action,
+          region: config.region,
+          input: {},
+          status: 400,
+          reply: failure(code),
+          Client: sdk[name],
+          Command: sdk[action + "Command"],
+        }),
+      ),
+      ([actual, expected]) => assert.deepEqual(actual, expected, code),
+    );
+
+// The names of the errors: the codes of the model, and the ones derived from every
+// error class of the AWS SDK, to find a code missing from the model.
+export const compareErrors = ({ model, sdk, ...options }) =>
+  pipe(
+    sdk,
+    keys,
+    filter(
+      and(
+        callProp("endsWith", "Exception"),
+        // The base class of the errors of a service
+        not(callProp("endsWith", "ServiceException")),
+      ),
+    ),
+    flatMap((name) => [name, name.replace(/Exception$/, "")]),
+    (names) => [...keys(model.errors), ...names, "NotInTheModel"],
+    forEach(compareError({ sdk, ...options })),
   );

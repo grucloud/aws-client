@@ -11,7 +11,7 @@ import {
   last,
   pick,
 } from "riocuru";
-import { operations, s3, s3Presigner } from "@grucloud/aws-client-s3";
+import { operations, s3, s3Presigner } from "@grucloud/aws-client-s3/all";
 import { sign, signUrl } from "../../../src/sign.js";
 import { config, expect } from "../../../test/mock.js";
 

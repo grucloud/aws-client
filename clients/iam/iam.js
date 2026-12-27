@@ -1,6 +1,7 @@
-import { keys, switchCase, eq, get, pipe } from "riocuru";
+import { switchCase, eq, get, pipe } from "riocuru";
 import { client, endpointFor, partition } from "@grucloud/aws-client-core";
-import model from "./iam.json" with { type: "json" };
+import { model } from "./operations.js";
+export * from "./operations.js";
 
 // IAM is global: one region serves and signs all the regions of a partition.
 const signingRegion = pipe(partition, get("globalRegion"));
@@ -15,8 +16,6 @@ const endpointForRegion = pipe(
     endpointFor("iam"),
   ),
 );
-
-export const operations = Object.freeze(keys(model.operations));
 
 export const iam = client({
   service: "iam",

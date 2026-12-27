@@ -1,5 +1,21 @@
 {
   "version": "2021-02-01",
+  "v3": {
+    "serviceId": "Account",
+    "exceptions": {
+      "AccessDeniedException": "client",
+      "ConflictException": "client",
+      "InternalServerException": "server",
+      "ResourceNotFoundException": "client",
+      "ResourceUnavailableException": "client",
+      "TooManyRequestsException": "client",
+      "ValidationException": "client"
+    },
+    "tokens": {
+      "DeleteMpaConfiguration": "ClientToken",
+      "PutMpaConfiguration": "ClientToken"
+    }
+  },
   "operations": {
     "AcceptPrimaryEmailUpdate": [
       { "AccountId": 0, "PrimaryEmail": 0, "Otp": 0, "RequesterComment": 0 },

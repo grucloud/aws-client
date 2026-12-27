@@ -3,7 +3,7 @@
 AWS STS client for Node.js. Tested on Node.js 26.
 
 ```js
-import { sts } from "@grucloud/aws-client-sts";
+import { sts, GetCallerIdentity } from "@grucloud/aws-client-sts";
 
 const client = sts({
   region: "us-east-1",
@@ -14,7 +14,7 @@ const client = sts({
   },
 });
 
-const result = await client("GetCallerIdentity");
+const result = await client(GetCallerIdentity);
 ```
 
 Pass an input object as the second argument. You can also supply an async
@@ -28,12 +28,16 @@ another client, for example with the token of a Kubernetes service account:
 
 ```js
 import { readFile } from "node:fs/promises";
-import { sts } from "@grucloud/aws-client-sts";
+import {
+  sts,
+  AssumeRoleWithWebIdentity,
+  GetCallerIdentity,
+} from "@grucloud/aws-client-sts";
 
 const region = "us-east-1";
 
 const credentials = async () => {
-  const { Credentials } = await sts({ region })("AssumeRoleWithWebIdentity", {
+  const { Credentials } = await sts({ region })(AssumeRoleWithWebIdentity, {
     RoleArn: process.env.AWS_ROLE_ARN,
     RoleSessionName: "my-app",
     WebIdentityToken: await readFile(
@@ -51,8 +55,14 @@ const credentials = async () => {
 
 const client = sts({ region, credentials });
 
-const result = await client("GetCallerIdentity");
+const result = await client(GetCallerIdentity);
 ```
 
 The client keeps the credentials until 5 minutes before their `expiration`, so
 it does not call STS for each request.
+
+For string action names and the full `operations` list, import from
+`@grucloud/aws-client-sts/all`. This includes the full schema.
+
+To replace `@aws-sdk/client-sts`, import `STS`, `STSClient` and the commands from
+`@grucloud/aws-client-sts/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

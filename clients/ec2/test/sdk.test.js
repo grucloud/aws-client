@@ -1,8 +1,14 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-ec2";
-import { ec2 } from "@grucloud/aws-client-ec2";
+import { ec2 } from "@grucloud/aws-client-ec2/all";
 import model from "../ec2.json" with { type: "json" };
 import { compareOperations, compareRegions } from "../../../test/sdk.js";
+import * as v3 from "@grucloud/aws-client-ec2/v3";
+import {
+  asClient,
+  compareExceptions,
+  compareDefaults,
+} from "../../../test/v3.js";
 
 const options = { client: ec2, sdk, name: "EC2Client", ec2Query: true };
 
@@ -26,3 +32,19 @@ test("EC2 sends and decodes every operation as the AWS SDK does", () =>
 
 test("EC2 uses the endpoints of the AWS SDK in every partition", () =>
   compareRegions({ ...options, action: "DescribeRegions" }));
+
+const v3Options = {
+  ...options,
+  v3,
+  client: asClient({ v3, name: options.name }),
+};
+
+test("EC2 v3 sends and decodes every operation as the AWS SDK does", () =>
+  compareOperations({ ...v3Options, model, names }));
+
+test("EC2 v3 has the exceptions of the AWS SDK", () =>
+  compareExceptions(v3Options));
+
+// The SDK also signs a URL for CopySnapshot.
+test("EC2 v3 fills the same missing fields as the AWS SDK", () =>
+  compareDefaults({ ...v3Options, model, except: ["CopySnapshot"] }));

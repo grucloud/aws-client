@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/credential-providers",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "The credentials of AWS: fromIni and fromNodeProviderChain",
   "license": "ISC",
   "repository": {
@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@grucloud/aws-client-core": "^0.1.0",
-    "@grucloud/aws-client-sts": "^0.1.0",
+    "@grucloud/aws-client-sts": "^0.2.0",
     "@grucloud/node-config-provider": "^0.1.0",
     "riocuru": "0.12.1"
   },
