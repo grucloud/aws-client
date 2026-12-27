@@ -200,8 +200,6 @@ const isBoundJson = and(
   pipe(operationShapes, some(pipe(members, some(isBound)))),
 );
 
-const isJson = or(isAwsJson, isBoundJson);
-
 // Without a name, the format of the operations tells which protocol it is.
 const protocol = switchCase(
   hasProtocol("awsJson1_0"),
@@ -302,7 +300,7 @@ export const compile = (service) =>
       protocol,
       target: switchCase(isAwsJson, serviceName, undefined),
       errorShapes: switchCase(
-        isJson,
+        hasJson,
         pipe(describeJson, errorShapes),
         () => ({}),
       ),
