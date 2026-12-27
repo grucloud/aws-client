@@ -85,7 +85,7 @@ const fromNode = switchCase(isPlainObject, fromStructure, (type) =>
   pipe(get("text"), fromText(type)),
 );
 
-const fromHeaders = ({ output: { headers: shape = {} }, headers }) =>
+export const fromHeaders = ({ output: { headers: shape = {} }, headers }) =>
   pipe(
     shape,
     Object.entries,

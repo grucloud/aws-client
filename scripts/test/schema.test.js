@@ -16,8 +16,11 @@ test("--all selects each supported client once", () =>
     select,
     expect([
       { service: "account" },
+      { service: "dynamodb" },
       { service: "ec2" },
+      { service: "ecs" },
       { service: "iam" },
+      { service: "lambda" },
       { service: "s3" },
       { service: "sns" },
       { service: "sts" },
@@ -41,7 +44,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(6)));
+  pipe([], select, size, expect(9)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
@@ -112,7 +115,6 @@ test(
     () => ({ service: "sns", path: new URL("./model.json", import.meta.url) }),
     build,
     get("data"),
-    JSON.parse,
     expect({ version: "2010-03-31", operations: {} }),
   ),
 );
@@ -138,7 +140,6 @@ test("compile lists the operations sent without a signature", () =>
   pipe(
     mixed,
     compile("sns"),
-    JSON.parse,
     expect({
       version: "2010-03-31",
       unsigned: ["Open"],
@@ -177,7 +178,6 @@ test("compile adds the path and the formats of dates of REST-JSON", () =>
   pipe(
     restJson,
     compile("account"),
-    JSON.parse,
     expect({
       version: "2021-02-01",
       operations: { Get: [{ Token: 0, Date: 3, IsoDate: 5 }, {}, "/get"] },
@@ -295,7 +295,6 @@ test("compile tells where REST-XML puts each field", () =>
   pipe(
     restXml,
     compile("s3"),
-    JSON.parse,
     expect({
       version: "2006-03-01",
       xmlNamespace: "http://s3/",

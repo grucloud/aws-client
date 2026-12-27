@@ -21,6 +21,7 @@ import {
   pick,
   and,
   not,
+  or,
 } from "riocuru";
 import { field } from "../src/query.js";
 import { config } from "./mock.js";
@@ -32,7 +33,17 @@ const date = new Date("2026-01-02T03:04:05.678Z");
 
 const list = and(Array.isArray, eq(size, 1));
 
-const scalars = ["s +&é<", 7, true, date, Uint8Array.of(1, 2, 255), date];
+// 7 is the structure which contains the field, a value of DynamoDB.
+const scalars = [
+  "s +&é<",
+  7,
+  true,
+  date,
+  Uint8Array.of(1, 2, 255),
+  date,
+  undefined,
+  { S: "leaf" },
+];
 
 const structure = (value) =>
   pipe(
@@ -43,7 +54,7 @@ const structure = (value) =>
   );
 
 // An input with all the fields of a shape
-const sample = switchCase(
+export const sample = switchCase(
   list,
   ([type]) => [sample(type), sample(type)],
   Array.isArray,
@@ -115,9 +126,11 @@ const jsonValues = [
   date.getTime() / 1000,
   "AQL/",
   date.toISOString(),
+  undefined,
+  { S: "leaf" },
 ];
 
-const json = switchCase(
+export const json = switchCase(
   list,
   ([type]) => [json(type), json(type)],
   Array.isArray,
@@ -145,7 +158,7 @@ const xmlAnswer = ({ action, output, ec2Query, names = {} }) =>
 
 // Only the operations of the REST-JSON protocol have a path.
 const answer = switchCase(
-  get("path"),
+  or(get("path"), get("isJson")),
   pipe(get("output"), json, JSON.stringify),
   xmlAnswer,
 );
@@ -157,7 +170,9 @@ const scope = pipe(
   get(1),
 );
 
-const isJson = eq(get("headers.content-type"), "application/json");
+const isJson = pipe(get("headers.content-type"), (type) =>
+  /^application\/(x-amz-)?json/.test(type),
+);
 
 const parameters = switchCase(
   isJson,
@@ -168,7 +183,19 @@ const parameters = switchCase(
 const summary = ({ request, output }) =>
   pipe(
     request,
-    all({ host: get("host"), path: get("path"), scope, parameters }),
+    all({
+      host: get("host"),
+      path: get("path"),
+      target: get(["headers", "x-amz-target"]),
+      // Account has no header without parameters in the AWS SDK.
+      type: switchCase(
+        get(["headers", "x-amz-target"]),
+        get("headers.content-type"),
+        undefined,
+      ),
+      scope,
+      parameters,
+    }),
     assign({ output: () => pipe(output, omit(["$metadata"])) }),
   );
 
@@ -254,7 +281,14 @@ export const compareOperations = ({
         region: config.region,
         action,
         input: sample(input),
-        reply: answer({ action, output, path, ec2Query, names: names[action] }),
+        reply: answer({
+          action,
+          output,
+          path,
+          isJson: model.protocol,
+          ec2Query,
+          names: names[action],
+        }),
       }),
     ),
   );
@@ -276,7 +310,13 @@ export const regions = [
 ];
 
 // The endpoint and the signature scope, in every partition
-export const compareRegions = ({ action, path, ec2Query, ...options }) =>
+export const compareRegions = ({
+  action,
+  path,
+  isJson,
+  ec2Query,
+  ...options
+}) =>
   pipe(
     regions,
     forEach((region) =>
@@ -285,7 +325,7 @@ export const compareRegions = ({ action, path, ec2Query, ...options }) =>
         region,
         action,
         input: {},
-        reply: answer({ action, output: {}, path, ec2Query }),
+        reply: answer({ action, output: {}, path, isJson, ec2Query }),
       }),
     ),
   );

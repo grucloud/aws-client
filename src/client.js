@@ -28,6 +28,7 @@ import {
 import { operationOf } from "./schema.js";
 import * as json from "./json.js";
 import * as query from "./query.js";
+import * as jsonRest from "./restJson.js";
 import * as xmlRest from "./restXml.js";
 import * as xml from "./xml.js";
 import { sign, signUrl } from "./sign.js";
@@ -62,6 +63,34 @@ const awsQuery = {
 const restJson = {
   toRequest: post({ contentType: "application/json", encode: json.encode }),
   read: json.read,
+  redirect: "error",
+};
+
+// DynamoDB_20120810.ListTables
+const toTarget = ({ target, action }) => `${target}.${action}`;
+
+const awsJson = (version) => ({
+  toRequest: (config) =>
+    pipe(
+      config,
+      post({
+        contentType: `application/x-amz-json-${version}`,
+        encode: json.encode,
+      }),
+      assign({
+        headers: ({ headers }) => ({
+          ...headers,
+          "x-amz-target": toTarget(config),
+        }),
+      }),
+    ),
+  read: json.read,
+  redirect: "error",
+});
+
+const boundJson = {
+  toRequest: jsonRest.toRequest,
+  read: jsonRest.read,
   redirect: "error",
 };
 
@@ -138,8 +167,23 @@ const request = switchCase(
 
 const requestUrl = withCredentials(encodeAndSignUrl);
 
+// The protocols which are named in the model
+const named = {
+  awsJson1_0: ([shape, output]) => ({
+    shape,
+    output,
+    protocol: awsJson("1.0"),
+  }),
+  awsJson1_1: ([shape, output]) => ({
+    shape,
+    output,
+    protocol: awsJson("1.1"),
+  }),
+  restJson1: (operation) => ({ operation, protocol: boundJson }),
+};
+
 // See README.md for the format of the operations of each protocol.
-const describe = switchCase(
+const describeByShape = switchCase(
   not(Array.isArray),
   (operation) => ({ operation, protocol: restXml }),
   all({
@@ -153,6 +197,12 @@ const describe = switchCase(
     ),
   }),
 );
+
+const describe = ({ protocol }) =>
+  pipe(
+    named,
+    get([protocol], () => describeByShape),
+  );
 
 // Earlier clients supply a compact model and call by name.
 const resolveOperation = switchCase(
@@ -187,7 +237,9 @@ const invoke =
               input,
               version: model.version,
               unsigned: pipe(model, get("unsigned", []), includes(action)),
-              ...describe(schema),
+              ...describe(model)(schema),
+              target: model.target,
+              errorShapes: model.errorShapes,
               namespace: model.xmlNamespace,
               errors: model.errors,
               signal: options.abortSignal,

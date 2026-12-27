@@ -16,7 +16,8 @@ import {
 } from "riocuru";
 
 // What the AWS SDK does for S3 only: the bodies are streams, Expires is a Date, and
-// a bucket is created in the region of the client.
+// a bucket is created in the region of the client. The other bodies, of Lambda for
+// example, are bytes with transformToString.
 
 // The binary field which is the whole body of a request or of an answer
 const bodyField = switchCase(
@@ -44,6 +45,8 @@ const readBody = ({ operation, input, field = operation.field }) =>
       assign({ [field]: pipe(get([field]), readStream) }),
     ),
   );
+
+const isS3 = eq(get("service"), "s3");
 
 const addLocation = (region) =>
   assign({
@@ -95,6 +98,11 @@ const toStream = (bytes) =>
     readers(bytes),
   );
 
+const toBlobAdapter = (bytes) =>
+  Object.defineProperties(bytes, {
+    transformToString: { value: toText(bytes) },
+  });
+
 const toDate = pipe(
   (text) => new Date(text),
   unless(callProp("getTime"), undefined),
@@ -115,7 +123,13 @@ export const convertOutput = (operation) =>
       bodyField,
       switchCase(
         Boolean,
-        (field) => assign({ [field]: pipe(get([field]), toStream) }),
+        (field) =>
+          assign({
+            [field]: pipe(
+              get([field]),
+              switchCase(() => isS3(operation), toStream, toBlobAdapter),
+            ),
+          }),
         () => identity,
       ),
     ),

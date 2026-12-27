@@ -1,0 +1,48 @@
+{
+  "name": "@grucloud/aws-client-ecs",
+  "version": "0.1.0",
+  "awsApiVersion": "2014-11-13",
+  "description": "AWS ECS client for GruCloud",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "clients/ecs"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "main": "./ecs.js",
+  "exports": {
+    ".": "./ecs.js",
+    "./v3": "./v3.js",
+    "./all": "./all.js"
+  },
+  "files": [
+    "ecs.js",
+    "LICENSE-AWS",
+    "NOTICE",
+    "v3.js",
+    "all.js",
+    "operations.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@grucloud/aws-client-core": "^0.1.5",
+    "riocuru": "0.12.1"
+  },
+  "peerDependencies": {
+    "@grucloud/credential-providers": "^0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@grucloud/credential-providers": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

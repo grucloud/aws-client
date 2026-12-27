@@ -3,16 +3,23 @@ import { v3Source } from "./v3.js";
 import { compact } from "./compact.js";
 import { writeFile } from "node:fs/promises";
 import { clients, readText, select, validate, run } from "./schema.js";
-import { restXmlOperations } from "./compileRestXml.js";
+import {
+  isBound,
+  members,
+  nameOf,
+  restXmlOperations,
+} from "./compileRestXml.js";
+import { errorShapes, restJsonOperations } from "./compileRestJson.js";
 import {
   DATE_TIME,
   findShape,
+  jsonName,
   scalar,
+  SELF,
   targetOf,
   type,
   wire,
 } from "./shapes.js";
-import { format } from "prettier";
 
 import {
   pipe,
@@ -25,6 +32,8 @@ import {
   filter,
   map,
   find,
+  flatMap,
+  some,
   switchCase,
   or,
   when,
@@ -38,6 +47,8 @@ import {
   isEmpty,
   omit,
   first,
+  last,
+  filterOut,
 } from "riocuru";
 
 const upper = (name) => name[0].toUpperCase() + name.slice(1);
@@ -51,7 +62,35 @@ const fieldName =
   ([key, member]) =>
     pipe(member, direction(key), when(not(eq(key)), prepend(key + ":")));
 
-const shape = (config) => pipe(targetOf(config), findShape, describe(config));
+const isStructure = or(type("structure"), type("union"));
+
+const unsupported = ({ target }) =>
+  reject(new Error(`Unsupported recursive shape: ${target}`));
+
+// The names of the structures which contain the shape, the closest one last
+const enter = ({ target, config: { ancestors = [], ...config } }) => ({
+  ...config,
+  ancestors: switchCase(
+    () => isStructure(findShape({ shapes: config.shapes, target })),
+    [...ancestors, target],
+    ancestors,
+  )(),
+});
+
+const shape = (config) =>
+  switchCase(
+    eq(get("target"), () => last(config.ancestors ?? [""])),
+    SELF,
+    ({ target }) => config.ancestors?.includes(target),
+    unsupported,
+    (member) =>
+      pipe(
+        member,
+        targetOf(config),
+        findShape,
+        describe(enter({ config, target: member.target })),
+      ),
+  );
 
 const isDateTime = eq(
   get(["traits", "smithy.api#timestampFormat"]),
@@ -60,7 +99,7 @@ const isDateTime = eq(
 
 const describe = (config) =>
   switchCase(
-    or(type("structure"), type("union")),
+    isStructure,
     pipe(
       get("members"),
       Object.entries,
@@ -89,26 +128,30 @@ const hasProtocol = (name) =>
     Object.hasOwn(traits, `aws.protocols#${name}`),
   );
 
-// The operations of AWS Query are all sent to the same path.
+// The operations of AWS Query and AWS JSON are all sent to the same path.
 const path = switchCase(
-  get("restJson"),
+  get("hasPath"),
   ({ traits }) => [traits["smithy.api#http"].uri],
   () => [],
 );
 
+// Vectors of DynamoDB: this operation has another endpoint, search-dynamodb.
+const isElsewhere = eq(first, "com.amazonaws.dynamodb#SearchVectors");
+
 const operations =
-  (inputName) =>
-  ({ shapes, restJson }) =>
+  ({ inputName, outputName }) =>
+  ({ shapes, restJson, hasPath }) =>
     pipe(
       shapes,
       Object.entries,
       filter(([, def]) => type("operation")(def)),
+      filterOut(isElsewhere),
       map(([id, { input, output, traits }]) => [
         id.split("#")[1],
         [
           shape({ shapes, restJson, direction: inputName })(input),
-          shape({ shapes, restJson, direction: wire })(output),
-          ...path({ restJson, traits }),
+          shape({ shapes, restJson, direction: outputName })(output),
+          ...path({ hasPath, traits }),
         ],
       ]),
       Object.fromEntries,
@@ -123,11 +166,13 @@ const unsigned = pipe(
   map(([id]) => id.split("#")[1]),
 );
 
-const inputName = switchCase(
+const queryNames = switchCase(
   eq("ec2"),
-  () => requestName,
-  () => wire,
+  () => ({ inputName: requestName, outputName: wire }),
+  () => ({ inputName: wire, outputName: wire }),
 );
+
+const jsonNames = { inputName: jsonName, outputName: jsonName };
 
 // AWS Query answers a code, NotFound, for the error that the model and the AWS SDK
 // name NotFoundException. Keep the names that differ: { NotFound: "NotFoundException" }
@@ -140,6 +185,68 @@ const errors = pipe(
   filter(and(first, ([code, name]) => not(eq(code, name))())),
   Object.fromEntries,
 );
+
+const isAwsJson = or(hasProtocol("awsJson1_0"), hasProtocol("awsJson1_1"));
+
+const operationShapes = (shapes) =>
+  pipe(
+    shapes,
+    values,
+    filter(type("operation")),
+    flatMap(({ input, output }) => [input, output]),
+    map(({ target }) => findShape({ shapes, target })),
+  );
+
+// The parameters of Account are all in the body: its operations have a shorter format.
+const isBoundJson = and(
+  hasProtocol("restJson1"),
+  pipe(operationShapes, some(pipe(members, some(isBound)))),
+);
+
+const isJson = or(isAwsJson, isBoundJson);
+
+// Without a name, the format of the operations tells which protocol it is.
+const protocol = switchCase(
+  hasProtocol("awsJson1_0"),
+  "awsJson1_0",
+  hasProtocol("awsJson1_1"),
+  "awsJson1_1",
+  isBoundJson,
+  "restJson1",
+  undefined,
+);
+
+const serviceName = pipe(
+  Object.entries,
+  find(pipe(get(1), type("service"))),
+  first,
+  nameOf,
+);
+
+const describeJson = (shapes) => ({
+  shapes,
+  describe: describe({ shapes, restJson: true, direction: jsonName }),
+});
+
+const hasJson = or(hasProtocol("restJson1"), isAwsJson);
+
+const compileOperations = (service) =>
+  switchCase(
+    hasProtocol("restXml"),
+    restXmlOperations,
+    isBoundJson,
+    pipe(describeJson, restJsonOperations),
+    hasJson,
+    pipe(
+      all({
+        shapes: identity,
+        restJson: true,
+        hasPath: hasProtocol("restJson1"),
+      }),
+      operations(jsonNames),
+    ),
+    pipe(all({ shapes: identity }), operations(queryNames(service))),
+  );
 
 const sdkName = pipe(
   values,
@@ -194,24 +301,26 @@ export const compile = (service) =>
     all({
       version: pipe(values, find(type("service")), get("version")),
       unsigned,
-      errors,
+      errors: switchCase(isAwsJson, () => ({}), errors),
+      protocol,
+      target: switchCase(isAwsJson, serviceName, undefined),
+      errorShapes: switchCase(
+        isJson,
+        pipe(describeJson, errorShapes),
+        () => ({}),
+      ),
       v3: all({ serviceId: sdkName, exceptions, tokens }),
       xmlNamespace,
-      operations: switchCase(
-        hasProtocol("restXml"),
-        restXmlOperations,
-        pipe(
-          all({ shapes: identity, restJson: hasProtocol("restJson1") }),
-          operations(inputName(service)),
-        ),
-      ),
+      operations: compileOperations(service),
     }),
     when(pipe(get("unsigned"), isEmpty), omit(["unsigned"])),
     when(pipe(get("errors"), isEmpty), omit(["errors"])),
+    when(pipe(get("errorShapes"), isEmpty), omit(["errorShapes"])),
     when(not(get("v3.serviceId")), omit(["v3"])),
     compact,
+    // Leaves out the fields which are undefined.
     JSON.stringify,
-    (json) => format(json, { parser: "json" }),
+    JSON.parse,
   );
 
 const localModel = ({
@@ -240,9 +349,7 @@ export const build = pipe(
 const saveCompiled = ({ service, data }) =>
   pipe(
     data,
-    JSON.parse,
     all({
-      [service + ".json"]: () => data,
       "operations.js": operationsSource(service),
       "v3.js": v3Source(service),
     }),

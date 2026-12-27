@@ -1,29 +1,42 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { pipe, map, all, append } from "riocuru";
-import { clients, readText, select } from "../schema.js";
+import { pipe, prepend } from "riocuru";
+import { compact } from "../compact.js";
 import { operationsSource } from "../operations.js";
 
-const read = pipe((name) => new URL(name, clients), readText("utf8"));
+const tags = [{ "Key:key": 0, Value: 0 }];
+const output = { ResourceTags: tags, Enabled: 2 };
+const operations = {
+  Get: [{ Id: 0 }, output],
+  Update: [{ Tags: tags }, output],
+};
 
-const checkService = ({ service }) =>
+const importSource = pipe(
+  encodeURIComponent,
+  prepend("data:text/javascript,"),
+  (url) => import(url),
+);
+
+test("the generated operations have their complete shapes", () =>
   pipe(
-    service,
-    all({
-      expected: pipe(append("/operations.js"), read),
-      compiled: pipe(
-        (name) => name + "/" + name + ".json",
-        read,
-        JSON.parse,
-        operationsSource(service),
+    { version: "1", operations },
+    compact,
+    operationsSource("test"),
+    importSource,
+    ({ model, Get, Update }) =>
+      assert.deepEqual(
+        { model, Get, Update },
+        {
+          model: { version: "1" },
+          Get: { service: "test", action: "Get", schema: operations.Get },
+          Update: {
+            service: "test",
+            action: "Update",
+            schema: operations.Update,
+          },
+        },
       ),
-    }),
-    ({ expected, compiled }) =>
-      assert.equal(compiled, expected, service + " exports are out of date"),
-  );
-
-test("generated operation exports match the compact schema for every service", () =>
-  pipe([], select, map(checkService)));
+  ));
 
 test("reject invalid operation identifiers before writing JavaScript", () =>
   assert.throws(

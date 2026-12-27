@@ -1,10 +1,13 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-s3";
 import { s3 } from "@grucloud/aws-client-s3/all";
-import model from "../s3.json" with { type: "json" };
+import * as bindings from "../operations.js";
+import { toModel } from "../../../test/model.js";
 import { compareOperations, compareRegions } from "../../../test/sdkRestXml.js";
 import * as v3 from "@grucloud/aws-client-s3/v3";
 import { asClient, compareExceptions } from "../../../test/v3.js";
+
+const model = toModel(bindings);
 
 const options = { client: s3, sdk, name: "S3Client", model };
 

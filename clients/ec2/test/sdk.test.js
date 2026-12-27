@@ -1,7 +1,8 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-ec2";
 import { ec2 } from "@grucloud/aws-client-ec2/all";
-import model from "../ec2.json" with { type: "json" };
+import * as bindings from "../operations.js";
+import { toModel } from "../../../test/model.js";
 import { compareOperations, compareRegions } from "../../../test/sdk.js";
 import * as v3 from "@grucloud/aws-client-ec2/v3";
 import {
@@ -9,6 +10,8 @@ import {
   compareExceptions,
   compareDefaults,
 } from "../../../test/v3.js";
+
+const model = toModel(bindings);
 
 const options = { client: ec2, sdk, name: "EC2Client", ec2Query: true };
 

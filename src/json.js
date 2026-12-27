@@ -1,6 +1,7 @@
 import {
   pipe,
   all,
+  applyTo,
   assign,
   callProp,
   eq,
@@ -32,6 +33,7 @@ import {
   missing,
   timestamp,
 } from "./query.js";
+import { fromHeaders } from "./restXmlDecode.js";
 import { serviceError, unreadable } from "./serviceError.js";
 
 // The REST-JSON protocol, for the shapes which are described in README.md
@@ -62,8 +64,11 @@ const decoding = {
   binary: () => (text) => Uint8Array.fromBase64(text),
 };
 
+// The structure which contains the field: a value of DynamoDB contains other values.
+export const SELF = 7;
+
 // Converts a value, field by field. The fields without a value are left out.
-const convert = ({ direction, shape, path = "" }) =>
+const convertShape = ({ direction, shape, path = "", self }) =>
   switchCase(
     missing,
     direction.whenMissing(path),
@@ -72,13 +77,19 @@ const convert = ({ direction, shape, path = "" }) =>
       not(Array.isArray),
       expectedList(path),
       map((...[value, index]) =>
-        convert({ direction, shape: shape[0], path: join(path)(index + 1) })(
+        pipe(
           value,
+          convert({
+            direction,
+            shape: shape[0],
+            path: join(path)(index + 1),
+            self,
+          }),
         ),
       ),
     ),
     () => Array.isArray(shape),
-    map((value) => convert({ direction, shape: shape[2], path })(value)),
+    map((value) => convert({ direction, shape: shape[2], path, self })(value)),
     () => isPlainObject(shape),
     (input) =>
       pipe(
@@ -91,7 +102,12 @@ const convert = ({ direction, shape, path = "" }) =>
           pipe(
             input,
             get([from]),
-            convert({ direction, shape: type, path: join(path)(from) }),
+            convert({
+              direction,
+              shape: type,
+              path: join(path)(from),
+              self: shape,
+            }),
             (value) => [to, value],
           ),
         ),
@@ -105,6 +121,11 @@ const convert = ({ direction, shape, path = "" }) =>
     direction.binary(path),
     identity,
   );
+
+const convert = pipe(
+  when(eq(get("shape"), SELF), assign({ shape: get("self") })),
+  convertShape,
+);
 
 export const encode = ({ shape, input }) =>
   pipe(input, convert({ direction: encoding, shape }), JSON.stringify);
@@ -127,19 +148,46 @@ const errorName = pipe(
   unless(isEmpty, toCode),
 );
 
-const failed = ({ response, content, metadata }) =>
+// The fields of an error which are not JSON values: bytes, dates, and the headers
+const convertedDetails = ({ errorShapes, name, response, content }) =>
+  pipe(
+    errorShapes,
+    get([name], { body: {} }),
+    all([
+      ({ body }) =>
+        pipe(content, convert({ direction: decoding, shape: body })),
+      (output) => fromHeaders({ output, headers: response.headers }),
+    ]),
+    ([body, headers]) => ({ ...body, ...headers }),
+  );
+
+const failed = ({
+  response,
+  content,
+  metadata,
+  errorShapes,
+  name = errorName({ response, content }),
+}) =>
   serviceError({
     message: content.message ?? content.Message,
-    name: errorName({ response, content }),
-    details: pipe(content, omit(["message", "Message", "code", "__type"])),
+    name,
+    details: {
+      ...pipe(content, omit(["message", "Message", "code", "__type"])),
+      ...convertedDetails({ errorShapes, name, response, content }),
+    },
     metadata,
   });
 
 // An operation without output answers nothing.
 const parse = switchCase(isEmpty, () => ({}), JSON.parse);
 
+export const metadataOf = ({ status, headers }) => ({
+  httpStatusCode: status,
+  requestId: headers.get("x-amzn-requestid") ?? undefined,
+});
+
 export const read =
-  ({ output: shape }) =>
+  ({ output: shape, errorShapes }) =>
   (response) =>
     pipe(
       response,
@@ -148,10 +196,8 @@ export const read =
       (content) => ({
         response,
         content,
-        metadata: {
-          httpStatusCode: response.status,
-          requestId: response.headers.get("x-amzn-requestid") ?? undefined,
-        },
+        errorShapes,
+        metadata: metadataOf(response),
       }),
       switchCase(
         get("response.ok"),

@@ -35,11 +35,12 @@ import {
 // The operations of the REST-XML protocol: each field of the input and of the output
 // is in the path, the query string, a header or the body. See README.md for the format.
 
-const trait = (name) => get(["traits", `smithy.api#${name}`]);
+export const trait = (name) => get(["traits", `smithy.api#${name}`]);
 
 const has = (key) => (value) => Object.hasOwn({ ...value }, key);
 
-const hasTrait = (name) => pipe(get("traits"), has(`smithy.api#${name}`));
+export const hasTrait = (name) =>
+  pipe(get("traits"), has(`smithy.api#${name}`));
 
 const label = (key) => pipe(String, when(not(eq(key)), prepend(key + ":")));
 
@@ -56,7 +57,7 @@ const scalarOf = (defaultFormat) =>
     ({ type }) => scalar[type],
   );
 
-const members = pipe(get("members"), Object.entries);
+export const members = pipe(get("members"), Object.entries);
 
 const isAttribute = hasTrait("xmlAttribute");
 
@@ -108,7 +109,7 @@ const simpleShape = ({ shapes, format }) =>
     switchCase(type("list"), () => [0], scalarOf(format)),
   );
 
-const boundTo = ({ shapes, binding, format }) =>
+export const boundTo = ({ shapes, binding, format }) =>
   pipe(
     members,
     filter(pipe(last, hasTrait(binding))),
@@ -129,7 +130,7 @@ const prefixOf = pipe(
   ),
 );
 
-const nameOf = pipe(callProp("split", "#"), last);
+export const nameOf = pipe(callProp("split", "#"), last);
 
 const rootName = ({ shape, member }) =>
   pipe(
@@ -172,9 +173,10 @@ const BINDINGS = [
   "httpPayload",
   "httpPrefixHeaders",
   "httpQuery",
+  "httpResponseCode",
 ];
 
-const isBound = ([, member]) =>
+export const isBound = ([, member]) =>
   pipe(
     BINDINGS,
     some((binding) => hasTrait(binding)(member)),
@@ -183,7 +185,7 @@ const isBound = ([, member]) =>
 const bodyOf = (shapes) =>
   pipe(members, filterOut(isBound), bodyFields(shapes));
 
-const withoutEmpty = pipe(
+export const withoutEmpty = pipe(
   Object.entries,
   filterOut(pipe(last, isEmpty)),
   Object.fromEntries,
@@ -240,7 +242,7 @@ const compileOperation = (shapes) =>
 // These operations are only for the directory buckets, which have other endpoints and sessions.
 const DIRECTORY = ["CreateSession", "ListDirectoryBuckets"];
 
-const isEventStream =
+export const isEventStream =
   (shapes) =>
   ({ output }) =>
     pipe(

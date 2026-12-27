@@ -20,8 +20,8 @@ import {
 } from "riocuru";
 import { missing, toBytes } from "./query.js";
 import { toPairs, toXml } from "./restXmlEncode.js";
-import { encodeUri, toUrl } from "./restXmlUrl.js";
-import { sha256 } from "./sign.js";
+import { toUrl } from "./restXmlUrl.js";
+import { encodeUri, sha256 } from "./sign.js";
 
 export { read } from "./restXmlDecode.js";
 

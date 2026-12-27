@@ -1,25 +1,29 @@
 # aws-client
 
-AWS clients for S3, SNS, EC2, IAM, STS and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, EC2, IAM, STS, DynamoDB, ECS, Lambda and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
 
-| Import                       | Factory | Operations |
-| ---------------------------- | ------- | ---------: |
-| @grucloud/aws-client-s3      | s3      |        111 |
-| @grucloud/aws-client-sns     | sns     |         42 |
-| @grucloud/aws-client-ec2     | ec2     |        869 |
-| @grucloud/aws-client-iam     | iam     |        210 |
-| @grucloud/aws-client-sts     | sts     |         15 |
-| @grucloud/aws-client-account | account |         21 |
+| Import                        | Factory  | Operations |
+| ----------------------------- | -------- | ---------: |
+| @grucloud/aws-client-s3       | s3       |        111 |
+| @grucloud/aws-client-sns      | sns      |         42 |
+| @grucloud/aws-client-ec2      | ec2      |        869 |
+| @grucloud/aws-client-iam      | iam      |        210 |
+| @grucloud/aws-client-sts      | sts      |         15 |
+| @grucloud/aws-client-account  | account  |         21 |
+| @grucloud/aws-client-dynamodb | dynamodb |         61 |
+| @grucloud/aws-client-ecs      | ecs      |         88 |
+| @grucloud/aws-client-lambda   | lambda   |         98 |
 
-Each folder in `clients/` contains the service factory and its compiled Smithy JSON.
+Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
-S3 uses the REST-XML protocol, Account REST-JSON, the others AWS Query. The core does not support
-the REST-JSON operations with parameters in the path, the query string or the headers. The counts describe
-model coverage. Only representative operations have been tested for S3, EC2, IAM and STS.
-See [the README of S3](clients/s3/README.md) for what its client does not support.
+S3 uses the REST-XML protocol, Account and Lambda REST-JSON, DynamoDB and ECS AWS JSON, the others
+AWS Query. The core does not support the answers in several parts. The counts describe
+model coverage: every operation is compared with the AWS SDK, without network, and only
+representative ones are tested on the AWS Emulator. See the READMEs of [S3](clients/s3/README.md),
+[DynamoDB](clients/dynamodb/README.md) and [Lambda](clients/lambda/README.md) for what their clients do not support.
 
 ```js
 import { sns, ListTopics } from "@grucloud/aws-client-sns";
@@ -187,7 +191,7 @@ to discover the Docker socket and manage containers. It uses the local `aws-emul
 builds it from `test/emulator/Dockerfile` on first use.
 
 The suite starts one AWS Emulator on `https://127.0.0.1:9297` and runs the
-Account, EC2, IAM, S3, SNS and STS tests sequentially. It reads the emulator credentials
+tests of each client sequentially. It reads the emulator credentials
 and CA certificate from `~/.aws/emulator/9297/`. Each test cleans up the
 resources it creates. Teardown stops the container even if a test fails.
 If an emulator was already running, the suite reuses it and leaves it running.
@@ -208,9 +212,9 @@ each client's `awsApiVersion`, fetches its model from
 `clients/<service>/smithy.json`, and updates SHA-256 checksums in `NOTICE`.
 Git and npm packages exclude the raw files.
 
-Compile writes `clients/<service>/operations.js` for the package and keeps
-`clients/<service>/<service>.json` as a reference for SDK comparisons.
-Only the JavaScript representation ships in the package. To use an alternative local file, run
+Compile writes `clients/<service>/operations.js` and `clients/<service>/v3.js`. The package has
+both, and the tests compare each operation of `operations.js` with the AWS SDK.
+To use an alternative local file, run
 `npm run compile -- ec2 /path/to/ec2-2016-11-15.json`.
 
 ### Schema format
@@ -227,6 +231,25 @@ arrays describe lists and triples describe maps by key name, value name and
 value shape. Scalars use 0 for strings and enums, 1 for integers, 2 for booleans,
 3 for timestamps and 4 for blobs. An operation of the REST-JSON protocol has its path as
 third element. There, 3 is a number of seconds and 5 an ISO 8601 date.
+
+In JSON, 7 is the structure which contains the field: a value of DynamoDB contains other values.
+
+The `protocol` of the model is `awsJson1_0`, `awsJson1_1` or `restJson1`. `target` is the prefix of the
+header `x-amz-target`. `errorShapes` has the fields of the errors which need a conversion, or
+which are in a header. Without a `protocol`, the format of the operations tells which one it is.
+
+An operation of `restJson1` is an object, with the same sections as the ones of REST-XML below:
+
+```json
+{
+  "http": ["POST", "/2015-03-31/functions/{FunctionName}/invocations"],
+  "input": { "query": { "Qualifier": 0 }, "payload": ["Payload", 4] },
+  "output": { "status": "StatusCode", "payload": ["Payload", 4] }
+}
+```
+
+`body` is the shape of the JSON, `payload` the field which is the whole body, and `status` the
+field with the status of the answer.
 
 An operation of the REST-XML protocol is an object, which tells where each field goes:
 

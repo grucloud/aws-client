@@ -19,3 +19,12 @@ Source SHA-256: 4277558234bf8df413fe5b0945a61bc4db6ea8a72582c930b295f793a202da45
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/sts/service/2011-06-15/sts-2011-06-15.json
 Source SHA-256: 314eff1c27c0d7286a972e297842fd4f1a50631e2f863dc978bb89b298a9bfb5
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json
+Source SHA-256: a6e190a308307a5ad3f6514771fb25866db4e1755425fd6e3c1a690c364b7ca3
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/ecs/service/2014-11-13/ecs-2014-11-13.json
+Source SHA-256: 4648a2eedcaa53fea43b9c641b16e3618b7f82ffa7cae6a4434e6da7bfff2d14
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/lambda/service/2015-03-31/lambda-2015-03-31.json
+Source SHA-256: 75228807ee5eaa1396208280f79e2c433ac0398797b153bef7e560e2e41dc8a7

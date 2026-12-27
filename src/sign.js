@@ -10,6 +10,7 @@ import {
   all,
   prepend,
   assign,
+  eq,
   when,
   get,
   keys,
@@ -97,9 +98,27 @@ const canonicalValue = pipe(
   callProp("replace", / +/g, " "),
 );
 
-// The signature of { method, url, headers, names, payloadHash, time, scope, signedHeaders, signDigest }
+const toHexCode = (character) => character.charCodeAt(0).toString(16);
+
+const percentEncode = pipe(toHexCode, callProp("toUpperCase"), prepend("%"));
+
+// Everything but the letters, the digits and -._~
+export const encodeUri = pipe(
+  encodeURIComponent,
+  callProp("replace", /[!'()*]/g, (character) => percentEncode(character)),
+);
+
+// The path is already encoded, and all the services but S3 encode it again.
+const canonicalPath = switchCase(
+  eq(get("service"), "s3"),
+  get("url.pathname"),
+  pipe(get("url.pathname"), encodeUri, callProp("replaceAll", "%2F", "/")),
+);
+
+// The signature of { method, service, url, headers, names, payloadHash, time, scope, signedHeaders, signDigest }
 const signRequest = ({
   method,
+  service,
   url,
   headers,
   names,
@@ -115,7 +134,7 @@ const signRequest = ({
     callProp("join", ""),
     (lines) => [
       method,
-      url.pathname,
+      canonicalPath({ service, url }),
       canonicalQuery(url.search),
       lines,
       signedHeaders,

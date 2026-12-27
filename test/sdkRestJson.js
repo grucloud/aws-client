@@ -1,0 +1,286 @@
+import assert from "node:assert/strict";
+import { Readable } from "node:stream";
+import {
+  all,
+  assign,
+  callProp,
+  filterOut,
+  forEach,
+  get,
+  keys,
+  map,
+  objOf,
+  omit,
+  pipe,
+  switchCase,
+  tryCatch,
+  when,
+} from "riocuru";
+import { field } from "../src/query.js";
+import { operationOf } from "../src/schema.js";
+import { sign } from "../src/sign.js";
+import { config } from "./mock.js";
+import { json, regions, sample } from "./sdk.js";
+
+// Compare a REST-JSON client with the one of the AWS SDK, without network: both send
+// the same input, and decode the same answer.
+
+const LABEL = "arn:aws:lambda:eu-west-1:1:function:a b/é+(1)&'*~.txt";
+
+const labelsOf = pipe(
+  get("http.1"),
+  callProp("matchAll", /\{(\w+)\}/g),
+  (matches) => [...matches],
+  map(({ 1: name }) => [name, LABEL]),
+  Object.fromEntries,
+);
+
+const payloadSample = switchCase(
+  Array.isArray,
+  ([key, type]) => ({ [key]: sample(type) }),
+  () => ({}),
+);
+
+const inputOf = pipe(
+  all([
+    labelsOf,
+    pipe(get("input.query", {}), sample),
+    pipe(get("input.headers", {}), sample),
+    pipe(get("input.body", {}), sample),
+    pipe(get("input.payload"), payloadSample),
+  ]),
+  map(Object.entries),
+  callProp("flat"),
+  Object.fromEntries,
+);
+
+const replyOf = switchCase(
+  get("output.payload"),
+  '{"b":1}',
+  pipe(get("output.body", {}), json, JSON.stringify),
+);
+
+const headersOf = pipe(
+  get("output.headers", {}),
+  Object.entries,
+  map(field),
+  map(({ name }) => [name.toLowerCase(), "text"]),
+  Object.fromEntries,
+);
+
+const isIgnored = ([name]) =>
+  /^(x-amz-(date|content-sha256|user-agent)|content-length|amz-sdk-.*|user-agent|host|authorization)$/.test(
+    name,
+  );
+
+const scope = pipe(
+  get("headers.authorization", ""),
+  callProp("match", /Credential=TEST\/\d+\/([^,]+)/),
+  get(1),
+);
+
+const bodyOf = pipe(
+  ({ body }) => Buffer.from(body ?? "").toString("latin1"),
+  // The idempotency tokens are random.
+  callProp("replace", /[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/, "UUID"),
+  when(callProp("startsWith", "{"), JSON.parse),
+);
+
+const summary = all({
+  host: get("host"),
+  method: get("method"),
+  path: get("path"),
+  query: get("query"),
+  scope,
+  headers: pipe(
+    get("headers"),
+    Object.entries,
+    filterOut(isIgnored),
+    Object.fromEntries,
+  ),
+  body: bodyOf,
+});
+
+const toParameters = ({ searchParams }) =>
+  pipe(
+    [...searchParams.keys()],
+    map((name) => [name, searchParams.getAll(name)]),
+    Object.fromEntries,
+  );
+
+const toList = (value) => [value].flat();
+
+const ours = ({ client, region, action, input, keep, reply, ...response }) =>
+  client({
+    ...config,
+    region,
+    fetch: (...[url, options]) =>
+      pipe(
+        url,
+        all({
+          host: get("host"),
+          path: get("pathname"),
+          query: toParameters,
+        }),
+        (request) => ({ ...options, ...request }),
+        keep,
+        () => new Response(reply, response),
+      ),
+  })(action, input);
+
+const sdkResponse = ({ reply, headers, status }) => ({
+  response: {
+    statusCode: status,
+    headers,
+    body: Readable.from([Buffer.from(reply)]),
+  },
+});
+
+const theirs = ({ Client, Command, region, input, keep, ...reply }) =>
+  new Client({
+    ...config,
+    region,
+    maxAttempts: 1,
+    requestHandler: {
+      handle: ({ hostname, query, ...request }) =>
+        pipe(
+          query,
+          map(toList),
+          (query) => ({ ...request, host: hostname, query }),
+          keep,
+          () => reply,
+          sdkResponse,
+        ),
+    },
+  }).send(new Command(input));
+
+const errorOf = pipe(
+  all({
+    name: get("name"),
+    message: get("message"),
+    Type: get("Type"),
+    retryAfterSeconds: get("retryAfterSeconds"),
+    status: get("$metadata.httpStatusCode"),
+  }),
+  objOf("error"),
+);
+
+// The AWS SDK has its own class of bytes.
+const toPlain = when(
+  (value) => value instanceof Uint8Array,
+  (bytes) => Uint8Array.from(bytes),
+);
+
+const run = ({ send, requests = [], ...options }) =>
+  pipe(
+    { ...options, keep: (request) => requests.push(request) },
+    tryCatch(pipe(send, omit(["$metadata"]), map(toPlain)), errorOf),
+    (output) => ({ output, request: summary(requests[0]) }),
+  );
+
+const compare = ({ sdk, name, action, operation, ...options }) =>
+  pipe(
+    operation,
+    all({ input: inputOf, reply: replyOf, headers: headersOf }),
+    (sample) => ({
+      region: config.region,
+      status: 200,
+      ...sample,
+      action,
+      Client: sdk[name],
+      Command: sdk[action + "Command"],
+      ...options,
+    }),
+    all([
+      (common) => run({ ...common, send: ours }),
+      (common) => run({ ...common, send: theirs }),
+    ]),
+    ([actual, expected]) => assert.deepEqual(actual, expected, action),
+  );
+
+const operationsOf = (model) =>
+  pipe(
+    model,
+    get("operations"),
+    keys,
+    map((action) => ({ action, operation: operationOf(model)(action) })),
+  );
+
+// Every operation, with all the fields of its input and of its output
+export const compareOperations = ({ model, ...options }) =>
+  pipe(
+    model,
+    operationsOf,
+    forEach((item) => compare({ ...options, ...item })),
+  );
+
+// Every operation, with only the fields of its path
+export const compareEmpty = ({ model, ...options }) =>
+  pipe(
+    model,
+    operationsOf,
+    map(assign({ input: pipe(get("operation"), labelsOf) })),
+    forEach((item) => compare({ ...options, ...item })),
+  );
+
+// One operation, for an error of AWS or for another region
+export const compareOne = ({ model, action, ...options }) =>
+  compare({ ...options, action, operation: operationOf(model)(action) });
+
+// The endpoint and the signature scope, in every partition
+export const compareRegions = (options) =>
+  pipe(
+    regions,
+    forEach((region) => compareOne({ ...options, region })),
+  );
+
+const signingDate = new Date("2026-01-02T03:04:05Z");
+
+const signWithSdk = ({ Client, service, path, query }) =>
+  pipe(
+    config,
+    (config) => new Client(config),
+    get("config"),
+    callProp("signer"),
+    callProp(
+      "sign",
+      {
+        method: "GET",
+        protocol: "https:",
+        hostname: "host",
+        path,
+        query,
+        headers: { host: "host" },
+      },
+      { signingDate, signingRegion: config.region, signingService: service },
+    ),
+    get("headers"),
+  );
+
+const signWithOurs =
+  ({ service, path, search }) =>
+  (headers) =>
+    sign({
+      ...config,
+      method: "GET",
+      service,
+      url: new URL(path + search, "https://host"),
+      headers,
+      date: signingDate,
+    });
+
+// The signature of the AWS SDK, for the same request. search: the query as text
+export const compareSignature = (options) =>
+  pipe(
+    options,
+    signWithSdk,
+    all([
+      get("authorization"),
+      pipe(
+        omit(["authorization"]),
+        signWithOurs(options),
+        get("authorization"),
+      ),
+    ]),
+    ([expected, actual]) => assert.equal(actual, expected),
+  );

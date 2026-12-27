@@ -18,20 +18,11 @@ import {
   unless,
   when,
 } from "riocuru";
+import { encodeUri } from "./sign.js";
 
 // The URL of a request to S3
 
 const fail = (message) => () => reject(new TypeError(message));
-
-const toHex = (character) => character.charCodeAt(0).toString(16);
-
-const percentEncode = pipe(toHex, callProp("toUpperCase"), prepend("%"));
-
-// Everything but the letters, the digits and -._~
-export const encodeUri = pipe(
-  encodeURIComponent,
-  callProp("replace", /[!'()*]/g, (character) => percentEncode(character)),
-);
 
 const encodePath = pipe(
   callProp("split", "/"),
@@ -46,7 +37,7 @@ const isHostName = (bucket) => /^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket);
 // An ARN, or the name of a directory bucket, needs another endpoint.
 const isUnsupported = (bucket) => /[:/?#@\\]|--x-s3$|^\.{1,2}$/.test(bucket);
 
-const isDots = (segment) => /^\.{1,2}$/.test(segment);
+export const isDots = (segment) => /^\.{1,2}$/.test(segment);
 
 // Without its key, DeleteObject would be DeleteBucket.
 const checkText = (name) =>

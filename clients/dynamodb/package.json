@@ -1,0 +1,48 @@
+{
+  "name": "@grucloud/aws-client-dynamodb",
+  "version": "0.1.0",
+  "awsApiVersion": "2012-08-10",
+  "description": "AWS DynamoDB client for GruCloud",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "clients/dynamodb"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "main": "./dynamodb.js",
+  "exports": {
+    ".": "./dynamodb.js",
+    "./v3": "./v3.js",
+    "./all": "./all.js"
+  },
+  "files": [
+    "dynamodb.js",
+    "LICENSE-AWS",
+    "NOTICE",
+    "v3.js",
+    "all.js",
+    "operations.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@grucloud/aws-client-core": "^0.1.5",
+    "riocuru": "0.12.1"
+  },
+  "peerDependencies": {
+    "@grucloud/credential-providers": "^0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@grucloud/credential-providers": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

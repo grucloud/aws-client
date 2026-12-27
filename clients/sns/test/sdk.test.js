@@ -1,7 +1,8 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-sns";
 import { sns } from "@grucloud/aws-client-sns/all";
-import model from "../sns.json" with { type: "json" };
+import * as bindings from "../operations.js";
+import { toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -13,6 +14,8 @@ import {
   compareExceptions,
   compareDefaults,
 } from "../../../test/v3.js";
+
+const model = toModel(bindings);
 
 const options = { client: sns, sdk, name: "SNSClient" };
 

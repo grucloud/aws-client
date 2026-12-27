@@ -1,7 +1,8 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-account";
 import { account } from "@grucloud/aws-client-account/all";
-import model from "../account.json" with { type: "json" };
+import * as bindings from "../operations.js";
+import { toModel } from "../../../test/model.js";
 import { compareOperations, compareRegions } from "../../../test/sdk.js";
 import * as v3 from "@grucloud/aws-client-account/v3";
 import {
@@ -9,6 +10,8 @@ import {
   compareExceptions,
   compareDefaults,
 } from "../../../test/v3.js";
+
+const model = toModel(bindings);
 
 const options = { client: account, sdk, name: "AccountClient" };
 

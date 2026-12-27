@@ -13,6 +13,8 @@ import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
 import { createRequire } from "node:module";
 
+const require = createRequire(import.meta.url);
+
 const root = resolve(import.meta.dirname, "..");
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -55,8 +57,10 @@ const install = (directory, dependencies) => {
 };
 
 const remainingOperations = (service, contents, treeShaking) => {
-  const model = readJson(join(root, "clients", service, service + ".json"));
-  const names = Object.keys(model.operations);
+  const { model, ...operations } = require(
+    join(root, "clients", service, "operations.js"),
+  );
+  const names = Object.keys(operations);
   const code = Buffer.from(contents).toString();
   const retained = names.filter((name) =>
     code.includes('action:"' + name + '"'),
@@ -93,7 +97,7 @@ const bundle = async ({
     provider + "-" + (treeShaking ? "on.cjs" : "off.cjs"),
   );
   writeFileSync(filename, contents);
-  const example = createRequire(import.meta.url)(filename);
+  const example = require(filename);
   if (typeof Object.values(example)[0] !== "function")
     throw new Error("Missing example export");
   const inputs = Object.values(result.metafile.outputs)[0].inputs;

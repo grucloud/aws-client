@@ -8,7 +8,10 @@ export const wire = (fallback) => (member) =>
 export const scalar = {
   string: 0,
   enum: 0,
+  // Any JSON value
+  document: 0,
   integer: 1,
+  intEnum: 1,
   long: 1,
   float: 1,
   double: 1,
@@ -38,3 +41,9 @@ export const findShape = ({ shapes, target }) =>
 export const DATE_TIME = 5;
 
 export const HTTP_DATE = 6;
+
+// The structure which contains the field, in JSON only
+export const SELF = 7;
+
+export const jsonName = (fallback) => (member) =>
+  member.traits?.["smithy.api#jsonName"] ?? fallback;
