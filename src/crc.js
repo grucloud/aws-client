@@ -1,5 +1,6 @@
 /* eslint-disable riocuru/no-imperative-control-flow, riocuru/no-mutable-binding, riocuru/no-strict-equality, riocuru/no-ternary, riocuru/no-block-arrow, riocuru/no-class -- Loops over each byte of the objects of S3. */
 import * as zlib from "node:zlib";
+import { isString } from "riocuru";
 
 // The CRC that Node.js does not have, on 64 bits in two halves: a CRC on 32 bits has
 // a high half which stays at 0. 8 bytes are read at a time, with a table for each.
@@ -25,6 +26,18 @@ const toTables = (polynomial) => {
   return { low, high };
 };
 
+// The same input and output as createHash: a string is in UTF-8, and a digest without an
+// encoding is a buffer.
+const toBytes = (data) =>
+  isString(data)
+    ? Buffer.from(data)
+    : data instanceof Uint8Array
+      ? data
+      : Buffer.from(data.buffer, data.byteOffset, data.byteLength);
+
+const encode = ({ bytes, encoding }) =>
+  encoding ? bytes.toString(encoding) : bytes;
+
 class Crc {
   constructor({ tables, size }) {
     this.tables = tables;
@@ -33,7 +46,8 @@ class Crc {
     this.high = size === 8 ? -1 : 0;
   }
 
-  update(bytes) {
+  update(data) {
+    const bytes = toBytes(data);
     const { low, high } = this.tables;
     const end = bytes.length - (bytes.length % 8);
     let a = this.low;
@@ -91,7 +105,7 @@ class Crc {
     const bytes = Buffer.alloc(8);
     bytes.writeInt32BE(~this.high, 0);
     bytes.writeInt32BE(~this.low, 4);
-    return bytes.subarray(8 - this.size).toString(encoding);
+    return encode({ bytes: bytes.subarray(8 - this.size), encoding });
   }
 }
 
@@ -116,7 +130,7 @@ class NodeCrc32 {
   digest(encoding) {
     const bytes = Buffer.alloc(4);
     bytes.writeUInt32BE(this.value);
-    return bytes.toString(encoding);
+    return encode({ bytes, encoding });
   }
 }
 
