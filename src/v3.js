@@ -37,7 +37,7 @@ import {
 } from "./v3Transport.js";
 import { followRedirect } from "./v3Redirect.js";
 import { encodeUpload } from "./v3Upload.js";
-import { abortError } from "./v3Body.js";
+import { abortError, toSignal } from "./signal.js";
 import { cacheCredentials } from "./credentials.js";
 
 export { createPaginator } from "./v3Paginator.js";
@@ -342,7 +342,7 @@ const createClient = (service) =>
 
       // The requestHandler gets all the options, requestTimeout for example.
       send(command, handlerOptions = {}) {
-        const { abortSignal: signal } = handlerOptions;
+        const signal = toSignal(handlerOptions.abortSignal);
         return pipe(
           { service, command, signal, handlerOptions },
           switchCase(

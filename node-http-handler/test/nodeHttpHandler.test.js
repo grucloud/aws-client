@@ -359,6 +359,91 @@ test(
   ),
 );
 
+const abortPlain = (signal) => (reason) => {
+  signal.aborted = true;
+  signal.reason = reason;
+  signal.onabort?.();
+};
+
+const createPlain = pipe(
+  () => ({ aborted: false, onabort: null }),
+  all({ signal: identity, abort: abortPlain }),
+);
+
+const createNative = pipe(
+  () => new AbortController(),
+  all({
+    signal: get("signal"),
+    abort: (controller) => (reason) => controller.abort(reason),
+  }),
+);
+
+const describeAbort = pick(["name", "message", "code", "cause"]);
+
+const REASONS = [undefined, "stop", new RangeError("mine")];
+
+const abortNow = ({ abort, reason }) => abort(reason);
+
+const abortLater = (context) => {
+  setTimeout(abortNow, 20, context);
+};
+
+const ABORTS = [createNative, createPlain].flatMap((create) =>
+  REASONS.flatMap((reason) =>
+    [abortNow, abortLater].map((when) => ({ create, reason, when })),
+  ),
+);
+
+const abortWith =
+  ({ url, create, reason, when }) =>
+  (Handler) =>
+    pipe(
+      { url, reason, create },
+      assign({ created: ({ create }) => create() }),
+      ({ created, ...context }) => ({ ...context, ...created }),
+      withHandler({ Handler }),
+      tap(when),
+      tryCatch(
+        ({ signal, ...context }) =>
+          handle({ createOptions: () => ({ abortSignal: signal }) })(context),
+        describeAbort,
+      ),
+    );
+
+// The reason that the platform creates is another one each time.
+const withoutReason = assign({ cause: get("cause.message") });
+
+test(
+  "an aborted request has the error of @smithy/node-http-handler",
+  pipe(
+    start(answer({ wait: 300 })),
+    ({ url }) => ABORTS.map((abort) => ({ url, ...abort })),
+    forEach((context) =>
+      pipe(
+        [NodeHttpHandler, SmithyHandler],
+        map(abortWith(context)),
+        map(withoutReason),
+        ([own, smithy]) => {
+          assert.deepEqual(own, smithy);
+          assert.equal(own.name, "AbortError");
+        },
+      ),
+    ),
+  ),
+);
+
+test(
+  "accepts a signal { aborted, onabort } which is not aborted",
+  pipe(
+    start(answer()),
+    withHandler(),
+    handle({ createOptions: () => ({ abortSignal: createPlain().signal }) }),
+    get("response.body"),
+    text,
+    expect("ok"),
+  ),
+);
+
 // It receives the requests with Expect: 100-continue
 const serveExpect = (listener) => () =>
   http.createServer().on("checkContinue", listener);

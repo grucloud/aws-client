@@ -44,6 +44,10 @@ When the stream of a body fails or is closed, the request is rejected at once wi
 `requestTimeout`, in milliseconds, is the time until the answer, without its body. It includes the time
 to wait for a free connection. A request may have its own: `client.send(command, { requestTimeout: 1e3 })`.
 
+`abortSignal` cancels a request: an `AbortSignal`, the one of a package such as `abort-controller`, or
+`{ aborted, onabort }`. The request is rejected with an `AbortError`, as `@smithy/node-http-handler` does: the reason of the signal is its
+`cause` when it is an error, or its message.
+
 Other options of the Smithy handler, such as `socketTimeout`, are ignored. HTTP/2 is not supported.
 
 ## A stream which fails

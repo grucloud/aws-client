@@ -15,6 +15,7 @@ import {
   isObject,
   lt,
   lte,
+  map,
   not,
   or,
   pipe,
@@ -25,6 +26,7 @@ import {
   unless,
   when,
 } from "riocuru";
+import { toSignal } from "./signal.js";
 
 // waitUntilBucketExists({ client, maxWaitTime: 60 }, { Bucket }), as in the AWS SDK:
 // the operation is sent until its output, or its error, has the expected value.
@@ -190,6 +192,7 @@ const signalOf = pipe(
     get("ending.signal"),
   ]),
   filter(Boolean),
+  map(toSignal),
   // eslint-disable-next-line riocuru/prefer-curried-method -- A method of the platform.
   (signals) => AbortSignal.any(signals),
 );

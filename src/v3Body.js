@@ -10,20 +10,21 @@ import {
   tap,
   tryCatch,
 } from "riocuru";
+import { abortError } from "./signal.js";
 
 // Reads the stream of a request before it is sent, when its length is not known:
 // the caller may cancel it.
 
-export const abortError = () =>
-  Object.assign(new Error("Request aborted"), { name: "AbortError" });
-
 const createCancel = pipe(
-  () => Promise.withResolvers(),
+  ({ signal }) => ({ signal, ...Promise.withResolvers() }),
   // The request may be cancelled between two chunks.
   tap(({ promise }) => {
     promise.catch(noop);
   }),
-  ({ promise, reject }) => ({ promise, onAbort: pipe(abortError, reject) }),
+  ({ signal, promise, reject }) => ({
+    promise,
+    onAbort: () => pipe({ signal }, abortError, reject),
+  }),
 );
 
 const withSignal =

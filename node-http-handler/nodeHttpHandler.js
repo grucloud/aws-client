@@ -79,7 +79,6 @@ const toOptions = pipe(
       callProp("replace", /^\[(.*)\]$/, "$1"),
     ),
     path: ({ request }) => pipe(request, queryString, prepend(request.path)),
-    signal: get("signal"),
     agent: agentFor,
   }),
   ({ request, ...options }) => ({ ...request, ...options }),

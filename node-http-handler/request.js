@@ -14,6 +14,7 @@ import {
   tap,
   when,
 } from "riocuru";
+import { refuseAborted, watchSignal } from "./abort.js";
 
 export const CONNECTION_TIMEOUT = 30e3;
 
@@ -128,8 +129,10 @@ const createRequest = ({ protocol, options }) =>
 // body: the stream which write sends, if there is one
 // write: sends the body and ends the request
 export const sendRequest = pipe(
+  refuseAborted,
   assign({ request: createRequest }),
   tap(pipe(get("request"), callProp("on", "error", noop))),
+  watchSignal,
   // 0 is without a limit, as in the AWS SDK.
   tap(when(get("connectionTimeout"), limitConnection)),
   tap(when(get("requestTimeout"), limitRequest)),
