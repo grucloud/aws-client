@@ -449,3 +449,19 @@ test("a signed URL cannot have a header", () =>
     name: "TypeError",
     message: /headers range/,
   }));
+
+test("a signed URL can last seven days", () =>
+  pipe(
+    "GetObject",
+    (action) => presign(action, { Bucket, Key }, { expiresIn: 7 * 24 * 3600 }),
+    (url) => new URL(url),
+    get("searchParams"),
+    callProp("get", "X-Amz-Expires"),
+    expect("604800"),
+  ));
+
+test("S3 rejects signed URL lifetimes beyond seven days", () =>
+  assert.rejects(
+    presign("GetObject", { Bucket, Key }, { expiresIn: 7 * 24 * 3600 + 1 }),
+    /expir|week|604800/i,
+  ));

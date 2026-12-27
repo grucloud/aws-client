@@ -84,3 +84,22 @@ test("loadConfig finds the values of the AWS SDK", () =>
     tap((cases) => assert.equal(cases.length, 98)),
     forEach(compareConfig),
   ));
+
+// A normal read should keep the first region. A forced refresh must replace it.
+const regionReads = (factory) =>
+  pipe(
+    ["eu-west-1", "us-east-2"],
+    (regions) => ({ environmentVariableSelector: () => regions.shift() }),
+    factory,
+    (read) => pipe([{}, {}, { forceRefresh: true }, {}], map.series(read)),
+  );
+
+test("loadConfig refreshes the cached region when requested", () =>
+  pipe(
+    {},
+    all({
+      actual: () => regionReads(loadConfig),
+      expected: () => regionReads(sdk.loadConfig),
+    }),
+    ({ actual, expected }) => assert.deepEqual(actual, expected),
+  ));

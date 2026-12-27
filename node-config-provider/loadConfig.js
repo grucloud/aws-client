@@ -8,6 +8,7 @@ import {
   map,
   memoize,
   switchCase,
+  tap,
   tryCatch,
   when,
 } from "riocuru";
@@ -60,12 +61,16 @@ const load = pipe(
   get("value"),
 );
 
+const refreshable = (read) =>
+  pipe(tap(when(get("forceRefresh"), () => read.cache.clear())), () => read());
+
 // Like loadConfig of @smithy/node-config-provider: the environment, then the
-// files, then the default. The value is read once.
+// files, then the default. The value is read once, and again with forceRefresh.
 // eslint-disable-next-line riocuru/no-multiple-params -- The API of the AWS SDK.
 export const loadConfig = (selectors, configuration = {}) =>
   pipe(
     { ...selectors, ...configuration },
     (options) => () => Promise.try(load, options),
     memoize({ resolver: () => "value" }),
+    refreshable,
   );

@@ -18,7 +18,8 @@ const region = await loadConfig(
 ```
 
 `loadConfig(selectors, options)` returns a function which looks for a value in the
-environment, then in the files, then in the default. The value is read once.
+environment, then in the files, then in the default. The value is read once,
+and again when the function is called with `{ forceRefresh: true }`.
 
 | Selector                      | Description                                 |
 | ----------------------------- | ------------------------------------------- |

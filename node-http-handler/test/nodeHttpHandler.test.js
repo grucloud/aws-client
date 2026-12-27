@@ -107,6 +107,19 @@ const requests = {
     headers: { "content-length": "3" },
     body: new Uint8Array([97, 98, 99]),
   },
+  // Both views select only the four ASCII bytes "abcd" from a larger buffer.
+  "a DataView with a byte offset": {
+    method: "PUT",
+    body: new DataView(Uint8Array.of(0, 97, 98, 99, 100, 0).buffer, 1, 4),
+  },
+  "a multi-byte typed array with a byte offset": {
+    method: "PUT",
+    body: new Uint16Array(
+      Uint8Array.of(0, 0, 97, 98, 99, 100, 0, 0).buffer,
+      2,
+      2,
+    ),
+  },
   "a body after 100-continue": {
     method: "PUT",
     headers: { Expect: "100-continue", "content-length": "3" },

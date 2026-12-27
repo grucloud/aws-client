@@ -86,12 +86,20 @@ const toOptions = pipe(
 
 const end = (request) => (bytes) => request.end(bytes);
 
+// The bytes of a view, which may be a part of its buffer
+const toBuffer = switchCase(
+  ArrayBuffer.isView,
+  ({ buffer, byteOffset, byteLength }) =>
+    Buffer.from(buffer, byteOffset, byteLength),
+  (body) => Buffer.from(body),
+);
+
 const writeBody = (body) =>
   switchCase(
     () => body instanceof Readable,
     (request) => pipeline(body, request, noop),
     () => body,
-    (request) => pipe(body, Buffer.from, end(request)),
+    (request) => pipe(body, toBuffer, end(request)),
     callProp("end"),
   );
 

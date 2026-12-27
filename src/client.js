@@ -21,6 +21,7 @@ import {
   eq,
   prepend,
   includes,
+  lt,
 } from "riocuru";
 
 import * as json from "./json.js";
@@ -95,9 +96,17 @@ const checkHeaders = pipe(
   unless(isEmpty, urlHeaders),
 );
 
+const WEEK = 7 * 24 * 3600;
+
+const checkExpiration = when(
+  pipe(get("expiresIn"), lt(WEEK)),
+  invalid(`A signed URL expires in at most ${WEEK} seconds, one week`),
+);
+
 const encodeAndSignUrl = ({ protocol, clock, ...config }) =>
   pipe(
     config,
+    tap(checkExpiration),
     protocol.toRequest,
     tap(checkHeaders),
     ({ method, url }) => ({ ...config, method, url, date: clock() }),

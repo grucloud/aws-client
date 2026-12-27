@@ -35,7 +35,8 @@ The bucket is in the host name. It is in the path with a custom `endpoint`, or w
 
 ## Signed URLs
 
-Anyone with the URL can make the request, for `expiresIn` seconds, 900 by default:
+Anyone with the URL can make the request, for `expiresIn` seconds, 900 by default and
+604800, one week, at most:
 
 ```js
 import { s3Presigner } from "@grucloud/aws-client-s3";
