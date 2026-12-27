@@ -1,9 +1,12 @@
 import {
+  filter,
+  last,
   pipe,
   filterOut,
   isEmpty,
   isString,
   unless,
+  switchCase,
   all,
   prepend,
   assign,
@@ -94,55 +97,58 @@ const canonicalValue = pipe(
   callProp("replace", / +/g, " "),
 );
 
-const authorize = ({
+// The signature of { method, url, headers, names, payloadHash, time, scope, signedHeaders, signDigest }
+const signRequest = ({
   method,
-  body = "",
   url,
   headers,
   names,
+  payloadHash,
   time,
   scope,
-  credentials,
   signedHeaders,
   signDigest,
 }) =>
   pipe(
-    headers,
-    get([PAYLOAD_HASH]),
-    unless(Boolean, () => hash(body)),
-    (digest) => [
+    names,
+    map((name) => name + ":" + canonicalValue(headers[name]) + "\n"),
+    callProp("join", ""),
+    (lines) => [
       method,
       url.pathname,
       canonicalQuery(url.search),
-      pipe(
-        names,
-        map((name) => name + ":" + canonicalValue(headers[name]) + "\n"),
-        callProp("join", ""),
-      ),
+      lines,
       signedHeaders,
-      digest,
+      payloadHash,
     ],
     callProp("join", "\n"),
     hash,
     (digest) => [algorithm, time, scope, digest],
     callProp("join", "\n"),
     signDigest,
-    (signed) => ({
-      ...headers,
-      authorization:
-        algorithm +
-        " Credential=" +
-        credentials.accessKeyId +
-        "/" +
-        scope +
-        ", SignedHeaders=" +
-        signedHeaders +
-        ", Signature=" +
-        signed,
-    }),
   );
 
-export const sign = pipe(
+const withAuthorization = ({
+  headers,
+  credentials,
+  scope,
+  signedHeaders,
+  signed,
+}) => ({
+  ...headers,
+  authorization:
+    algorithm +
+    " Credential=" +
+    credentials.accessKeyId +
+    "/" +
+    scope +
+    ", SignedHeaders=" +
+    signedHeaders +
+    ", Signature=" +
+    signed,
+});
+
+const withScope = pipe(
   assign({
     time: pipe(
       get("date"),
@@ -150,13 +156,65 @@ export const sign = pipe(
       callProp("replace", /[:-]|\.\d{3}/g, ""),
     ),
   }),
-  assign({ day: ({ time }) => time.slice(0, 8), headers: requestHeaders }),
+  assign({ day: ({ time }) => time.slice(0, 8) }),
   assign({
-    names: pipe(get("headers"), keys, callProp("sort")),
     scope: ({ day, region, service }) =>
       pipe([day, region, service, "aws4_request"], callProp("join", "/")),
     signDigest: signature,
   }),
+);
+
+const withSignature = pipe(
+  assign({ names: pipe(get("headers"), keys, callProp("sort")) }),
   assign({ signedHeaders: pipe(get("names"), callProp("join", ";")) }),
-  authorize,
+  assign({ signed: signRequest }),
+);
+
+const payloadHashOf = ({ headers, body = "" }) =>
+  pipe(
+    headers,
+    get([PAYLOAD_HASH]),
+    unless(Boolean, () => hash(body)),
+  );
+
+// The headers of a request, with its signature
+export const sign = pipe(
+  withScope,
+  assign({ headers: requestHeaders, payloadHash: payloadHashOf }),
+  withSignature,
+  withAuthorization,
+);
+
+const separatorOf = pipe(get("search"), switchCase(isEmpty, "?", "&"));
+
+const urlParameters = ({ credentials, scope, time, expiresIn }) => ({
+  "X-Amz-Algorithm": algorithm,
+  "X-Amz-Credential": `${credentials.accessKeyId}/${scope}`,
+  "X-Amz-Date": time,
+  "X-Amz-Expires": expiresIn,
+  "X-Amz-Security-Token": credentials.sessionToken,
+  "X-Amz-SignedHeaders": "host",
+});
+
+const withParameters = ({ url, ...request }) =>
+  pipe(
+    request,
+    urlParameters,
+    Object.entries,
+    filter(last),
+    map(([name, value]) => `${name}=${encodeURIComponent(value)}`),
+    callProp("join", "&"),
+    (query) => new URL(`${url}${separatorOf(url)}${query}`),
+  );
+
+// The URL of a request without headers nor body, with its signature: { url, method, expiresIn, … } => text
+export const signUrl = pipe(
+  withScope,
+  assign({
+    url: withParameters,
+    headers: ({ url }) => ({ host: url.host }),
+    payloadHash: "UNSIGNED-PAYLOAD",
+  }),
+  withSignature,
+  ({ url, signed }) => `${url}&X-Amz-Signature=${signed}`,
 );

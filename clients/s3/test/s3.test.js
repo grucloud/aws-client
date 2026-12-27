@@ -1,8 +1,18 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { pipe, all, get, omit, callProp, filter, forEach, last } from "riocuru";
-import { operations, s3 } from "@grucloud/aws-client-s3";
-import { sign } from "../../../src/sign.js";
+import {
+  pipe,
+  all,
+  get,
+  omit,
+  callProp,
+  filter,
+  forEach,
+  last,
+  pick,
+} from "riocuru";
+import { operations, s3, s3Presigner } from "@grucloud/aws-client-s3";
+import { sign, signUrl } from "../../../src/sign.js";
 import { config, expect } from "../../../test/mock.js";
 
 const send = ({ reply, ...options }) =>
@@ -389,3 +399,53 @@ test("CopyObject fails after the status 200", () =>
     }),
     { name: "InternalError", message: "Details" },
   ));
+
+const EXAMPLE_KEYS = {
+  accessKeyId: "AKIAIOSFODNN7EXAMPLE",
+  secretAccessKey: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+};
+
+// https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
+test("the signature of a URL is the one of the AWS documentation", () =>
+  pipe(
+    "https://examplebucket.s3.amazonaws.com/test.txt",
+    (url) => ({
+      method: "GET",
+      url: new URL(url),
+      service: "s3",
+      region: "us-east-1",
+      credentials: EXAMPLE_KEYS,
+      date: new Date("2013-05-24T00:00:00Z"),
+      expiresIn: 86400,
+    }),
+    signUrl,
+    expect(
+      "https://examplebucket.s3.amazonaws.com/test.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20130524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20130524T000000Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=aeeed9bbccd4d02ee5c0109b86d86835f995330da4c265957d157751f604d404",
+    ),
+  ));
+
+const presign = s3Presigner({
+  ...config,
+  credentials: { ...config.credentials, sessionToken: "a/b+c=" },
+});
+
+test("a signed URL has the token of the session", () =>
+  pipe(
+    "GetObject",
+    (action) => presign(action, { Bucket, Key }, { expiresIn: 60 }),
+    (url) => new URL(url),
+    get("searchParams"),
+    Object.fromEntries,
+    pick(["x-id", "X-Amz-Expires", "X-Amz-Security-Token"]),
+    expect({
+      "x-id": "GetObject",
+      "X-Amz-Expires": "60",
+      "X-Amz-Security-Token": "a/b+c=",
+    }),
+  ));
+
+test("a signed URL cannot have a header", () =>
+  assert.rejects(presign("GetObject", { Bucket, Key, Range: "bytes=0-1" }), {
+    name: "TypeError",
+    message: /headers range/,
+  }));

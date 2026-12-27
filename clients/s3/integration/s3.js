@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
-import { pipe, tap, get, pluck } from "riocuru";
-import { s3 } from "@grucloud/aws-client-s3";
+import { callProp, eq, pipe, tap, get, pluck } from "riocuru";
+import { s3, s3Presigner } from "@grucloud/aws-client-s3";
 import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(s3);
+const presign = emulator(s3Presigner);
 const Bucket = "client-" + randomUUID();
 const Key = "dir/é a+b.txt";
 
@@ -36,6 +37,11 @@ test("S3 stores, reads, lists and deletes an object", (testContext) =>
         [new TextDecoder().decode(Body), ContentType, Metadata],
         ["héllo", "text/plain", { name: "a" }],
       ),
+    () => presign("GetObject", { Bucket, Key }),
+    fetch,
+    callProp("text"),
+    eq("héllo"),
+    assert.ok,
     () => send("ListObjectsV2", { Bucket, Prefix: "dir/" }),
     get("Contents"),
     pluck("Key"),

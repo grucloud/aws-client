@@ -33,6 +33,20 @@ You can also supply an async credentials provider. Pagination and retries are ma
 
 The bucket is in the host name. It is in the path with a custom `endpoint`, or when its name has a dot.
 
+## Signed URLs
+
+Anyone with the URL can make the request, for `expiresIn` seconds, 900 by default:
+
+```js
+import { s3Presigner } from "@grucloud/aws-client-s3";
+
+const presign = s3Presigner({ region, credentials });
+
+const url = await presign("GetObject", { Bucket, Key }, { expiresIn: 3600 });
+```
+
+The input cannot have a field sent in the body or in a header, `Range` for instance.
+
 ## Differences with the AWS SDK
 
 - `Body` is a string or bytes in an input, a `Uint8Array` in an output. There are no streams:

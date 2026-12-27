@@ -1,4 +1,9 @@
 import {
+  filterOut,
+  isEmpty,
+  keys,
+  tap,
+  unless,
   all,
   first,
   pipe,
@@ -22,7 +27,7 @@ import * as json from "./json.js";
 import * as query from "./query.js";
 import * as xmlRest from "./restXml.js";
 import * as xml from "./xml.js";
-import { sign } from "./sign.js";
+import { sign, signUrl } from "./sign.js";
 import { cacheCredentials } from "./credentials.js";
 import { partition } from "./partitions.js";
 
@@ -79,21 +84,48 @@ const encodeAndSend = ({ protocol, transport, clock, signal, ...config }) =>
     protocol.read(config),
   );
 
-const signedRequest = pipe(
-  assign({
-    credentials: pipe(get("credentials"), when(isFunction, applyTo())),
-  }),
-  switchCase(
-    or(
-      not(get("credentials.accessKeyId")),
-      not(get("credentials.secretAccessKey")),
-    ),
-    invalid("Missing AWS credentials"),
-    encodeAndSend,
-  ),
+const urlHeaders = (names) =>
+  reject(new TypeError(`A signed URL cannot have the headers ${names}`));
+
+// A signed URL is opened without these headers.
+const checkHeaders = pipe(
+  get("headers"),
+  keys,
+  filterOut(eq("x-amz-content-sha256")),
+  unless(isEmpty, urlHeaders),
 );
 
-const request = switchCase(get("unsigned"), encodeAndSend, signedRequest);
+const encodeAndSignUrl = ({ protocol, clock, ...config }) =>
+  pipe(
+    config,
+    protocol.toRequest,
+    tap(checkHeaders),
+    ({ method, url }) => ({ ...config, method, url, date: clock() }),
+    signUrl,
+  );
+
+const withCredentials = (send) =>
+  pipe(
+    assign({
+      credentials: pipe(get("credentials"), when(isFunction, applyTo())),
+    }),
+    switchCase(
+      or(
+        not(get("credentials.accessKeyId")),
+        not(get("credentials.secretAccessKey")),
+      ),
+      invalid("Missing AWS credentials"),
+      send,
+    ),
+  );
+
+const request = switchCase(
+  get("unsigned"),
+  encodeAndSend,
+  withCredentials(encodeAndSend),
+);
+
+const requestUrl = withCredentials(encodeAndSignUrl);
 
 // See README.md for the format of the operations of each protocol.
 const describe = switchCase(
@@ -112,7 +144,7 @@ const describe = switchCase(
 );
 
 const invoke =
-  (model) =>
+  ({ model, send }) =>
   (config) =>
   // eslint-disable-next-line riocuru/no-multiple-params -- Public operation, input and optional transport settings.
   (action, input = {}, options = {}) =>
@@ -130,8 +162,9 @@ const invoke =
             ...describe(model.operations[action]),
             namespace: model.xmlNamespace,
             signal: options.abortSignal,
+            expiresIn: options.expiresIn ?? 900,
           }),
-          request,
+          send,
         ),
         invalid("Unknown " + config.service + " action: " + action),
       ),
@@ -162,6 +195,7 @@ const create =
   ({
     service,
     model,
+    send = request,
     ec2Query = false,
     endpointForRegion = endpointFor(service),
     signingRegion = identity,
@@ -187,9 +221,13 @@ const create =
       switchCase(
         pipe(get("url"), invalidUrl),
         () => badEndpoint,
-        invoke(model),
+        invoke({ model, send }),
       ),
     );
 
 export const client = (definition) =>
   switchCase(get("region"), create(definition), () => noRegion);
+
+// Gives a signed URL instead of sending the request. Only for the REST-XML protocol.
+export const presigner = (definition) =>
+  client({ ...definition, send: requestUrl });
