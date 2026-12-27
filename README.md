@@ -90,7 +90,23 @@ npm test --workspace @grucloud/aws-client-ec2
 npm pack --workspace @grucloud/aws-client-ec2 --dry-run
 ```
 
-Release `@grucloud/aws-client-core` before the service packages that depend on it.
+## Release
+
+1. Raise the version of the packages that changed. For a new minor version, also update
+   the packages which depend on them, `^0.1.0` does not accept `0.2.0`.
+2. Run `npm install` to update the lock file, commit, and push `main`.
+3. Push a tag, `v0.2.0` for instance. [publish.yml](.github/workflows/publish.yml) runs the
+   checks, then `npm run release:publish`.
+
+The script publishes the versions which npm does not have, the dependencies first. After a
+failure, run the workflow again. `npm run release:publish -- --dry-run` publishes nothing.
+
+The first version of a package is published by hand, with `npm login` and
+`npm run release:publish`, since npm only trusts a workflow for a package that exists. Then, for each package:
+
+```sh
+npm trust github @grucloud/aws-client-core --repo grucloud/aws-client --file publish.yml --allow-publish
+```
 
 ## Development
 

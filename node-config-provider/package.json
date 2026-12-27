@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "loadConfig: read a setting from the environment or from the AWS files",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "node-config-provider"
+  },
   "type": "module",
   "engines": {
     "node": ">=26"

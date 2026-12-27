@@ -4,6 +4,11 @@
   "awsApiVersion": "2016-11-15",
   "description": "AWS EC2 client for GruCloud",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "clients/ec2"
+  },
   "type": "module",
   "engines": {
     "node": ">=26"

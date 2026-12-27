@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "fromIni: the credentials of an AWS profile",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "credential-providers"
+  },
   "type": "module",
   "engines": {
     "node": ">=26"

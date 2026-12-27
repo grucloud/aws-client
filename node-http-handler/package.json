@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "NodeHttpHandler for the AWS SDK clients: the connection timeout does not count the time to wait for a free connection",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "node-http-handler"
+  },
   "type": "module",
   "engines": {
     "node": ">=26"

@@ -1,0 +1,40 @@
+name: Publish
+
+# Publishes the packages whose version is not on npm yet, using npm trusted publishing (OIDC):
+# GitHub proves to npm that this workflow runs in grucloud/aws-client, without an NPM_TOKEN.
+# See "Release" in README.md for the configuration of each package.
+#
+# npm adds the provenance by itself when the repository is public.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+# Never two releases at once
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Without registry-url: it would write a token in .npmrc, which npm would use instead of OIDC.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run test:coverage
+      # Trusted publishing requires npm >= 11.5.1
+      - run: npm install -g npm@latest
+      - run: npm run release:publish

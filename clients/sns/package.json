@@ -4,6 +4,11 @@
   "awsApiVersion": "2010-03-31",
   "description": "AWS SNS client for GruCloud",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "clients/sns"
+  },
   "type": "module",
   "engines": {
     "node": ">=26"
