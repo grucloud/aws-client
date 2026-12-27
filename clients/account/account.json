@@ -6,22 +6,14 @@
       { "Status": 0, "MpaSessionArn": 0 },
       "/acceptPrimaryEmailUpdate"
     ],
-    "DeleteAlternateContact": [
-      { "AlternateContactType": 0, "AccountId": 0 },
-      {},
-      "/deleteAlternateContact"
-    ],
+    "DeleteAlternateContact": [-1, {}, "/deleteAlternateContact"],
     "DeleteMpaConfiguration": [
       { "ClientToken": 0, "RequesterComment": 0 },
       { "MpaSessionArn": 0 },
       "/deleteMpaConfiguration"
     ],
-    "DisableRegion": [
-      { "AccountId": 0, "RegionName": 0 },
-      {},
-      "/disableRegion"
-    ],
-    "EnableRegion": [{ "AccountId": 0, "RegionName": 0 }, {}, "/enableRegion"],
+    "DisableRegion": [-2, {}, "/disableRegion"],
+    "EnableRegion": [-2, {}, "/enableRegion"],
     "GetAccountInformation": [
       { "AccountId": 0 },
       {
@@ -33,7 +25,7 @@
       "/getAccountInformation"
     ],
     "GetAlternateContact": [
-      { "AlternateContactType": 0, "AccountId": 0 },
+      -1,
       {
         "AlternateContact": {
           "Name": 0,
@@ -47,23 +39,7 @@
     ],
     "GetContactInformation": [
       { "AccountId": 0 },
-      {
-        "ContactInformation": {
-          "FullName": 0,
-          "AddressLine1": 0,
-          "AddressLine2": 0,
-          "AddressLine3": 0,
-          "City": 0,
-          "StateOrRegion": 0,
-          "DistrictOrCounty": 0,
-          "PostalCode": 0,
-          "CountryCode": 0,
-          "PhoneNumber": 0,
-          "CompanyName": 0,
-          "WebsiteUrl": 0
-        },
-        "VerificationStatus": 0
-      },
+      { "ContactInformation": -3, "VerificationStatus": 0 },
       "/getContactInformation"
     ],
     "GetGovCloudAccountInformation": [
@@ -103,11 +79,7 @@
       },
       "/getPrimaryEmailUpdateStatus"
     ],
-    "GetRegionOptStatus": [
-      { "AccountId": 0, "RegionName": 0 },
-      { "RegionName": 0, "RegionOptStatus": 0 },
-      "/getRegionOptStatus"
-    ],
+    "GetRegionOptStatus": [-2, -4, "/getRegionOptStatus"],
     "ListRegions": [
       {
         "AccountId": 0,
@@ -115,10 +87,7 @@
         "NextToken": 0,
         "RegionOptStatusContains": [0]
       },
-      {
-        "NextToken": 0,
-        "Regions": [{ "RegionName": 0, "RegionOptStatus": 0 }]
-      },
+      { "NextToken": 0, "Regions": [-4] },
       "/listRegions"
     ],
     "PutAccountName": [
@@ -139,23 +108,7 @@
       "/putAlternateContact"
     ],
     "PutContactInformation": [
-      {
-        "ContactInformation": {
-          "FullName": 0,
-          "AddressLine1": 0,
-          "AddressLine2": 0,
-          "AddressLine3": 0,
-          "City": 0,
-          "StateOrRegion": 0,
-          "DistrictOrCounty": 0,
-          "PostalCode": 0,
-          "CountryCode": 0,
-          "PhoneNumber": 0,
-          "CompanyName": 0,
-          "WebsiteUrl": 0
-        },
-        "AccountId": 0
-      },
+      { "ContactInformation": -3, "AccountId": 0 },
       {},
       "/putContactInformation"
     ],
@@ -184,5 +137,24 @@
       { "Status": 0 },
       "/verifyPhoneNumber"
     ]
-  }
+  },
+  "shapes": [
+    { "AlternateContactType": 0, "AccountId": 0 },
+    { "AccountId": 0, "RegionName": 0 },
+    {
+      "FullName": 0,
+      "AddressLine1": 0,
+      "AddressLine2": 0,
+      "AddressLine3": 0,
+      "City": 0,
+      "StateOrRegion": 0,
+      "DistrictOrCounty": 0,
+      "PostalCode": 0,
+      "CountryCode": 0,
+      "PhoneNumber": 0,
+      "CompanyName": 0,
+      "WebsiteUrl": 0
+    },
+    { "RegionName": 0, "RegionOptStatus": 0 }
+  ]
 }

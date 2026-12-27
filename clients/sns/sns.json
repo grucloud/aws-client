@@ -5,75 +5,49 @@
       { "TopicArn": 0, "Label": 0, "AWSAccountId": [0], "ActionName": [0] },
       {}
     ],
-    "CheckIfPhoneNumberIsOptedOut": [{ "phoneNumber": 0 }, { "isOptedOut": 2 }],
+    "CheckIfPhoneNumberIsOptedOut": [-1, { "isOptedOut": 2 }],
     "ConfirmSubscription": [
       { "TopicArn": 0, "Token": 0, "AuthenticateOnUnsubscribe": 0 },
-      { "SubscriptionArn": 0 }
+      -2
     ],
     "CreatePlatformApplication": [
-      { "Name": 0, "Platform": 0, "Attributes": ["key", "value", 0] },
-      { "PlatformApplicationArn": 0 }
+      { "Name": 0, "Platform": 0, "Attributes": -3 },
+      -4
     ],
     "CreatePlatformEndpoint": [
       {
         "PlatformApplicationArn": 0,
         "Token": 0,
         "CustomUserData": 0,
-        "Attributes": ["key", "value", 0]
+        "Attributes": -3
       },
-      { "EndpointArn": 0 }
+      -5
     ],
     "CreateSMSSandboxPhoneNumber": [
       { "PhoneNumber": 0, "LanguageCode": 0 },
       {}
     ],
     "CreateTopic": [
-      {
-        "Name": 0,
-        "Attributes": ["key", "value", 0],
-        "Tags": [{ "Key": 0, "Value": 0 }],
-        "DataProtectionPolicy": 0
-      },
+      { "Name": 0, "Attributes": -3, "Tags": -6, "DataProtectionPolicy": 0 },
       { "TopicArn": 0 }
     ],
-    "DeleteEndpoint": [{ "EndpointArn": 0 }, {}],
-    "DeletePlatformApplication": [{ "PlatformApplicationArn": 0 }, {}],
+    "DeleteEndpoint": [-5, {}],
+    "DeletePlatformApplication": [-4, {}],
     "DeleteSMSSandboxPhoneNumber": [{ "PhoneNumber": 0 }, {}],
     "DeleteTopic": [{ "TopicArn": 0 }, {}],
-    "GetDataProtectionPolicy": [
-      { "ResourceArn": 0 },
-      { "DataProtectionPolicy": 0 }
-    ],
-    "GetEndpointAttributes": [
-      { "EndpointArn": 0 },
-      { "Attributes": ["key", "value", 0] }
-    ],
-    "GetPlatformApplicationAttributes": [
-      { "PlatformApplicationArn": 0 },
-      { "Attributes": ["key", "value", 0] }
-    ],
-    "GetSMSAttributes": [
-      { "attributes": [0] },
-      { "attributes": ["key", "value", 0] }
-    ],
+    "GetDataProtectionPolicy": [-7, { "DataProtectionPolicy": 0 }],
+    "GetEndpointAttributes": [-5, -8],
+    "GetPlatformApplicationAttributes": [-4, -8],
+    "GetSMSAttributes": [{ "attributes": [0] }, -9],
     "GetSMSSandboxAccountStatus": [{}, { "IsInSandbox": 2 }],
-    "GetSubscriptionAttributes": [
-      { "SubscriptionArn": 0 },
-      { "Attributes": ["key", "value", 0] }
-    ],
-    "GetTopicAttributes": [
-      { "TopicArn": 0 },
-      { "Attributes": ["key", "value", 0] }
-    ],
+    "GetSubscriptionAttributes": [-2, -8],
+    "GetTopicAttributes": [{ "TopicArn": 0 }, -8],
     "ListEndpointsByPlatformApplication": [
       { "PlatformApplicationArn": 0, "NextToken": 0 },
-      {
-        "Endpoints": [{ "EndpointArn": 0, "Attributes": ["key", "value", 0] }],
-        "NextToken": 0
-      }
+      { "Endpoints": [-10], "NextToken": 0 }
     ],
     "ListOriginationNumbers": [
-      { "NextToken": 0, "MaxResults": 1 },
+      -11,
       {
         "NextToken": 0,
         "PhoneNumbers": [
@@ -94,56 +68,20 @@
     ],
     "ListPlatformApplications": [
       { "NextToken": 0 },
-      {
-        "PlatformApplications": [
-          { "PlatformApplicationArn": 0, "Attributes": ["key", "value", 0] }
-        ],
-        "NextToken": 0
-      }
+      { "PlatformApplications": [-12], "NextToken": 0 }
     ],
     "ListSMSSandboxPhoneNumbers": [
-      { "NextToken": 0, "MaxResults": 1 },
+      -11,
       { "PhoneNumbers": [{ "PhoneNumber": 0, "Status": 0 }], "NextToken": 0 }
     ],
-    "ListSubscriptions": [
-      { "NextToken": 0 },
-      {
-        "Subscriptions": [
-          {
-            "SubscriptionArn": 0,
-            "Owner": 0,
-            "Protocol": 0,
-            "Endpoint": 0,
-            "TopicArn": 0
-          }
-        ],
-        "NextToken": 0
-      }
-    ],
-    "ListSubscriptionsByTopic": [
-      { "TopicArn": 0, "NextToken": 0 },
-      {
-        "Subscriptions": [
-          {
-            "SubscriptionArn": 0,
-            "Owner": 0,
-            "Protocol": 0,
-            "Endpoint": 0,
-            "TopicArn": 0
-          }
-        ],
-        "NextToken": 0
-      }
-    ],
-    "ListTagsForResource": [
-      { "ResourceArn": 0 },
-      { "Tags": [{ "Key": 0, "Value": 0 }] }
-    ],
+    "ListSubscriptions": [{ "NextToken": 0 }, -13],
+    "ListSubscriptionsByTopic": [{ "TopicArn": 0, "NextToken": 0 }, -13],
+    "ListTagsForResource": [-7, { "Tags": -6 }],
     "ListTopics": [
       { "NextToken": 0 },
       { "Topics": [{ "TopicArn": 0 }], "NextToken": 0 }
     ],
-    "OptInPhoneNumber": [{ "phoneNumber": 0 }, {}],
+    "OptInPhoneNumber": [-1, {}],
     "Publish": [
       {
         "TopicArn": 0,
@@ -152,11 +90,7 @@
         "Message": 0,
         "Subject": 0,
         "MessageStructure": 0,
-        "MessageAttributes": [
-          "Name",
-          "Value",
-          { "DataType": 0, "StringValue": 0, "BinaryValue": 4 }
-        ],
+        "MessageAttributes": -14,
         "MessageDeduplicationId": 0,
         "MessageGroupId": 0
       },
@@ -171,11 +105,7 @@
             "Message": 0,
             "Subject": 0,
             "MessageStructure": 0,
-            "MessageAttributes": [
-              "Name",
-              "Value",
-              { "DataType": 0, "StringValue": 0, "BinaryValue": 4 }
-            ],
+            "MessageAttributes": -14,
             "MessageDeduplicationId": 0,
             "MessageGroupId": 0
           }
@@ -191,15 +121,9 @@
       {}
     ],
     "RemovePermission": [{ "TopicArn": 0, "Label": 0 }, {}],
-    "SetEndpointAttributes": [
-      { "EndpointArn": 0, "Attributes": ["key", "value", 0] },
-      {}
-    ],
-    "SetPlatformApplicationAttributes": [
-      { "PlatformApplicationArn": 0, "Attributes": ["key", "value", 0] },
-      {}
-    ],
-    "SetSMSAttributes": [{ "attributes": ["key", "value", 0] }, {}],
+    "SetEndpointAttributes": [-10, {}],
+    "SetPlatformApplicationAttributes": [-12, {}],
+    "SetSMSAttributes": [-9, {}],
     "SetSubscriptionAttributes": [
       { "SubscriptionArn": 0, "AttributeName": 0, "AttributeValue": 0 },
       {}
@@ -213,20 +137,44 @@
         "TopicArn": 0,
         "Protocol": 0,
         "Endpoint": 0,
-        "Attributes": ["key", "value", 0],
+        "Attributes": -3,
         "ReturnSubscriptionArn": 2
       },
-      { "SubscriptionArn": 0 }
+      -2
     ],
-    "TagResource": [
-      { "ResourceArn": 0, "Tags": [{ "Key": 0, "Value": 0 }] },
-      {}
-    ],
-    "Unsubscribe": [{ "SubscriptionArn": 0 }, {}],
+    "TagResource": [{ "ResourceArn": 0, "Tags": -6 }, {}],
+    "Unsubscribe": [-2, {}],
     "UntagResource": [{ "ResourceArn": 0, "TagKeys": [0] }, {}],
     "VerifySMSSandboxPhoneNumber": [
       { "PhoneNumber": 0, "OneTimePassword": 0 },
       {}
     ]
-  }
+  },
+  "shapes": [
+    { "phoneNumber": 0 },
+    { "SubscriptionArn": 0 },
+    ["key", "value", 0],
+    { "PlatformApplicationArn": 0 },
+    { "EndpointArn": 0 },
+    [{ "Key": 0, "Value": 0 }],
+    { "ResourceArn": 0 },
+    { "Attributes": -3 },
+    { "attributes": -3 },
+    { "EndpointArn": 0, "Attributes": -3 },
+    { "NextToken": 0, "MaxResults": 1 },
+    { "PlatformApplicationArn": 0, "Attributes": -3 },
+    {
+      "Subscriptions": [
+        {
+          "SubscriptionArn": 0,
+          "Owner": 0,
+          "Protocol": 0,
+          "Endpoint": 0,
+          "TopicArn": 0
+        }
+      ],
+      "NextToken": 0
+    },
+    ["Name", "Value", { "DataType": 0, "StringValue": 0, "BinaryValue": 4 }]
+  ]
 }

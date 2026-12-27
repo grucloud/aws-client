@@ -157,6 +157,12 @@ Compile reads the local files and writes formatted, tracked schemas to
 
 ### Schema format
 
+The compiler stores repeated structures in an optional `shapes` array.
+Negative integers refer to entries in this array (`-1` selects the first,
+`-2` the second). A reference can replace a whole operation or a nested
+structure. The runtime resolves and caches these as operations are used.
+Small values such as `[0]` stay inline.
+
 A field labeled `Key:wireName`
 uses the JS key on the left and the protocol name on the right. Each operation pairs input and output structures. Single-element
 arrays describe lists and triples describe maps by key name, value name and

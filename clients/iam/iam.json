@@ -1,47 +1,18 @@
 {
   "version": "2010-05-08",
   "operations": {
-    "AcceptDelegationRequest": [{ "DelegationRequestId": 0 }, {}],
+    "AcceptDelegationRequest": -1,
     "AcquireRole": [
-      {
-        "TemplateArn": 0,
-        "TemplateMinorVersion": 1,
-        "ReplacementValues": ["key", "value", { "Values": [0] }]
-      },
-      {
-        "Role": {
-          "Path": 0,
-          "RoleName": 0,
-          "RoleId": 0,
-          "Arn": 0,
-          "CreateDate": 3,
-          "AssumeRolePolicyDocument": 0,
-          "Description": 0,
-          "MaxSessionDuration": 1,
-          "MaxSigninSessionDuration": 1,
-          "PermissionsBoundary": {
-            "PermissionsBoundaryType": 0,
-            "PermissionsBoundaryArn": 0
-          },
-          "Tags": [{ "Key": 0, "Value": 0 }],
-          "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-          "SourceRoleTemplate": { "TemplateArn": 0, "TemplateMinorVersion": 1 }
-        }
-      }
+      { "TemplateArn": 0, "TemplateMinorVersion": 1, "ReplacementValues": -2 },
+      { "Role": -6 }
     ],
-    "AddClientIDToOpenIDConnectProvider": [
-      { "OpenIDConnectProviderArn": 0, "ClientID": 0 },
-      {}
-    ],
-    "AddRoleToInstanceProfile": [
-      { "InstanceProfileName": 0, "RoleName": 0 },
-      {}
-    ],
-    "AddUserToGroup": [{ "GroupName": 0, "UserName": 0 }, {}],
-    "AssociateDelegationRequest": [{ "DelegationRequestId": 0 }, {}],
-    "AttachGroupPolicy": [{ "GroupName": 0, "PolicyArn": 0 }, {}],
-    "AttachRolePolicy": [{ "RoleName": 0, "PolicyArn": 0 }, {}],
-    "AttachUserPolicy": [{ "UserName": 0, "PolicyArn": 0 }, {}],
+    "AddClientIDToOpenIDConnectProvider": -7,
+    "AddRoleToInstanceProfile": -8,
+    "AddUserToGroup": -9,
+    "AssociateDelegationRequest": -1,
+    "AttachGroupPolicy": -10,
+    "AttachRolePolicy": -11,
+    "AttachUserPolicy": -12,
     "ChangePassword": [{ "OldPassword": 0, "NewPassword": 0 }, {}],
     "CreateAccessKey": [
       { "UserName": 0 },
@@ -55,15 +26,12 @@
         }
       }
     ],
-    "CreateAccountAlias": [{ "AccountAlias": 0 }, {}],
+    "CreateAccountAlias": -13,
     "CreateDelegationRequest": [
       {
         "OwnerAccountId": 0,
         "Description": 0,
-        "Permissions": {
-          "PolicyTemplateArn": 0,
-          "Parameters": [{ "Name": 0, "Values": [0], "Type": 0 }]
-        },
+        "Permissions": -14,
         "RequestMessage": 0,
         "RequestorWorkflowId": 0,
         "RedirectUrl": 0,
@@ -73,57 +41,10 @@
       },
       { "ConsoleDeepLink": 0, "DelegationRequestId": 0 }
     ],
-    "CreateGroup": [
-      { "Path": 0, "GroupName": 0 },
-      {
-        "Group": {
-          "Path": 0,
-          "GroupName": 0,
-          "GroupId": 0,
-          "Arn": 0,
-          "CreateDate": 3
-        }
-      }
-    ],
+    "CreateGroup": [{ "Path": 0, "GroupName": 0 }, { "Group": -15 }],
     "CreateInstanceProfile": [
-      {
-        "InstanceProfileName": 0,
-        "Path": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }]
-      },
-      {
-        "InstanceProfile": {
-          "Path": 0,
-          "InstanceProfileName": 0,
-          "InstanceProfileId": 0,
-          "Arn": 0,
-          "CreateDate": 3,
-          "Roles": [
-            {
-              "Path": 0,
-              "RoleName": 0,
-              "RoleId": 0,
-              "Arn": 0,
-              "CreateDate": 3,
-              "AssumeRolePolicyDocument": 0,
-              "Description": 0,
-              "MaxSessionDuration": 1,
-              "MaxSigninSessionDuration": 1,
-              "PermissionsBoundary": {
-                "PermissionsBoundaryType": 0,
-                "PermissionsBoundaryArn": 0
-              },
-              "Tags": [{ "Key": 0, "Value": 0 }],
-              "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-              "SourceRoleTemplate": {
-                "TemplateArn": 0,
-                "TemplateMinorVersion": 1
-              }
-            }
-          ],
-          "Tags": [{ "Key": 0, "Value": 0 }]
-        }
-      }
+      { "InstanceProfileName": 0, "Path": 0, "Tags": -4 },
+      -17
     ],
     "CreateLoginProfile": [
       {
@@ -132,30 +53,18 @@
         "PasswordResetRequired": 2,
         "MaxSigninSessionDuration": 1
       },
-      {
-        "LoginProfile": {
-          "UserName": 0,
-          "CreateDate": 3,
-          "PasswordResetRequired": 2,
-          "MaxSigninSessionDuration": 1
-        }
-      }
+      -18
     ],
     "CreateOpenIDConnectProvider": [
       {
         "Url": 0,
         "ClientIDList": [0],
         "ThumbprintList": [0],
-        "Tags": [{ "Key": 0, "Value": 0 }],
-        "ContextProvider": {
-          "KeyDefinitionList": [{ "SourceKey": 0, "TargetKey": 0 }],
-          "SubjectSourceKey": 0,
-          "SubjectTypeValue": 0,
-          "SubjectTypeSourceKey": 0
-        },
+        "Tags": -4,
+        "ContextProvider": -19,
         "IdentityCenterInstanceArn": 0
       },
-      { "OpenIDConnectProviderArn": 0, "Tags": [{ "Key": 0, "Value": 0 }] }
+      -20
     ],
     "CreatePolicy": [
       {
@@ -163,35 +72,13 @@
         "Path": 0,
         "PolicyDocument": 0,
         "Description": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }]
+        "Tags": -4
       },
-      {
-        "Policy": {
-          "PolicyName": 0,
-          "PolicyId": 0,
-          "Arn": 0,
-          "Path": 0,
-          "DefaultVersionId": 0,
-          "AttachmentCount": 1,
-          "PermissionsBoundaryUsageCount": 1,
-          "IsAttachable": 2,
-          "Description": 0,
-          "CreateDate": 3,
-          "UpdateDate": 3,
-          "Tags": [{ "Key": 0, "Value": 0 }]
-        }
-      }
+      { "Policy": -21 }
     ],
     "CreatePolicyVersion": [
       { "PolicyArn": 0, "PolicyDocument": 0, "SetAsDefault": 2 },
-      {
-        "PolicyVersion": {
-          "Document": 0,
-          "VersionId": 0,
-          "IsDefaultVersion": 2,
-          "CreateDate": 3
-        }
-      }
+      -23
     ],
     "CreateRole": [
       {
@@ -202,137 +89,37 @@
         "MaxSessionDuration": 1,
         "MaxSigninSessionDuration": 1,
         "PermissionsBoundary": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }]
+        "Tags": -4
       },
-      {
-        "Role": {
-          "Path": 0,
-          "RoleName": 0,
-          "RoleId": 0,
-          "Arn": 0,
-          "CreateDate": 3,
-          "AssumeRolePolicyDocument": 0,
-          "Description": 0,
-          "MaxSessionDuration": 1,
-          "MaxSigninSessionDuration": 1,
-          "PermissionsBoundary": {
-            "PermissionsBoundaryType": 0,
-            "PermissionsBoundaryArn": 0
-          },
-          "Tags": [{ "Key": 0, "Value": 0 }],
-          "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-          "SourceRoleTemplate": { "TemplateArn": 0, "TemplateMinorVersion": 1 }
-        }
-      }
+      { "Role": -6 }
     ],
     "CreateSAMLProvider": [
       {
         "SAMLMetadataDocument": 0,
         "Name": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }],
+        "Tags": -4,
         "AssertionEncryptionMode": 0,
         "AddPrivateKey": 0,
-        "ContextProvider": {
-          "KeyDefinitionList": [{ "SourceKey": 0, "TargetKey": 0 }],
-          "SubjectSourceKey": 0,
-          "SubjectTypeValue": 0,
-          "SubjectTypeSourceKey": 0
-        },
+        "ContextProvider": -19,
         "IdentityCenterInstanceArn": 0
       },
-      { "SAMLProviderArn": 0, "Tags": [{ "Key": 0, "Value": 0 }] }
+      -24
     ],
     "CreateServiceLinkedRole": [
       { "AWSServiceName": 0, "Description": 0, "CustomSuffix": 0 },
-      {
-        "Role": {
-          "Path": 0,
-          "RoleName": 0,
-          "RoleId": 0,
-          "Arn": 0,
-          "CreateDate": 3,
-          "AssumeRolePolicyDocument": 0,
-          "Description": 0,
-          "MaxSessionDuration": 1,
-          "MaxSigninSessionDuration": 1,
-          "PermissionsBoundary": {
-            "PermissionsBoundaryType": 0,
-            "PermissionsBoundaryArn": 0
-          },
-          "Tags": [{ "Key": 0, "Value": 0 }],
-          "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-          "SourceRoleTemplate": { "TemplateArn": 0, "TemplateMinorVersion": 1 }
-        }
-      }
+      { "Role": -6 }
     ],
     "CreateServiceSpecificCredential": [
       { "UserName": 0, "ServiceName": 0, "CredentialAgeDays": 1 },
-      {
-        "ServiceSpecificCredential": {
-          "CreateDate": 3,
-          "ExpirationDate": 3,
-          "ServiceName": 0,
-          "ServiceUserName": 0,
-          "ServicePassword": 0,
-          "ServiceCredentialAlias": 0,
-          "ServiceCredentialSecret": 0,
-          "ServiceSpecificCredentialId": 0,
-          "UserName": 0,
-          "Status": 0
-        }
-      }
+      -25
     ],
     "CreateUser": [
-      {
-        "Path": 0,
-        "UserName": 0,
-        "PermissionsBoundary": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }]
-      },
-      {
-        "User": {
-          "Path": 0,
-          "UserName": 0,
-          "UserId": 0,
-          "Arn": 0,
-          "CreateDate": 3,
-          "PasswordLastUsed": 3,
-          "PermissionsBoundary": {
-            "PermissionsBoundaryType": 0,
-            "PermissionsBoundaryArn": 0
-          },
-          "Tags": [{ "Key": 0, "Value": 0 }]
-        }
-      }
+      { "Path": 0, "UserName": 0, "PermissionsBoundary": 0, "Tags": -4 },
+      { "User": -26 }
     ],
     "CreateVirtualMFADevice": [
-      {
-        "Path": 0,
-        "VirtualMFADeviceName": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }]
-      },
-      {
-        "VirtualMFADevice": {
-          "SerialNumber": 0,
-          "Base32StringSeed": 4,
-          "QRCodePNG": 4,
-          "User": {
-            "Path": 0,
-            "UserName": 0,
-            "UserId": 0,
-            "Arn": 0,
-            "CreateDate": 3,
-            "PasswordLastUsed": 3,
-            "PermissionsBoundary": {
-              "PermissionsBoundaryType": 0,
-              "PermissionsBoundaryArn": 0
-            },
-            "Tags": [{ "Key": 0, "Value": 0 }]
-          },
-          "EnableDate": 3,
-          "Tags": [{ "Key": 0, "Value": 0 }]
-        }
-      }
+      { "Path": 0, "VirtualMFADeviceName": 0, "Tags": -4 },
+      { "VirtualMFADevice": -27 }
     ],
     "CreateWorkloadIdentityProvider": [
       {
@@ -341,50 +128,11 @@
         "Scheme": 0,
         "WorkloadIdentityDomain": 0,
         "ResourceScope": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }]
+        "Tags": -4
       },
-      {
-        "Arn": 0,
-        "ResourceScope": 0,
-        "ProviderName": 0,
-        "ProviderId": 0,
-        "Description": 0,
-        "Scheme": 0,
-        "WorkloadIdentityDomain": 0,
-        "OutboundSigners": {
-          "X509": [
-            {
-              "Configuration": { "CertificateAuthorityId": 0, "AccountId": 0 },
-              "Status": 0,
-              "StartSigningTime": 3,
-              "EndSigningTime": 3,
-              "DiscoveryExpirationTime": 3
-            }
-          ],
-          "Jwt": [
-            {
-              "SigningAlgorithm": 0,
-              "Configuration": { "KeyAlgorithm": 0 },
-              "StartSigningTime": 3
-            }
-          ],
-          "OidcIssuerUri": 0,
-          "BundleEndpointUrl": 0
-        },
-        "Tags": [{ "Key": 0, "Value": 0 }],
-        "CreateDate": 3
-      }
+      -30
     ],
-    "CreateWorkloadIdentityProviderOutboundSigner": [
-      {
-        "WorkloadIdentityProviderArn": 0,
-        "OutboundSigner": {
-          "X509": { "CertificateAuthorityId": 0, "AccountId": 0 }
-        },
-        "SigningDelayInHours": 1
-      },
-      {}
-    ],
+    "CreateWorkloadIdentityProviderOutboundSigner": -31,
     "CreateWorkloadIdentityTemplate": [
       {
         "Name": 0,
@@ -394,10 +142,10 @@
         "PathPrefix": 0,
         "PathPattern": 0,
         "AttestationPolicy": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }],
+        "Tags": -4,
         "TemplateDefinition": {
           "TemplateDefinitionArn": 0,
-          "ReplacementValues": ["key", "value", { "Values": [0] }]
+          "ReplacementValues": -2
         }
       },
       {
@@ -410,109 +158,64 @@
         "PathPrefix": 0,
         "PathPattern": 0,
         "AttestationPolicy": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }],
+        "Tags": -4,
         "CreateDate": 3
       }
     ],
     "DeactivateMFADevice": [{ "UserName": 0, "SerialNumber": 0 }, {}],
     "DeleteAccessKey": [{ "UserName": 0, "AccessKeyId": 0 }, {}],
-    "DeleteAccountAlias": [{ "AccountAlias": 0 }, {}],
+    "DeleteAccountAlias": -13,
     "DeleteAccountPasswordPolicy": [{}, {}],
     "DeleteGroup": [{ "GroupName": 0 }, {}],
-    "DeleteGroupPolicy": [{ "GroupName": 0, "PolicyName": 0 }, {}],
-    "DeleteInstanceProfile": [{ "InstanceProfileName": 0 }, {}],
-    "DeleteLoginProfile": [{ "UserName": 0 }, {}],
-    "DeleteOpenIDConnectProvider": [{ "OpenIDConnectProviderArn": 0 }, {}],
+    "DeleteGroupPolicy": [-32, {}],
+    "DeleteInstanceProfile": [-33, {}],
+    "DeleteLoginProfile": -34,
+    "DeleteOpenIDConnectProvider": [-35, {}],
     "DeletePolicy": [{ "PolicyArn": 0 }, {}],
-    "DeletePolicyVersion": [{ "PolicyArn": 0, "VersionId": 0 }, {}],
-    "DeleteRole": [{ "RoleName": 0 }, {}],
-    "DeleteRolePermissionsBoundary": [{ "RoleName": 0 }, {}],
-    "DeleteRolePolicy": [{ "RoleName": 0, "PolicyName": 0 }, {}],
-    "DeleteSAMLProvider": [{ "SAMLProviderArn": 0 }, {}],
+    "DeletePolicyVersion": [-36, {}],
+    "DeleteRole": -37,
+    "DeleteRolePermissionsBoundary": -37,
+    "DeleteRolePolicy": [-38, {}],
+    "DeleteSAMLProvider": [-39, {}],
     "DeleteSSHPublicKey": [{ "UserName": 0, "SSHPublicKeyId": 0 }, {}],
-    "DeleteServerCertificate": [{ "ServerCertificateName": 0 }, {}],
-    "DeleteServiceLinkedRole": [{ "RoleName": 0 }, { "DeletionTaskId": 0 }],
-    "DeleteServiceSpecificCredential": [
-      { "UserName": 0, "ServiceSpecificCredentialId": 0 },
-      {}
-    ],
+    "DeleteServerCertificate": [-40, {}],
+    "DeleteServiceLinkedRole": [{ "RoleName": 0 }, -41],
+    "DeleteServiceSpecificCredential": [-42, {}],
     "DeleteSigningCertificate": [{ "UserName": 0, "CertificateId": 0 }, {}],
-    "DeleteUser": [{ "UserName": 0 }, {}],
-    "DeleteUserPermissionsBoundary": [{ "UserName": 0 }, {}],
-    "DeleteUserPolicy": [{ "UserName": 0, "PolicyName": 0 }, {}],
+    "DeleteUser": -34,
+    "DeleteUserPermissionsBoundary": -34,
+    "DeleteUserPolicy": [-43, {}],
     "DeleteVirtualMFADevice": [{ "SerialNumber": 0 }, {}],
-    "DeleteWorkloadIdentityProvider": [
-      { "WorkloadIdentityProviderArn": 0 },
-      { "DeletionTaskId": 0 }
-    ],
+    "DeleteWorkloadIdentityProvider": [-44, -41],
     "DeleteWorkloadIdentityProviderOutboundSigner": [
+      { "WorkloadIdentityProviderArn": 0, "OutboundSigner": { "X509": -28 } },
       {
         "WorkloadIdentityProviderArn": 0,
-        "OutboundSigner": {
-          "X509": { "CertificateAuthorityId": 0, "AccountId": 0 }
-        }
-      },
-      {
-        "WorkloadIdentityProviderArn": 0,
-        "OutboundSigner": {
-          "X509": { "CertificateAuthorityId": 0, "AccountId": 0 }
-        },
+        "OutboundSigner": { "X509": -28 },
         "Status": 0
       }
     ],
-    "DeleteWorkloadIdentityProviderResourcePolicy": [
-      { "WorkloadIdentityProviderArn": 0 },
-      {}
-    ],
+    "DeleteWorkloadIdentityProviderResourcePolicy": [-44, {}],
     "DeleteWorkloadIdentityTemplate": [
-      { "WorkloadIdentityTemplateArn": 0 },
+      -45,
       { "WorkloadIdentityTemplateArn": 0, "Status": 0 }
     ],
-    "DeleteWorkloadIdentityTemplateAttestationPolicy": [
-      { "WorkloadIdentityTemplateArn": 0 },
-      {}
-    ],
-    "DetachGroupPolicy": [{ "GroupName": 0, "PolicyArn": 0 }, {}],
-    "DetachRolePolicy": [{ "RoleName": 0, "PolicyArn": 0 }, {}],
-    "DetachUserPolicy": [{ "UserName": 0, "PolicyArn": 0 }, {}],
-    "DisableOrganizationLevelResources": [
-      {},
-      { "OrganizationId": 0, "EnabledFeatures": [0] }
-    ],
-    "DisableOrganizationsRootCredentialsManagement": [
-      {},
-      { "OrganizationId": 0, "EnabledFeatures": [0] }
-    ],
-    "DisableOrganizationsRootSessions": [
-      {},
-      { "OrganizationId": 0, "EnabledFeatures": [0] }
-    ],
+    "DeleteWorkloadIdentityTemplateAttestationPolicy": [-45, {}],
+    "DetachGroupPolicy": -10,
+    "DetachRolePolicy": -11,
+    "DetachUserPolicy": -12,
+    "DisableOrganizationLevelResources": -46,
+    "DisableOrganizationsRootCredentialsManagement": -46,
+    "DisableOrganizationsRootSessions": -46,
     "DisableOutboundWebIdentityFederation": [{}, {}],
     "DisableWorkloadIdentityProviderOutboundSigner": [
       { "WorkloadIdentityProviderArn": 0, "SignerType": 0 },
       {}
     ],
-    "EnableMFADevice": [
-      {
-        "UserName": 0,
-        "SerialNumber": 0,
-        "AuthenticationCode1": 0,
-        "AuthenticationCode2": 0
-      },
-      {}
-    ],
-    "EnableOrganizationLevelResources": [
-      {},
-      { "OrganizationId": 0, "EnabledFeatures": [0] }
-    ],
-    "EnableOrganizationsRootCredentialsManagement": [
-      {},
-      { "OrganizationId": 0, "EnabledFeatures": [0] }
-    ],
-    "EnableOrganizationsRootSessions": [
-      {},
-      { "OrganizationId": 0, "EnabledFeatures": [0] }
-    ],
+    "EnableMFADevice": -47,
+    "EnableOrganizationLevelResources": -46,
+    "EnableOrganizationsRootCredentialsManagement": -46,
+    "EnableOrganizationsRootSessions": -46,
     "EnableOutboundWebIdentityFederation": [{}, { "IssuerIdentifier": 0 }],
     "EnableWorkloadIdentityProviderOutboundSigner": [
       {
@@ -552,14 +255,11 @@
             "UserId": 0,
             "Arn": 0,
             "CreateDate": 3,
-            "UserPolicyList": [{ "PolicyName": 0, "PolicyDocument": 0 }],
+            "UserPolicyList": -48,
             "GroupList": [0],
-            "AttachedManagedPolicies": [{ "PolicyName": 0, "PolicyArn": 0 }],
-            "PermissionsBoundary": {
-              "PermissionsBoundaryType": 0,
-              "PermissionsBoundaryArn": 0
-            },
-            "Tags": [{ "Key": 0, "Value": 0 }]
+            "AttachedManagedPolicies": -49,
+            "PermissionsBoundary": -3,
+            "Tags": -4
           }
         ],
         "GroupDetailList": [
@@ -569,8 +269,8 @@
             "GroupId": 0,
             "Arn": 0,
             "CreateDate": 3,
-            "GroupPolicyList": [{ "PolicyName": 0, "PolicyDocument": 0 }],
-            "AttachedManagedPolicies": [{ "PolicyName": 0, "PolicyArn": 0 }]
+            "GroupPolicyList": -48,
+            "AttachedManagedPolicies": -49
           }
         ],
         "RoleDetailList": [
@@ -581,47 +281,12 @@
             "Arn": 0,
             "CreateDate": 3,
             "AssumeRolePolicyDocument": 0,
-            "InstanceProfileList": [
-              {
-                "Path": 0,
-                "InstanceProfileName": 0,
-                "InstanceProfileId": 0,
-                "Arn": 0,
-                "CreateDate": 3,
-                "Roles": [
-                  {
-                    "Path": 0,
-                    "RoleName": 0,
-                    "RoleId": 0,
-                    "Arn": 0,
-                    "CreateDate": 3,
-                    "AssumeRolePolicyDocument": 0,
-                    "Description": 0,
-                    "MaxSessionDuration": 1,
-                    "MaxSigninSessionDuration": 1,
-                    "PermissionsBoundary": {
-                      "PermissionsBoundaryType": 0,
-                      "PermissionsBoundaryArn": 0
-                    },
-                    "Tags": [{ "Key": 0, "Value": 0 }],
-                    "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-                    "SourceRoleTemplate": {
-                      "TemplateArn": 0,
-                      "TemplateMinorVersion": 1
-                    }
-                  }
-                ],
-                "Tags": [{ "Key": 0, "Value": 0 }]
-              }
-            ],
-            "RolePolicyList": [{ "PolicyName": 0, "PolicyDocument": 0 }],
-            "AttachedManagedPolicies": [{ "PolicyName": 0, "PolicyArn": 0 }],
-            "PermissionsBoundary": {
-              "PermissionsBoundaryType": 0,
-              "PermissionsBoundaryArn": 0
-            },
-            "Tags": [{ "Key": 0, "Value": 0 }],
-            "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 }
+            "InstanceProfileList": [-16],
+            "RolePolicyList": -48,
+            "AttachedManagedPolicies": -49,
+            "PermissionsBoundary": -3,
+            "Tags": -4,
+            "RoleLastUsed": -5
           }
         ],
         "Policies": [
@@ -637,14 +302,7 @@
             "Description": 0,
             "CreateDate": 3,
             "UpdateDate": 3,
-            "PolicyVersionList": [
-              {
-                "Document": 0,
-                "VersionId": 0,
-                "IsDefaultVersion": 2,
-                "CreateDate": 3
-              }
-            ]
+            "PolicyVersionList": [-22]
           }
         ],
         "IsTruncated": 2,
@@ -668,15 +326,12 @@
         }
       }
     ],
-    "GetAccountProperties": [{}, { "Properties": ["key", "value", 0] }],
+    "GetAccountProperties": [{}, -51],
     "GetAccountSummary": [{}, { "SummaryMap": ["key", "value", 1] }],
-    "GetContextKeysForCustomPolicy": [
-      { "PolicyInputList": [0] },
-      { "ContextKeyNames": [0] }
-    ],
+    "GetContextKeysForCustomPolicy": [{ "PolicyInputList": [0] }, -52],
     "GetContextKeysForPrincipalPolicy": [
       { "PolicySourceArn": 0, "PolicyInputList": [0] },
-      { "ContextKeyNames": [0] }
+      -52
     ],
     "GetCredentialReport": [
       {},
@@ -685,142 +340,40 @@
     "GetDelegationRequest": [
       { "DelegationRequestId": 0, "DelegationPermissionCheck": 2 },
       {
-        "DelegationRequest": {
-          "DelegationRequestId": 0,
-          "OwnerAccountId": 0,
-          "Description": 0,
-          "RequestMessage": 0,
-          "Permissions": {
-            "PolicyTemplateArn": 0,
-            "Parameters": [{ "Name": 0, "Values": [0], "Type": 0 }]
-          },
-          "PermissionPolicy": 0,
-          "RolePermissionRestrictionArns": [0],
-          "OwnerId": 0,
-          "ApproverId": 0,
-          "State": 0,
-          "ExpirationTime": 3,
-          "RequestorId": 0,
-          "RequestorName": 0,
-          "CreateDate": 3,
-          "SessionDuration": 1,
-          "RedirectUrl": 0,
-          "Notes": 0,
-          "RejectionReason": 0,
-          "OnlySendByOwner": 2,
-          "UpdatedTime": 3
-        },
+        "DelegationRequest": -53,
         "PermissionCheckStatus": 0,
         "PermissionCheckResult": 0
       }
     ],
     "GetGroup": [
-      { "GroupName": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "Group": {
-          "Path": 0,
-          "GroupName": 0,
-          "GroupId": 0,
-          "Arn": 0,
-          "CreateDate": 3
-        },
-        "Users": [
-          {
-            "Path": 0,
-            "UserName": 0,
-            "UserId": 0,
-            "Arn": 0,
-            "CreateDate": 3,
-            "PasswordLastUsed": 3,
-            "PermissionsBoundary": {
-              "PermissionsBoundaryType": 0,
-              "PermissionsBoundaryArn": 0
-            },
-            "Tags": [{ "Key": 0, "Value": 0 }]
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      -54,
+      { "Group": -15, "Users": [-26], "IsTruncated": 2, "Marker": 0 }
     ],
-    "GetGroupPolicy": [
-      { "GroupName": 0, "PolicyName": 0 },
-      { "GroupName": 0, "PolicyName": 0, "PolicyDocument": 0 }
-    ],
+    "GetGroupPolicy": [-32, -55],
     "GetHumanReadableSummary": [
       { "EntityArn": 0, "Locale": 0 },
       { "SummaryContent": 0, "Locale": 0, "SummaryState": 0 }
     ],
-    "GetInstanceProfile": [
-      { "InstanceProfileName": 0 },
-      {
-        "InstanceProfile": {
-          "Path": 0,
-          "InstanceProfileName": 0,
-          "InstanceProfileId": 0,
-          "Arn": 0,
-          "CreateDate": 3,
-          "Roles": [
-            {
-              "Path": 0,
-              "RoleName": 0,
-              "RoleId": 0,
-              "Arn": 0,
-              "CreateDate": 3,
-              "AssumeRolePolicyDocument": 0,
-              "Description": 0,
-              "MaxSessionDuration": 1,
-              "MaxSigninSessionDuration": 1,
-              "PermissionsBoundary": {
-                "PermissionsBoundaryType": 0,
-                "PermissionsBoundaryArn": 0
-              },
-              "Tags": [{ "Key": 0, "Value": 0 }],
-              "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-              "SourceRoleTemplate": {
-                "TemplateArn": 0,
-                "TemplateMinorVersion": 1
-              }
-            }
-          ],
-          "Tags": [{ "Key": 0, "Value": 0 }]
-        }
-      }
-    ],
-    "GetLoginProfile": [
-      { "UserName": 0 },
-      {
-        "LoginProfile": {
-          "UserName": 0,
-          "CreateDate": 3,
-          "PasswordResetRequired": 2,
-          "MaxSigninSessionDuration": 1
-        }
-      }
-    ],
+    "GetInstanceProfile": [-33, -17],
+    "GetLoginProfile": [{ "UserName": 0 }, -18],
     "GetMFADevice": [
       { "SerialNumber": 0, "UserName": 0 },
       {
         "UserName": 0,
         "SerialNumber": 0,
         "EnableDate": 3,
-        "Certifications": ["key", "value", 0]
+        "Certifications": -50
       }
     ],
     "GetOpenIDConnectProvider": [
-      { "OpenIDConnectProviderArn": 0 },
+      -35,
       {
         "Url": 0,
         "ClientIDList": [0],
         "ThumbprintList": [0],
         "CreateDate": 3,
-        "Tags": [{ "Key": 0, "Value": 0 }],
-        "ContextProvider": {
-          "KeyDefinitionList": [{ "SourceKey": 0, "TargetKey": 0 }],
-          "SubjectSourceKey": 0,
-          "SubjectTypeValue": 0,
-          "SubjectTypeSourceKey": 0
-        },
+        "Tags": -4,
+        "ContextProvider": -19,
         "IdentityCenterInstanceArn": 0,
         "IdentityStoreArn": 0
       }
@@ -845,70 +398,17 @@
         ],
         "IsTruncated": 2,
         "Marker": 0,
-        "ErrorDetails": { "Message": 0, "Code": 0 }
+        "ErrorDetails": -56
       }
     ],
     "GetOutboundWebIdentityFederationInfo": [
       {},
       { "IssuerIdentifier": 0, "JwtVendingEnabled": 2 }
     ],
-    "GetPolicy": [
-      { "PolicyArn": 0 },
-      {
-        "Policy": {
-          "PolicyName": 0,
-          "PolicyId": 0,
-          "Arn": 0,
-          "Path": 0,
-          "DefaultVersionId": 0,
-          "AttachmentCount": 1,
-          "PermissionsBoundaryUsageCount": 1,
-          "IsAttachable": 2,
-          "Description": 0,
-          "CreateDate": 3,
-          "UpdateDate": 3,
-          "Tags": [{ "Key": 0, "Value": 0 }]
-        }
-      }
-    ],
-    "GetPolicyVersion": [
-      { "PolicyArn": 0, "VersionId": 0 },
-      {
-        "PolicyVersion": {
-          "Document": 0,
-          "VersionId": 0,
-          "IsDefaultVersion": 2,
-          "CreateDate": 3
-        }
-      }
-    ],
-    "GetRole": [
-      { "RoleName": 0 },
-      {
-        "Role": {
-          "Path": 0,
-          "RoleName": 0,
-          "RoleId": 0,
-          "Arn": 0,
-          "CreateDate": 3,
-          "AssumeRolePolicyDocument": 0,
-          "Description": 0,
-          "MaxSessionDuration": 1,
-          "MaxSigninSessionDuration": 1,
-          "PermissionsBoundary": {
-            "PermissionsBoundaryType": 0,
-            "PermissionsBoundaryArn": 0
-          },
-          "Tags": [{ "Key": 0, "Value": 0 }],
-          "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-          "SourceRoleTemplate": { "TemplateArn": 0, "TemplateMinorVersion": 1 }
-        }
-      }
-    ],
-    "GetRolePolicy": [
-      { "RoleName": 0, "PolicyName": 0 },
-      { "RoleName": 0, "PolicyName": 0, "PolicyDocument": 0 }
-    ],
+    "GetPolicy": [{ "PolicyArn": 0 }, { "Policy": -21 }],
+    "GetPolicyVersion": [-36, -23],
+    "GetRole": [{ "RoleName": 0 }, { "Role": -6 }],
+    "GetRolePolicy": [-38, -57],
     "GetRoleTemplateVersion": [
       { "TemplateArn": 0, "MinorVersion": 1 },
       {
@@ -927,7 +427,7 @@
           "RolePathPattern": 0,
           "RoleDescriptionPattern": 0,
           "AssumeRolePolicyDocumentTemplate": 0,
-          "InlinePolicyTemplates": [{ "PolicyName": 0, "PolicyDocument": 0 }],
+          "InlinePolicyTemplates": -48,
           "ManagedPolicyArns": [0],
           "PermissionBoundaryArn": 0,
           "ParametersDefinition": [
@@ -941,7 +441,7 @@
               "Immutable": 2
             }
           ],
-          "RoleTagsTemplate": [{ "Key": 0, "Value": 0 }],
+          "RoleTagsTemplate": -4,
           "MaxSessionDuration": 1,
           "VersionEnabled": 2,
           "CreateTimestamp": 3,
@@ -950,20 +450,15 @@
       }
     ],
     "GetSAMLProvider": [
-      { "SAMLProviderArn": 0 },
+      -39,
       {
         "SAMLProviderUUID": 0,
         "SAMLMetadataDocument": 0,
-        "ContextProvider": {
-          "KeyDefinitionList": [{ "SourceKey": 0, "TargetKey": 0 }],
-          "SubjectSourceKey": 0,
-          "SubjectTypeValue": 0,
-          "SubjectTypeSourceKey": 0
-        },
+        "ContextProvider": -19,
         "SAMLKeyHashes": [{ "IssuerURL": 0, "KeyHashes": [0] }],
         "CreateDate": 3,
         "ValidUntil": 3,
-        "Tags": [{ "Key": 0, "Value": 0 }],
+        "Tags": -4,
         "AssertionEncryptionMode": 0,
         "PrivateKeyList": [{ "KeyId": 0, "Timestamp": 3 }],
         "IdentityCenterInstanceArn": 0,
@@ -972,32 +467,16 @@
     ],
     "GetSSHPublicKey": [
       { "UserName": 0, "SSHPublicKeyId": 0, "Encoding": 0 },
-      {
-        "SSHPublicKey": {
-          "UserName": 0,
-          "SSHPublicKeyId": 0,
-          "Fingerprint": 0,
-          "SSHPublicKeyBody": 0,
-          "Status": 0,
-          "UploadDate": 3
-        }
-      }
+      -58
     ],
     "GetServerCertificate": [
-      { "ServerCertificateName": 0 },
+      -40,
       {
         "ServerCertificate": {
-          "ServerCertificateMetadata": {
-            "Path": 0,
-            "ServerCertificateName": 0,
-            "ServerCertificateId": 0,
-            "Arn": 0,
-            "UploadDate": 3,
-            "Expiration": 3
-          },
+          "ServerCertificateMetadata": -59,
           "CertificateBody": 0,
           "CertificateChain": 0,
-          "Tags": [{ "Key": 0, "Value": 0 }]
+          "Tags": -4
         }
       }
     ],
@@ -1028,7 +507,7 @@
         "JobCompletionDate": 3,
         "IsTruncated": 2,
         "Marker": 0,
-        "Error": { "Message": 0, "Code": 0 }
+        "Error": -56
       }
     ],
     "GetServiceLastAccessedDetailsWithEntities": [
@@ -1051,11 +530,11 @@
         ],
         "IsTruncated": 2,
         "Marker": 0,
-        "Error": { "Message": 0, "Code": 0 }
+        "Error": -56
       }
     ],
     "GetServiceLinkedRoleDeletionStatus": [
-      { "DeletionTaskId": 0 },
+      -41,
       {
         "Status": 0,
         "Reason": {
@@ -1064,72 +543,19 @@
         }
       }
     ],
-    "GetUser": [
-      { "UserName": 0 },
-      {
-        "User": {
-          "Path": 0,
-          "UserName": 0,
-          "UserId": 0,
-          "Arn": 0,
-          "CreateDate": 3,
-          "PasswordLastUsed": 3,
-          "PermissionsBoundary": {
-            "PermissionsBoundaryType": 0,
-            "PermissionsBoundaryArn": 0
-          },
-          "Tags": [{ "Key": 0, "Value": 0 }]
-        }
-      }
-    ],
-    "GetUserPolicy": [
-      { "UserName": 0, "PolicyName": 0 },
-      { "UserName": 0, "PolicyName": 0, "PolicyDocument": 0 }
-    ],
-    "GetWorkloadIdentityProvider": [
-      { "WorkloadIdentityProviderArn": 0 },
-      {
-        "Arn": 0,
-        "ResourceScope": 0,
-        "ProviderName": 0,
-        "ProviderId": 0,
-        "Description": 0,
-        "Scheme": 0,
-        "WorkloadIdentityDomain": 0,
-        "OutboundSigners": {
-          "X509": [
-            {
-              "Configuration": { "CertificateAuthorityId": 0, "AccountId": 0 },
-              "Status": 0,
-              "StartSigningTime": 3,
-              "EndSigningTime": 3,
-              "DiscoveryExpirationTime": 3
-            }
-          ],
-          "Jwt": [
-            {
-              "SigningAlgorithm": 0,
-              "Configuration": { "KeyAlgorithm": 0 },
-              "StartSigningTime": 3
-            }
-          ],
-          "OidcIssuerUri": 0,
-          "BundleEndpointUrl": 0
-        },
-        "Tags": [{ "Key": 0, "Value": 0 }],
-        "CreateDate": 3
-      }
-    ],
+    "GetUser": [{ "UserName": 0 }, { "User": -26 }],
+    "GetUserPolicy": [-43, -60],
+    "GetWorkloadIdentityProvider": [-44, -30],
     "GetWorkloadIdentityProviderDeletionStatus": [
-      { "DeletionTaskId": 0 },
+      -41,
       { "WorkloadIdentityProviderArn": 0, "Status": 0 }
     ],
     "GetWorkloadIdentityProviderResourcePolicy": [
-      { "WorkloadIdentityProviderArn": 0 },
+      -44,
       { "Arn": 0, "PolicyDocument": 0 }
     ],
     "GetWorkloadIdentityTemplate": [
-      { "WorkloadIdentityTemplateArn": 0 },
+      -45,
       {
         "Name": 0,
         "TemplateId": 0,
@@ -1139,16 +565,13 @@
         "WorkloadIdentityProviderArn": 0,
         "PathPrefix": 0,
         "PathPattern": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }],
+        "Tags": -4,
         "CreateDate": 3
       }
     ],
-    "GetWorkloadIdentityTemplateAttestationPolicy": [
-      { "WorkloadIdentityTemplateArn": 0 },
-      { "WorkloadIdentityTemplateArn": 0, "AttestationPolicy": 0 }
-    ],
+    "GetWorkloadIdentityTemplateAttestationPolicy": [-45, -61],
     "ListAccessKeys": [
-      { "UserName": 0, "Marker": 0, "MaxItems": 1 },
+      -62,
       {
         "AccessKeyMetadata": [
           { "UserName": 0, "AccessKeyId": 0, "Status": 0, "CreateDate": 3 }
@@ -1163,61 +586,19 @@
     ],
     "ListAttachedGroupPolicies": [
       { "GroupName": 0, "PathPrefix": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "AttachedPolicies": [{ "PolicyName": 0, "PolicyArn": 0 }],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      -63
     ],
     "ListAttachedRolePolicies": [
       { "RoleName": 0, "PathPrefix": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "AttachedPolicies": [{ "PolicyName": 0, "PolicyArn": 0 }],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      -63
     ],
     "ListAttachedUserPolicies": [
       { "UserName": 0, "PathPrefix": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "AttachedPolicies": [{ "PolicyName": 0, "PolicyArn": 0 }],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      -63
     ],
     "ListDelegationRequests": [
       { "OwnerId": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "DelegationRequests": [
-          {
-            "DelegationRequestId": 0,
-            "OwnerAccountId": 0,
-            "Description": 0,
-            "RequestMessage": 0,
-            "Permissions": {
-              "PolicyTemplateArn": 0,
-              "Parameters": [{ "Name": 0, "Values": [0], "Type": 0 }]
-            },
-            "PermissionPolicy": 0,
-            "RolePermissionRestrictionArns": [0],
-            "OwnerId": 0,
-            "ApproverId": 0,
-            "State": 0,
-            "ExpirationTime": 3,
-            "RequestorId": 0,
-            "RequestorName": 0,
-            "CreateDate": 3,
-            "SessionDuration": 1,
-            "RedirectUrl": 0,
-            "Notes": 0,
-            "RejectionReason": 0,
-            "OnlySendByOwner": 2,
-            "UpdatedTime": 3
-          }
-        ],
-        "Marker": 0,
-        "isTruncated": 2
-      }
+      { "DelegationRequests": [-53], "Marker": 0, "isTruncated": 2 }
     ],
     "ListEntitiesForPolicy": [
       {
@@ -1236,120 +617,21 @@
         "Marker": 0
       }
     ],
-    "ListGroupPolicies": [
-      { "GroupName": 0, "Marker": 0, "MaxItems": 1 },
-      { "PolicyNames": [0], "IsTruncated": 2, "Marker": 0 }
-    ],
-    "ListGroups": [
-      { "PathPrefix": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "Groups": [
-          { "Path": 0, "GroupName": 0, "GroupId": 0, "Arn": 0, "CreateDate": 3 }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
-    ],
-    "ListGroupsForUser": [
-      { "UserName": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "Groups": [
-          { "Path": 0, "GroupName": 0, "GroupId": 0, "Arn": 0, "CreateDate": 3 }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
-    ],
+    "ListGroupPolicies": [-54, -64],
+    "ListGroups": [-65, -66],
+    "ListGroupsForUser": [-62, -66],
     "ListInstanceProfileTags": [
       { "InstanceProfileName": 0, "Marker": 0, "MaxItems": 1 },
-      { "Tags": [{ "Key": 0, "Value": 0 }], "IsTruncated": 2, "Marker": 0 }
+      -67
     ],
-    "ListInstanceProfiles": [
-      { "PathPrefix": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "InstanceProfiles": [
-          {
-            "Path": 0,
-            "InstanceProfileName": 0,
-            "InstanceProfileId": 0,
-            "Arn": 0,
-            "CreateDate": 3,
-            "Roles": [
-              {
-                "Path": 0,
-                "RoleName": 0,
-                "RoleId": 0,
-                "Arn": 0,
-                "CreateDate": 3,
-                "AssumeRolePolicyDocument": 0,
-                "Description": 0,
-                "MaxSessionDuration": 1,
-                "MaxSigninSessionDuration": 1,
-                "PermissionsBoundary": {
-                  "PermissionsBoundaryType": 0,
-                  "PermissionsBoundaryArn": 0
-                },
-                "Tags": [{ "Key": 0, "Value": 0 }],
-                "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-                "SourceRoleTemplate": {
-                  "TemplateArn": 0,
-                  "TemplateMinorVersion": 1
-                }
-              }
-            ],
-            "Tags": [{ "Key": 0, "Value": 0 }]
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
-    ],
-    "ListInstanceProfilesForRole": [
-      { "RoleName": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "InstanceProfiles": [
-          {
-            "Path": 0,
-            "InstanceProfileName": 0,
-            "InstanceProfileId": 0,
-            "Arn": 0,
-            "CreateDate": 3,
-            "Roles": [
-              {
-                "Path": 0,
-                "RoleName": 0,
-                "RoleId": 0,
-                "Arn": 0,
-                "CreateDate": 3,
-                "AssumeRolePolicyDocument": 0,
-                "Description": 0,
-                "MaxSessionDuration": 1,
-                "MaxSigninSessionDuration": 1,
-                "PermissionsBoundary": {
-                  "PermissionsBoundaryType": 0,
-                  "PermissionsBoundaryArn": 0
-                },
-                "Tags": [{ "Key": 0, "Value": 0 }],
-                "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-                "SourceRoleTemplate": {
-                  "TemplateArn": 0,
-                  "TemplateMinorVersion": 1
-                }
-              }
-            ],
-            "Tags": [{ "Key": 0, "Value": 0 }]
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
-    ],
+    "ListInstanceProfiles": [-65, -68],
+    "ListInstanceProfilesForRole": [-69, -68],
     "ListMFADeviceTags": [
       { "SerialNumber": 0, "Marker": 0, "MaxItems": 1 },
-      { "Tags": [{ "Key": 0, "Value": 0 }], "IsTruncated": 2, "Marker": 0 }
+      -67
     ],
     "ListMFADevices": [
-      { "UserName": 0, "Marker": 0, "MaxItems": 1 },
+      -62,
       {
         "MFADevices": [{ "UserName": 0, "SerialNumber": 0, "EnableDate": 3 }],
         "IsTruncated": 2,
@@ -1358,7 +640,7 @@
     ],
     "ListOpenIDConnectProviderTags": [
       { "OpenIDConnectProviderArn": 0, "Marker": 0, "MaxItems": 1 },
-      { "Tags": [{ "Key": 0, "Value": 0 }], "IsTruncated": 2, "Marker": 0 }
+      -67
     ],
     "ListOpenIDConnectProviders": [
       {},
@@ -1368,10 +650,7 @@
         ]
       }
     ],
-    "ListOrganizationsFeatures": [
-      {},
-      { "OrganizationId": 0, "EnabledFeatures": [0] }
-    ],
+    "ListOrganizationsFeatures": -46,
     "ListPolicies": [
       {
         "Scope": 0,
@@ -1381,26 +660,7 @@
         "Marker": 0,
         "MaxItems": 1
       },
-      {
-        "Policies": [
-          {
-            "PolicyName": 0,
-            "PolicyId": 0,
-            "Arn": 0,
-            "Path": 0,
-            "DefaultVersionId": 0,
-            "AttachmentCount": 1,
-            "PermissionsBoundaryUsageCount": 1,
-            "IsAttachable": 2,
-            "Description": 0,
-            "CreateDate": 3,
-            "UpdateDate": 3,
-            "Tags": [{ "Key": 0, "Value": 0 }]
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      { "Policies": [-21], "IsTruncated": 2, "Marker": 0 }
     ],
     "ListPoliciesGrantingServiceAccess": [
       { "Marker": 0, "Arn": 0, "ServiceNamespaces": [0] },
@@ -1423,66 +683,17 @@
         "Marker": 0
       }
     ],
-    "ListPolicyTags": [
-      { "PolicyArn": 0, "Marker": 0, "MaxItems": 1 },
-      { "Tags": [{ "Key": 0, "Value": 0 }], "IsTruncated": 2, "Marker": 0 }
-    ],
+    "ListPolicyTags": [-70, -67],
     "ListPolicyVersions": [
-      { "PolicyArn": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "Versions": [
-          {
-            "Document": 0,
-            "VersionId": 0,
-            "IsDefaultVersion": 2,
-            "CreateDate": 3
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      -70,
+      { "Versions": [-22], "IsTruncated": 2, "Marker": 0 }
     ],
-    "ListRolePolicies": [
-      { "RoleName": 0, "Marker": 0, "MaxItems": 1 },
-      { "PolicyNames": [0], "IsTruncated": 2, "Marker": 0 }
-    ],
-    "ListRoleTags": [
-      { "RoleName": 0, "Marker": 0, "MaxItems": 1 },
-      { "Tags": [{ "Key": 0, "Value": 0 }], "IsTruncated": 2, "Marker": 0 }
-    ],
-    "ListRoles": [
-      { "PathPrefix": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "Roles": [
-          {
-            "Path": 0,
-            "RoleName": 0,
-            "RoleId": 0,
-            "Arn": 0,
-            "CreateDate": 3,
-            "AssumeRolePolicyDocument": 0,
-            "Description": 0,
-            "MaxSessionDuration": 1,
-            "MaxSigninSessionDuration": 1,
-            "PermissionsBoundary": {
-              "PermissionsBoundaryType": 0,
-              "PermissionsBoundaryArn": 0
-            },
-            "Tags": [{ "Key": 0, "Value": 0 }],
-            "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-            "SourceRoleTemplate": {
-              "TemplateArn": 0,
-              "TemplateMinorVersion": 1
-            }
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
-    ],
+    "ListRolePolicies": [-69, -64],
+    "ListRoleTags": [-69, -67],
+    "ListRoles": [-65, { "Roles": [-6], "IsTruncated": 2, "Marker": 0 }],
     "ListSAMLProviderTags": [
       { "SAMLProviderArn": 0, "Marker": 0, "MaxItems": 1 },
-      { "Tags": [{ "Key": 0, "Value": 0 }], "IsTruncated": 2, "Marker": 0 }
+      -67
     ],
     "ListSAMLProviders": [
       {},
@@ -1498,7 +709,7 @@
       }
     ],
     "ListSSHPublicKeys": [
-      { "UserName": 0, "Marker": 0, "MaxItems": 1 },
+      -62,
       {
         "SSHPublicKeys": [
           { "UserName": 0, "SSHPublicKeyId": 0, "Status": 0, "UploadDate": 3 }
@@ -1509,24 +720,11 @@
     ],
     "ListServerCertificateTags": [
       { "ServerCertificateName": 0, "Marker": 0, "MaxItems": 1 },
-      { "Tags": [{ "Key": 0, "Value": 0 }], "IsTruncated": 2, "Marker": 0 }
+      -67
     ],
     "ListServerCertificates": [
-      { "PathPrefix": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "ServerCertificateMetadataList": [
-          {
-            "Path": 0,
-            "ServerCertificateName": 0,
-            "ServerCertificateId": 0,
-            "Arn": 0,
-            "UploadDate": 3,
-            "Expiration": 3
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      -65,
+      { "ServerCertificateMetadataList": [-59], "IsTruncated": 2, "Marker": 0 }
     ],
     "ListServiceSpecificCredentials": [
       {
@@ -1554,90 +752,23 @@
       }
     ],
     "ListSigningCertificates": [
-      { "UserName": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "Certificates": [
-          {
-            "UserName": 0,
-            "CertificateId": 0,
-            "CertificateBody": 0,
-            "Status": 0,
-            "UploadDate": 3
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      -62,
+      { "Certificates": [-71], "IsTruncated": 2, "Marker": 0 }
     ],
-    "ListUserPolicies": [
-      { "UserName": 0, "Marker": 0, "MaxItems": 1 },
-      { "PolicyNames": [0], "IsTruncated": 2, "Marker": 0 }
-    ],
-    "ListUserTags": [
-      { "UserName": 0, "Marker": 0, "MaxItems": 1 },
-      { "Tags": [{ "Key": 0, "Value": 0 }], "IsTruncated": 2, "Marker": 0 }
-    ],
-    "ListUsers": [
-      { "PathPrefix": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "Users": [
-          {
-            "Path": 0,
-            "UserName": 0,
-            "UserId": 0,
-            "Arn": 0,
-            "CreateDate": 3,
-            "PasswordLastUsed": 3,
-            "PermissionsBoundary": {
-              "PermissionsBoundaryType": 0,
-              "PermissionsBoundaryArn": 0
-            },
-            "Tags": [{ "Key": 0, "Value": 0 }]
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
-    ],
+    "ListUserPolicies": [-62, -64],
+    "ListUserTags": [-62, -67],
+    "ListUsers": [-65, { "Users": [-26], "IsTruncated": 2, "Marker": 0 }],
     "ListVirtualMFADevices": [
       { "AssignmentStatus": 0, "Marker": 0, "MaxItems": 1 },
-      {
-        "VirtualMFADevices": [
-          {
-            "SerialNumber": 0,
-            "Base32StringSeed": 4,
-            "QRCodePNG": 4,
-            "User": {
-              "Path": 0,
-              "UserName": 0,
-              "UserId": 0,
-              "Arn": 0,
-              "CreateDate": 3,
-              "PasswordLastUsed": 3,
-              "PermissionsBoundary": {
-                "PermissionsBoundaryType": 0,
-                "PermissionsBoundaryArn": 0
-              },
-              "Tags": [{ "Key": 0, "Value": 0 }]
-            },
-            "EnableDate": 3,
-            "Tags": [{ "Key": 0, "Value": 0 }]
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      { "VirtualMFADevices": [-27], "IsTruncated": 2, "Marker": 0 }
     ],
     "ListWorkloadIdentityProviderOutboundSigners": [
-      { "WorkloadIdentityProviderArn": 0, "Marker": 0, "MaxItems": 1 },
+      -72,
       {
         "OutboundSigners": [
           {
             "SignerType": 0,
-            "Configuration": {
-              "X509": { "CertificateAuthorityId": 0, "AccountId": 0 },
-              "Jwt": { "KeyAlgorithm": 0 }
-            },
+            "Configuration": { "X509": -28, "Jwt": -29 },
             "Status": 0,
             "SigningAlgorithm": 0,
             "StartSigningTime": 3,
@@ -1649,10 +780,7 @@
         "Marker": 0
       }
     ],
-    "ListWorkloadIdentityProviderTags": [
-      { "WorkloadIdentityProviderArn": 0, "Marker": 0, "MaxItems": 1 },
-      { "Tags": [{ "Key": 0, "Value": 0 }], "IsTruncated": 2, "Marker": 0 }
-    ],
+    "ListWorkloadIdentityProviderTags": [-72, -67],
     "ListWorkloadIdentityProviders": [
       { "ResourceScope": 0, "Marker": 0, "MaxItems": 1 },
       {
@@ -1674,7 +802,7 @@
     ],
     "ListWorkloadIdentityTemplateTags": [
       { "WorkloadIdentityTemplateArn": 0, "Marker": 0, "MaxItems": 1 },
-      { "Tags": [{ "Key": 0, "Value": 0 }], "IsTruncated": 2, "Marker": 0 }
+      -67
     ],
     "ListWorkloadIdentityTemplates": [
       {
@@ -1701,73 +829,31 @@
         "Marker": 0
       }
     ],
-    "PutAccountProperties": [{ "Properties": ["key", "value", 0] }, {}],
-    "PutGroupPolicy": [
-      { "GroupName": 0, "PolicyName": 0, "PolicyDocument": 0 },
-      {}
-    ],
+    "PutAccountProperties": [-51, {}],
+    "PutGroupPolicy": [-55, {}],
     "PutRolePermissionsBoundary": [
       { "RoleName": 0, "PermissionsBoundary": 0 },
       {}
     ],
-    "PutRolePolicy": [
-      { "RoleName": 0, "PolicyName": 0, "PolicyDocument": 0 },
-      {}
-    ],
+    "PutRolePolicy": [-57, {}],
     "PutUserPermissionsBoundary": [
       { "UserName": 0, "PermissionsBoundary": 0 },
       {}
     ],
-    "PutUserPolicy": [
-      { "UserName": 0, "PolicyName": 0, "PolicyDocument": 0 },
-      {}
-    ],
+    "PutUserPolicy": [-60, {}],
     "PutWorkloadIdentityProviderResourcePolicy": [
       { "WorkloadIdentityProviderArn": 0, "PolicyDocument": 0 },
       {}
     ],
-    "PutWorkloadIdentityTemplateAttestationPolicy": [
-      { "WorkloadIdentityTemplateArn": 0, "AttestationPolicy": 0 },
-      {}
-    ],
-    "RejectDelegationRequest": [{ "DelegationRequestId": 0, "Notes": 0 }, {}],
-    "RemoveClientIDFromOpenIDConnectProvider": [
-      { "OpenIDConnectProviderArn": 0, "ClientID": 0 },
-      {}
-    ],
-    "RemoveRoleFromInstanceProfile": [
-      { "InstanceProfileName": 0, "RoleName": 0 },
-      {}
-    ],
-    "RemoveUserFromGroup": [{ "GroupName": 0, "UserName": 0 }, {}],
-    "ResetServiceSpecificCredential": [
-      { "UserName": 0, "ServiceSpecificCredentialId": 0 },
-      {
-        "ServiceSpecificCredential": {
-          "CreateDate": 3,
-          "ExpirationDate": 3,
-          "ServiceName": 0,
-          "ServiceUserName": 0,
-          "ServicePassword": 0,
-          "ServiceCredentialAlias": 0,
-          "ServiceCredentialSecret": 0,
-          "ServiceSpecificCredentialId": 0,
-          "UserName": 0,
-          "Status": 0
-        }
-      }
-    ],
-    "ResyncMFADevice": [
-      {
-        "UserName": 0,
-        "SerialNumber": 0,
-        "AuthenticationCode1": 0,
-        "AuthenticationCode2": 0
-      },
-      {}
-    ],
-    "SendDelegationToken": [{ "DelegationRequestId": 0 }, {}],
-    "SetDefaultPolicyVersion": [{ "PolicyArn": 0, "VersionId": 0 }, {}],
+    "PutWorkloadIdentityTemplateAttestationPolicy": [-61, {}],
+    "RejectDelegationRequest": -73,
+    "RemoveClientIDFromOpenIDConnectProvider": -7,
+    "RemoveRoleFromInstanceProfile": -8,
+    "RemoveUserFromGroup": -9,
+    "ResetServiceSpecificCredential": [-42, -25],
+    "ResyncMFADevice": -47,
+    "SendDelegationToken": -1,
+    "SetDefaultPolicyVersion": [-36, {}],
     "SetSecurityTokenServicePreferences": [
       { "GlobalEndpointTokenVersion": 0 },
       {}
@@ -1784,57 +870,12 @@
         "ResourcePolicy": 0,
         "ResourceOwner": 0,
         "CallerArn": 0,
-        "ContextEntries": [
-          { "ContextKeyName": 0, "ContextKeyValues": [0], "ContextKeyType": 0 }
-        ],
+        "ContextEntries": -74,
         "ResourceHandlingOption": 0,
         "MaxItems": 1,
         "Marker": 0
       },
-      {
-        "EvaluationResults": [
-          {
-            "EvalActionName": 0,
-            "EvalResourceName": 0,
-            "EvalDecision": 0,
-            "MatchedStatements": [
-              {
-                "SourcePolicyId": 0,
-                "SourcePolicyType": 0,
-                "StartPosition": { "Line": 1, "Column": 1 },
-                "EndPosition": { "Line": 1, "Column": 1 }
-              }
-            ],
-            "MissingContextValues": [0],
-            "OrganizationsDecisionDetail": { "AllowedByOrganizations": 2 },
-            "PermissionsBoundaryDecisionDetail": {
-              "AllowedByPermissionsBoundary": 2
-            },
-            "EvalDecisionDetails": ["key", "value", 0],
-            "ResourceSpecificResults": [
-              {
-                "EvalResourceName": 0,
-                "EvalResourceDecision": 0,
-                "MatchedStatements": [
-                  {
-                    "SourcePolicyId": 0,
-                    "SourcePolicyType": 0,
-                    "StartPosition": { "Line": 1, "Column": 1 },
-                    "EndPosition": { "Line": 1, "Column": 1 }
-                  }
-                ],
-                "MissingContextValues": [0],
-                "EvalDecisionDetails": ["key", "value", 0],
-                "PermissionsBoundaryDecisionDetail": {
-                  "AllowedByPermissionsBoundary": 2
-                }
-              }
-            ]
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      -78
     ],
     "SimulatePrincipalPolicy": [
       {
@@ -1857,87 +898,27 @@
         "ResourcePolicy": 0,
         "ResourceOwner": 0,
         "CallerArn": 0,
-        "ContextEntries": [
-          { "ContextKeyName": 0, "ContextKeyValues": [0], "ContextKeyType": 0 }
-        ],
+        "ContextEntries": -74,
         "ResourceHandlingOption": 0,
         "MaxItems": 1,
         "Marker": 0
       },
-      {
-        "EvaluationResults": [
-          {
-            "EvalActionName": 0,
-            "EvalResourceName": 0,
-            "EvalDecision": 0,
-            "MatchedStatements": [
-              {
-                "SourcePolicyId": 0,
-                "SourcePolicyType": 0,
-                "StartPosition": { "Line": 1, "Column": 1 },
-                "EndPosition": { "Line": 1, "Column": 1 }
-              }
-            ],
-            "MissingContextValues": [0],
-            "OrganizationsDecisionDetail": { "AllowedByOrganizations": 2 },
-            "PermissionsBoundaryDecisionDetail": {
-              "AllowedByPermissionsBoundary": 2
-            },
-            "EvalDecisionDetails": ["key", "value", 0],
-            "ResourceSpecificResults": [
-              {
-                "EvalResourceName": 0,
-                "EvalResourceDecision": 0,
-                "MatchedStatements": [
-                  {
-                    "SourcePolicyId": 0,
-                    "SourcePolicyType": 0,
-                    "StartPosition": { "Line": 1, "Column": 1 },
-                    "EndPosition": { "Line": 1, "Column": 1 }
-                  }
-                ],
-                "MissingContextValues": [0],
-                "EvalDecisionDetails": ["key", "value", 0],
-                "PermissionsBoundaryDecisionDetail": {
-                  "AllowedByPermissionsBoundary": 2
-                }
-              }
-            ]
-          }
-        ],
-        "IsTruncated": 2,
-        "Marker": 0
-      }
+      -78
     ],
-    "TagInstanceProfile": [
-      { "InstanceProfileName": 0, "Tags": [{ "Key": 0, "Value": 0 }] },
-      {}
-    ],
-    "TagMFADevice": [
-      { "SerialNumber": 0, "Tags": [{ "Key": 0, "Value": 0 }] },
-      {}
-    ],
-    "TagOpenIDConnectProvider": [
-      { "OpenIDConnectProviderArn": 0, "Tags": [{ "Key": 0, "Value": 0 }] },
-      {}
-    ],
-    "TagPolicy": [{ "PolicyArn": 0, "Tags": [{ "Key": 0, "Value": 0 }] }, {}],
-    "TagRole": [{ "RoleName": 0, "Tags": [{ "Key": 0, "Value": 0 }] }, {}],
-    "TagSAMLProvider": [
-      { "SAMLProviderArn": 0, "Tags": [{ "Key": 0, "Value": 0 }] },
-      {}
-    ],
-    "TagServerCertificate": [
-      { "ServerCertificateName": 0, "Tags": [{ "Key": 0, "Value": 0 }] },
-      {}
-    ],
-    "TagUser": [{ "UserName": 0, "Tags": [{ "Key": 0, "Value": 0 }] }, {}],
+    "TagInstanceProfile": [{ "InstanceProfileName": 0, "Tags": -4 }, {}],
+    "TagMFADevice": [{ "SerialNumber": 0, "Tags": -4 }, {}],
+    "TagOpenIDConnectProvider": [-20, {}],
+    "TagPolicy": [{ "PolicyArn": 0, "Tags": -4 }, {}],
+    "TagRole": [{ "RoleName": 0, "Tags": -4 }, {}],
+    "TagSAMLProvider": [-24, {}],
+    "TagServerCertificate": [{ "ServerCertificateName": 0, "Tags": -4 }, {}],
+    "TagUser": [{ "UserName": 0, "Tags": -4 }, {}],
     "TagWorkloadIdentityProvider": [
-      { "WorkloadIdentityProviderArn": 0, "Tags": [{ "Key": 0, "Value": 0 }] },
+      { "WorkloadIdentityProviderArn": 0, "Tags": -4 },
       {}
     ],
     "TagWorkloadIdentityTemplate": [
-      { "WorkloadIdentityTemplateArn": 0, "Tags": [{ "Key": 0, "Value": 0 }] },
+      { "WorkloadIdentityTemplateArn": 0, "Tags": -4 },
       {}
     ],
     "UntagInstanceProfile": [{ "InstanceProfileName": 0, "TagKeys": [0] }, {}],
@@ -1978,7 +959,7 @@
       {}
     ],
     "UpdateAssumeRolePolicy": [{ "RoleName": 0, "PolicyDocument": 0 }, {}],
-    "UpdateDelegationRequest": [{ "DelegationRequestId": 0, "Notes": 0 }, {}],
+    "UpdateDelegationRequest": -73,
     "UpdateGroup": [{ "GroupName": 0, "NewPath": 0, "NewGroupName": 0 }, {}],
     "UpdateLoginProfile": [
       {
@@ -1993,12 +974,7 @@
     "UpdateOpenIDConnectProvider": [
       {
         "OpenIDConnectProviderArn": 0,
-        "ContextProvider": {
-          "KeyDefinitionList": [{ "SourceKey": 0, "TargetKey": 0 }],
-          "SubjectSourceKey": 0,
-          "SubjectTypeValue": 0,
-          "SubjectTypeSourceKey": 0
-        },
+        "ContextProvider": -19,
         "IdentityCenterInstanceArn": 0,
         "RemoveContextProvider": 2,
         "RemoveIdentityCenterInstance": 2
@@ -2021,26 +997,7 @@
     ],
     "UpdateRoleDescription": [
       { "RoleName": 0, "Description": 0 },
-      {
-        "Role": {
-          "Path": 0,
-          "RoleName": 0,
-          "RoleId": 0,
-          "Arn": 0,
-          "CreateDate": 3,
-          "AssumeRolePolicyDocument": 0,
-          "Description": 0,
-          "MaxSessionDuration": 1,
-          "MaxSigninSessionDuration": 1,
-          "PermissionsBoundary": {
-            "PermissionsBoundaryType": 0,
-            "PermissionsBoundaryArn": 0
-          },
-          "Tags": [{ "Key": 0, "Value": 0 }],
-          "RoleLastUsed": { "LastUsedDate": 3, "Region": 0 },
-          "SourceRoleTemplate": { "TemplateArn": 0, "TemplateMinorVersion": 1 }
-        }
-      }
+      { "Role": -6 }
     ],
     "UpdateSAMLProvider": [
       {
@@ -2049,17 +1006,12 @@
         "AssertionEncryptionMode": 0,
         "AddPrivateKey": 0,
         "RemovePrivateKey": 0,
-        "ContextProvider": {
-          "KeyDefinitionList": [{ "SourceKey": 0, "TargetKey": 0 }],
-          "SubjectSourceKey": 0,
-          "SubjectTypeValue": 0,
-          "SubjectTypeSourceKey": 0
-        },
+        "ContextProvider": -19,
         "IdentityCenterInstanceArn": 0,
         "RemoveContextProvider": 2,
         "RemoveIdentityCenterInstance": 2
       },
-      { "SAMLProviderArn": 0 }
+      -39
     ],
     "UpdateSSHPublicKey": [
       { "UserName": 0, "SSHPublicKeyId": 0, "Status": 0 },
@@ -2082,29 +1034,8 @@
       {}
     ],
     "UpdateUser": [{ "UserName": 0, "NewPath": 0, "NewUserName": 0 }, {}],
-    "UpdateWorkloadIdentityProviderOutboundSigner": [
-      {
-        "WorkloadIdentityProviderArn": 0,
-        "OutboundSigner": {
-          "X509": { "CertificateAuthorityId": 0, "AccountId": 0 }
-        },
-        "SigningDelayInHours": 1
-      },
-      {}
-    ],
-    "UploadSSHPublicKey": [
-      { "UserName": 0, "SSHPublicKeyBody": 0 },
-      {
-        "SSHPublicKey": {
-          "UserName": 0,
-          "SSHPublicKeyId": 0,
-          "Fingerprint": 0,
-          "SSHPublicKeyBody": 0,
-          "Status": 0,
-          "UploadDate": 3
-        }
-      }
-    ],
+    "UpdateWorkloadIdentityProviderOutboundSigner": -31,
+    "UploadSSHPublicKey": [{ "UserName": 0, "SSHPublicKeyBody": 0 }, -58],
     "UploadServerCertificate": [
       {
         "Path": 0,
@@ -2112,31 +1043,288 @@
         "CertificateBody": 0,
         "PrivateKey": 0,
         "CertificateChain": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }]
+        "Tags": -4
       },
-      {
-        "ServerCertificateMetadata": {
-          "Path": 0,
-          "ServerCertificateName": 0,
-          "ServerCertificateId": 0,
-          "Arn": 0,
-          "UploadDate": 3,
-          "Expiration": 3
-        },
-        "Tags": [{ "Key": 0, "Value": 0 }]
-      }
+      { "ServerCertificateMetadata": -59, "Tags": -4 }
     ],
     "UploadSigningCertificate": [
       { "UserName": 0, "CertificateBody": 0 },
-      {
-        "Certificate": {
-          "UserName": 0,
-          "CertificateId": 0,
-          "CertificateBody": 0,
-          "Status": 0,
-          "UploadDate": 3
-        }
-      }
+      { "Certificate": -71 }
     ]
-  }
+  },
+  "shapes": [
+    [{ "DelegationRequestId": 0 }, {}],
+    ["key", "value", { "Values": [0] }],
+    { "PermissionsBoundaryType": 0, "PermissionsBoundaryArn": 0 },
+    [{ "Key": 0, "Value": 0 }],
+    { "LastUsedDate": 3, "Region": 0 },
+    {
+      "Path": 0,
+      "RoleName": 0,
+      "RoleId": 0,
+      "Arn": 0,
+      "CreateDate": 3,
+      "AssumeRolePolicyDocument": 0,
+      "Description": 0,
+      "MaxSessionDuration": 1,
+      "MaxSigninSessionDuration": 1,
+      "PermissionsBoundary": -3,
+      "Tags": -4,
+      "RoleLastUsed": -5,
+      "SourceRoleTemplate": { "TemplateArn": 0, "TemplateMinorVersion": 1 }
+    },
+    [{ "OpenIDConnectProviderArn": 0, "ClientID": 0 }, {}],
+    [{ "InstanceProfileName": 0, "RoleName": 0 }, {}],
+    [{ "GroupName": 0, "UserName": 0 }, {}],
+    [{ "GroupName": 0, "PolicyArn": 0 }, {}],
+    [{ "RoleName": 0, "PolicyArn": 0 }, {}],
+    [{ "UserName": 0, "PolicyArn": 0 }, {}],
+    [{ "AccountAlias": 0 }, {}],
+    {
+      "PolicyTemplateArn": 0,
+      "Parameters": [{ "Name": 0, "Values": [0], "Type": 0 }]
+    },
+    { "Path": 0, "GroupName": 0, "GroupId": 0, "Arn": 0, "CreateDate": 3 },
+    {
+      "Path": 0,
+      "InstanceProfileName": 0,
+      "InstanceProfileId": 0,
+      "Arn": 0,
+      "CreateDate": 3,
+      "Roles": [-6],
+      "Tags": -4
+    },
+    { "InstanceProfile": -16 },
+    {
+      "LoginProfile": {
+        "UserName": 0,
+        "CreateDate": 3,
+        "PasswordResetRequired": 2,
+        "MaxSigninSessionDuration": 1
+      }
+    },
+    {
+      "KeyDefinitionList": [{ "SourceKey": 0, "TargetKey": 0 }],
+      "SubjectSourceKey": 0,
+      "SubjectTypeValue": 0,
+      "SubjectTypeSourceKey": 0
+    },
+    { "OpenIDConnectProviderArn": 0, "Tags": -4 },
+    {
+      "PolicyName": 0,
+      "PolicyId": 0,
+      "Arn": 0,
+      "Path": 0,
+      "DefaultVersionId": 0,
+      "AttachmentCount": 1,
+      "PermissionsBoundaryUsageCount": 1,
+      "IsAttachable": 2,
+      "Description": 0,
+      "CreateDate": 3,
+      "UpdateDate": 3,
+      "Tags": -4
+    },
+    { "Document": 0, "VersionId": 0, "IsDefaultVersion": 2, "CreateDate": 3 },
+    { "PolicyVersion": -22 },
+    { "SAMLProviderArn": 0, "Tags": -4 },
+    {
+      "ServiceSpecificCredential": {
+        "CreateDate": 3,
+        "ExpirationDate": 3,
+        "ServiceName": 0,
+        "ServiceUserName": 0,
+        "ServicePassword": 0,
+        "ServiceCredentialAlias": 0,
+        "ServiceCredentialSecret": 0,
+        "ServiceSpecificCredentialId": 0,
+        "UserName": 0,
+        "Status": 0
+      }
+    },
+    {
+      "Path": 0,
+      "UserName": 0,
+      "UserId": 0,
+      "Arn": 0,
+      "CreateDate": 3,
+      "PasswordLastUsed": 3,
+      "PermissionsBoundary": -3,
+      "Tags": -4
+    },
+    {
+      "SerialNumber": 0,
+      "Base32StringSeed": 4,
+      "QRCodePNG": 4,
+      "User": -26,
+      "EnableDate": 3,
+      "Tags": -4
+    },
+    { "CertificateAuthorityId": 0, "AccountId": 0 },
+    { "KeyAlgorithm": 0 },
+    {
+      "Arn": 0,
+      "ResourceScope": 0,
+      "ProviderName": 0,
+      "ProviderId": 0,
+      "Description": 0,
+      "Scheme": 0,
+      "WorkloadIdentityDomain": 0,
+      "OutboundSigners": {
+        "X509": [
+          {
+            "Configuration": -28,
+            "Status": 0,
+            "StartSigningTime": 3,
+            "EndSigningTime": 3,
+            "DiscoveryExpirationTime": 3
+          }
+        ],
+        "Jwt": [
+          { "SigningAlgorithm": 0, "Configuration": -29, "StartSigningTime": 3 }
+        ],
+        "OidcIssuerUri": 0,
+        "BundleEndpointUrl": 0
+      },
+      "Tags": -4,
+      "CreateDate": 3
+    },
+    [
+      {
+        "WorkloadIdentityProviderArn": 0,
+        "OutboundSigner": { "X509": -28 },
+        "SigningDelayInHours": 1
+      },
+      {}
+    ],
+    { "GroupName": 0, "PolicyName": 0 },
+    { "InstanceProfileName": 0 },
+    [{ "UserName": 0 }, {}],
+    { "OpenIDConnectProviderArn": 0 },
+    { "PolicyArn": 0, "VersionId": 0 },
+    [{ "RoleName": 0 }, {}],
+    { "RoleName": 0, "PolicyName": 0 },
+    { "SAMLProviderArn": 0 },
+    { "ServerCertificateName": 0 },
+    { "DeletionTaskId": 0 },
+    { "UserName": 0, "ServiceSpecificCredentialId": 0 },
+    { "UserName": 0, "PolicyName": 0 },
+    { "WorkloadIdentityProviderArn": 0 },
+    { "WorkloadIdentityTemplateArn": 0 },
+    [{}, { "OrganizationId": 0, "EnabledFeatures": [0] }],
+    [
+      {
+        "UserName": 0,
+        "SerialNumber": 0,
+        "AuthenticationCode1": 0,
+        "AuthenticationCode2": 0
+      },
+      {}
+    ],
+    [{ "PolicyName": 0, "PolicyDocument": 0 }],
+    [{ "PolicyName": 0, "PolicyArn": 0 }],
+    ["key", "value", 0],
+    { "Properties": -50 },
+    { "ContextKeyNames": [0] },
+    {
+      "DelegationRequestId": 0,
+      "OwnerAccountId": 0,
+      "Description": 0,
+      "RequestMessage": 0,
+      "Permissions": -14,
+      "PermissionPolicy": 0,
+      "RolePermissionRestrictionArns": [0],
+      "OwnerId": 0,
+      "ApproverId": 0,
+      "State": 0,
+      "ExpirationTime": 3,
+      "RequestorId": 0,
+      "RequestorName": 0,
+      "CreateDate": 3,
+      "SessionDuration": 1,
+      "RedirectUrl": 0,
+      "Notes": 0,
+      "RejectionReason": 0,
+      "OnlySendByOwner": 2,
+      "UpdatedTime": 3
+    },
+    { "GroupName": 0, "Marker": 0, "MaxItems": 1 },
+    { "GroupName": 0, "PolicyName": 0, "PolicyDocument": 0 },
+    { "Message": 0, "Code": 0 },
+    { "RoleName": 0, "PolicyName": 0, "PolicyDocument": 0 },
+    {
+      "SSHPublicKey": {
+        "UserName": 0,
+        "SSHPublicKeyId": 0,
+        "Fingerprint": 0,
+        "SSHPublicKeyBody": 0,
+        "Status": 0,
+        "UploadDate": 3
+      }
+    },
+    {
+      "Path": 0,
+      "ServerCertificateName": 0,
+      "ServerCertificateId": 0,
+      "Arn": 0,
+      "UploadDate": 3,
+      "Expiration": 3
+    },
+    { "UserName": 0, "PolicyName": 0, "PolicyDocument": 0 },
+    { "WorkloadIdentityTemplateArn": 0, "AttestationPolicy": 0 },
+    { "UserName": 0, "Marker": 0, "MaxItems": 1 },
+    { "AttachedPolicies": -49, "IsTruncated": 2, "Marker": 0 },
+    { "PolicyNames": [0], "IsTruncated": 2, "Marker": 0 },
+    { "PathPrefix": 0, "Marker": 0, "MaxItems": 1 },
+    { "Groups": [-15], "IsTruncated": 2, "Marker": 0 },
+    { "Tags": -4, "IsTruncated": 2, "Marker": 0 },
+    { "InstanceProfiles": [-16], "IsTruncated": 2, "Marker": 0 },
+    { "RoleName": 0, "Marker": 0, "MaxItems": 1 },
+    { "PolicyArn": 0, "Marker": 0, "MaxItems": 1 },
+    {
+      "UserName": 0,
+      "CertificateId": 0,
+      "CertificateBody": 0,
+      "Status": 0,
+      "UploadDate": 3
+    },
+    { "WorkloadIdentityProviderArn": 0, "Marker": 0, "MaxItems": 1 },
+    [{ "DelegationRequestId": 0, "Notes": 0 }, {}],
+    [{ "ContextKeyName": 0, "ContextKeyValues": [0], "ContextKeyType": 0 }],
+    { "Line": 1, "Column": 1 },
+    [
+      {
+        "SourcePolicyId": 0,
+        "SourcePolicyType": 0,
+        "StartPosition": -75,
+        "EndPosition": -75
+      }
+    ],
+    { "AllowedByPermissionsBoundary": 2 },
+    {
+      "EvaluationResults": [
+        {
+          "EvalActionName": 0,
+          "EvalResourceName": 0,
+          "EvalDecision": 0,
+          "MatchedStatements": -76,
+          "MissingContextValues": [0],
+          "OrganizationsDecisionDetail": { "AllowedByOrganizations": 2 },
+          "PermissionsBoundaryDecisionDetail": -77,
+          "EvalDecisionDetails": -50,
+          "ResourceSpecificResults": [
+            {
+              "EvalResourceName": 0,
+              "EvalResourceDecision": 0,
+              "MatchedStatements": -76,
+              "MissingContextValues": [0],
+              "EvalDecisionDetails": -50,
+              "PermissionsBoundaryDecisionDetail": -77
+            }
+          ]
+        }
+      ],
+      "IsTruncated": 2,
+      "Marker": 0
+    }
+  ]
 }

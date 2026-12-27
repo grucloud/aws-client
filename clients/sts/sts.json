@@ -9,23 +9,18 @@
         "PolicyArns": [{ "arn": 0 }],
         "Policy": 0,
         "DurationSeconds": 1,
-        "Tags": [{ "Key": 0, "Value": 0 }],
+        "Tags": -1,
         "TransitiveTagKeys": [0],
         "ExternalId": 0,
         "SerialNumber": 0,
         "TokenCode": 0,
         "SourceIdentity": 0,
-        "ProvidedContexts": [{ "ProviderArn": 0, "ContextAssertion": 0 }],
+        "ProvidedContexts": [-2],
         "MinimumSessionTokenSize": 1
       },
       {
-        "Credentials": {
-          "AccessKeyId": 0,
-          "SecretAccessKey": 0,
-          "SessionToken": 0,
-          "Expiration": 3
-        },
-        "AssumedRoleUser": { "AssumedRoleId": 0, "Arn": 0 },
+        "Credentials": -3,
+        "AssumedRoleUser": -4,
         "PackedPolicySize": 1,
         "SourceIdentity": 0,
         "SessionTokenUtilization": 1,
@@ -43,13 +38,8 @@
         "MinimumSessionTokenSize": 1
       },
       {
-        "Credentials": {
-          "AccessKeyId": 0,
-          "SecretAccessKey": 0,
-          "SessionToken": 0,
-          "Expiration": 3
-        },
-        "AssumedRoleUser": { "AssumedRoleId": 0, "Arn": 0 },
+        "Credentials": -3,
+        "AssumedRoleUser": -4,
         "PackedPolicySize": 1,
         "Subject": 0,
         "SubjectType": 0,
@@ -59,15 +49,7 @@
         "SourceIdentity": 0,
         "SessionTokenUtilization": 1,
         "SessionTokenSize": 1,
-        "TrustedIdentityPropagationContext": {
-          "OriginIdentity": {
-            "Subject": 0,
-            "SubjectType": 0,
-            "Issuer": 0,
-            "FederatedProviderArn": 0
-          },
-          "TransactionContext": { "IdentityProvider": ["key", "value", 0] }
-        }
+        "TrustedIdentityPropagationContext": -5
       }
     ],
     "AssumeRoleWithWebIdentity": [
@@ -82,29 +64,16 @@
         "MinimumSessionTokenSize": 1
       },
       {
-        "Credentials": {
-          "AccessKeyId": 0,
-          "SecretAccessKey": 0,
-          "SessionToken": 0,
-          "Expiration": 3
-        },
+        "Credentials": -3,
         "SubjectFromWebIdentityToken": 0,
-        "AssumedRoleUser": { "AssumedRoleId": 0, "Arn": 0 },
+        "AssumedRoleUser": -4,
         "PackedPolicySize": 1,
         "Provider": 0,
         "Audience": 0,
         "SourceIdentity": 0,
         "SessionTokenUtilization": 1,
         "SessionTokenSize": 1,
-        "TrustedIdentityPropagationContext": {
-          "OriginIdentity": {
-            "Subject": 0,
-            "SubjectType": 0,
-            "Issuer": 0,
-            "FederatedProviderArn": 0
-          },
-          "TransactionContext": { "IdentityProvider": ["key", "value", 0] }
-        }
+        "TrustedIdentityPropagationContext": -5
       }
     ],
     "AssumeRoot": [
@@ -115,12 +84,7 @@
         "MinimumSessionTokenSize": 1
       },
       {
-        "Credentials": {
-          "AccessKeyId": 0,
-          "SecretAccessKey": 0,
-          "SessionToken": 0,
-          "Expiration": 3
-        },
+        "Credentials": -3,
         "SourceIdentity": 0,
         "SessionTokenUtilization": 1,
         "SessionTokenSize": 1
@@ -144,16 +108,7 @@
     ],
     "GetDelegatedAccessToken": [
       { "TradeInToken": 0 },
-      {
-        "Credentials": {
-          "AccessKeyId": 0,
-          "SecretAccessKey": 0,
-          "SessionToken": 0,
-          "Expiration": 3
-        },
-        "PackedPolicySize": 1,
-        "AssumedPrincipal": 0
-      }
+      { "Credentials": -3, "PackedPolicySize": 1, "AssumedPrincipal": 0 }
     ],
     "GetFederationToken": [
       {
@@ -161,16 +116,11 @@
         "Policy": 0,
         "PolicyArns": [{ "arn": 0 }],
         "DurationSeconds": 1,
-        "Tags": [{ "Key": 0, "Value": 0 }],
+        "Tags": -1,
         "MinimumSessionTokenSize": 1
       },
       {
-        "Credentials": {
-          "AccessKeyId": 0,
-          "SecretAccessKey": 0,
-          "SessionToken": 0,
-          "Expiration": 3
-        },
+        "Credentials": -3,
         "FederatedUser": { "FederatedUserId": 0, "Arn": 0 },
         "PackedPolicySize": 1,
         "SessionTokenUtilization": 1,
@@ -185,12 +135,7 @@
         "ScopedSessionDescription": 0
       },
       {
-        "Credentials": {
-          "AccessKeyId": 0,
-          "SecretAccessKey": 0,
-          "SessionToken": 0,
-          "Expiration": 3
-        },
+        "Credentials": -3,
         "SessionInfo": { "ScopedSessionId": 0, "Arn": 0 },
         "SessionTokenUtilization": 1,
         "SessionTokenSize": 1,
@@ -205,16 +150,7 @@
         "TokenCode": 0,
         "MinimumSessionTokenSize": 1
       },
-      {
-        "Credentials": {
-          "AccessKeyId": 0,
-          "SecretAccessKey": 0,
-          "SessionToken": 0,
-          "Expiration": 3
-        },
-        "SessionTokenUtilization": 1,
-        "SessionTokenSize": 1
-      }
+      { "Credentials": -3, "SessionTokenUtilization": 1, "SessionTokenSize": 1 }
     ],
     "GetTrustBundles": [
       { "ProviderArn": 0 },
@@ -227,7 +163,7 @@
         "SigningAlgorithm": 0,
         "Scope": 0,
         "SubjectMode": 0,
-        "Tags": [{ "Key": 0, "Value": 0 }],
+        "Tags": -1,
         "TokenType": 0
       },
       { "WebIdentityToken": 0, "Expiration": 3 }
@@ -241,12 +177,32 @@
         "SessionDurationSeconds": 1
       },
       {
-        "ProvidedContext": { "ProviderArn": 0, "ContextAssertion": 0 },
+        "ProvidedContext": -2,
         "Subject": 0,
         "Audience": 0,
         "Expiration": 3,
         "SessionExpiration": 3
       }
     ]
-  }
+  },
+  "shapes": [
+    [{ "Key": 0, "Value": 0 }],
+    { "ProviderArn": 0, "ContextAssertion": 0 },
+    {
+      "AccessKeyId": 0,
+      "SecretAccessKey": 0,
+      "SessionToken": 0,
+      "Expiration": 3
+    },
+    { "AssumedRoleId": 0, "Arn": 0 },
+    {
+      "OriginIdentity": {
+        "Subject": 0,
+        "SubjectType": 0,
+        "Issuer": 0,
+        "FederatedProviderArn": 0
+      },
+      "TransactionContext": { "IdentityProvider": ["key", "value", 0] }
+    }
+  ]
 }

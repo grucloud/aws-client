@@ -1,3 +1,4 @@
+import { operationOf } from "../src/schema.js";
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import {
@@ -14,6 +15,7 @@ import {
   isPlainObject,
   last,
   map,
+  keys,
   not,
   or,
   pipe,
@@ -342,8 +344,14 @@ const compare = ({ sdk, name, action, operation, ...options }) =>
 export const compareOperations = ({ model, ...options }) =>
   pipe(
     model,
-    get("operations"),
-    Object.entries,
+    operationOf,
+    (lookup) =>
+      pipe(
+        model,
+        get("operations"),
+        keys,
+        map((action) => [action, lookup(action)]),
+      ),
     forEach(([action, operation]) =>
       compare({ ...options, region: config.region, action, operation }),
     ),
@@ -358,7 +366,7 @@ export const compareRegions = ({ model, action, ...options }) =>
         ...options,
         region,
         action,
-        operation: model.operations[action],
+        operation: operationOf(model)(action),
       }),
     ),
   );

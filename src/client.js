@@ -24,6 +24,7 @@ import {
   lt,
 } from "riocuru";
 
+import { operationOf } from "./schema.js";
 import * as json from "./json.js";
 import * as query from "./query.js";
 import * as xmlRest from "./restXml.js";
@@ -153,7 +154,7 @@ const describe = switchCase(
 );
 
 const invoke =
-  ({ model, send }) =>
+  ({ model, send, lookup = operationOf(model) }) =>
   (config) =>
   // eslint-disable-next-line riocuru/no-multiple-params -- Public operation, input and optional transport settings.
   (action, input = {}, options = {}) =>
@@ -168,7 +169,7 @@ const invoke =
             input,
             version: model.version,
             unsigned: pipe(model, get("unsigned", []), includes(action)),
-            ...describe(model.operations[action]),
+            ...describe(lookup(action)),
             namespace: model.xmlNamespace,
             signal: options.abortSignal,
             expiresIn: options.expiresIn ?? 900,

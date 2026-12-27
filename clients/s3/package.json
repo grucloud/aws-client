@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-s3",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "awsApiVersion": "2006-03-01",
   "description": "AWS S3 client for GruCloud",
   "license": "ISC",
@@ -27,7 +27,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@grucloud/aws-client-core": "^0.1.1",
+    "@grucloud/aws-client-core": "^0.1.3",
     "riocuru": "0.12.1"
   },
   "scripts": {

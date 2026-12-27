@@ -1,3 +1,4 @@
+import { compact } from "./compact.js";
 import { writeFile } from "node:fs/promises";
 import { clients, readText, select, validate, run } from "./schema.js";
 import { restXmlOperations } from "./compileRestXml.js";
@@ -153,6 +154,7 @@ export const compile = (service) =>
       ),
     }),
     when(pipe(get("unsigned"), isEmpty), omit(["unsigned"])),
+    compact,
     JSON.stringify,
     (json) => format(json, { parser: "json" }),
   );

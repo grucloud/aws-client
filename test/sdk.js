@@ -1,9 +1,11 @@
+import { operationOf } from "../src/schema.js";
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import {
   pipe,
   get,
   map,
+  keys,
   all,
   assign,
   forEach,
@@ -230,8 +232,14 @@ export const compareOperations = ({
 }) =>
   pipe(
     model,
-    get("operations"),
-    Object.entries,
+    operationOf,
+    (lookup) =>
+      pipe(
+        model,
+        get("operations"),
+        keys,
+        map((action) => [action, lookup(action)]),
+      ),
     forEach(([action, [input, output, path]]) =>
       compare({
         ...options,
