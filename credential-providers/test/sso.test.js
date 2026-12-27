@@ -289,7 +289,6 @@ test("a token which cannot be renewed is used until it expires", () =>
 const fails = ({ message, ...options }) =>
   pipe(
     options,
-    tap(loginAll),
     ours,
     get("result"),
     tap(({ name }) => assert.equal(name, "CredentialsProviderError")),
@@ -320,7 +319,9 @@ const failures = [
   },
 ];
 
-test("the errors tell what to do", () => pipe(failures, forEach(fails)));
+// Logged in once: the failures read the same files at the same time.
+test("the errors tell what to do", () =>
+  pipe(failures, tap(loginAll), forEach(fails)));
 
 test("an error which is not JSON shows its status", () =>
   assert.rejects(
