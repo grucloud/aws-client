@@ -73,7 +73,8 @@ const shape3 = {
   CapacityUnits: 1,
 };
 const shape4 = ["key", "value", shape3];
-const shape5 = {
+const shape5 = { VectorSearchRequestBytes: 1, VectorWriteRequestBytes: 1 };
+const shape6 = {
   TableName: 0,
   CapacityUnits: 1,
   ReadCapacityUnits: 1,
@@ -81,14 +82,10 @@ const shape5 = {
   Table: shape3,
   LocalSecondaryIndexes: shape4,
   GlobalSecondaryIndexes: shape4,
-  VectorIndexes: [
-    "key",
-    "value",
-    { VectorSearchRequestBytes: 1, VectorWriteRequestBytes: 1 },
-  ],
+  VectorIndexes: ["key", "value", shape5],
 };
-const shape6 = ["key", "value", 0];
-const shape7 = [
+const shape7 = ["key", "value", 0];
+const shape8 = [
   "key",
   "value",
   {
@@ -96,18 +93,18 @@ const shape7 = [
     AttributesToGet: [0],
     ConsistentRead: 2,
     ProjectionExpression: 0,
-    ExpressionAttributeNames: shape6,
+    ExpressionAttributeNames: shape7,
   },
 ];
-const shape8 = [
+const shape9 = [
   "key",
   "value",
   [{ PutRequest: { Item: shape2 }, DeleteRequest: { Key: shape2 } }],
 ];
-const shape9 = { ItemCollectionKey: shape2, SizeEstimateRangeGB: [1] };
-const shape10 = ["key", "value", [shape9]];
-const shape11 = { BulkOperationArn: 0 };
-const shape12 = {
+const shape10 = { ItemCollectionKey: shape2, SizeEstimateRangeGB: [1] };
+const shape11 = ["key", "value", [shape10]];
+const shape12 = { BulkOperationArn: 0 };
+const shape13 = {
   BackupArn: 0,
   BackupName: 0,
   BackupSizeBytes: 1,
@@ -116,12 +113,12 @@ const shape12 = {
   BackupCreationDateTime: 3,
   BackupExpiryDateTime: 3,
 };
-const shape13 = { GlobalTableName: 0, ReplicationGroup: [{ RegionName: 0 }] };
-const shape14 = { ReadCapacityUnits: 1 };
-const shape15 = { MaxReadRequestUnits: 1 };
-const shape16 = { ReadUnitsPerSecond: 1, WriteUnitsPerSecond: 1, Status: 0 };
-const shape17 = { TableClass: 0, LastUpdateDateTime: 3 };
-const shape18 = [
+const shape14 = { GlobalTableName: 0, ReplicationGroup: [{ RegionName: 0 }] };
+const shape15 = { ReadCapacityUnits: 1 };
+const shape16 = { MaxReadRequestUnits: 1 };
+const shape17 = { ReadUnitsPerSecond: 1, WriteUnitsPerSecond: 1, Status: 0 };
+const shape18 = { TableClass: 0, LastUpdateDateTime: 3 };
+const shape19 = [
   {
     RegionName: 0,
     ReplicaStatus: 0,
@@ -129,90 +126,90 @@ const shape18 = [
     ReplicaStatusDescription: 0,
     ReplicaStatusPercentProgress: 0,
     KMSMasterKeyId: 0,
-    ProvisionedThroughputOverride: shape14,
-    OnDemandThroughputOverride: shape15,
-    WarmThroughput: shape16,
+    ProvisionedThroughputOverride: shape15,
+    OnDemandThroughputOverride: shape16,
+    WarmThroughput: shape17,
     GlobalSecondaryIndexes: [
       {
         IndexName: 0,
-        ProvisionedThroughputOverride: shape14,
-        OnDemandThroughputOverride: shape15,
-        WarmThroughput: shape16,
+        ProvisionedThroughputOverride: shape15,
+        OnDemandThroughputOverride: shape16,
+        WarmThroughput: shape17,
       },
     ],
     ReplicaInaccessibleDateTime: 3,
-    ReplicaTableClassSummary: shape17,
+    ReplicaTableClassSummary: shape18,
     GlobalTableSettingsReplicationMode: 0,
   },
 ];
-const shape19 = {
+const shape20 = {
   GlobalTableDescription: {
-    ReplicationGroup: shape18,
+    ReplicationGroup: shape19,
     GlobalTableArn: 0,
     CreationDateTime: 3,
     GlobalTableStatus: 0,
     GlobalTableName: 0,
   },
 };
-const shape20 = [{ AttributeName: 0, AttributeType: 0 }];
-const shape21 = [{ AttributeName: 0, KeyType: 0 }];
-const shape22 = { ProjectionType: 0, NonKeyAttributes: [0] };
-const shape23 = [{ IndexName: 0, KeySchema: shape21, Projection: shape22 }];
-const shape24 = { ReadCapacityUnits: 1, WriteCapacityUnits: 1 };
-const shape25 = { MaxReadRequestUnits: 1, MaxWriteRequestUnits: 1 };
-const shape26 = { ReadUnitsPerSecond: 1, WriteUnitsPerSecond: 1 };
-const shape27 = {
+const shape21 = [{ AttributeName: 0, AttributeType: 0 }];
+const shape22 = [{ AttributeName: 0, KeyType: 0 }];
+const shape23 = { ProjectionType: 0, NonKeyAttributes: [0] };
+const shape24 = [{ IndexName: 0, KeySchema: shape22, Projection: shape23 }];
+const shape25 = { ReadCapacityUnits: 1, WriteCapacityUnits: 1 };
+const shape26 = { MaxReadRequestUnits: 1, MaxWriteRequestUnits: 1 };
+const shape27 = { ReadUnitsPerSecond: 1, WriteUnitsPerSecond: 1 };
+const shape28 = {
   IndexName: 0,
-  KeySchema: shape21,
-  Projection: shape22,
-  ProvisionedThroughput: shape24,
-  OnDemandThroughput: shape25,
-  WarmThroughput: shape26,
+  KeySchema: shape22,
+  Projection: shape23,
+  ProvisionedThroughput: shape25,
+  OnDemandThroughput: shape26,
+  WarmThroughput: shape27,
 };
-const shape28 = { StreamEnabled: 2, StreamViewType: 0 };
-const shape29 = { Enabled: 2, SSEType: 0, KMSMasterKeyId: 0 };
-const shape30 = [{ Key: 0, Value: 0 }];
-const shape31 = { AttributeName: 0 };
-const shape32 = [{ AttributeName: 0, SearchSchemaElementType: 0 }];
-const shape33 = {
+const shape29 = { StreamEnabled: 2, StreamViewType: 0 };
+const shape30 = { Enabled: 2, SSEType: 0, KMSMasterKeyId: 0 };
+const shape31 = [{ Key: 0, Value: 0 }];
+const shape32 = { AttributeName: 0 };
+const shape33 = [{ AttributeName: 0, SearchSchemaElementType: 0 }];
+const shape34 = {
   IndexName: 0,
-  VectorAttribute: shape31,
-  SearchSchema: shape32,
-  Projection: shape22,
+  VectorAttribute: shape32,
+  SearchSchema: shape33,
+  Projection: shape23,
   Dimensions: 1,
   DistanceFunction: 0,
 };
-const shape34 = {
+const shape35 = {
   LastIncreaseDateTime: 3,
   LastDecreaseDateTime: 3,
   NumberOfDecreasesToday: 1,
   ReadCapacityUnits: 1,
   WriteCapacityUnits: 1,
 };
-const shape35 = { BillingMode: 0, LastUpdateToPayPerRequestDateTime: 3 };
-const shape36 = {
+const shape36 = { BillingMode: 0, LastUpdateToPayPerRequestDateTime: 3 };
+const shape37 = {
   Status: 0,
   SSEType: 0,
   KMSMasterKeyArn: 0,
   InaccessibleEncryptionDateTime: 3,
 };
-const shape37 = {
-  AttributeDefinitions: shape20,
+const shape38 = {
+  AttributeDefinitions: shape21,
   TableName: 0,
-  KeySchema: shape21,
+  KeySchema: shape22,
   TableStatus: 0,
   CreationDateTime: 3,
-  ProvisionedThroughput: shape34,
+  ProvisionedThroughput: shape35,
   TableSizeBytes: 1,
   ItemCount: 1,
   TableArn: 0,
   TableId: 0,
-  BillingModeSummary: shape35,
+  BillingModeSummary: shape36,
   LocalSecondaryIndexes: [
     {
       IndexName: 0,
-      KeySchema: shape21,
-      Projection: shape22,
+      KeySchema: shape22,
+      Projection: shape23,
       IndexSizeBytes: 1,
       ItemCount: 1,
       IndexArn: 0,
@@ -221,23 +218,23 @@ const shape37 = {
   GlobalSecondaryIndexes: [
     {
       IndexName: 0,
-      KeySchema: shape21,
-      Projection: shape22,
+      KeySchema: shape22,
+      Projection: shape23,
       IndexStatus: 0,
       Backfilling: 2,
-      ProvisionedThroughput: shape34,
+      ProvisionedThroughput: shape35,
       IndexSizeBytes: 1,
       ItemCount: 1,
       IndexArn: 0,
-      OnDemandThroughput: shape25,
-      WarmThroughput: shape16,
+      OnDemandThroughput: shape26,
+      WarmThroughput: shape17,
     },
   ],
-  StreamSpecification: shape28,
+  StreamSpecification: shape29,
   LatestStreamLabel: 0,
   LatestStreamArn: 0,
   GlobalTableVersion: 0,
-  Replicas: shape18,
+  Replicas: shape19,
   GlobalTableWitnesses: [{ RegionName: 0, WitnessStatus: 0 }],
   GlobalTableSettingsReplicationMode: 0,
   RestoreSummary: {
@@ -246,24 +243,24 @@ const shape37 = {
     RestoreDateTime: 3,
     RestoreInProgress: 2,
   },
-  SSEDescription: shape36,
+  SSEDescription: shape37,
   ArchivalSummary: {
     ArchivalDateTime: 3,
     ArchivalReason: 0,
     ArchivalBackupArn: 0,
   },
-  TableClassSummary: shape17,
+  TableClassSummary: shape18,
   DeletionProtectionEnabled: 2,
   DisassociationProtectionEnabled: 2,
-  OnDemandThroughput: shape25,
-  WarmThroughput: shape16,
+  OnDemandThroughput: shape26,
+  WarmThroughput: shape17,
   MultiRegionConsistency: 0,
   VectorIndexes: [
     {
       IndexName: 0,
-      SearchSchema: shape32,
-      Projection: shape22,
-      VectorAttribute: shape31,
+      SearchSchema: shape33,
+      Projection: shape23,
+      VectorAttribute: shape32,
       Dimensions: 1,
       DistanceFunction: 0,
       IndexStatus: 0,
@@ -274,45 +271,45 @@ const shape37 = {
     },
   ],
 };
-const shape38 = { TableDescription: shape37 };
-const shape39 = { TimeToLiveStatus: 0, AttributeName: 0 };
-const shape40 = [
+const shape39 = { TableDescription: shape38 };
+const shape40 = { TimeToLiveStatus: 0, AttributeName: 0 };
+const shape41 = [
   { BackupArn: 0 },
   {
     BackupDescription: {
-      BackupDetails: shape12,
+      BackupDetails: shape13,
       SourceTableDetails: {
         TableName: 0,
         TableId: 0,
         TableArn: 0,
         TableSizeBytes: 1,
-        KeySchema: shape21,
+        KeySchema: shape22,
         TableCreationDateTime: 3,
-        ProvisionedThroughput: shape24,
-        OnDemandThroughput: shape25,
+        ProvisionedThroughput: shape25,
+        OnDemandThroughput: shape26,
         ItemCount: 1,
         BillingMode: 0,
       },
       SourceTableFeatureDetails: {
-        LocalSecondaryIndexes: shape23,
+        LocalSecondaryIndexes: shape24,
         GlobalSecondaryIndexes: [
           {
             IndexName: 0,
-            KeySchema: shape21,
-            Projection: shape22,
-            ProvisionedThroughput: shape24,
-            OnDemandThroughput: shape25,
+            KeySchema: shape22,
+            Projection: shape23,
+            ProvisionedThroughput: shape25,
+            OnDemandThroughput: shape26,
           },
         ],
-        StreamDescription: shape28,
-        TimeToLiveDescription: shape39,
-        SSEDescription: shape36,
-        VectorIndexes: [shape33],
+        StreamDescription: shape29,
+        TimeToLiveDescription: shape40,
+        SSEDescription: shape37,
+        VectorIndexes: [shape34],
       },
     },
   },
 ];
-const shape41 = [
+const shape42 = [
   "key",
   "value",
   {
@@ -322,19 +319,19 @@ const shape41 = [
     AttributeValueList: [shape1],
   },
 ];
-const shape42 = {
-  Attributes: shape2,
-  ConsumedCapacity: shape5,
-  ItemCollectionMetrics: shape9,
-};
 const shape43 = {
+  Attributes: shape2,
+  ConsumedCapacity: shape6,
+  ItemCollectionMetrics: shape10,
+};
+const shape44 = {
   S3BucketOwner: 0,
   S3Bucket: 0,
   S3KeyPrefix: 0,
   InputFormat: 0,
   InputCompressionType: 0,
 };
-const shape44 = {
+const shape45 = {
   S3BucketOwner: 0,
   S3Bucket: 0,
   S3KeyPrefix: 0,
@@ -342,16 +339,16 @@ const shape44 = {
   S3SseKmsKeyId: 0,
   OutputType: [0],
 };
-const shape45 = { BulkPutBytes: 1 };
-const shape46 = ["key", "value", shape45];
-const shape47 = {
+const shape46 = { BulkPutBytes: 1 };
+const shape47 = ["key", "value", shape46];
+const shape48 = {
   BulkOperationDescription: {
     BulkOperationArn: 0,
     BulkOperationStatus: 0,
     TableDetails: [{ TableName: 0, TableId: 0 }],
     ClientToken: 0,
-    InputS3Configuration: shape43,
-    OutputS3Configuration: shape44,
+    InputS3Configuration: shape44,
+    OutputS3Configuration: shape45,
     StartTime: 3,
     EndTime: 3,
     ProcessedItemCount: 1,
@@ -361,9 +358,9 @@ const shape47 = {
       {
         TableName: 0,
         BulkPutBytes: 1,
-        Table: shape45,
-        LocalSecondaryIndexes: shape46,
-        GlobalSecondaryIndexes: shape46,
+        Table: shape46,
+        LocalSecondaryIndexes: shape47,
+        GlobalSecondaryIndexes: shape47,
         VectorIndexes: ["key", "value", { BulkPutVectorBytes: 1 }],
       },
     ],
@@ -374,7 +371,7 @@ const shape47 = {
     PerformanceTier: 0,
   },
 };
-const shape48 = {
+const shape49 = {
   ContinuousBackupsDescription: {
     ContinuousBackupsStatus: 0,
     PointInTimeRecoveryDescription: {
@@ -385,15 +382,15 @@ const shape48 = {
     },
   },
 };
-const shape49 = { ExportFromTime: 3, ExportToTime: 3, ExportViewType: 0 };
-const shape50 = {
+const shape50 = { ExportFromTime: 3, ExportToTime: 3, ExportViewType: 0 };
+const shape51 = {
   FilterExpression: 0,
   ProjectionExpression: 0,
   KeyConditionExpression: 0,
-  ExpressionAttributeNames: shape6,
+  ExpressionAttributeNames: shape7,
   ExpressionAttributeValues: shape2,
 };
-const shape51 = {
+const shape52 = {
   ExportDescription: {
     ExportArn: 0,
     ExportStatus: 0,
@@ -415,12 +412,12 @@ const shape51 = {
     BilledSizeBytes: 1,
     ItemCount: 1,
     ExportType: 0,
-    IncrementalExportSpecification: shape49,
-    FilterSpecification: shape50,
+    IncrementalExportSpecification: shape50,
+    FilterSpecification: shape51,
   },
 };
-const shape52 = { GlobalTableName: 0 };
-const shape53 = {
+const shape53 = { GlobalTableName: 0 };
+const shape54 = {
   PolicyName: 0,
   TargetTrackingScalingPolicyConfiguration: {
     DisableScaleIn: 2,
@@ -429,65 +426,65 @@ const shape53 = {
     TargetValue: 1,
   },
 };
-const shape54 = {
+const shape55 = {
   MinimumUnits: 1,
   MaximumUnits: 1,
   AutoScalingDisabled: 2,
   AutoScalingRoleArn: 0,
-  ScalingPolicies: [shape53],
+  ScalingPolicies: [shape54],
 };
-const shape55 = {
+const shape56 = {
   GlobalTableName: 0,
   ReplicaSettings: [
     {
       RegionName: 0,
       ReplicaStatus: 0,
-      ReplicaBillingModeSummary: shape35,
+      ReplicaBillingModeSummary: shape36,
       ReplicaProvisionedReadCapacityUnits: 1,
-      ReplicaProvisionedReadCapacityAutoScalingSettings: shape54,
+      ReplicaProvisionedReadCapacityAutoScalingSettings: shape55,
       ReplicaProvisionedWriteCapacityUnits: 1,
-      ReplicaProvisionedWriteCapacityAutoScalingSettings: shape54,
+      ReplicaProvisionedWriteCapacityAutoScalingSettings: shape55,
       ReplicaGlobalSecondaryIndexSettings: [
         {
           IndexName: 0,
           IndexStatus: 0,
           ProvisionedReadCapacityUnits: 1,
-          ProvisionedReadCapacityAutoScalingSettings: shape54,
+          ProvisionedReadCapacityAutoScalingSettings: shape55,
           ProvisionedWriteCapacityUnits: 1,
-          ProvisionedWriteCapacityAutoScalingSettings: shape54,
+          ProvisionedWriteCapacityAutoScalingSettings: shape55,
         },
       ],
-      ReplicaTableClassSummary: shape17,
+      ReplicaTableClassSummary: shape18,
     },
   ],
 };
-const shape56 = { S3BucketOwner: 0, S3Bucket: 0, S3KeyPrefix: 0 };
-const shape57 = { Csv: { Delimiter: 0, HeaderList: [0] } };
-const shape58 = {
-  TableName: 0,
-  AttributeDefinitions: shape20,
-  KeySchema: shape21,
-  BillingMode: 0,
-  ProvisionedThroughput: shape24,
-  OnDemandThroughput: shape25,
-  SSESpecification: shape29,
-  GlobalSecondaryIndexes: [shape27],
-  VectorIndexes: [shape33],
-};
+const shape57 = { S3BucketOwner: 0, S3Bucket: 0, S3KeyPrefix: 0 };
+const shape58 = { Csv: { Delimiter: 0, HeaderList: [0] } };
 const shape59 = {
+  TableName: 0,
+  AttributeDefinitions: shape21,
+  KeySchema: shape22,
+  BillingMode: 0,
+  ProvisionedThroughput: shape25,
+  OnDemandThroughput: shape26,
+  SSESpecification: shape30,
+  GlobalSecondaryIndexes: [shape28],
+  VectorIndexes: [shape34],
+};
+const shape60 = {
   ImportTableDescription: {
     ImportArn: 0,
     ImportStatus: 0,
     TableArn: 0,
     TableId: 0,
     ClientToken: 0,
-    S3BucketSource: shape56,
+    S3BucketSource: shape57,
     ErrorCount: 1,
     CloudWatchLogGroupArn: 0,
     InputFormat: 0,
-    InputFormatOptions: shape57,
+    InputFormatOptions: shape58,
     InputCompressionType: 0,
-    TableCreationParameters: shape58,
+    TableCreationParameters: shape59,
     StartTime: 3,
     EndTime: 3,
     ProcessedSizeBytes: 1,
@@ -497,7 +494,7 @@ const shape59 = {
     FailureMessage: 0,
   },
 };
-const shape60 = {
+const shape61 = {
   TableAutoScalingDescription: {
     TableName: 0,
     TableStatus: 0,
@@ -508,76 +505,76 @@ const shape60 = {
           {
             IndexName: 0,
             IndexStatus: 0,
-            ProvisionedReadCapacityAutoScalingSettings: shape54,
-            ProvisionedWriteCapacityAutoScalingSettings: shape54,
+            ProvisionedReadCapacityAutoScalingSettings: shape55,
+            ProvisionedWriteCapacityAutoScalingSettings: shape55,
           },
         ],
-        ReplicaProvisionedReadCapacityAutoScalingSettings: shape54,
-        ReplicaProvisionedWriteCapacityAutoScalingSettings: shape54,
+        ReplicaProvisionedReadCapacityAutoScalingSettings: shape55,
+        ReplicaProvisionedWriteCapacityAutoScalingSettings: shape55,
         ReplicaStatus: 0,
       },
     ],
   },
 };
-const shape61 = { ApproximateCreationDateTimePrecision: 0 };
-const shape62 = [
-  { TableName: 0, StreamArn: 0, EnableKinesisStreamingConfiguration: shape61 },
+const shape62 = { ApproximateCreationDateTimePrecision: 0 };
+const shape63 = [
+  { TableName: 0, StreamArn: 0, EnableKinesisStreamingConfiguration: shape62 },
   {
     TableName: 0,
     StreamArn: 0,
     DestinationStatus: 0,
-    EnableKinesisStreamingConfiguration: shape61,
+    EnableKinesisStreamingConfiguration: shape62,
   },
 ];
-const shape63 = {
+const shape64 = {
   TableName: 0,
   IndexName: 0,
   ContributorInsightsStatus: 0,
   ContributorInsightsMode: 0,
 };
-const shape64 = [
+const shape65 = [
   "key",
   "value",
   { AttributeValueList: [shape1], ComparisonOperator: 0 },
 ];
-const shape65 = {
+const shape66 = {
   Items: [shape2],
   Count: 1,
   ScannedCount: 1,
   LastEvaluatedKey: shape2,
-  ConsumedCapacity: shape5,
+  ConsumedCapacity: shape6,
 };
-const shape66 = {
+const shape67 = {
   Key: shape2,
   TableName: 0,
   ConditionExpression: 0,
-  ExpressionAttributeNames: shape6,
+  ExpressionAttributeNames: shape7,
   ExpressionAttributeValues: shape2,
   ReturnValuesOnConditionCheckFailure: 0,
 };
-const shape67 = [{ Create: { RegionName: 0 }, Delete: { RegionName: 0 } }];
-const shape68 = {
+const shape68 = [{ Create: { RegionName: 0 }, Delete: { RegionName: 0 } }];
+const shape69 = {
   MinimumUnits: 1,
   MaximumUnits: 1,
   AutoScalingDisabled: 2,
   AutoScalingRoleArn: 0,
-  ScalingPolicyUpdate: shape53,
+  ScalingPolicyUpdate: shape54,
 };
-const shape69 = {
+const shape70 = {
   RegionName: 0,
   KMSMasterKeyId: 0,
-  ProvisionedThroughputOverride: shape14,
-  OnDemandThroughputOverride: shape15,
+  ProvisionedThroughputOverride: shape15,
+  OnDemandThroughputOverride: shape16,
   GlobalSecondaryIndexes: [
     {
       IndexName: 0,
-      ProvisionedThroughputOverride: shape14,
-      OnDemandThroughputOverride: shape15,
+      ProvisionedThroughputOverride: shape15,
+      OnDemandThroughputOverride: shape16,
     },
   ],
   TableClassOverride: 0,
 };
-const shape70 = { Enabled: 2, AttributeName: 0 };
+const shape71 = { Enabled: 2, AttributeName: 0 };
 export const BatchExecuteStatement = {
   service: "dynamodb",
   action: "BatchExecuteStatement",
@@ -601,7 +598,7 @@ export const BatchExecuteStatement = {
           Item: shape2,
         },
       ],
-      ConsumedCapacity: [shape5],
+      ConsumedCapacity: [shape6],
     },
   ],
 };
@@ -609,11 +606,11 @@ export const BatchGetItem = {
   service: "dynamodb",
   action: "BatchGetItem",
   schema: [
-    { RequestItems: shape7, ReturnConsumedCapacity: 0 },
+    { RequestItems: shape8, ReturnConsumedCapacity: 0 },
     {
       Responses: ["key", "value", [shape2]],
-      UnprocessedKeys: shape7,
-      ConsumedCapacity: [shape5],
+      UnprocessedKeys: shape8,
+      ConsumedCapacity: [shape6],
     },
   ],
 };
@@ -622,63 +619,63 @@ export const BatchWriteItem = {
   action: "BatchWriteItem",
   schema: [
     {
-      RequestItems: shape8,
+      RequestItems: shape9,
       ReturnConsumedCapacity: 0,
       ReturnItemCollectionMetrics: 0,
     },
     {
-      UnprocessedItems: shape8,
-      ItemCollectionMetrics: shape10,
-      ConsumedCapacity: [shape5],
+      UnprocessedItems: shape9,
+      ItemCollectionMetrics: shape11,
+      ConsumedCapacity: [shape6],
     },
   ],
 };
 export const CancelBulkOperation = {
   service: "dynamodb",
   action: "CancelBulkOperation",
-  schema: [shape11, { BulkOperationArn: 0, BulkOperationStatus: 0 }],
+  schema: [shape12, { BulkOperationArn: 0, BulkOperationStatus: 0 }],
 };
 export const CreateBackup = {
   service: "dynamodb",
   action: "CreateBackup",
-  schema: [{ TableName: 0, BackupName: 0 }, { BackupDetails: shape12 }],
+  schema: [{ TableName: 0, BackupName: 0 }, { BackupDetails: shape13 }],
 };
 export const CreateGlobalTable = {
   service: "dynamodb",
   action: "CreateGlobalTable",
-  schema: [shape13, shape19],
+  schema: [shape14, shape20],
 };
 export const CreateTable = {
   service: "dynamodb",
   action: "CreateTable",
   schema: [
     {
-      AttributeDefinitions: shape20,
+      AttributeDefinitions: shape21,
       TableName: 0,
-      KeySchema: shape21,
-      LocalSecondaryIndexes: shape23,
-      GlobalSecondaryIndexes: [shape27],
+      KeySchema: shape22,
+      LocalSecondaryIndexes: shape24,
+      GlobalSecondaryIndexes: [shape28],
       BillingMode: 0,
-      ProvisionedThroughput: shape24,
-      StreamSpecification: shape28,
-      SSESpecification: shape29,
-      Tags: shape30,
+      ProvisionedThroughput: shape25,
+      StreamSpecification: shape29,
+      SSESpecification: shape30,
+      Tags: shape31,
       TableClass: 0,
       DeletionProtectionEnabled: 2,
-      WarmThroughput: shape26,
+      WarmThroughput: shape27,
       ResourcePolicy: 0,
-      OnDemandThroughput: shape25,
+      OnDemandThroughput: shape26,
       GlobalTableSourceArn: 0,
       GlobalTableSettingsReplicationMode: 0,
-      VectorIndexes: [shape33],
+      VectorIndexes: [shape34],
     },
-    shape38,
+    shape39,
   ],
 };
 export const DeleteBackup = {
   service: "dynamodb",
   action: "DeleteBackup",
-  schema: shape40,
+  schema: shape41,
 };
 export const DeleteItem = {
   service: "dynamodb",
@@ -687,17 +684,17 @@ export const DeleteItem = {
     {
       TableName: 0,
       Key: shape2,
-      Expected: shape41,
+      Expected: shape42,
       ConditionalOperator: 0,
       ReturnValues: 0,
       ReturnConsumedCapacity: 0,
       ReturnItemCollectionMetrics: 0,
       ConditionExpression: 0,
-      ExpressionAttributeNames: shape6,
+      ExpressionAttributeNames: shape7,
       ExpressionAttributeValues: shape2,
       ReturnValuesOnConditionCheckFailure: 0,
     },
-    shape42,
+    shape43,
   ],
 };
 export const DeleteResourcePolicy = {
@@ -708,22 +705,22 @@ export const DeleteResourcePolicy = {
 export const DeleteTable = {
   service: "dynamodb",
   action: "DeleteTable",
-  schema: [{ TableName: 0 }, shape38],
+  schema: [{ TableName: 0 }, shape39],
 };
 export const DescribeBackup = {
   service: "dynamodb",
   action: "DescribeBackup",
-  schema: shape40,
+  schema: shape41,
 };
 export const DescribeBulkOperation = {
   service: "dynamodb",
   action: "DescribeBulkOperation",
-  schema: [shape11, shape47],
+  schema: [shape12, shape48],
 };
 export const DescribeContinuousBackups = {
   service: "dynamodb",
   action: "DescribeContinuousBackups",
-  schema: [{ TableName: 0 }, shape48],
+  schema: [{ TableName: 0 }, shape49],
 };
 export const DescribeContributorInsights = {
   service: "dynamodb",
@@ -749,22 +746,22 @@ export const DescribeEndpoints = {
 export const DescribeExport = {
   service: "dynamodb",
   action: "DescribeExport",
-  schema: [{ ExportArn: 0 }, shape51],
+  schema: [{ ExportArn: 0 }, shape52],
 };
 export const DescribeGlobalTable = {
   service: "dynamodb",
   action: "DescribeGlobalTable",
-  schema: [shape52, shape19],
+  schema: [shape53, shape20],
 };
 export const DescribeGlobalTableSettings = {
   service: "dynamodb",
   action: "DescribeGlobalTableSettings",
-  schema: [shape52, shape55],
+  schema: [shape53, shape56],
 };
 export const DescribeImport = {
   service: "dynamodb",
   action: "DescribeImport",
-  schema: [{ ImportArn: 0 }, shape59],
+  schema: [{ ImportArn: 0 }, shape60],
 };
 export const DescribeKinesisStreamingDestination = {
   service: "dynamodb",
@@ -800,27 +797,27 @@ export const DescribeLimits = {
 export const DescribeTable = {
   service: "dynamodb",
   action: "DescribeTable",
-  schema: [{ TableName: 0 }, { Table: shape37 }],
+  schema: [{ TableName: 0 }, { Table: shape38 }],
 };
 export const DescribeTableReplicaAutoScaling = {
   service: "dynamodb",
   action: "DescribeTableReplicaAutoScaling",
-  schema: [{ TableName: 0 }, shape60],
+  schema: [{ TableName: 0 }, shape61],
 };
 export const DescribeTimeToLive = {
   service: "dynamodb",
   action: "DescribeTimeToLive",
-  schema: [{ TableName: 0 }, { TimeToLiveDescription: shape39 }],
+  schema: [{ TableName: 0 }, { TimeToLiveDescription: shape40 }],
 };
 export const DisableKinesisStreamingDestination = {
   service: "dynamodb",
   action: "DisableKinesisStreamingDestination",
-  schema: shape62,
+  schema: shape63,
 };
 export const EnableKinesisStreamingDestination = {
   service: "dynamodb",
   action: "EnableKinesisStreamingDestination",
-  schema: shape62,
+  schema: shape63,
 };
 export const ExecuteStatement = {
   service: "dynamodb",
@@ -838,7 +835,7 @@ export const ExecuteStatement = {
     {
       Items: [shape2],
       NextToken: 0,
-      ConsumedCapacity: shape5,
+      ConsumedCapacity: shape6,
       LastEvaluatedKey: shape2,
     },
   ],
@@ -858,7 +855,7 @@ export const ExecuteTransaction = {
       ClientRequestToken: 0,
       ReturnConsumedCapacity: 0,
     },
-    { Responses: [{ Item: shape2 }], ConsumedCapacity: [shape5] },
+    { Responses: [{ Item: shape2 }], ConsumedCapacity: [shape6] },
   ],
 };
 export const ExportTableToPointInTime = {
@@ -876,10 +873,10 @@ export const ExportTableToPointInTime = {
       S3SseKmsKeyId: 0,
       ExportFormat: 0,
       ExportType: 0,
-      IncrementalExportSpecification: shape49,
-      FilterSpecification: shape50,
+      IncrementalExportSpecification: shape50,
+      FilterSpecification: shape51,
     },
-    shape51,
+    shape52,
   ],
 };
 export const GetItem = {
@@ -893,9 +890,9 @@ export const GetItem = {
       ConsistentRead: 2,
       ReturnConsumedCapacity: 0,
       ProjectionExpression: 0,
-      ExpressionAttributeNames: shape6,
+      ExpressionAttributeNames: shape7,
     },
-    { Item: shape2, ConsumedCapacity: shape5 },
+    { Item: shape2, ConsumedCapacity: shape6 },
   ],
 };
 export const GetResourcePolicy = {
@@ -909,13 +906,13 @@ export const ImportTable = {
   schema: [
     {
       ClientToken: 0,
-      S3BucketSource: shape56,
+      S3BucketSource: shape57,
       InputFormat: 0,
-      InputFormatOptions: shape57,
+      InputFormatOptions: shape58,
       InputCompressionType: 0,
-      TableCreationParameters: shape58,
+      TableCreationParameters: shape59,
     },
-    shape59,
+    shape60,
   ],
 };
 export const ListBackups = {
@@ -972,7 +969,7 @@ export const ListContributorInsights = {
   action: "ListContributorInsights",
   schema: [
     { TableName: 0, NextToken: 0, MaxResults: 1 },
-    { ContributorInsightsSummaries: [shape63], NextToken: 0 },
+    { ContributorInsightsSummaries: [shape64], NextToken: 0 },
   ],
 };
 export const ListExports = {
@@ -991,7 +988,7 @@ export const ListGlobalTables = {
   action: "ListGlobalTables",
   schema: [
     { ExclusiveStartGlobalTableName: 0, Limit: 1, RegionName: 0 },
-    { GlobalTables: [shape13], LastEvaluatedGlobalTableName: 0 },
+    { GlobalTables: [shape14], LastEvaluatedGlobalTableName: 0 },
   ],
 };
 export const ListImports = {
@@ -1005,7 +1002,7 @@ export const ListImports = {
           ImportArn: 0,
           ImportStatus: 0,
           TableArn: 0,
-          S3BucketSource: shape56,
+          S3BucketSource: shape57,
           CloudWatchLogGroupArn: 0,
           InputFormat: 0,
           StartTime: 3,
@@ -1029,7 +1026,7 @@ export const ListTagsOfResource = {
   action: "ListTagsOfResource",
   schema: [
     { ResourceArn: 0, NextToken: 0 },
-    { Tags: shape30, NextToken: 0 },
+    { Tags: shape31, NextToken: 0 },
   ],
 };
 export const PutItem = {
@@ -1039,17 +1036,17 @@ export const PutItem = {
     {
       TableName: 0,
       Item: shape2,
-      Expected: shape41,
+      Expected: shape42,
       ReturnValues: 0,
       ReturnConsumedCapacity: 0,
       ReturnItemCollectionMetrics: 0,
       ConditionalOperator: 0,
       ConditionExpression: 0,
-      ExpressionAttributeNames: shape6,
+      ExpressionAttributeNames: shape7,
       ExpressionAttributeValues: shape2,
       ReturnValuesOnConditionCheckFailure: 0,
     },
-    shape42,
+    shape43,
   ],
 };
 export const PutResourcePolicy = {
@@ -1076,8 +1073,8 @@ export const Query = {
       AttributesToGet: [0],
       Limit: 1,
       ConsistentRead: 2,
-      KeyConditions: shape64,
-      QueryFilter: shape64,
+      KeyConditions: shape65,
+      QueryFilter: shape65,
       ConditionalOperator: 0,
       ScanIndexForward: 2,
       ExclusiveStartKey: shape2,
@@ -1085,10 +1082,10 @@ export const Query = {
       ProjectionExpression: 0,
       FilterExpression: 0,
       KeyConditionExpression: 0,
-      ExpressionAttributeNames: shape6,
+      ExpressionAttributeNames: shape7,
       ExpressionAttributeValues: shape2,
     },
-    shape65,
+    shape66,
   ],
 };
 export const RestoreTableFromBackup = {
@@ -1099,14 +1096,14 @@ export const RestoreTableFromBackup = {
       TargetTableName: 0,
       BackupArn: 0,
       BillingModeOverride: 0,
-      GlobalSecondaryIndexOverride: [shape27],
-      LocalSecondaryIndexOverride: shape23,
-      ProvisionedThroughputOverride: shape24,
-      OnDemandThroughputOverride: shape25,
-      SSESpecificationOverride: shape29,
-      VectorIndexOverride: [shape33],
+      GlobalSecondaryIndexOverride: [shape28],
+      LocalSecondaryIndexOverride: shape24,
+      ProvisionedThroughputOverride: shape25,
+      OnDemandThroughputOverride: shape26,
+      SSESpecificationOverride: shape30,
+      VectorIndexOverride: [shape34],
     },
-    shape38,
+    shape39,
   ],
 };
 export const RestoreTableToPointInTime = {
@@ -1120,14 +1117,14 @@ export const RestoreTableToPointInTime = {
       UseLatestRestorableTime: 2,
       RestoreDateTime: 3,
       BillingModeOverride: 0,
-      GlobalSecondaryIndexOverride: [shape27],
-      LocalSecondaryIndexOverride: shape23,
-      ProvisionedThroughputOverride: shape24,
-      OnDemandThroughputOverride: shape25,
-      SSESpecificationOverride: shape29,
-      VectorIndexOverride: [shape33],
+      GlobalSecondaryIndexOverride: [shape28],
+      LocalSecondaryIndexOverride: shape24,
+      ProvisionedThroughputOverride: shape25,
+      OnDemandThroughputOverride: shape26,
+      SSESpecificationOverride: shape30,
+      VectorIndexOverride: [shape34],
     },
-    shape38,
+    shape39,
   ],
 };
 export const Scan = {
@@ -1140,7 +1137,7 @@ export const Scan = {
       AttributesToGet: [0],
       Limit: 1,
       Select: 0,
-      ScanFilter: shape64,
+      ScanFilter: shape65,
       ConditionalOperator: 0,
       ExclusiveStartKey: shape2,
       ReturnConsumedCapacity: 0,
@@ -1148,11 +1145,29 @@ export const Scan = {
       Segment: 1,
       ProjectionExpression: 0,
       FilterExpression: 0,
-      ExpressionAttributeNames: shape6,
+      ExpressionAttributeNames: shape7,
       ExpressionAttributeValues: shape2,
       ConsistentRead: 2,
     },
-    shape65,
+    shape66,
+  ],
+};
+export const SearchVectors = {
+  service: "dynamodb",
+  action: "SearchVectors",
+  schema: [
+    {
+      TableName: 0,
+      IndexName: 0,
+      ReturnConsumedCapacity: 0,
+      ExpressionAttributeNames: shape7,
+      ExpressionAttributeValues: shape2,
+      ProjectionExpression: 0,
+      SearchVector: [shape1],
+      SearchConditionExpression: 0,
+      TopK: 1,
+    },
+    { ConsumedCapacity: shape5, SearchResults: [{ Item: shape2, Score: 1 }] },
   ],
 };
 export const StartBulkPutItems = {
@@ -1161,19 +1176,19 @@ export const StartBulkPutItems = {
   schema: [
     {
       ClientToken: 0,
-      InputS3Configuration: shape43,
-      OutputS3Configuration: shape44,
+      InputS3Configuration: shape44,
+      OutputS3Configuration: shape45,
       TableName: 0,
       MaxWriteRequestUnits: 1,
       PerformanceTier: 0,
     },
-    shape47,
+    shape48,
   ],
 };
 export const TagResource = {
   service: "dynamodb",
   action: "TagResource",
-  schema: [{ ResourceArn: 0, Tags: shape30 }, {}],
+  schema: [{ ResourceArn: 0, Tags: shape31 }, {}],
 };
 export const TransactGetItems = {
   service: "dynamodb",
@@ -1186,13 +1201,13 @@ export const TransactGetItems = {
             Key: shape2,
             TableName: 0,
             ProjectionExpression: 0,
-            ExpressionAttributeNames: shape6,
+            ExpressionAttributeNames: shape7,
           },
         },
       ],
       ReturnConsumedCapacity: 0,
     },
-    { ConsumedCapacity: [shape5], Responses: [{ Item: shape2 }] },
+    { ConsumedCapacity: [shape6], Responses: [{ Item: shape2 }] },
   ],
 };
 export const TransactWriteItems = {
@@ -1202,22 +1217,22 @@ export const TransactWriteItems = {
     {
       TransactItems: [
         {
-          ConditionCheck: shape66,
+          ConditionCheck: shape67,
           Put: {
             Item: shape2,
             TableName: 0,
             ConditionExpression: 0,
-            ExpressionAttributeNames: shape6,
+            ExpressionAttributeNames: shape7,
             ExpressionAttributeValues: shape2,
             ReturnValuesOnConditionCheckFailure: 0,
           },
-          Delete: shape66,
+          Delete: shape67,
           Update: {
             Key: shape2,
             UpdateExpression: 0,
             TableName: 0,
             ConditionExpression: 0,
-            ExpressionAttributeNames: shape6,
+            ExpressionAttributeNames: shape7,
             ExpressionAttributeValues: shape2,
             ReturnValuesOnConditionCheckFailure: 0,
           },
@@ -1227,7 +1242,7 @@ export const TransactWriteItems = {
       ReturnItemCollectionMetrics: 0,
       ClientRequestToken: 0,
     },
-    { ConsumedCapacity: [shape5], ItemCollectionMetrics: shape10 },
+    { ConsumedCapacity: [shape6], ItemCollectionMetrics: shape11 },
   ],
 };
 export const UntagResource = {
@@ -1246,7 +1261,7 @@ export const UpdateContinuousBackups = {
         RecoveryPeriodInDays: 1,
       },
     },
-    shape48,
+    shape49,
   ],
 };
 export const UpdateContributorInsights = {
@@ -1259,13 +1274,13 @@ export const UpdateContributorInsights = {
       ContributorInsightsAction: 0,
       ContributorInsightsMode: 0,
     },
-    shape63,
+    shape64,
   ],
 };
 export const UpdateGlobalTable = {
   service: "dynamodb",
   action: "UpdateGlobalTable",
-  schema: [{ GlobalTableName: 0, ReplicaUpdates: shape67 }, shape19],
+  schema: [{ GlobalTableName: 0, ReplicaUpdates: shape68 }, shape20],
 };
 export const UpdateGlobalTableSettings = {
   service: "dynamodb",
@@ -1275,31 +1290,31 @@ export const UpdateGlobalTableSettings = {
       GlobalTableName: 0,
       GlobalTableBillingMode: 0,
       GlobalTableProvisionedWriteCapacityUnits: 1,
-      GlobalTableProvisionedWriteCapacityAutoScalingSettingsUpdate: shape68,
+      GlobalTableProvisionedWriteCapacityAutoScalingSettingsUpdate: shape69,
       GlobalTableGlobalSecondaryIndexSettingsUpdate: [
         {
           IndexName: 0,
           ProvisionedWriteCapacityUnits: 1,
-          ProvisionedWriteCapacityAutoScalingSettingsUpdate: shape68,
+          ProvisionedWriteCapacityAutoScalingSettingsUpdate: shape69,
         },
       ],
       ReplicaSettingsUpdate: [
         {
           RegionName: 0,
           ReplicaProvisionedReadCapacityUnits: 1,
-          ReplicaProvisionedReadCapacityAutoScalingSettingsUpdate: shape68,
+          ReplicaProvisionedReadCapacityAutoScalingSettingsUpdate: shape69,
           ReplicaGlobalSecondaryIndexSettingsUpdate: [
             {
               IndexName: 0,
               ProvisionedReadCapacityUnits: 1,
-              ProvisionedReadCapacityAutoScalingSettingsUpdate: shape68,
+              ProvisionedReadCapacityAutoScalingSettingsUpdate: shape69,
             },
           ],
           ReplicaTableClass: 0,
         },
       ],
     },
-    shape55,
+    shape56,
   ],
 };
 export const UpdateItem = {
@@ -1310,18 +1325,18 @@ export const UpdateItem = {
       TableName: 0,
       Key: shape2,
       AttributeUpdates: ["key", "value", { Value: shape1, Action: 0 }],
-      Expected: shape41,
+      Expected: shape42,
       ConditionalOperator: 0,
       ReturnValues: 0,
       ReturnConsumedCapacity: 0,
       ReturnItemCollectionMetrics: 0,
       UpdateExpression: 0,
       ConditionExpression: 0,
-      ExpressionAttributeNames: shape6,
+      ExpressionAttributeNames: shape7,
       ExpressionAttributeValues: shape2,
       ReturnValuesOnConditionCheckFailure: 0,
     },
-    shape42,
+    shape43,
   ],
 };
 export const UpdateKinesisStreamingDestination = {
@@ -1331,13 +1346,13 @@ export const UpdateKinesisStreamingDestination = {
     {
       TableName: 0,
       StreamArn: 0,
-      UpdateKinesisStreamingConfiguration: shape61,
+      UpdateKinesisStreamingConfiguration: shape62,
     },
     {
       TableName: 0,
       StreamArn: 0,
       DestinationStatus: 0,
-      UpdateKinesisStreamingConfiguration: shape61,
+      UpdateKinesisStreamingConfiguration: shape62,
     },
   ],
 };
@@ -1346,28 +1361,28 @@ export const UpdateTable = {
   action: "UpdateTable",
   schema: [
     {
-      AttributeDefinitions: shape20,
+      AttributeDefinitions: shape21,
       TableName: 0,
       BillingMode: 0,
-      ProvisionedThroughput: shape24,
+      ProvisionedThroughput: shape25,
       GlobalSecondaryIndexUpdates: [
         {
           Update: {
             IndexName: 0,
-            ProvisionedThroughput: shape24,
-            OnDemandThroughput: shape25,
-            WarmThroughput: shape26,
+            ProvisionedThroughput: shape25,
+            OnDemandThroughput: shape26,
+            WarmThroughput: shape27,
           },
-          Create: shape27,
+          Create: shape28,
           Delete: { IndexName: 0 },
         },
       ],
-      StreamSpecification: shape28,
-      SSESpecification: shape29,
+      StreamSpecification: shape29,
+      SSESpecification: shape30,
       ReplicaUpdates: [
         {
-          Create: shape69,
-          Update: shape69,
+          Create: shape70,
+          Update: shape70,
           Delete: { RegionName: 0 },
           Disassociate: { RegionName: 0, DisassociationMode: 0 },
         },
@@ -1375,14 +1390,14 @@ export const UpdateTable = {
       TableClass: 0,
       DeletionProtectionEnabled: 2,
       MultiRegionConsistency: 0,
-      GlobalTableWitnessUpdates: shape67,
-      OnDemandThroughput: shape25,
-      WarmThroughput: shape26,
+      GlobalTableWitnessUpdates: shape68,
+      OnDemandThroughput: shape26,
+      WarmThroughput: shape27,
       GlobalTableSettingsReplicationMode: 0,
       DisassociationProtectionEnabled: 2,
-      VectorIndexUpdates: [{ Create: shape33, Delete: { IndexName: 0 } }],
+      VectorIndexUpdates: [{ Create: shape34, Delete: { IndexName: 0 } }],
     },
-    shape38,
+    shape39,
   ],
 };
 export const UpdateTableReplicaAutoScaling = {
@@ -1391,28 +1406,28 @@ export const UpdateTableReplicaAutoScaling = {
   schema: [
     {
       GlobalSecondaryIndexUpdates: [
-        { IndexName: 0, ProvisionedWriteCapacityAutoScalingUpdate: shape68 },
+        { IndexName: 0, ProvisionedWriteCapacityAutoScalingUpdate: shape69 },
       ],
       TableName: 0,
-      ProvisionedWriteCapacityAutoScalingUpdate: shape68,
+      ProvisionedWriteCapacityAutoScalingUpdate: shape69,
       ReplicaUpdates: [
         {
           RegionName: 0,
           ReplicaGlobalSecondaryIndexUpdates: [
-            { IndexName: 0, ProvisionedReadCapacityAutoScalingUpdate: shape68 },
+            { IndexName: 0, ProvisionedReadCapacityAutoScalingUpdate: shape69 },
           ],
-          ReplicaProvisionedReadCapacityAutoScalingUpdate: shape68,
+          ReplicaProvisionedReadCapacityAutoScalingUpdate: shape69,
         },
       ],
     },
-    shape60,
+    shape61,
   ],
 };
 export const UpdateTimeToLive = {
   service: "dynamodb",
   action: "UpdateTimeToLive",
   schema: [
-    { TableName: 0, TimeToLiveSpecification: shape70 },
-    { TimeToLiveSpecification: shape70 },
+    { TableName: 0, TimeToLiveSpecification: shape71 },
+    { TimeToLiveSpecification: shape71 },
   ],
 };

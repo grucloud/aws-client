@@ -476,6 +476,21 @@ export interface ScanOutput {
   LastEvaluatedKey?: Record<string, AttributeValue> | undefined;
   ConsumedCapacity?: ConsumedCapacity | undefined;
 }
+export interface SearchVectorsInput {
+  TableName: string | undefined;
+  IndexName: string | undefined;
+  ReturnConsumedCapacity?: ReturnConsumedCapacity | undefined;
+  ExpressionAttributeNames?: Record<string, string> | undefined;
+  ExpressionAttributeValues?: Record<string, AttributeValue> | undefined;
+  ProjectionExpression?: string | undefined;
+  SearchVector: AttributeValue[] | undefined;
+  SearchConditionExpression?: string | undefined;
+  TopK: number | undefined;
+}
+export interface SearchVectorsOutput {
+  ConsumedCapacity?: VectorCapacity | undefined;
+  SearchResults?: SearchResultItem[] | undefined;
+}
 export interface StartBulkPutItemsInput {
   ClientToken?: string | undefined;
   InputS3Configuration: InputS3Configuration | undefined;
@@ -895,6 +910,10 @@ export type Select =
   | "ALL_PROJECTED_ATTRIBUTES"
   | "SPECIFIC_ATTRIBUTES"
   | "COUNT";
+export interface VectorCapacity {
+  VectorSearchRequestBytes?: number | undefined;
+  VectorWriteRequestBytes?: number | undefined;
+}
 export interface InputS3Configuration {
   S3BucketOwner?: string | undefined;
   S3Bucket: string | undefined;
@@ -1354,6 +1373,10 @@ export interface Condition {
   AttributeValueList?: AttributeValue[] | undefined;
   ComparisonOperator: ComparisonOperator | undefined;
 }
+export interface SearchResultItem {
+  Item?: Record<string, AttributeValue> | undefined;
+  Score?: number | undefined;
+}
 export type BulkOperationInputFormat = "DYNAMODB_JSON" | "ION";
 export interface TransactGetItem {
   Get: Get | undefined;
@@ -1524,10 +1547,6 @@ export type ComparisonOperator =
   | "CONTAINS"
   | "NOT_CONTAINS"
   | "BEGINS_WITH";
-export interface VectorCapacity {
-  VectorSearchRequestBytes?: number | undefined;
-  VectorWriteRequestBytes?: number | undefined;
-}
 export interface BulkOperationTableDetail {
   TableName?: string | undefined;
   TableId?: string | undefined;
@@ -2659,6 +2678,18 @@ export declare class ScanCommand extends core.Command<
   constructor(input: ScanCommandInput);
 }
 
+export interface SearchVectorsCommandInput extends SearchVectorsInput {}
+export interface SearchVectorsCommandOutput
+  extends SearchVectorsOutput,
+    core.MetadataBearer {}
+export declare class SearchVectorsCommand extends core.Command<
+  "DynamoDB",
+  SearchVectorsCommandInput,
+  SearchVectorsCommandOutput
+> {
+  constructor(input: SearchVectorsCommandInput);
+}
+
 export interface StartBulkPutItemsCommandInput extends StartBulkPutItemsInput {}
 export interface StartBulkPutItemsCommandOutput
   extends StartBulkPutItemsOutput,
@@ -3018,6 +3049,10 @@ export declare class DynamoDB extends DynamoDBClient {
     input: ScanCommandInput,
     options?: core.SendOptions,
   ): Promise<ScanCommandOutput>;
+  searchVectors(
+    input: SearchVectorsCommandInput,
+    options?: core.SendOptions,
+  ): Promise<SearchVectorsCommandOutput>;
   startBulkPutItems(
     input: StartBulkPutItemsCommandInput,
     options?: core.SendOptions,

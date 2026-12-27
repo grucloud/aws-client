@@ -50,7 +50,6 @@ import {
   omit,
   first,
   last,
-  filterOut,
 } from "riocuru";
 
 const upper = (name) => name[0].toUpperCase() + name.slice(1);
@@ -137,9 +136,6 @@ const path = switchCase(
   () => [],
 );
 
-// Vectors of DynamoDB: this operation has another endpoint, search-dynamodb.
-const isElsewhere = eq(first, "com.amazonaws.dynamodb#SearchVectors");
-
 const operations =
   ({ inputName, outputName }) =>
   ({ shapes, restJson, hasPath }) =>
@@ -147,7 +143,6 @@ const operations =
       shapes,
       Object.entries,
       filter(([, def]) => type("operation")(def)),
-      filterOut(isElsewhere),
       map(([id, { input, output, traits }]) => [
         id.split("#")[1],
         [

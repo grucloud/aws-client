@@ -13,7 +13,7 @@ The workspace root is private.
 | @grucloud/aws-client-iam      | iam      |        210 |
 | @grucloud/aws-client-sts      | sts      |         15 |
 | @grucloud/aws-client-account  | account  |         21 |
-| @grucloud/aws-client-dynamodb | dynamodb |         61 |
+| @grucloud/aws-client-dynamodb | dynamodb |         62 |
 | @grucloud/aws-client-ecs      | ecs      |         88 |
 | @grucloud/aws-client-lambda   | lambda   |         99 |
 

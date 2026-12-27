@@ -34,7 +34,6 @@ takes and gives bytes at any depth, also in the errors, such as `CancellationRea
 
 ## Differences with the AWS SDK
 
-- `SearchVectors` is missing: it has another endpoint.
-- The requests go to `dynamodb.<region>.amazonaws.com`, also when the credentials have an `accountId`,
+- The requests go to `dynamodb.<region>.amazonaws.com`, or `search-dynamodb.<region>.amazonaws.com` for `SearchVectors`, also when the credentials have an `accountId` or when the table is an ARN,
   for which the AWS SDK uses an endpoint of the account.
 - `@aws-sdk/lib-dynamodb` and its `DynamoDBDocumentClient` are not replaced.

@@ -1,5 +1,19 @@
-import { client } from "@grucloud/aws-client-core";
+import { client, endpointFor } from "@grucloud/aws-client-core";
+import { and, assign, eq, get, not, pipe, when } from "riocuru";
 import { model } from "./operations.js";
 export * from "./operations.js";
 
-export const dynamodb = client({ service: "dynamodb", model });
+const searchUrl = pipe(
+  get("region"),
+  endpointFor("search-dynamodb"),
+  (endpoint) => new URL(endpoint),
+);
+
+// The search of vectors has its own endpoint in each region.
+const adapter = () => () =>
+  when(
+    and(eq(get("action"), "SearchVectors"), not(get("isEndpoint"))),
+    assign({ url: searchUrl }),
+  );
+
+export const dynamodb = client({ service: "dynamodb", model, adapter });

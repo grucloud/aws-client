@@ -21,6 +21,9 @@ test("DynamoDB sends and decodes every operation as the AWS SDK does", () =>
 test("DynamoDB uses the endpoints of the AWS SDK in every partition", () =>
   compareRegions({ ...options, action: "ListTables", isJson: true }));
 
+test("DynamoDB searches at the endpoints of the AWS SDK", () =>
+  compareRegions({ ...options, action: "SearchVectors", isJson: true }));
+
 const v3Options = {
   ...options,
   v3,

@@ -6,7 +6,7 @@ export * from "./operations.js";
 const definition = {
   service: "s3",
   model,
-  directory: directoryBuckets(CreateSession),
+  adapter: directoryBuckets(CreateSession),
 };
 
 export const s3 = client(definition);

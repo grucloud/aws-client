@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
 import { setTimeout as wait } from "node:timers/promises";
-import { eq, get, pipe, tap, unless } from "riocuru";
+import { eq, forEach, get, map, pipe, pluck, tap, unless } from "riocuru";
 import {
   CreateTable,
   DeleteTable,
@@ -10,6 +10,7 @@ import {
   dynamodb,
   GetItem,
   PutItem,
+  SearchVectors,
 } from "@grucloud/aws-client-dynamodb";
 import { emulator } from "../../../test/emulator.js";
 import { expect } from "../../../test/mock.js";
@@ -31,12 +32,12 @@ const definition = {
 };
 
 // The timeout of the test stops it.
-const waitUntilActive = () =>
+const waitUntilActive = (TableName) => () =>
   pipe(
     DescribeTable,
     (action) => send(action, { TableName }),
     unless(eq(get("Table.TableStatus"), "ACTIVE"), () =>
-      pipe(100, wait, waitUntilActive),
+      pipe(100, wait, waitUntilActive(TableName)),
     ),
   );
 
@@ -45,7 +46,7 @@ test("DynamoDB creates a table, writes and reads an item", (testContext) =>
     CreateTable,
     (action) => send(action, { TableName, ...definition }),
     tap(() => testContext.after(() => send(DeleteTable, { TableName }))),
-    waitUntilActive,
+    waitUntilActive(TableName),
     () => send(PutItem, { TableName, Item }),
     () => send(GetItem, { TableName, Key: { id: Item.id } }),
     get("Item"),
@@ -56,3 +57,54 @@ test("DynamoDB gives the name of an error", () =>
   assert.rejects(send(DeleteTable, { TableName: "missing" }), {
     name: "ResourceNotFoundException",
   }));
+
+const vectorTable = {
+  ...definition,
+  TableName: TableName + "-vectors",
+  VectorIndexes: [
+    {
+      IndexName: "by-vector",
+      VectorAttribute: { AttributeName: "vector" },
+      Dimensions: 2,
+      DistanceFunction: "COSINE",
+      Projection: { ProjectionType: "ALL" },
+    },
+  ],
+};
+
+const vectorOf = map((value) => ({ N: String(value) }));
+
+const VECTORS = { right: [1, 0], up: [0, 1], left: [-1, 0] };
+
+const putVector = ([id, vector]) =>
+  send(PutItem, {
+    TableName: vectorTable.TableName,
+    Item: { id: { S: id }, vector: { L: vectorOf(vector) } },
+  });
+
+const search = () =>
+  send(SearchVectors, {
+    TableName: vectorTable.TableName,
+    IndexName: "by-vector",
+    SearchVector: vectorOf([1, 0.2]),
+    TopK: 2,
+  });
+
+const createVectorTable = () => send(CreateTable, vectorTable);
+
+const deleteVectorTable = () =>
+  send(DeleteTable, { TableName: vectorTable.TableName });
+
+test("DynamoDB searches the closest vectors", (testContext) =>
+  pipe(
+    {},
+    createVectorTable,
+    tap(() => testContext.after(deleteVectorTable)),
+    waitUntilActive(vectorTable.TableName),
+    () => Object.entries(VECTORS),
+    forEach(putVector),
+    search,
+    get("SearchResults"),
+    pluck("Item.id.S"),
+    expect(["right", "up"]),
+  ));

@@ -5,6 +5,7 @@ import {
   dynamodb,
   GetItem,
   PutItem,
+  SearchVectors,
   TransactWriteItems,
 } from "@grucloud/aws-client-dynamodb";
 import { config, expect } from "../../../test/mock.js";
@@ -69,3 +70,22 @@ test("DynamoDB tells which value is missing", () =>
     dynamodb(config)(PutItem, { Item: { a: { L: [undefined] } } }),
     { name: "TypeError", message: /^Expected a value for Item/ },
   ));
+
+// An error with the URL of the request
+const refuse = ({ href }) =>
+  Response.json({ __type: "Refused", message: href }, { status: 400 });
+
+const searchAt = (options) =>
+  pipe({ ...config, ...options, fetch: refuse }, dynamodb, (client) =>
+    client(SearchVectors, { TableName: "table" }),
+  );
+
+test("SearchVectors has its own endpoint", () =>
+  assert.rejects(searchAt({}), {
+    message: "https://search-dynamodb.eu-west-1.amazonaws.com/",
+  }));
+
+test("SearchVectors uses the endpoint of the client", () =>
+  assert.rejects(searchAt({ endpoint: "http://localhost:8000" }), {
+    message: "http://localhost:8000/",
+  }));

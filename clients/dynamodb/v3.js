@@ -247,6 +247,9 @@ export const RestoreTableToPointInTimeCommand = /* @__PURE__ */ createCommand(
   operations.RestoreTableToPointInTime,
 );
 export const ScanCommand = /* @__PURE__ */ createCommand(operations.Scan);
+export const SearchVectorsCommand = /* @__PURE__ */ createCommand(
+  operations.SearchVectors,
+);
 export const StartBulkPutItemsCommand = /* @__PURE__ */ createCommand(
   operations.StartBulkPutItems,
   "ClientToken",
@@ -337,6 +340,7 @@ export const DynamoDB = /* @__PURE__ */ createAggregate(service, [
   RestoreTableFromBackupCommand,
   RestoreTableToPointInTimeCommand,
   ScanCommand,
+  SearchVectorsCommand,
   StartBulkPutItemsCommand,
   TagResourceCommand,
   TransactGetItemsCommand,
