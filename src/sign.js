@@ -89,23 +89,6 @@ const requestHeaders = ({ url, headers, time, credentials }) =>
     ),
   );
 
-// ?acl&prefix=a => acl=&prefix=a, sorted
-const canonicalQuery = pipe(
-  callProp("slice", 1),
-  callProp("split", "&"),
-  filterOut(isEmpty),
-  map(callProp("split", "=")),
-  callProp("sort"),
-  map(([name, value = ""]) => `${name}=${value}`),
-  callProp("join", "&"),
-);
-
-const canonicalValue = pipe(
-  String,
-  callProp("trim"),
-  callProp("replace", / +/g, " "),
-);
-
 const toHexCode = (character) => character.charCodeAt(0).toString(16);
 
 const percentEncode = pipe(toHexCode, callProp("toUpperCase"), prepend("%"));
@@ -114,6 +97,34 @@ const percentEncode = pipe(toHexCode, callProp("toUpperCase"), prepend("%"));
 export const encodeUri = pipe(
   encodeURIComponent,
   callProp("replace", /[!'()*]/g, (character) => percentEncode(character)),
+);
+
+// The same encoding for a text which has it already, or not
+const encodeAgain = pipe(decodeURIComponent, encodeUri);
+
+// ?acl&prefix=a => acl=&prefix=a, sorted by name, then by value. A tab comes before all
+// the encoded characters: "a" is before "a%20".
+const canonicalQuery = pipe(
+  callProp("slice", 1),
+  callProp("split", "&"),
+  filterOut(isEmpty),
+  map(
+    pipe(
+      callProp("split", /=(.*)/s),
+      ([name, value = ""]) => [name, value],
+      map(encodeAgain),
+      callProp("join", "\t"),
+    ),
+  ),
+  callProp("sort"),
+  map(callProp("replace", "\t", "=")),
+  callProp("join", "&"),
+);
+
+const canonicalValue = pipe(
+  String,
+  callProp("replace", /[ \t\r\n]+/g, " "),
+  callProp("replace", /^ | $/g, ""),
 );
 
 // The path is already encoded, and all the services but S3 encode it again, without the

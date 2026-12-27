@@ -91,11 +91,33 @@ const signatures = [
   ],
 ];
 
-const signed = (search) =>
+// The signatures of @smithy/signature-v4, for the same request
+const sameAsSdk = [
+  [
+    "?a=1&a%20=2",
+    "c6848958ece4e30440e6861024fef4425186d9e2bf6f1d2b3a4c3917826630c7",
+  ],
+  [
+    "?a=x=y",
+    "427e7ae3a360570e7796d794e17de8875d312f1adff7140ef3991db26b026bb9",
+  ],
+  [
+    "?a=b!'()*&a=/:",
+    "a7e8bb278b50ca28ab87f0b49ad9089f72255b47b6fb7915759354e4c25e3e78",
+  ],
+  [
+    "",
+    "ab22d924fdb4a37740a8f02d140b184729fbd51c29454f150fc8562dd73ec37a",
+    { "x-amz-meta-a": " a\t \tb\u00a0" },
+  ],
+];
+
+const signed = ({ search, headers }) =>
   sign({
     method: "GET",
     url: new URL(search, "https://examplebucket.s3.amazonaws.com"),
     headers: {
+      ...headers,
       "x-amz-content-sha256":
         "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     },
@@ -108,22 +130,24 @@ const signed = (search) =>
     date: new Date("2013-05-24T00:00:00Z"),
   });
 
-describe("the signature is the one of the AWS documentation", () =>
-  pipe(
-    signatures,
-    forEach(([search, signature]) =>
-      test(search, () =>
-        pipe(
-          search,
-          signed,
-          get("authorization"),
-          callProp("split", "Signature="),
-          last,
-          expect(signature),
-        ),
-      ),
+const testSignatures = forEach(([search, signature, headers]) =>
+  test(JSON.stringify({ search, headers }), () =>
+    pipe(
+      { search, headers },
+      signed,
+      get("authorization"),
+      callProp("split", "Signature="),
+      last,
+      expect(signature),
     ),
-  ));
+  ),
+);
+
+describe("the signature is the one of the AWS documentation", () =>
+  testSignatures(signatures));
+
+describe("the signature is the one of the AWS SDK", () =>
+  testSignatures(sameAsSdk));
 
 const urlOf = ({ bucket = Bucket, key = Key, ...options }) =>
   pipe(
