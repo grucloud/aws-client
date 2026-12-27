@@ -1,0 +1,188 @@
+{
+  "version": "2021-02-01",
+  "operations": {
+    "AcceptPrimaryEmailUpdate": [
+      { "AccountId": 0, "PrimaryEmail": 0, "Otp": 0, "RequesterComment": 0 },
+      { "Status": 0, "MpaSessionArn": 0 },
+      "/acceptPrimaryEmailUpdate"
+    ],
+    "DeleteAlternateContact": [
+      { "AlternateContactType": 0, "AccountId": 0 },
+      {},
+      "/deleteAlternateContact"
+    ],
+    "DeleteMpaConfiguration": [
+      { "ClientToken": 0, "RequesterComment": 0 },
+      { "MpaSessionArn": 0 },
+      "/deleteMpaConfiguration"
+    ],
+    "DisableRegion": [
+      { "AccountId": 0, "RegionName": 0 },
+      {},
+      "/disableRegion"
+    ],
+    "EnableRegion": [{ "AccountId": 0, "RegionName": 0 }, {}, "/enableRegion"],
+    "GetAccountInformation": [
+      { "AccountId": 0 },
+      {
+        "AccountId": 0,
+        "AccountName": 0,
+        "AccountCreatedDate": 5,
+        "AccountState": 0
+      },
+      "/getAccountInformation"
+    ],
+    "GetAlternateContact": [
+      { "AlternateContactType": 0, "AccountId": 0 },
+      {
+        "AlternateContact": {
+          "Name": 0,
+          "Title": 0,
+          "EmailAddress": 0,
+          "PhoneNumber": 0,
+          "AlternateContactType": 0
+        }
+      },
+      "/getAlternateContact"
+    ],
+    "GetContactInformation": [
+      { "AccountId": 0 },
+      {
+        "ContactInformation": {
+          "FullName": 0,
+          "AddressLine1": 0,
+          "AddressLine2": 0,
+          "AddressLine3": 0,
+          "City": 0,
+          "StateOrRegion": 0,
+          "DistrictOrCounty": 0,
+          "PostalCode": 0,
+          "CountryCode": 0,
+          "PhoneNumber": 0,
+          "CompanyName": 0,
+          "WebsiteUrl": 0
+        },
+        "VerificationStatus": 0
+      },
+      "/getContactInformation"
+    ],
+    "GetGovCloudAccountInformation": [
+      { "StandardAccountId": 0 },
+      { "GovCloudAccountId": 0, "AccountState": 0 },
+      "/getGovCloudAccountInformation"
+    ],
+    "GetMpaConfiguration": [
+      {},
+      {
+        "MpaApprovalTeamArn": 0,
+        "ProtectedActionsVersion": 0,
+        "ConfigurationRequest": {
+          "CurrentTeamSessionArn": 0,
+          "NewTeamSessionArn": 0,
+          "Operation": 0,
+          "Status": 0,
+          "RequestedTeamArn": 0,
+          "RequestedProtectedActionsVersion": 0,
+          "StartedAt": 5,
+          "CompletedAt": 5
+        }
+      },
+      "/getMpaConfiguration"
+    ],
+    "GetPrimaryEmail": [
+      { "AccountId": 0 },
+      { "PrimaryEmail": 0 },
+      "/getPrimaryEmail"
+    ],
+    "GetPrimaryEmailUpdateStatus": [
+      { "AccountId": 0 },
+      {
+        "Status": 0,
+        "UpdatedAt": 3,
+        "MpaStatus": { "SessionArn": 0, "Status": 0 }
+      },
+      "/getPrimaryEmailUpdateStatus"
+    ],
+    "GetRegionOptStatus": [
+      { "AccountId": 0, "RegionName": 0 },
+      { "RegionName": 0, "RegionOptStatus": 0 },
+      "/getRegionOptStatus"
+    ],
+    "ListRegions": [
+      {
+        "AccountId": 0,
+        "MaxResults": 1,
+        "NextToken": 0,
+        "RegionOptStatusContains": [0]
+      },
+      {
+        "NextToken": 0,
+        "Regions": [{ "RegionName": 0, "RegionOptStatus": 0 }]
+      },
+      "/listRegions"
+    ],
+    "PutAccountName": [
+      { "AccountName": 0, "AccountId": 0 },
+      {},
+      "/putAccountName"
+    ],
+    "PutAlternateContact": [
+      {
+        "Name": 0,
+        "Title": 0,
+        "EmailAddress": 0,
+        "PhoneNumber": 0,
+        "AlternateContactType": 0,
+        "AccountId": 0
+      },
+      {},
+      "/putAlternateContact"
+    ],
+    "PutContactInformation": [
+      {
+        "ContactInformation": {
+          "FullName": 0,
+          "AddressLine1": 0,
+          "AddressLine2": 0,
+          "AddressLine3": 0,
+          "City": 0,
+          "StateOrRegion": 0,
+          "DistrictOrCounty": 0,
+          "PostalCode": 0,
+          "CountryCode": 0,
+          "PhoneNumber": 0,
+          "CompanyName": 0,
+          "WebsiteUrl": 0
+        },
+        "AccountId": 0
+      },
+      {},
+      "/putContactInformation"
+    ],
+    "PutMpaConfiguration": [
+      {
+        "MpaApprovalTeamArn": 0,
+        "ProtectedActionsVersion": 0,
+        "ClientToken": 0,
+        "RequesterComment": 0
+      },
+      { "CurrentTeamSessionArn": 0, "NewTeamSessionArn": 0 },
+      "/putMpaConfiguration"
+    ],
+    "SendPhoneNumberVerification": [
+      { "AccountId": 0 },
+      { "Status": 0 },
+      "/sendPhoneNumberVerification"
+    ],
+    "StartPrimaryEmailUpdate": [
+      { "AccountId": 0, "PrimaryEmail": 0 },
+      { "Status": 0 },
+      "/startPrimaryEmailUpdate"
+    ],
+    "VerifyPhoneNumber": [
+      { "AccountId": 0, "Otp": 0 },
+      { "Status": 0 },
+      "/verifyPhoneNumber"
+    ]
+  }
+}

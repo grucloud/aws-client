@@ -15,6 +15,7 @@ test("--all selects each supported client once", () =>
     ["--all"],
     select,
     expect([
+      { service: "account" },
       { service: "ec2" },
       { service: "iam" },
       { service: "sns" },
@@ -39,7 +40,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(4)));
+  pipe([], select, size, expect(5)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
@@ -141,5 +142,43 @@ test("compile lists the operations sent without a signature", () =>
       version: "2010-03-31",
       unsigned: ["Open"],
       operations: { Signed: [{}, {}], Open: [{}, {}] },
+    }),
+  ));
+
+const restJson = {
+  shapes: {
+    "com.amazonaws.account#Account": {
+      type: "service",
+      version: "2021-02-01",
+      traits: { "aws.protocols#restJson1": {} },
+    },
+    "com.amazonaws.account#Get": {
+      ...operation,
+      input: { target: "com.amazonaws.account#Input" },
+      traits: { "smithy.api#http": { method: "POST", uri: "/get" } },
+    },
+    "com.amazonaws.account#Input": {
+      type: "structure",
+      members: {
+        Token: { target: "smithy.api#String" },
+        Date: { target: "smithy.api#Timestamp" },
+        IsoDate: { target: "com.amazonaws.account#IsoDate" },
+      },
+    },
+    "com.amazonaws.account#IsoDate": {
+      type: "timestamp",
+      traits: { "smithy.api#timestampFormat": "date-time" },
+    },
+  },
+};
+
+test("compile adds the path and the formats of dates of REST-JSON", () =>
+  pipe(
+    restJson,
+    compile("account"),
+    JSON.parse,
+    expect({
+      version: "2021-02-01",
+      operations: { Get: [{ Token: 0, Date: 3, IsoDate: 5 }, {}, "/get"] },
     }),
   ));

@@ -18,6 +18,10 @@ import {
   when,
   not,
   prepend,
+  and,
+  callProp,
+  identity,
+  objOf,
   reject,
   isEmpty,
   omit,
@@ -51,12 +55,28 @@ const scalar = {
   blob: 4,
 };
 
+const DATE_TIME = 5;
+
+// smithy.api#String is a string. smithy.api#Unit is a structure without members.
+const builtIn = pipe(
+  callProp("replace", "smithy.api#", ""),
+  callProp("toLowerCase"),
+  switchCase(
+    eq("unit"),
+    () => ({ type: "structure", members: {} }),
+    objOf("type"),
+  ),
+);
+
 const shape =
-  ({ shapes, direction }) =>
+  (config) =>
   ({ target }) =>
-    describe({ shapes, direction })(
-      shapes[target] ?? { type: "structure", members: {} },
-    );
+    describe(config)(config.shapes[target] ?? builtIn(target));
+
+const isDateTime = eq(
+  get(["traits", "smithy.api#timestampFormat"]),
+  "date-time",
+);
 
 const describe = (config) =>
   switchCase(
@@ -78,23 +98,43 @@ const describe = (config) =>
       wire("value")(value),
       shape(config)(value),
     ],
+    // JSON has two formats of dates, AWS Query has only this one.
+    and(() => config.restJson, isDateTime),
+    DATE_TIME,
     ({ type }) => scalar[type],
   );
 
-const operations = (inputName) => (shapes) =>
-  pipe(
-    shapes,
-    Object.entries,
-    filter(([, def]) => type("operation")(def)),
-    map(([id, { input, output }]) => [
-      id.split("#")[1],
-      [
-        shape({ shapes, direction: inputName })(input),
-        shape({ shapes, direction: wire })(output),
-      ],
-    ]),
-    Object.fromEntries,
-  );
+const isRestJson = pipe(
+  values,
+  find(type("service")),
+  get("traits", {}),
+  (traits) => Object.hasOwn(traits, "aws.protocols#restJson1"),
+);
+
+// The operations of AWS Query are all sent to the same path.
+const path = switchCase(
+  get("restJson"),
+  ({ traits }) => [traits["smithy.api#http"].uri],
+  () => [],
+);
+
+const operations =
+  (inputName) =>
+  ({ shapes, restJson }) =>
+    pipe(
+      shapes,
+      Object.entries,
+      filter(([, def]) => type("operation")(def)),
+      map(([id, { input, output, traits }]) => [
+        id.split("#")[1],
+        [
+          shape({ shapes, restJson, direction: inputName })(input),
+          shape({ shapes, restJson, direction: wire })(output),
+          ...path({ restJson, traits }),
+        ],
+      ]),
+      Object.fromEntries,
+    );
 
 // The operations which AWS accepts without a signature
 const unsigned = pipe(
@@ -117,7 +157,10 @@ export const compile = (service) =>
     all({
       version: pipe(values, find(type("service")), get("version")),
       unsigned,
-      operations: operations(inputName(service)),
+      operations: pipe(
+        all({ shapes: identity, restJson: isRestJson }),
+        operations(inputName(service)),
+      ),
     }),
     when(pipe(get("unsigned"), isEmpty), omit(["unsigned"])),
     JSON.stringify,

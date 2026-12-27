@@ -2,6 +2,9 @@ The service schemas in clients/ are derived from Amazon Web Services Smithy
 models, licensed under Apache-2.0 (see LICENSE-AWS).
 Changes: retained operation names, versions and compact request/response shapes.
 
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/account/service/2021-02-01/account-2021-02-01.json
+Source SHA-256: aa5e1da95d8f4cba72acab9da92c80549f829aeb2c7851c1dfe209cf7d84eb90
+
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 Source SHA-256: 68d869d70e95071cc210d299231ce3d8bae8584407a111513220e4b6aeca6c0a
 

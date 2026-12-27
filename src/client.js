@@ -16,9 +16,10 @@ import {
   includes,
 } from "riocuru";
 
-import { encode } from "./query.js";
-import { read } from "./xml.js";
-import { contentType, sign } from "./sign.js";
+import * as json from "./json.js";
+import * as query from "./query.js";
+import * as xml from "./xml.js";
+import { sign } from "./sign.js";
 import { cacheCredentials } from "./credentials.js";
 import { partition } from "./partitions.js";
 
@@ -28,12 +29,25 @@ const invalid = (message) => () => reject(new TypeError(message));
 
 const headersFor = switchCase(
   get("unsigned"),
-  () => ({ "content-type": contentType }),
+  ({ contentType }) => ({ "content-type": contentType }),
   sign,
 );
 
+const awsQuery = {
+  contentType: "application/x-www-form-urlencoded; charset=utf-8",
+  encode: query.encode,
+  read: xml.read,
+};
+
+const restJson = {
+  contentType: "application/json",
+  encode: json.encode,
+  read: json.read,
+};
+
 const send = ({
   unsigned,
+  protocol: { contentType, read },
   region,
   service,
   ec2Query,
@@ -47,7 +61,7 @@ const send = ({
   signal,
 }) =>
   pipe(
-    { unsigned, region, url, credentials, body, service },
+    { unsigned, region, url, contentType, credentials, body, service },
     assign({ date: clock }),
     headersFor,
     (headers) =>
@@ -61,7 +75,10 @@ const send = ({
     read({ action, shape: output, ec2Query }),
   );
 
-const encodeAndSend = pipe(assign({ body: encode }), send);
+const encodeAndSend = pipe(
+  assign({ body: ({ protocol, ...request }) => protocol.encode(request) }),
+  send,
+);
 
 const signedRequest = pipe(
   assign({
@@ -97,7 +114,13 @@ const invoke =
             unsigned: pipe(model, get("unsigned", []), includes(action)),
             shape: model.operations[action][0],
             output: model.operations[action][1],
+            path: () => model.operations[action][2],
             signal: options.abortSignal,
+          }),
+          // Only the operations of the REST-JSON protocol have a path.
+          assign({
+            protocol: switchCase(get("path"), restJson, awsQuery),
+            url: ({ url, path = "/" }) => new URL(path, url),
           }),
           request,
         ),

@@ -25,7 +25,7 @@ const date = new Date("2026-01-02T03:04:05.678Z");
 
 const list = and(Array.isArray, eq(size, 1));
 
-const scalars = ["s +&é<", 7, true, date, Uint8Array.of(1, 2, 255)];
+const scalars = ["s +&é<", 7, true, date, Uint8Array.of(1, 2, 255), date];
 
 const structure = (value) =>
   pipe(
@@ -100,7 +100,32 @@ const xml = (options) =>
     (type) => pipe(texts, get([type])),
   );
 
-const answer = ({ action, output, ec2Query, names = {} }) =>
+// The JSON of a shape, with all its fields
+const jsonValues = [
+  "s +&é<",
+  7,
+  true,
+  date.getTime() / 1000,
+  "AQL/",
+  date.toISOString(),
+];
+
+const json = switchCase(
+  list,
+  ([type]) => [json(type), json(type)],
+  Array.isArray,
+  ([, , type]) => ({ k1: json(type), k2: json(type) }),
+  isPlainObject,
+  pipe(
+    Object.entries,
+    map(field),
+    map(({ name, type }) => [name, json(type)]),
+    Object.fromEntries,
+  ),
+  (type) => pipe(jsonValues, get([type])),
+);
+
+const xmlAnswer = ({ action, output, ec2Query, names = {} }) =>
   pipe(
     output,
     switchCase(
@@ -111,6 +136,13 @@ const answer = ({ action, output, ec2Query, names = {} }) =>
     tag(action + "Response"),
   );
 
+// Only the operations of the REST-JSON protocol have a path.
+const answer = switchCase(
+  get("path"),
+  pipe(get("output"), json, JSON.stringify),
+  xmlAnswer,
+);
+
 // The region and the service of the signature, undefined without signature
 const scope = pipe(
   get("headers.authorization", ""),
@@ -118,16 +150,18 @@ const scope = pipe(
   get(1),
 );
 
-const parameters = pipe(
-  get("body"),
-  (body) => new URLSearchParams(body),
-  Object.fromEntries,
+const isJson = eq(get("headers.content-type"), "application/json");
+
+const parameters = switchCase(
+  isJson,
+  pipe(get("body"), JSON.parse),
+  pipe(get("body"), (body) => new URLSearchParams(body), Object.fromEntries),
 );
 
 const summary = ({ request, output }) =>
   pipe(
     request,
-    all({ host: get("host"), scope, parameters }),
+    all({ host: get("host"), path: get("path"), scope, parameters }),
     assign({ output: () => pipe(output, omit(["$metadata"])) }),
   );
 
@@ -135,8 +169,12 @@ const ours = ({ client, region, action, input, reply, keep }) =>
   client({
     ...config,
     region,
-    fetch: (...[{ host }, options]) =>
-      pipe({ host, ...options }, keep, () => new Response(reply)),
+    fetch: (...[{ host, pathname }, options]) =>
+      pipe(
+        { host, path: pathname, ...options },
+        keep,
+        () => new Response(reply),
+      ),
   })(action, input);
 
 const sdkResponse = (reply) => ({
@@ -152,8 +190,10 @@ const theirs = ({ Client, Command, region, input, reply, keep }) =>
     ...config,
     region,
     requestHandler: {
-      handle: ({ hostname, headers, body }) =>
-        pipe({ host: hostname, headers, body }, keep, () => sdkResponse(reply)),
+      handle: ({ hostname, path, headers, body }) =>
+        pipe({ host: hostname, path, headers, body }, keep, () =>
+          sdkResponse(reply),
+        ),
     },
   }).send(new Command(input));
 
@@ -192,13 +232,13 @@ export const compareOperations = ({
     model,
     get("operations"),
     Object.entries,
-    forEach(([action, [input, output]]) =>
+    forEach(([action, [input, output, path]]) =>
       compare({
         ...options,
         region: config.region,
         action,
         input: sample(input),
-        reply: answer({ action, output, ec2Query, names: names[action] }),
+        reply: answer({ action, output, path, ec2Query, names: names[action] }),
       }),
     ),
   );
@@ -220,7 +260,7 @@ const regions = [
 ];
 
 // The endpoint and the signature scope, in every partition
-export const compareRegions = ({ action, ec2Query, ...options }) =>
+export const compareRegions = ({ action, path, ec2Query, ...options }) =>
   pipe(
     regions,
     forEach((region) =>
@@ -229,7 +269,7 @@ export const compareRegions = ({ action, ec2Query, ...options }) =>
         region,
         action,
         input: {},
-        reply: answer({ action, output: {}, ec2Query }),
+        reply: answer({ action, output: {}, path, ec2Query }),
       }),
     ),
   );

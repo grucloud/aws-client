@@ -1,0 +1,31 @@
+{
+  "name": "@grucloud/aws-client-account",
+  "version": "0.1.0",
+  "awsApiVersion": "2021-02-01",
+  "description": "AWS Account client for GruCloud",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "main": "./account.js",
+  "exports": {
+    ".": "./account.js"
+  },
+  "files": [
+    "account.js",
+    "account.json",
+    "LICENSE-AWS",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@grucloud/aws-client-core": "^0.1.0",
+    "riocuru": "0.12.1"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

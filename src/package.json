@@ -1,7 +1,7 @@
 {
   "name": "@grucloud/aws-client-core",
   "version": "0.1.0",
-  "description": "Shared AWS Query and SigV4 runtime for GruCloud AWS clients",
+  "description": "Shared AWS Query, REST-JSON and SigV4 runtime for GruCloud AWS clients",
   "license": "ISC",
   "type": "module",
   "engines": {

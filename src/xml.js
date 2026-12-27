@@ -1,4 +1,5 @@
 import { field } from "./query.js";
+import { serviceError, unreadable } from "./serviceError.js";
 import { SaxesParser } from "saxes";
 import {
   pipe,
@@ -10,10 +11,7 @@ import {
   switchCase,
   tap,
   callProp,
-  reject,
   tryCatch,
-  when,
-  isEmpty,
   find,
   last,
   size,
@@ -98,18 +96,6 @@ const decode = switchCase(
   () => get("text"),
 );
 
-const serviceError = ({ message, name = "ServiceError", metadata, cause }) =>
-  pipe(
-    message,
-    when(isEmpty, "HTTP " + metadata.httpStatusCode),
-    (message) =>
-      Object.assign(new Error(message, { cause }), {
-        name,
-        $metadata: metadata,
-      }),
-    reject,
-  );
-
 const failed = ({
   root,
   metadata,
@@ -120,16 +106,6 @@ const failed = ({
     name: text("Code")(error),
     metadata,
   });
-
-// A proxy or a load balancer may answer with HTML, plain text or nothing.
-const unreadable =
-  ({ status }) =>
-  (cause) =>
-    serviceError({
-      message: "HTTP " + status + ": the response is not valid XML",
-      metadata: { httpStatusCode: status },
-      cause,
-    });
 
 const result = ({ response, action, shape, ec2Query }) =>
   switchCase(
@@ -154,7 +130,7 @@ export const read =
     pipe(
       response,
       callProp("text"),
-      tryCatch(parse(), unreadable(response)),
+      tryCatch(parse(), unreadable({ status: response.status, format: "XML" })),
       (root) => ({
         root,
         metadata: {

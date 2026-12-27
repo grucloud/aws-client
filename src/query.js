@@ -20,9 +20,9 @@ import {
 } from "riocuru";
 
 // Smithy structures, lists and maps use different AWS Query paths.
-const list = and(Array.isArray, eq(size, 1));
+export const isList = and(Array.isArray, eq(size, 1));
 
-const missing = (value) => value == null;
+export const missing = (value) => value == null;
 
 const utf8 = (text) => new TextEncoder().encode(text);
 
@@ -34,20 +34,20 @@ const expected = (what) => (path) => () =>
     (message) => reject(new TypeError(message)),
   );
 
-const expectedValue = expected("a value");
+export const expectedValue = expected("a value");
 
-const expectedList = expected("a list");
+export const expectedList = expected("a list");
 
 const expectedBinary = expected("a string or binary data");
 
-const expectedDate = expected("a valid Date");
+export const expectedDate = expected("a valid Date");
 
-const isDate = and(
+export const isDate = and(
   (value) => value instanceof Date,
   not(pipe(callProp("getTime"), Number.isNaN)),
 );
 
-const timestamp = (path) =>
+export const timestamp = (path) =>
   switchCase(isDate, callProp("toISOString"), expectedDate(path));
 
 const isBinary = or(
@@ -55,7 +55,7 @@ const isBinary = or(
   (value) => value instanceof ArrayBuffer,
 );
 
-const binary = (path) =>
+export const binary = (path) =>
   pipe(
     switchCase(
       isString,
@@ -78,7 +78,7 @@ const fields = ({ shape, path = "", separator }) =>
   switchCase(
     missing,
     expectedValue(path),
-    () => list(shape),
+    () => isList(shape),
     switchCase(
       not(Array.isArray),
       expectedList(path),
