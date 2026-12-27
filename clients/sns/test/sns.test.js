@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pipe, tap, get, map, callProp, reject } from "riocuru";
+import { pipe, tap, applyTo, get, map, callProp, reject } from "riocuru";
 import { sns, operations } from "@grucloud/aws-client-sns";
 import { SNS, SNSClient, ListTopicsCommand } from "@grucloud/aws-client-sns/v3";
 
@@ -47,25 +47,24 @@ test("all 42 operations accept an AWS Query envelope", () =>
 test("SigV4 matches AWS SignatureV4 including temporary credentials", () =>
   pipe(
     "ListTopics",
-    (action) =>
-      sns({
-        ...base,
-        credentials: () => Promise.resolve(temporary),
-        clock: () => new Date(0),
-        fetch: (...[, options]) =>
-          pipe(
-            options,
-            tap(({ headers }) =>
-              assert.equal(
-                headers.authorization,
-                "AWS4-HMAC-SHA256 Credential=TEST/19700101/us-east-1/sns/aws4_request, SignedHeaders=content-type;host;x-amz-date;x-amz-security-token, Signature=d822e2e0c89f08cb1f9f948aaf787b441d1d2d58595b33925d639139b5a36dbf",
-              ),
+    sns({
+      ...base,
+      credentials: () => Promise.resolve(temporary),
+      clock: () => new Date(0),
+      fetch: (...[, options]) =>
+        pipe(
+          options,
+          tap(({ headers }) =>
+            assert.equal(
+              headers.authorization,
+              "AWS4-HMAC-SHA256 Credential=TEST/19700101/us-east-1/sns/aws4_request, SignedHeaders=content-type;host;x-amz-date;x-amz-security-token, Signature=d822e2e0c89f08cb1f9f948aaf787b441d1d2d58595b33925d639139b5a36dbf",
             ),
-            () =>
-              "<Topics><member><TopicArn>a&amp;b</TopicArn></member></Topics><NextToken><![CDATA[foo]]></NextToken>",
-            ok("ListTopics"),
           ),
-      })(action),
+          () =>
+            "<Topics><member><TopicArn>a&amp;b</TopicArn></member></Topics><NextToken><![CDATA[foo]]></NextToken>",
+          ok("ListTopics"),
+        ),
+    }),
     expect({
       Topics: [{ TopicArn: "a&b" }],
       NextToken: "foo",
@@ -73,7 +72,7 @@ test("SigV4 matches AWS SignatureV4 including temporary credentials", () =>
     }),
   ));
 
-const check = (expected) => (action) => (input) =>
+const check = ({ action, input, params }) =>
   sns({
     ...base,
     fetch: (...[, { body }]) =>
@@ -81,7 +80,7 @@ const check = (expected) => (action) => (input) =>
         body,
         (body) => new URLSearchParams(body),
         Object.fromEntries,
-        expect({ Action: action, Version: "2010-03-31", ...expected }),
+        expect({ Action: action, Version: "2010-03-31", ...params }),
         () => "",
         ok(action),
       ),
@@ -89,26 +88,34 @@ const check = (expected) => (action) => (input) =>
 
 test("batch messages with binary attributes", () =>
   check({
-    "PublishBatchRequestEntries.member.1.Message": "hi + 🐱",
-    "PublishBatchRequestEntries.member.1.MessageAttributes.entry.1.Name":
-      "file",
-    "PublishBatchRequestEntries.member.1.MessageAttributes.entry.1.Value.BinaryValue":
-      "/w==",
-  })("PublishBatch")({
-    PublishBatchRequestEntries: [
-      {
-        Message: "hi + 🐱",
-        MessageAttributes: { file: { BinaryValue: new Uint8Array([255]) } },
-      },
-    ],
+    action: "PublishBatch",
+    params: {
+      "PublishBatchRequestEntries.member.1.Message": "hi + 🐱",
+      "PublishBatchRequestEntries.member.1.MessageAttributes.entry.1.Name":
+        "file",
+      "PublishBatchRequestEntries.member.1.MessageAttributes.entry.1.Value.BinaryValue":
+        "/w==",
+    },
+    input: {
+      PublishBatchRequestEntries: [
+        {
+          Message: "hi + 🐱",
+          MessageAttributes: { file: { BinaryValue: new Uint8Array([255]) } },
+        },
+      ],
+    },
   }));
 
 test("empty lists and map attributes", () =>
   check({
-    Tags: "",
-    "Attributes.entry.1.key": "a",
-    "Attributes.entry.1.value": "b",
-  })("CreateTopic")({ Tags: [], Attributes: { a: "b" } }));
+    action: "CreateTopic",
+    input: { Tags: [], Attributes: { a: "b" } },
+    params: {
+      Tags: "",
+      "Attributes.entry.1.key": "a",
+      "Attributes.entry.1.value": "b",
+    },
+  }));
 
 test("decodes boolean", () =>
   pipe(
@@ -136,14 +143,18 @@ test("decodes string maps", () =>
 
 test("service errors", () =>
   assert.rejects(
-    sns({
-      ...base,
-      fetch: () =>
-        new Response(
-          "<ErrorResponse><Error><Code>Denied</Code><Message>no</Message></Error><RequestId>id</RequestId></ErrorResponse>",
-          { status: 403 },
-        ),
-    })("ListTopics"),
+    pipe(
+      {
+        ...base,
+        fetch: () =>
+          new Response(
+            "<ErrorResponse><Error><Code>Denied</Code><Message>no</Message></Error><RequestId>id</RequestId></ErrorResponse>",
+            { status: 403 },
+          ),
+      },
+      sns,
+      applyTo("ListTopics"),
+    ),
     {
       name: "Denied",
       message: "no",
@@ -238,11 +249,15 @@ test("an HTML error response keeps the HTTP status", () =>
 
 test("an XML error response without a message shows the HTTP status", () =>
   assert.rejects(
-    sns({
-      ...base,
-      fetch: () =>
-        new Response("<html><body>down</body></html>", { status: 503 }),
-    })("ListTopics"),
+    pipe(
+      {
+        ...base,
+        fetch: () =>
+          new Response("<html><body>down</body></html>", { status: 503 }),
+      },
+      sns,
+      applyTo("ListTopics"),
+    ),
     { name: "ServiceError", message: "HTTP 503" },
   ));
 
@@ -251,12 +266,17 @@ const publish = (BinaryValue) => ({
   MessageAttributes: { file: { DataType: "Binary", BinaryValue } },
 });
 
-const published = check({
-  Message: "hi",
-  "MessageAttributes.entry.1.Name": "file",
-  "MessageAttributes.entry.1.Value.DataType": "Binary",
-  "MessageAttributes.entry.1.Value.BinaryValue": "aMOp",
-})("Publish");
+const published = (input) =>
+  check({
+    action: "Publish",
+    input,
+    params: {
+      Message: "hi",
+      "MessageAttributes.entry.1.Name": "file",
+      "MessageAttributes.entry.1.Value.DataType": "Binary",
+      "MessageAttributes.entry.1.Value.BinaryValue": "aMOp",
+    },
+  });
 
 test("a binary value given as text is sent as UTF-8", () =>
   pipe("hé", publish, published));
@@ -301,6 +321,10 @@ test("a null input is refused", () =>
 
 test("the missing values of a map are not sent", () =>
   check({
-    "Attributes.entry.1.key": "b",
-    "Attributes.entry.1.value": "c",
-  })("CreateTopic")({ Attributes: { a: undefined, b: "c" } }));
+    action: "CreateTopic",
+    input: { Attributes: { a: undefined, b: "c" } },
+    params: {
+      "Attributes.entry.1.key": "b",
+      "Attributes.entry.1.value": "c",
+    },
+  }));

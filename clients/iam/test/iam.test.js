@@ -1,5 +1,5 @@
 import test from "node:test";
-import { pipe, get, forEach } from "riocuru";
+import { pipe, all, applyTo, get, forEach } from "riocuru";
 import { iam } from "@grucloud/aws-client-iam";
 import { config, expect, mock } from "../../../test/mock.js";
 
@@ -62,17 +62,20 @@ test("IAM GetAccountSummary decodes the numbers of a map", () =>
     expect({ Users: 7 }),
   ));
 
-const listsIn = ({ region, host, signingRegion }) =>
-  iam({
-    ...config,
-    region,
-    fetch: mock({
-      host,
-      scope: "/" + signingRegion + "/iam/aws4_request",
-      params: { Action: "ListUsers", Version: "2010-05-08" },
-      xml: "<ListUsersResponse><ListUsersResult/></ListUsersResponse>",
-    }),
-  })("ListUsers");
+const mockListUsers = ({ host, signingRegion }) =>
+  mock({
+    host,
+    scope: `/${signingRegion}/iam/aws4_request`,
+    params: { Action: "ListUsers", Version: "2010-05-08" },
+    xml: "<ListUsersResponse><ListUsersResult/></ListUsersResponse>",
+  });
+
+const listsIn = pipe(
+  all({ region: get("region"), fetch: mockListUsers }),
+  (options) => ({ ...config, ...options }),
+  iam,
+  applyTo("ListUsers"),
+);
 
 // From the endpoint tests of the Smithy model
 const endpoints = [

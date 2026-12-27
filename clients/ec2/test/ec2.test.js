@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pipe, get, reject } from "riocuru";
+import { pipe, applyTo, get, reject } from "riocuru";
 import { ec2 } from "@grucloud/aws-client-ec2";
 import { config, expect, mock } from "../../../test/mock.js";
 
@@ -40,14 +40,18 @@ test("EC2 flattened lists, XML aliases and numeric values", () =>
 
 test("EC2 errors", () =>
   assert.rejects(
-    ec2({
-      ...config,
-      fetch: () =>
-        new Response(
-          "<Response><Errors><Error><Code>UnauthorizedOperation</Code><Message>denied</Message></Error></Errors><RequestID>xyz</RequestID></Response>",
-          { status: 403 },
-        ),
-    })("DescribeInstances"),
+    pipe(
+      {
+        ...config,
+        fetch: () =>
+          new Response(
+            "<Response><Errors><Error><Code>UnauthorizedOperation</Code><Message>denied</Message></Error></Errors><RequestID>xyz</RequestID></Response>",
+            { status: 403 },
+          ),
+      },
+      ec2,
+      applyTo("DescribeInstances"),
+    ),
     {
       name: "UnauthorizedOperation",
       message: "denied",

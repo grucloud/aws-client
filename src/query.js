@@ -1,4 +1,5 @@
 import {
+  get,
   pipe,
   flatMap,
   filter,
@@ -84,23 +85,30 @@ const fields = ({ shape, path = "", separator }) =>
       isEmpty,
       () => [[path, ""]],
       flatMap((value, i) =>
-        fields({
-          shape: shape[0],
-          separator,
-          path: path + separator + (i + 1),
-        })(value),
+        pipe(
+          value,
+          fields({
+            shape: shape[0],
+            separator,
+            path: path + separator + (i + 1),
+          }),
+        ),
       ),
     ),
     () => Array.isArray(shape),
     pipe(
       Object.entries,
       filter(([, value]) => value != null),
-      flatMap(([key, value], i) =>
-        fields({
-          separator,
-          shape: { [shape[0]]: 0, [shape[1]]: shape[2] },
-          path: path + ".entry." + (i + 1),
-        })({ [shape[0]]: key, [shape[1]]: value }),
+      flatMap((entry, i) =>
+        pipe(
+          entry,
+          ([key, value]) => ({ [shape[0]]: key, [shape[1]]: value }),
+          fields({
+            separator,
+            shape: { [shape[0]]: 0, [shape[1]]: shape[2] },
+            path: path + ".entry." + (i + 1),
+          }),
+        ),
       ),
     ),
     () => isPlainObject(shape),
@@ -111,14 +119,18 @@ const fields = ({ shape, path = "", separator }) =>
         map(field),
         filter(({ key }) => input[key] != null),
         flatMap(({ key, name, type }) =>
-          fields({
-            shape: type,
-            separator,
-            path: pipe(
-              name,
-              when(() => path, prepend(path + ".")),
-            ),
-          })(input[key]),
+          pipe(
+            input,
+            get([key]),
+            fields({
+              shape: type,
+              separator,
+              path: pipe(
+                name,
+                when(() => path, prepend(path + ".")),
+              ),
+            }),
+          ),
         ),
       ),
     pipe(

@@ -158,15 +158,13 @@ const theirs = ({ Client, Command, region, input, reply, keep }) =>
   }).send(new Command(input));
 
 // Runs an operation, and keeps the request given to the transport.
-const run =
-  ({ requests = [], ...options }) =>
-  (send) =>
-    pipe(
-      { ...options, keep: (request) => requests.push(request) },
-      send,
-      (output) => ({ output, request: requests[0] }),
-      summary,
-    );
+const run = ({ send, requests = [], ...options }) =>
+  pipe(
+    { ...options, keep: (request) => requests.push(request) },
+    send,
+    (output) => ({ output, request: requests[0] }),
+    summary,
+  );
 
 const compare = ({ sdk, name, action, ...options }) =>
   pipe(
@@ -174,10 +172,11 @@ const compare = ({ sdk, name, action, ...options }) =>
     map((send) =>
       run({
         ...options,
+        send,
         action,
         Client: sdk[name],
         Command: sdk[action + "Command"],
-      })(send),
+      }),
     ),
     ([actual, expected]) => assert.deepEqual(actual, expected, action),
   );
