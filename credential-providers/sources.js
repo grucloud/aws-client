@@ -1,5 +1,4 @@
 import { exec } from "node:child_process";
-import { readFile } from "node:fs/promises";
 import { promisify } from "node:util";
 import {
   pipe,
@@ -25,6 +24,7 @@ import {
   AssumeRoleWithWebIdentity,
 } from "@grucloud/aws-client-sts";
 import { fail } from "./fail.js";
+import { readToken } from "./tokenFile.js";
 
 // Every source gets { name, profile, region, options }.
 
@@ -147,17 +147,12 @@ const callSts = (action) =>
 const sessionName = ({ profile }) =>
   profile.role_session_name ?? "grucloud-" + Date.now();
 
-const readText = (encoding) => (file) => readFile(file, encoding);
-
 export const fromWebIdentity = pipe(
   assign({
     params: all({
       RoleArn: get("profile.role_arn"),
       RoleSessionName: sessionName,
-      WebIdentityToken: pipe(
-        get("profile.web_identity_token_file"),
-        readText("utf8"),
-      ),
+      WebIdentityToken: pipe(get("profile.web_identity_token_file"), readToken),
     }),
   }),
   switchCase(

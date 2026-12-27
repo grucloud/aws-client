@@ -59,9 +59,9 @@ const fromCredentialSource = switchCase(
   eq(has("credential_source"), "Environment"),
   fromEnvironment,
   eq(has("credential_source"), "EcsContainer"),
-  fromContainer,
+  pipe(get("options"), fromContainer),
   eq(has("credential_source"), "Ec2InstanceMetadata"),
-  fromInstance,
+  pipe(get("options"), fromInstance),
   fail(
     ({ name, profile }) =>
       `Profile ${name} has an unknown credential_source: ${profile.credential_source}.`,

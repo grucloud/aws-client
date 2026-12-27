@@ -29,6 +29,8 @@ const VARIABLES = [
   "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI",
   "AWS_EC2_METADATA_DISABLED",
   "AWS_EC2_METADATA_SERVICE_ENDPOINT",
+  "AWS_EC2_METADATA_SERVICE_ENDPOINT_MODE",
+  "AWS_EC2_METADATA_V1_DISABLED",
   "AWS_PROFILE",
   "AWS_ROLE_ARN",
   "AWS_ROLE_SESSION_NAME",
@@ -168,6 +170,8 @@ describe("the first source found", () =>
     ),
   ));
 
+const ONCE = { maxRetries: 0 };
+
 const failures = [
   [
     "a profile for a container, outside of it",
@@ -181,8 +185,8 @@ const failures = [
     profile("process-fails"),
     /credential_process failed/,
   ],
-  ["a container without credentials", container("/none"), {}, /HTTP 404/],
-  ["an invalid answer", container("/invalid"), {}, /invalid credentials/],
+  ["a container without credentials", container("/none"), ONCE, /HTTP 404/],
+  ["an invalid answer", container("/invalid"), ONCE, /invalid credentials/],
   [
     "an address which is not the one of AWS",
     { AWS_CONTAINER_CREDENTIALS_FULL_URI: "http://example.com/role" },
@@ -223,6 +227,11 @@ const addresses = [
     "http://169.254.170.2/v2/credentials/1",
   ],
   ["EC2", {}, "http://169.254.169.254/latest/api/token"],
+  [
+    "EC2 with IPv6",
+    { AWS_EC2_METADATA_SERVICE_ENDPOINT_MODE: "IPv6" },
+    "http://[fd00:ec2::254]/latest/api/token",
+  ],
 ];
 
 const noAnswer = () => Promise.reject(new TypeError("fetch failed"));
@@ -244,7 +253,9 @@ describe("the usual address", () =>
           variables,
           tap(setEnv),
           () => t.mock.method(globalThis, "fetch", noAnswer),
-          tap(() => assert.rejects(fromNodeProviderChain(), /fetch failed/)),
+          tap(() =>
+            assert.rejects(fromNodeProviderChain(ONCE), /fetch failed/),
+          ),
           firstUrl,
           expect(address),
         ),

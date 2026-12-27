@@ -1,14 +1,17 @@
 import {
   pipe,
+  assign,
   get,
   gt,
   identity,
+  lt,
   and,
   or,
   not,
   switchCase,
   tap,
   tryCatch,
+  when,
 } from "riocuru";
 
 // Renew the credentials before they expire, as the AWS SDK does.
@@ -23,17 +26,31 @@ const expiresLater = ({ clock, margin }) =>
 
 const isPermanent = and(get("value"), not(get("value.expiration")));
 
-// Promise.try: the cleanup must follow the assignment of pending, even when the
-// provider is synchronous.
-const load = ({ state, provider, options }) =>
-  tryCatch(
-    pipe(
-      () => Promise.try(provider, options),
-      tap((value) => (state.value = value)),
+// A call which started before the last one does not replace its credentials.
+const keep = ({ state, order }) =>
+  tap(
+    when(
+      lt(() => state.kept ?? 0, order),
+      (value) => {
+        state.value = value;
+        state.kept = order;
+      },
     ),
-    undefined,
-    () => (state.pending = undefined),
-  )();
+  );
+
+const nextOrder = ({ state }) => (state.order = (state.order ?? 0) + 1);
+
+// Promise.try: the cleanup must follow the assignment of the call, even when the
+// provider is synchronous.
+const load = pipe(
+  assign({ order: nextOrder }),
+  ({ state, order, provider, options, call }) =>
+    tryCatch(
+      pipe(() => Promise.try(provider, options), keep({ state, order })),
+      undefined,
+      () => (state[call] = undefined),
+    )(),
+);
 
 const createCache =
   ({ clock, keepPermanent = false, margin = MARGIN, state = {} }) =>
@@ -42,15 +59,24 @@ const createCache =
     pipe(
       state,
       switchCase(
-        and(
-          not(() => options?.forceRefresh),
-          or(
-            expiresLater({ clock, margin }),
-            and(() => keepPermanent, isPermanent),
-          ),
+        // Not a call which is already sent: it may give the refused credentials.
+        () => options?.forceRefresh,
+        () =>
+          (state.forced ??= load({ state, provider, options, call: "forced" })),
+        or(
+          expiresLater({ clock, margin }),
+          and(() => keepPermanent, isPermanent),
         ),
         get("value"),
-        () => (state.pending ??= load({ state, provider, options })),
+        // Not in a condition: it would wait for the call.
+        () =>
+          state.forced ??
+          (state.pending ??= load({
+            state,
+            provider,
+            options,
+            call: "pending",
+          })),
       ),
     );
 

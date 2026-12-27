@@ -64,10 +64,22 @@ file. Once it cannot be renewed, the error asks to run `aws sso login` again.
 2. The profile, as `fromIni`
 3. `AWS_WEB_IDENTITY_TOKEN_FILE` and `AWS_ROLE_ARN`, for a service account of EKS
 4. The role of a container of ECS, or of a pod of EKS
-5. The role of the EC2 instance, with IMDSv2 only, unless `AWS_EC2_METADATA_DISABLED` is `true`
+5. The role of the EC2 instance, unless `AWS_EC2_METADATA_DISABLED` is set to another value than `false`
 
 A profile which has settings for its credentials but fails, such as an expired SSO session, is
 an error. The next sources are not tried: they could be for another account.
+
+The roles of a container and of an instance have the settings of the AWS SDK:
+
+| Option, variable or setting of the profile                                          | Default                                   |
+| ----------------------------------------------------------------------------------- | ----------------------------------------- |
+| `timeout`, in milliseconds                                                          | 1000                                      |
+| `maxRetries`                                                                        | 3 for a container, 0 for an instance      |
+| `AWS_EC2_METADATA_SERVICE_ENDPOINT`, `ec2_metadata_service_endpoint`                | The address of the mode                   |
+| `AWS_EC2_METADATA_SERVICE_ENDPOINT_MODE`, `ec2_metadata_service_endpoint_mode`      | `IPv4`, or `IPv6`                         |
+| `ec2MetadataV1Disabled`, `AWS_EC2_METADATA_V1_DISABLED`, `ec2_metadata_v1_disabled` | IMDSv1 is used when IMDSv2 gives no token |
+
+Their errors never show the answer or the token, which the ones of the AWS SDK may do.
 
 A role without `role_session_name` gets a session named `grucloud-<time>`, where the
 AWS SDK uses `aws-sdk-js-<time>`.

@@ -1,24 +1,61 @@
-import { readFile } from "node:fs/promises";
+import { setTimeout as wait } from "node:timers/promises";
 import {
-  pipe,
   all,
+  and,
   assign,
   callProp,
   eq,
+  first,
   get,
+  identity,
+  isEmpty,
   isIn,
+  isString,
+  last,
   not,
   objOf,
+  omit,
   or,
+  pick,
+  pipe,
+  prepend,
+  reject,
   switchCase,
   tap,
   tryCatch,
+  unless,
+  when,
 } from "riocuru";
+import { loadConfig } from "@grucloud/node-config-provider";
 import { fail } from "./fail.js";
+import { readToken } from "./tokenFile.js";
 
 // The role of a container of ECS or EKS, and the role of an EC2 instance.
 
-const readText = (encoding) => (file) => readFile(file, encoding);
+const waitBefore = tap(pipe(get("delay"), wait));
+
+// An error is tried again, maxRetries times.
+const withRetries = (read) =>
+  tryCatch(
+    read,
+    switchCase(
+      (...[, { maxRetries }]) => maxRetries,
+      (...[, context]) =>
+        pipe(
+          context,
+          waitBefore,
+          assign({ maxRetries: ({ maxRetries }) => maxRetries - 1 }),
+          withRetries(read),
+        ),
+      reject,
+    ),
+  );
+
+const parseUrl = (name) =>
+  tryCatch(
+    (address) => new URL(address),
+    fail(() => `The address of ${name} is not valid.`),
+  );
 
 const env = (name) => () => process.env[name];
 
@@ -46,13 +83,13 @@ export const hasContainer = or(
   env("AWS_CONTAINER_CREDENTIALS_FULL_URI"),
 );
 
-const containerUrl = switchCase(
-  isRelative,
-  pipe(isRelative, (path) => new URL("http://169.254.170.2" + path)),
-  pipe(
+const containerUrl = pipe(
+  switchCase(
+    isRelative,
+    pipe(isRelative, prepend("http://169.254.170.2")),
     env("AWS_CONTAINER_CREDENTIALS_FULL_URI"),
-    (address) => new URL(address),
   ),
+  parseUrl("the container credentials"),
 );
 
 const checkUrl = tap(
@@ -68,10 +105,20 @@ const checkUrl = tap(
 
 const TOKEN_FILE = env("AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE");
 
-const containerToken = switchCase(
-  TOKEN_FILE,
-  pipe(TOKEN_FILE, readText("utf8"), callProp("trim")),
-  env("AWS_CONTAINER_AUTHORIZATION_TOKEN"),
+const isToken = callProp("match", /^[ -~]*$/);
+
+const containerToken = pipe(
+  switchCase(
+    TOKEN_FILE,
+    pipe(TOKEN_FILE, readToken),
+    env("AWS_CONTAINER_AUTHORIZATION_TOKEN"),
+  ),
+  when(Boolean, callProp("trim")),
+  // fetch would show it in its error.
+  unless(
+    or(isEmpty, isToken),
+    fail(() => "The token of the container has an invalid character."),
+  ),
 );
 
 const containerHeaders = pipe(
@@ -79,93 +126,202 @@ const containerHeaders = pipe(
   switchCase(Boolean, objOf("authorization"), () => ({})),
 );
 
+const failStatus = (from) => (response) =>
+  pipe(
+    response,
+    tryCatch(
+      fail(({ status }) => `${from} answered with HTTP ${status}.`),
+      pipe(
+        tap((error) => {
+          error.statusCode = response.status;
+        }),
+        reject,
+      ),
+    ),
+  );
+
 // The errors do not show the answer, which can hold secrets.
-const send = ({ from, read, timeout, url, ...request }) =>
+const send = ({ from, timeout, url, method, headers }) =>
   pipe(
     url,
     tryCatch(
       (url) =>
         fetch(url, {
-          ...request,
+          method,
+          headers,
           redirect: "error",
           signal: AbortSignal.timeout(timeout),
         }),
       fail(({ message }) => `No answer from ${from}: ${message}`),
     ),
-    switchCase(
-      get("ok"),
-      callProp(read),
-      fail(({ status }) => `${from} answered with HTTP ${status}.`),
-    ),
+    switchCase(get("ok"), callProp("text"), failStatus(from)),
   );
 
-const toCredentials = switchCase(
-  or(not(get("AccessKeyId")), not(get("SecretAccessKey"))),
-  fail(() => "The role returned invalid credentials."),
-  all({
-    accessKeyId: get("AccessKeyId"),
-    secretAccessKey: get("SecretAccessKey"),
-    sessionToken: get("Token"),
-    expiration: ({ Expiration }) => new Date(Expiration),
-  }),
+const parse = tryCatch(
+  JSON.parse,
+  fail(() => "The role returned invalid JSON."),
 );
 
+const FIELDS = ["AccessKeyId", "SecretAccessKey", "Token", "Expiration"];
+
+const isComplete = (role) => FIELDS.every((name) => isString(role?.[name]));
+
+const toCredentials = pipe(
+  parse,
+  switchCase(
+    isComplete,
+    all({
+      accessKeyId: get("AccessKeyId"),
+      secretAccessKey: get("SecretAccessKey"),
+      sessionToken: get("Token"),
+      expiration: ({ Expiration }) => new Date(Expiration),
+      accountId: get("AccountId"),
+    }),
+    fail(() => "The role returned invalid credentials."),
+  ),
+);
+
+const TIMEOUT = 1e3;
+
+const hasDate = pipe(get("expiration"), Number, not(Number.isNaN));
+
+const readContainer = pipe(
+  assign({ headers: containerHeaders }),
+  send,
+  toCredentials,
+  unless(
+    hasDate,
+    fail(() => "The role returned an invalid expiration."),
+  ),
+  // As in the AWS SDK, only an EC2 instance gives its account.
+  omit(["accountId"]),
+);
+
+// options: timeout and maxRetries, as in the AWS SDK
 export const fromContainer = switchCase(
   not(hasContainer),
   fail(() => "Unable to find the role of the container."),
   pipe(
     all({
       url: pipe(containerUrl, checkUrl),
-      headers: containerHeaders,
       from: () => "the container credentials",
-      read: () => "json",
-      timeout: () => 5e3,
+      timeout: get("timeout", TIMEOUT),
+      delay: get("timeout", TIMEOUT),
+      maxRetries: get("maxRetries", 3),
     }),
-    send,
-    toCredentials,
+    withRetries(readContainer),
   ),
 );
 
-// Outside of EC2, nothing answers at this address.
-const metadataAddress = () =>
-  process.env.AWS_EC2_METADATA_SERVICE_ENDPOINT ?? "http://169.254.169.254";
+// The variable, then the setting of the profile
+const setting = ({ variable, name }) =>
+  pipe(pick(["profile", "filepath", "configFilepath"]), (files) =>
+    loadConfig(
+      {
+        environmentVariableSelector: get(variable),
+        configFileSelector: get(name),
+        default: "",
+      },
+      files,
+    )(),
+  );
 
-const METADATA = {
-  from: "the metadata of the EC2 instance",
-  read: "text",
-  timeout: 1e3,
+// Outside of EC2, nothing answers at these addresses.
+const ADDRESSES = {
+  "": "http://169.254.169.254",
+  IPv4: "http://169.254.169.254",
+  IPv6: "http://[fd00:ec2::254]",
 };
 
-const toUrl = (path) => pipe(metadataAddress, (base) => new URL(path, base))();
+const addressOfMode = pipe(
+  setting({
+    variable: "AWS_EC2_METADATA_SERVICE_ENDPOINT_MODE",
+    name: "ec2_metadata_service_endpoint_mode",
+  }),
+  (mode) => pipe(ADDRESSES, get([mode])),
+  unless(
+    Boolean,
+    fail(() => "The endpoint mode of the EC2 metadata is IPv4 or IPv6."),
+  ),
+);
 
-const readToken = () =>
+const metadataAddress = pipe(
+  all([
+    setting({
+      variable: "AWS_EC2_METADATA_SERVICE_ENDPOINT",
+      name: "ec2_metadata_service_endpoint",
+    }),
+    identity,
+  ]),
+  switchCase(first, first, pipe(last, addressOfMode)),
+  parseUrl("the EC2 metadata"),
+);
+
+const requestMetadata = ({ base, path, ...request }) =>
   send({
-    ...METADATA,
-    url: toUrl("/latest/api/token"),
-    method: "PUT",
-    headers: { "x-aws-ec2-metadata-token-ttl-seconds": "21600" },
+    ...request,
+    from: "the metadata of the EC2 instance",
+    url: new URL(path, base),
   });
+
+const isSet = and(Boolean, not(eq("false")));
+
+const isV1Disabled = or(
+  get("options.ec2MetadataV1Disabled"),
+  pipe(
+    get("options"),
+    setting({
+      variable: "AWS_EC2_METADATA_V1_DISABLED",
+      name: "ec2_metadata_v1_disabled",
+    }),
+    isSet,
+  ),
+);
+
+// Without a token, the instance is read with IMDSv1, as the AWS SDK does. The answer with a
+// token does not reach a container behind one more hop, for example.
+const withoutToken = switchCase(
+  or(pipe(first, eq(get("statusCode"), 400)), pipe(last, isV1Disabled)),
+  pipe(first, reject),
+  () => ({}),
+);
+
+const metadataHeaders = tryCatch(
+  pipe(
+    ({ base, timeout }) => ({
+      base,
+      timeout,
+      path: "/latest/api/token",
+      method: "PUT",
+      headers: { "x-aws-ec2-metadata-token-ttl-seconds": "21600" },
+    }),
+    requestMetadata,
+    objOf("x-aws-ec2-metadata-token"),
+  ),
+  (...args) => withoutToken(args),
+);
+
+const readMetadata = withRetries(requestMetadata);
 
 const ROLE = "/latest/meta-data/iam/security-credentials/";
 
-const readMetadata = ({ token, path }) =>
-  send({
-    ...METADATA,
-    url: toUrl(path),
-    headers: { "x-aws-ec2-metadata-token": token },
-  });
+const isDisabled = pipe(env("AWS_EC2_METADATA_DISABLED"), isSet);
 
-const isDisabled = pipe(env("AWS_EC2_METADATA_DISABLED"), eq("true"));
-
+// options: timeout, maxRetries and ec2MetadataV1Disabled, as in the AWS SDK
 export const fromInstance = switchCase(
   isDisabled,
   fail(() => "AWS_EC2_METADATA_DISABLED is set."),
   pipe(
-    all({ token: readToken, path: () => ROLE }),
-    assign({ role: readMetadata }),
-    ({ token, role }) => ({ token, path: ROLE + role.trim() }),
-    readMetadata,
-    JSON.parse,
-    toCredentials,
+    all({
+      options: identity,
+      base: metadataAddress,
+      timeout: get("timeout", TIMEOUT),
+      maxRetries: get("maxRetries", 0),
+      path: () => ROLE,
+    }),
+    assign({ headers: metadataHeaders }),
+    assign({ path: pipe(readMetadata, callProp("trim"), prepend(ROLE)) }),
+    withRetries(pipe(requestMetadata, toCredentials)),
+    unless(get("accountId"), omit(["accountId"])),
   ),
 );
