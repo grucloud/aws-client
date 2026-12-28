@@ -78,11 +78,18 @@ const enter = ({ target, config: { ancestors = [], ...config } }) => ({
   )(),
 });
 
+const isDateTime = eq(
+  get(["traits", "smithy.api#timestampFormat"]),
+  "date-time",
+);
+
 const shape = (config) =>
   switchCase(
     ({ target }) => config.ancestors?.includes(target),
     ({ target }) =>
       SELF + config.ancestors.length - 1 - config.ancestors.indexOf(target),
+    and(() => config.restJson, isDateTime),
+    DATE_TIME,
     (member) =>
       pipe(
         member,
@@ -91,11 +98,6 @@ const shape = (config) =>
         describe(enter({ config, target: member.target })),
       ),
   );
-
-const isDateTime = eq(
-  get(["traits", "smithy.api#timestampFormat"]),
-  "date-time",
-);
 
 // Tags.Tag.1: the lists of RDS name their elements, where the other ones have "member".
 const listOf = (config) =>

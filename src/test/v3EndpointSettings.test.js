@@ -108,6 +108,17 @@ const SERVICES = {
     name: "ServiceDiscovery",
     action: "ListNamespaces",
   },
+  "device-farm": { name: "DeviceFarm", action: "ListDevices" },
+  fms: { name: "FMS", action: "ListPolicies" },
+  kendra: { name: "Kendra", action: "ListIndices" },
+  "kinesis-analytics-v2": {
+    name: "KinesisAnalyticsV2",
+    action: "ListApplications",
+  },
+  "redshift-serverless": {
+    name: "RedshiftServerless",
+    action: "ListNamespaces",
+  },
   dax: { name: "DAX", action: "DescribeClusters" },
   fsx: { name: "FSx", action: "DescribeFileSystems" },
   lightsail: { name: "Lightsail", action: "GetInstances" },

@@ -39,6 +39,7 @@ test("--all selects each supported client once", () =>
       { service: "config-service" },
       { service: "datasync" },
       { service: "dax" },
+      { service: "device-farm" },
       { service: "direct-connect" },
       { service: "directory-service" },
       { service: "dynamodb" },
@@ -47,9 +48,12 @@ test("--all selects each supported client once", () =>
       { service: "ecs" },
       { service: "elastic-load-balancing-v2" },
       { service: "firehose" },
+      { service: "fms" },
       { service: "fsx" },
       { service: "glue" },
       { service: "iam" },
+      { service: "kendra" },
+      { service: "kinesis-analytics-v2" },
       { service: "kms" },
       { service: "lambda" },
       { service: "lightsail" },
@@ -57,6 +61,7 @@ test("--all selects each supported client once", () =>
       { service: "network-firewall" },
       { service: "organizations" },
       { service: "rds" },
+      { service: "redshift-serverless" },
       { service: "rekognition" },
       { service: "route-53" },
       { service: "route53resolver" },
@@ -94,7 +99,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(59)));
+  pipe([], select, size, expect(64)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
@@ -266,6 +271,42 @@ test("compile ignores jsonName for AWS JSON", () =>
       protocol: "awsJson1_1",
       target: "Glue",
       operations: { Get: [{}, { SparkConnect: 0 }] },
+    }),
+  ));
+
+const awsJsonWithMemberTimestamp = {
+  shapes: {
+    "com.amazonaws.redshiftserverless#RedshiftServerless": {
+      type: "service",
+      version: "2021-04-21",
+      traits: { "aws.protocols#awsJson1_1": {} },
+    },
+    "com.amazonaws.redshiftserverless#Get": {
+      ...operation,
+      output: { target: "com.amazonaws.redshiftserverless#Output" },
+    },
+    "com.amazonaws.redshiftserverless#Output": {
+      type: "structure",
+      members: {
+        CreatedAt: {
+          target: "smithy.api#Timestamp",
+          traits: { "smithy.api#timestampFormat": "date-time" },
+        },
+        UpdatedAt: { target: "smithy.api#Timestamp" },
+      },
+    },
+  },
+};
+
+test("compile reads member timestampFormat date-time for AWS JSON", () =>
+  pipe(
+    awsJsonWithMemberTimestamp,
+    compile("redshift-serverless"),
+    expect({
+      version: "2021-04-21",
+      protocol: "awsJson1_1",
+      target: "RedshiftServerless",
+      operations: { Get: [{}, { CreatedAt: 5, UpdatedAt: 3 }] },
     }),
   ));
 

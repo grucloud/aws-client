@@ -30,6 +30,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-config-service            | configService           |        102 | AWS JSON  |
 | @grucloud/aws-client-datasync                  | datasync                |         53 | AWS JSON  |
 | @grucloud/aws-client-dax                       | dax                     |         21 | AWS JSON  |
+| @grucloud/aws-client-device-farm               | deviceFarm              |         77 | AWS JSON  |
 | @grucloud/aws-client-direct-connect            | directConnect           |         73 | AWS JSON  |
 | @grucloud/aws-client-directory-service         | directoryService        |         80 | AWS JSON  |
 | @grucloud/aws-client-dynamodb                  | dynamodb                |         62 | AWS JSON  |
@@ -38,9 +39,12 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-ecs                       | ecs                     |         88 | AWS JSON  |
 | @grucloud/aws-client-elastic-load-balancing-v2 | elasticLoadBalancingV2  |         51 | AWS Query |
 | @grucloud/aws-client-firehose                  | firehose                |         12 | AWS JSON  |
+| @grucloud/aws-client-fms                       | fms                     |         42 | AWS JSON  |
 | @grucloud/aws-client-fsx                       | fsx                     |         68 | AWS JSON  |
 | @grucloud/aws-client-glue                      | glue                    |        318 | AWS JSON  |
 | @grucloud/aws-client-iam                       | iam                     |        210 | AWS Query |
+| @grucloud/aws-client-kendra                    | kendra                  |         66 | AWS JSON  |
+| @grucloud/aws-client-kinesis-analytics-v2      | kinesisAnalyticsV2      |         41 | AWS JSON  |
 | @grucloud/aws-client-kms                       | kms                     |         56 | AWS JSON  |
 | @grucloud/aws-client-lambda                    | lambda                  |         99 | REST-JSON |
 | @grucloud/aws-client-lightsail                 | lightsail               |        167 | AWS JSON  |
@@ -48,6 +52,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-network-firewall          | networkFirewall         |         72 | AWS JSON  |
 | @grucloud/aws-client-organizations             | organizations           |         64 | AWS JSON  |
 | @grucloud/aws-client-rds                       | rds                     |        193 | AWS Query |
+| @grucloud/aws-client-redshift-serverless       | redshiftServerless      |         70 | AWS JSON  |
 | @grucloud/aws-client-rekognition               | rekognition             |         75 | AWS JSON  |
 | @grucloud/aws-client-route-53                  | route53                 |         83 | REST-XML  |
 | @grucloud/aws-client-route53resolver           | route53resolver         |         73 | AWS JSON  |

@@ -178,3 +178,18 @@ Source SHA-256: fc2a14ed075eb412118095c2600b1de7c718e3b95650d3cafaa067c351b7c1eb
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/servicediscovery/service/2017-03-14/servicediscovery-2017-03-14.json
 Source SHA-256: 861a45dbfa92ac632e3bdbdb7e8393e53f590c3d5d1ea9c567412539335bdf35
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/device-farm/service/2015-06-23/device-farm-2015-06-23.json
+Source SHA-256: 155378ea0da12da72afa59d9b3f4f5be3bfae7d3aea0134804d9f0974a20962a
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/fms/service/2018-01-01/fms-2018-01-01.json
+Source SHA-256: 4f3b3919baed5651fa7f4051adc509910c77b228ed52c9305575d80f11e025c3
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/kendra/service/2019-02-03/kendra-2019-02-03.json
+Source SHA-256: 7e32424970b46f771615f0dc83595747fffda6b0bdd1fd90ed35bd2203b8c943
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/kinesis-analytics-v2/service/2018-05-23/kinesis-analytics-v2-2018-05-23.json
+Source SHA-256: a12fcf28fcf452b342a432c0528863d4ffcd1c11b9cbc194bd41789ffdfa986b
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/redshift-serverless/service/2021-04-21/redshift-serverless-2021-04-21.json
+Source SHA-256: 75ea8a2e64881f0551ff849aa8adf8ec30349e9fa27d10abf28c51dc0d34054f
