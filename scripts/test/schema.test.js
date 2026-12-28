@@ -77,15 +77,20 @@ test("--all selects each supported client once", () =>
       { service: "lightsail" },
       { service: "macie2" },
       { service: "mediaconnect" },
+      { service: "medialive" },
+      { service: "mediapackage" },
       { service: "mediastore" },
+      { service: "mediatailor" },
       { service: "memorydb" },
       { service: "mq" },
       { service: "network-firewall" },
+      { service: "opensearch" },
       { service: "opensearchserverless" },
       { service: "organizations" },
       { service: "rds" },
       { service: "redshift-serverless" },
       { service: "rekognition" },
+      { service: "resiliencehub" },
       { service: "route-53" },
       { service: "route-53-domains" },
       { service: "route53resolver" },
@@ -124,7 +129,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(89)));
+  pipe([], select, size, expect(94)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

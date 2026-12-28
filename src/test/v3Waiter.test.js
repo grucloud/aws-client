@@ -42,6 +42,7 @@ import * as sdkLambda from "@aws-sdk/client-lambda";
 import * as sdkLexModelsV2 from "@aws-sdk/client-lex-models-v2";
 import * as sdkMacie2 from "@aws-sdk/client-macie2";
 import * as sdkMediaConnect from "@aws-sdk/client-mediaconnect";
+import * as sdkMediaLive from "@aws-sdk/client-medialive";
 import * as sdkRds from "@aws-sdk/client-rds";
 import * as sdkRoute53 from "@aws-sdk/client-route-53";
 import * as sdkS3 from "@aws-sdk/client-s3";
@@ -68,6 +69,7 @@ import * as lambda from "@grucloud/aws-client-lambda/v3";
 import * as lexModelsV2 from "@grucloud/aws-client-lex-models-v2/v3";
 import * as macie2 from "@grucloud/aws-client-macie2/v3";
 import * as mediaconnect from "@grucloud/aws-client-mediaconnect/v3";
+import * as medialive from "@grucloud/aws-client-medialive/v3";
 import * as route53 from "@grucloud/aws-client-route-53/v3";
 import * as rds from "@grucloud/aws-client-rds/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
@@ -419,6 +421,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       [lexModelsV2, sdkLexModelsV2],
       [macie2, sdkMacie2],
       [mediaconnect, sdkMediaConnect],
+      [medialive, sdkMediaLive],
       [rds, sdkRds],
       [route53, sdkRoute53],
       [ssm, sdkSsm],

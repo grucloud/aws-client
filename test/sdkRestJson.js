@@ -82,11 +82,21 @@ const replyOf = switchCase(
   pipe(get("output.body", {}), json, JSON.stringify),
 );
 
+const HEADER_VALUES = [
+  "text",
+  "7",
+  "true",
+  "1767323045",
+  "AQL/",
+  "2026-01-02T03:04:05.678Z",
+  "Fri, 02 Jan 2026 03:04:05 GMT",
+];
+
 const headersOf = pipe(
   get("output.headers", {}),
   Object.entries,
   map(field),
-  map(({ name }) => [name.toLowerCase(), "text"]),
+  map(({ name, type }) => [name.toLowerCase(), HEADER_VALUES[type] ?? "text"]),
   Object.fromEntries,
 );
 

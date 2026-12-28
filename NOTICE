@@ -268,3 +268,18 @@ Source SHA-256: 955d6cb7818b30536daa0a7f928044b0349f7e84cec9400022b024b10c70a6cf
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/mediaconnect/service/2018-11-14/mediaconnect-2018-11-14.json
 Source SHA-256: 11c5c8002a9204d8b799cda9d1f320fcc70a608d61a928d966547a375fdeccc8
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/medialive/service/2017-10-14/medialive-2017-10-14.json
+Source SHA-256: b649dd24615029a75eb99efb86f66fcb8773ca25248c3df6a09c30a15cd946d6
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/mediapackage/service/2017-10-12/mediapackage-2017-10-12.json
+Source SHA-256: 4d43c7b611ea16967351b4627ff0d028751174cac77d09b2c9813ca3b4aad09e
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/mediatailor/service/2018-04-23/mediatailor-2018-04-23.json
+Source SHA-256: f0b25ca934b475634ab7b64bc230e618e6b953243d2833ce068a743e5b9f9268
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json
+Source SHA-256: f9e21f87b4f962943d1d0d989af0af07871a0b6fbed7e353c83bda767ba368e1
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/resiliencehub/service/2020-04-30/resiliencehub-2020-04-30.json
+Source SHA-256: 69dd940427af8e817fc9c64ab0f58ac4e8fc1bd65f378284f03642ab5988e522

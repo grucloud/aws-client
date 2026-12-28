@@ -1,4 +1,4 @@
-# Supported services (89)
+# Supported services (94)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -68,15 +68,20 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-lightsail                 | lightsail               |        167 | AWS JSON  |
 | @grucloud/aws-client-macie2                    | macie2                  |         81 | REST-JSON |
 | @grucloud/aws-client-mediaconnect              | mediaconnect            |         96 | REST-JSON |
+| @grucloud/aws-client-medialive                 | medialive               |        123 | REST-JSON |
+| @grucloud/aws-client-mediapackage              | mediapackage            |         19 | REST-JSON |
 | @grucloud/aws-client-mediastore                | mediastore              |         21 | AWS JSON  |
+| @grucloud/aws-client-mediatailor               | mediatailor             |         48 | REST-JSON |
 | @grucloud/aws-client-memorydb                  | memorydb                |         45 | AWS JSON  |
 | @grucloud/aws-client-mq                        | mq                      |         25 | REST-JSON |
 | @grucloud/aws-client-network-firewall          | networkFirewall         |         72 | AWS JSON  |
+| @grucloud/aws-client-opensearch                | opensearch              |        111 | REST-JSON |
 | @grucloud/aws-client-opensearchserverless      | opensearchserverless    |         54 | AWS JSON  |
 | @grucloud/aws-client-organizations             | organizations           |         64 | AWS JSON  |
 | @grucloud/aws-client-rds                       | rds                     |        193 | AWS Query |
 | @grucloud/aws-client-redshift-serverless       | redshiftServerless      |         70 | AWS JSON  |
 | @grucloud/aws-client-rekognition               | rekognition             |         75 | AWS JSON  |
+| @grucloud/aws-client-resiliencehub             | resiliencehub           |         63 | REST-JSON |
 | @grucloud/aws-client-route-53                  | route53                 |         83 | REST-XML  |
 | @grucloud/aws-client-route-53-domains          | route53Domains          |         36 | AWS JSON  |
 | @grucloud/aws-client-route53resolver           | route53resolver         |         73 | AWS JSON  |
