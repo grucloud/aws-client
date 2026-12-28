@@ -463,3 +463,6 @@ Source SHA-256: 31bdc7e3f016da77fcf2fa63fd322f2024967bdc18aabd61e971552d8b6c7dc9
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json
 Source SHA-256: 08c593e0edd815bca8112f92db6abe741a9a1d346e57a376e30a740d12560680
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/shield/service/2016-06-02/shield-2016-06-02.json
+Source SHA-256: 8cec0c155e30ed9c4be31a0f7e1028e79984aea42ecb33add0a086740a4ea8b5

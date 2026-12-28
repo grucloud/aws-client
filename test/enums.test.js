@@ -175,6 +175,7 @@ const SERVICES = [
   "servicediscovery",
   "sesv2",
   "sfn",
+  "shield",
   "sns",
   "sqs",
   "ssm-contacts",
