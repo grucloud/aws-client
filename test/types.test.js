@@ -43,6 +43,7 @@ const SERVICES = [
   "auto-scaling-plans",
   "auto-scaling",
   "backup",
+  "batch",
   "cloudfront",
   "cloudhsm-v2",
   "cloudtrail",

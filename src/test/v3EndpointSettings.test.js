@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  batch: { name: "Batch", action: "ListConsumableResources" },
   "auto-scaling-plans": {
     name: "AutoScalingPlans",
     action: "DescribeScalingPlans",
