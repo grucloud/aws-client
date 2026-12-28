@@ -334,3 +334,6 @@ Source SHA-256: 22b9dfa440ad265ee0d08c36569b24fa3883687278de697698f14c1303080ca0
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/databrew/service/2017-07-25/databrew-2017-07-25.json
 Source SHA-256: 2cbbd4bd7aa87cc6fcca42a35f242cc43c67a6f0737f52d322156e5dfef1dbbe
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/docdb/service/2014-10-31/docdb-2014-10-31.json
+Source SHA-256: f229eb6b04fd7d30f3984f4119721070eeb3f71487d17e919e97e9703d9483d7

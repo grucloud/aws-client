@@ -82,6 +82,7 @@ const SERVICES = [
   "device-farm",
   "direct-connect",
   "directory-service",
+  "docdb",
   "dynamodb",
   "ec2",
   "ecr",

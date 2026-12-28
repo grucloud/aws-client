@@ -1,4 +1,4 @@
-# Supported services (111)
+# Supported services (112)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -58,6 +58,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-device-farm                | deviceFarm               |         77 | AWS JSON  |
 | @grucloud/aws-client-direct-connect             | directConnect            |         73 | AWS JSON  |
 | @grucloud/aws-client-directory-service          | directoryService         |         80 | AWS JSON  |
+| @grucloud/aws-client-docdb                      | docdb                    |         56 | AWS Query |
 | @grucloud/aws-client-dynamodb                   | dynamodb                 |         62 | AWS JSON  |
 | @grucloud/aws-client-ec2                        | ec2                      |        869 | AWS Query |
 | @grucloud/aws-client-ecr                        | ecr                      |         62 | AWS JSON  |
