@@ -13,6 +13,7 @@ import {
   objOf,
   pipe,
   reject,
+  set,
   switchCase,
   tap,
   tryCatch,
@@ -87,46 +88,40 @@ const logPublished = tap(({ name, version }) =>
   console.log(`${name}@${version} is already published`),
 );
 
-const retry = ({
-  publish,
-  maxAttempts = 5,
-  baseDelay = 2000,
-  wait = delay,
-  npmPackage,
-  count = 1,
-}) =>
+const backoff = ({ baseDelay, count, maxAttempts, npmPackage, wait }) =>
   pipe(
-    npmPackage,
-    tryCatch(publish, (error) =>
+    count,
+    (current) => baseDelay * 2 ** (current - 1),
+    tap((ms) =>
+      console.log(
+        `${npmPackage.name}@${npmPackage.version} failed (attempt ${count}/${maxAttempts}), retrying in ${ms}ms`,
+      ),
+    ),
+    wait,
+  );
+
+const retry = (state) =>
+  pipe(
+    state,
+    get("npmPackage"),
+    tryCatch(state.publish, (error) =>
       pipe(
-        count,
+        state,
         switchCase(
-          gt(maxAttempts),
-          pipe(
-            (current) => baseDelay * 2 ** (current - 1),
-            tap((ms) =>
-              console.log(
-                `${npmPackage.name}@${npmPackage.version} failed (attempt ${count}/${maxAttempts}), retrying in ${ms}ms`,
-              ),
-            ),
-            wait,
-            () => ({
-              publish,
-              maxAttempts,
-              baseDelay,
-              wait,
-              npmPackage,
-              count: count + 1,
-            }),
-            retry,
-          ),
+          pipe(get("count"), gt(state.maxAttempts)),
+          pipe(tap(backoff), set("count", state.count + 1), retry),
           () => reject(error),
         ),
       ),
     ),
   );
 
-const toOptions = switchCase(isFunction, objOf("publish"), identity);
+const defaults = { maxAttempts: 5, baseDelay: 2000, wait: delay, count: 1 };
+
+const toOptions = pipe(
+  switchCase(isFunction, objOf("publish"), identity),
+  (options) => ({ ...defaults, ...options }),
+);
 
 // Skips the versions which npm already has: the same release can run again after a failure.
 export const publishPackages = (options) =>
