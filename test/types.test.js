@@ -170,6 +170,7 @@ const SERVICES = [
   "sesv2",
   "sfn",
   "shield",
+  "signer",
   "sns",
   "sqs",
   "ssm-contacts",
