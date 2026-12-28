@@ -136,6 +136,7 @@ const SERVICES = [
   "mediatailor",
   "memorydb",
   "mq",
+  "mwaa",
   "network-firewall",
   "opensearch",
   "opensearchserverless",

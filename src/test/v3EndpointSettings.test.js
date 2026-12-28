@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  mwaa: { name: "MWAA", action: "ListEnvironments" },
   mediaconvert: { name: "MediaConvert", action: "ListJobTemplates" },
   location: { name: "Location", action: "ListGeofenceCollections" },
   kinesis: { name: "Kinesis", action: "ListChannels" },
