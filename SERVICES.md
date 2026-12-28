@@ -1,4 +1,4 @@
-# Supported services (127)
+# Supported services (128)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -90,6 +90,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-iot                        | iot                      |        272 | REST-JSON |
 | @grucloud/aws-client-ivs                        | ivs                      |         46 | REST-JSON |
 | @grucloud/aws-client-ivschat                    | ivschat                  |         17 | REST-JSON |
+| @grucloud/aws-client-kafka                      | kafka                    |         73 | REST-JSON |
 | @grucloud/aws-client-kendra                     | kendra                   |         66 | AWS JSON  |
 | @grucloud/aws-client-kinesis-analytics-v2       | kinesisAnalyticsV2       |         41 | AWS JSON  |
 | @grucloud/aws-client-kinesis-video              | kinesisVideo             |         32 | REST-JSON |

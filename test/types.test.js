@@ -106,6 +106,7 @@ const SERVICES = [
   "iot",
   "ivs",
   "ivschat",
+  "kafka",
   "kendra",
   "kinesis-analytics-v2",
   "kinesis-video",
