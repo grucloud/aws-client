@@ -430,3 +430,6 @@ Source SHA-256: 3118ed21920f8a67687b743c2066739d38a7480936a070fbbc8459b1443d260c
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/resource-explorer-2/service/2022-07-28/resource-explorer-2-2022-07-28.json
 Source SHA-256: b2918cfe1a52a6bbbb5a5bd0ea6496830dd87bd4bfc5e8e79d8bff31086af87f
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/resource-groups/service/2017-11-27/resource-groups-2017-11-27.json
+Source SHA-256: c126f36322cdb02d20657f0cee898ac94ecdf0ef2fe161db6f3982cb6e400f1b

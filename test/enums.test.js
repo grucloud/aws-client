@@ -155,6 +155,7 @@ const SERVICES = [
   "rekognition",
   "resiliencehub",
   "resource-explorer-2",
+  "resource-groups",
   "route-53-domains",
   "route-53",
   "route53resolver",
