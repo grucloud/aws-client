@@ -90,6 +90,7 @@ const SERVICES = [
   "emr",
   "eventbridge",
   "firehose",
+  "fis",
   "fms",
   "fsx",
   "global-accelerator",

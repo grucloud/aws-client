@@ -358,3 +358,6 @@ Source SHA-256: 1bfae136de0d873c76aa0365a85fafefb12bea7f64a6cad37eb2c8216c80a3a5
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json
 Source SHA-256: 827b198895a92c2682123f331b103c0dcc39b491d0cffd9fbf20dfc1d5136360
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/fis/service/2020-12-01/fis-2020-12-01.json
+Source SHA-256: f35ebdf58806d8de1e01a4d9ec5d6aa2d75b634f3b58eee8ac2242ebbbe145ae

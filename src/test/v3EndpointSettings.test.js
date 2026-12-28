@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  fis: { name: "Fis", action: "ListActions" },
   eventbridge: { name: "EventBridge", action: "ListApiDestinations" },
   "emr-serverless": { name: "EMRServerless", action: "ListApplications" },
   emr: { name: "EMR", action: "ListClusters" },
