@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  guardduty: {
+    name: "GuardDuty",
+    action: "ListCustomDetectionRuleAssociations",
+  },
   glacier: {
     name: "Glacier",
     action: "ListVaults",

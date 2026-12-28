@@ -97,6 +97,7 @@ const SERVICES = [
   "global-accelerator",
   "glue",
   "grafana",
+  "guardduty",
   "iam",
   "inspector2",
   "ivs",

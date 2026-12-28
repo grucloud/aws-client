@@ -364,3 +364,6 @@ Source SHA-256: f35ebdf58806d8de1e01a4d9ec5d6aa2d75b634f3b58eee8ac2242ebbbe145ae
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/glacier/service/2012-06-01/glacier-2012-06-01.json
 Source SHA-256: 7dfb18c29d86494ab93544f6862e6fc2e94012fb44a746be32f32a536868e112
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/guardduty/service/2017-11-28/guardduty-2017-11-28.json
+Source SHA-256: 96261c844238814303b18edbe34d307137ccd706fd22ee446218ddb0da44af11
