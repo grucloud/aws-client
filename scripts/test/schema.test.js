@@ -27,6 +27,7 @@ test("--all selects each supported client once", () =>
       { service: "appflow" },
       { service: "appintegrations" },
       { service: "application-auto-scaling" },
+      { service: "application-insights" },
       { service: "apprunner" },
       { service: "appstream" },
       { service: "appsync" },
@@ -132,7 +133,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(97)));
+  pipe([], select, size, expect(98)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

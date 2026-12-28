@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "application-insights": {
+    name: "ApplicationInsights",
+    action: "ListApplications",
+  },
   appintegrations: { name: "AppIntegrations", action: "ListApplications" },
   appconfig: { name: "AppConfig", action: "ListApplications" },
   accessanalyzer: { name: "AccessAnalyzer", action: "ListAnalyzers" },

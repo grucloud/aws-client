@@ -1,4 +1,4 @@
-# Supported services (97)
+# Supported services (98)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -18,6 +18,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-appflow                   | appflow                 |         25 | REST-JSON |
 | @grucloud/aws-client-appintegrations           | appintegrations         |         23 | REST-JSON |
 | @grucloud/aws-client-application-auto-scaling  | applicationAutoScaling  |         14 | AWS JSON  |
+| @grucloud/aws-client-application-insights      | applicationInsights     |         33 | AWS JSON  |
 | @grucloud/aws-client-apprunner                 | apprunner               |         37 | AWS JSON  |
 | @grucloud/aws-client-appstream                 | appstream               |         90 | AWS JSON  |
 | @grucloud/aws-client-appsync                   | appsync                 |         74 | REST-JSON |

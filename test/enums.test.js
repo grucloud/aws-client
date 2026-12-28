@@ -42,6 +42,7 @@ const SERVICES = [
   "appflow",
   "appintegrations",
   "application-auto-scaling",
+  "application-insights",
   "apprunner",
   "appstream",
   "appsync",
