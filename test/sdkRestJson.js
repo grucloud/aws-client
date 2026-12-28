@@ -7,6 +7,7 @@ import {
   filterOut,
   forEach,
   get,
+  identity,
   keys,
   map,
   objOf,
@@ -182,9 +183,12 @@ const errorOf = pipe(
 );
 
 // The AWS SDK has its own class of bytes.
-const toPlain = when(
+const toPlain = switchCase(
+  get("transformToByteArray"),
+  pipe(callProp("transformToByteArray"), (bytes) => new Uint8Array(bytes)),
   (value) => value instanceof Uint8Array,
   (bytes) => Uint8Array.from(bytes),
+  identity,
 );
 
 const run = ({ send, requests = [], ...options }) =>

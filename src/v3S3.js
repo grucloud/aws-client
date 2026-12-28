@@ -90,8 +90,12 @@ const prepareBody = pipe(
   ),
 );
 
-// The only client with streams
-export const isS3 = eq(get("service"), "s3");
+const isS3 = eq(get("service"), "s3");
+
+export const streamsOutput = or(
+  isS3,
+  eq(get("schema.output.payload.2"), "stream"),
+);
 
 const addLocation = (region) =>
   assign({
@@ -204,13 +208,15 @@ const toBody = ({ operation, ...options }) =>
     () => isS3(operation),
     ({ body, output }) =>
       pipe({ ...options, output }, verifier, toStream, applyTo(body)),
+    () => streamsOutput(operation),
+    pipe(get("body"), toStream(identity)),
     pipe(get("body"), unless(isEmpty, toBlobAdapter)),
   );
 
 // As in the AWS SDK, an answer without a body has no field in REST-XML. It is null in REST-JSON.
 const isWithoutBytes = ({ operation, field }) =>
   and(
-    () => pipe(operation, not(isS3)),
+    () => pipe(operation, not(streamsOutput)),
     pipe(get([field]), and(Boolean, isEmpty)),
   );
 

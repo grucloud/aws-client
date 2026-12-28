@@ -26,11 +26,16 @@ const SERVICES = [
   "acm",
   "api-gateway",
   "apigatewayv2",
+  "athena",
   "cloudfront",
+  "cloudtrail",
   "cloudwatch-events",
   "cloudwatch-logs",
+  "codebuild",
+  "codecommit",
   "dynamodb",
   "ec2",
+  "ecr",
   "ecs",
   "elastic-load-balancing-v2",
   "iam",
@@ -161,8 +166,9 @@ test("the declared values are the ones of the clients", () =>
   pipe(SERVICES, map(sameValues), (checks) => Promise.all(checks)));
 
 // The other types are the same in both directions.
-// The body of an answer of S3 is always a Readable.
+// Streaming responses in Node.js always use Readable.
 const NARROWER = [
+  "athena.GetQueryResultStreamCommandOutput",
   "s3.GetObjectAnnotationCommandOutput",
   "s3.GetObjectCommandOutput",
   "s3.GetObjectTorrentCommandOutput",

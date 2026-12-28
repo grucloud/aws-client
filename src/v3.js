@@ -31,7 +31,7 @@ import { correctedDate, createClock, markSkew, withClock } from "./v3Clock.js";
 import { toStrategy } from "./v3RetryStrategy.js";
 import { withRetries } from "./v3Retry.js";
 import { computeChecksum, toAlgorithms } from "./v3Checksum.js";
-import { convertOutput, prepareInput, isS3 } from "./v3S3.js";
+import { convertOutput, prepareInput, streamsOutput } from "./v3S3.js";
 import {
   explainNetworkErrors,
   fromFetch,
@@ -301,7 +301,7 @@ const send = ({
       signed.accessKeyId = accessKeyId;
     },
     retryHeaders,
-    streaming: isS3(command.operation),
+    streaming: streamsOutput(command.operation),
     checksum: {
       isDefault,
       algorithms: connection.algorithms,

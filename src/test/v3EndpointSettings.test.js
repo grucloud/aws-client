@@ -64,6 +64,11 @@ const S3_VARIANTS = pipe(
 const SERVICES = {
   account: { name: "Account", action: "ListRegions" },
   acm: { name: "ACM", action: "ListCertificates" },
+  athena: { name: "Athena", action: "ListWorkGroups" },
+  cloudtrail: { name: "CloudTrail", action: "DescribeTrails" },
+  codebuild: { name: "CodeBuild", action: "ListProjects" },
+  codecommit: { name: "CodeCommit", action: "ListRepositories" },
+  ecr: { name: "ECR", action: "DescribeRepositories" },
   "api-gateway": { name: "APIGateway", action: "GetRestApis" },
   apigatewayv2: { name: "ApiGatewayV2", action: "GetApis" },
   cloudfront: { name: "CloudFront", action: "ListDistributions" },

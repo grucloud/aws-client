@@ -1,5 +1,6 @@
 import {
   all,
+  and,
   assign,
   callProp,
   filter,
@@ -48,7 +49,17 @@ const payloadOf = ({ shapes, describe }) =>
     find(pipe(last, hasTrait("httpPayload"))),
     unless(
       isEmpty,
-      all([first, pipe(last, targetOf({ shapes }), findShape, describe)]),
+      pipe(
+        all({
+          name: first,
+          shape: pipe(last, targetOf({ shapes }), findShape),
+        }),
+        switchCase(
+          pipe(get("shape"), and(type("blob"), hasTrait("streaming"))),
+          ({ name, shape }) => [name, describe(shape), "stream"],
+          ({ name, shape }) => [name, describe(shape)],
+        ),
+      ),
     ),
   );
 

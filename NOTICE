@@ -73,3 +73,18 @@ Source SHA-256: 8e184abfc9b9e32459d83ee630587b14d86dddd2a5900d3747739cb6212fd3be
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/acm/service/2015-12-08/acm-2015-12-08.json
 Source SHA-256: 17e9f1c318246318e021b3cbef7e21d3572d0fb36dff90d8b29ae788798f5289
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/athena/service/2017-05-18/athena-2017-05-18.json
+Source SHA-256: 35927e3cfc3f00d32398ef21fab9770645001f831abe1cf687fdaad98f3a8143
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cloudtrail/service/2013-11-01/cloudtrail-2013-11-01.json
+Source SHA-256: 7426b3a1dc3cf4046df7b5797a1350695e82b50fa8e67163781336a60dd08978
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/codebuild/service/2016-10-06/codebuild-2016-10-06.json
+Source SHA-256: 21f1c1be53d5a592504d3e1fd7ed6a3a8fe8102b2323feb01a2d55c90d3dd22b
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/codecommit/service/2015-04-13/codecommit-2015-04-13.json
+Source SHA-256: ebd59e3b934ab7d055888b65a49b844655bde12b20c43586b512a7532a08089e
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/ecr/service/2015-09-21/ecr-2015-09-21.json
+Source SHA-256: f432a7216d92876ebfdca6617b16fcab55ec428970e66f3fe3d4a5bdc2cf121c

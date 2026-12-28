@@ -170,6 +170,11 @@ const readEvents = pipe(
 const readContent = switchCase(
   and(get("response.ok"), get("output.events")),
   readEvents,
+  and(get("response.ok"), get("streaming")),
+  ({ output, response }) => ({
+    [output.payload[0]]: response.body ?? new Blob().stream(),
+    $metadata: metadataOf(response),
+  }),
   and(get("response.ok"), get("output.payload")),
   readBytes,
   readJson,
@@ -187,10 +192,10 @@ const statusOf = ({ output, response }) =>
   );
 
 export const read =
-  ({ operation: { output }, errorShapes }) =>
+  ({ operation: { output }, errorShapes, streaming }) =>
   (response) =>
     pipe(
-      { output, errorShapes, response },
+      { output, errorShapes, response, streaming },
       assign({ headers: get("response.headers") }),
       all([readContent, fromHeaders, statusOf]),
       ([content, headers, status]) => ({ ...content, ...headers, ...status }),

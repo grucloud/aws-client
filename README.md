@@ -1,6 +1,6 @@
 # aws-client
 
-AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations, KMS, RDS, CloudFront, ACM and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations, KMS, RDS, CloudFront, ACM, Athena, CloudTrail, CodeBuild, CodeCommit, ECR and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
@@ -31,6 +31,11 @@ The workspace root is private.
 | @grucloud/aws-client-rds                       | rds                    |        193 | AWS Query |
 | @grucloud/aws-client-cloudfront                | cloudfront             |        167 | REST-XML  |
 | @grucloud/aws-client-acm                       | acm                    |         55 | AWS JSON  |
+| @grucloud/aws-client-athena                    | athena                 |         76 | REST-JSON |
+| @grucloud/aws-client-cloudtrail                | cloudtrail             |         60 | AWS JSON  |
+| @grucloud/aws-client-codebuild                 | codebuild              |         59 | AWS JSON  |
+| @grucloud/aws-client-codecommit                | codecommit             |         80 | AWS JSON  |
+| @grucloud/aws-client-ecr                       | ecr                    |         62 | AWS JSON  |
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
@@ -169,6 +174,7 @@ As with the AWS SDK:
 - The clock is corrected with the date of the answers, unless `disableClockSkewCorrection` is `true`.
 - `requestHandler` accepts a `NodeHttpHandler`. The default one is `fetch`, and a `NodeHttpHandler` for S3,
   whose `requestHandler` may also be the options: `{ httpsAgent: { maxSockets: 200 } }`.
+- Athena’s `GetQueryResultStream` returns a Node.js readable `Body` with the SDK stream helpers.
 - In S3, `Body` is a stream with `transformToString`, and `Expires` is a `Date`. The stream is not read
   in advance: read it to the end or destroy it, to release its connection. Its checksum is verified
   at the end, unless `responseChecksumValidation` is `WHEN_REQUIRED`.
@@ -394,6 +400,8 @@ An operation of `restJson1` is an object, with the same sections as the ones of 
 
 `body` is the shape of the JSON, `payload` the field which is the whole body, `status` the
 field with the status of the answer, and `queryMap` the field with names and values for the query string.
+A third value of `"stream"` in a REST-JSON payload, as in `["Body", 4, "stream"]`, tells the v3 client
+to return a readable stream without buffering the response.
 
 `events`, in an output of both REST protocols, or in the options of AWS JSON, is for an answer in several parts
 (`application/vnd.amazon.eventstream`): the field, and the events by name. The shape of an event is
