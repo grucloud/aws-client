@@ -163,6 +163,37 @@ describe("The conversions are the ones of the AWS SDK", () => {
     }));
 });
 
+const BYTES = new Uint8Array([1]);
+
+const SETS = [
+  ["a", null],
+  ["", null],
+  [1, null],
+  [2n, null],
+  [BYTES, null],
+  [null, "a"],
+  ["a", undefined],
+  ["a", 1],
+  ["a", 2n],
+  ["a", true],
+  ["a", {}],
+  ["a", ["b", "c"]],
+  [1, "2"],
+  [1, true],
+  [2n, 1.5],
+  [2n, "a"],
+];
+
+test("the values of a set are the ones of the AWS SDK", () =>
+  compareAll({
+    name: "marshall",
+    values: SETS.map((values) => ({ value: { set: new Set(values) } })),
+    options: [undefined, { removeUndefinedValues: true }],
+  }));
+
+test("a set with null is refused, instead of sending the text null", () =>
+  assert.throws(() => ours.marshall({ set: new Set(["a", null]) }), TypeError));
+
 const NUMBERS = [1, "1.10", 5n, { N: "3" }, 2 ** 53, NaN, new Number(4)];
 
 // What a NumberValue gives, and how it is converted

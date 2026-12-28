@@ -63,7 +63,9 @@ test("Lambda explains the failure of an invocation", () =>
 
 test("Lambda explains an answer which is not JSON", () =>
   assert.rejects(client({ status: 502, body: "<html>" })(Invoke, input), {
-    message: "HTTP 502: the response is not valid JSON",
+    name: "SyntaxError",
+    message: /^Unexpected token.*is not valid JSON/,
+    $metadata: { httpStatusCode: 502, requestId: undefined },
   }));
 
 test("Lambda reads an answer without content", () =>

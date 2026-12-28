@@ -155,8 +155,20 @@ const addChunked = when(
   }),
 );
 
+// As the AWS SDK, unless the input gives a length
+const addLength = when(
+  and(get("body"), not(isStream), pipe(get("headers.content-length"), isEmpty)),
+  assign({
+    headers: ({ headers, body }) => ({
+      ...headers,
+      "content-length": String(Buffer.byteLength(body)),
+    }),
+  }),
+);
+
 const toRequest = pipe(
   addChunked,
+  addLength,
   omit(["requestHandler"]),
   ({ url, ...request }) => ({
     ...request,
@@ -172,6 +184,11 @@ const toFetchStream = pipe(
   }),
   set("duplex", "half"),
 );
+
+// fetch computes the length of the bytes, and refuses another one.
+const withoutLength = assign({
+  headers: pipe(get("headers"), omit(["content-length"])),
+});
 
 // As fetch-http-handler of the AWS SDK
 const timeoutError = (requestTimeout) =>
@@ -208,7 +225,10 @@ export const fromFetch =
       options,
       all({
         requestTimeout: get("handlerOptions.requestTimeout"),
-        options: pipe(omit(["handlerOptions"]), when(isStream, toFetchStream)),
+        options: pipe(
+          omit(["handlerOptions"]),
+          switchCase(isStream, toFetchStream, withoutLength),
+        ),
         send: () => (options) => fetch(url, options),
       }),
       switchCase(get("requestTimeout"), sendWithTimeout, ({ send, options }) =>

@@ -125,6 +125,7 @@ The first three do not apply to the `v3` entry point.
 With the `v3` entry point, these are also different from the AWS SDK:
 
 - With an `endpoint`, the bucket is in the path, as with `forcePathStyle: true`. The AWS SDK puts it in the name of the host.
+- With `responseChecksumValidation: "WHEN_REQUIRED"`, `GetObject` does not send the checksum of its empty body.
 - An operation without output, such as `DeleteBucket`, also fails when S3 answers 200 with an error.
   The AWS SDK takes it for a success.
 

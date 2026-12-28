@@ -1,5 +1,5 @@
 /* eslint-disable riocuru/prefer-get, riocuru/no-imperative-control-flow, riocuru/no-strict-equality, riocuru/no-logical-operators, riocuru/no-ternary, riocuru/no-block-arrow, riocuru/no-class, riocuru/no-multiple-params, riocuru/no-typeof, riocuru/no-inline-call-argument -- The API of the AWS SDK, which throws. It runs for each value of each item. */
-import { get, identity, isEmpty } from "riocuru";
+import { callProp, get, identity, isEmpty, map } from "riocuru";
 
 // The values of JavaScript and the ones of DynamoDB, { S: "text" }, as @aws-sdk/util-dynamodb
 // converts them, with the same errors.
@@ -94,8 +94,9 @@ const checkNumber = ({ data, options }) => {
 };
 
 const fromNumber = ({ data, options }) => {
+  const N = data.toString();
   checkNumber({ data, options });
-  return { N: data.toString() };
+  return { N };
 };
 
 const isKept =
@@ -129,15 +130,18 @@ const entriesOf = (data) => {
 const fromObject = ({ data, options }) =>
   fromEntries({ entries: entriesOf(data), options });
 
+// Not with String, which would send null as the text "null"
+const toTexts = map(callProp("toString"));
+
 // The first value gives the type of the set.
 const fromValues = ({ values, options }) => {
   const [first] = values;
-  if (first instanceof NumberValueImpl) return { NS: values.map(String) };
+  if (first instanceof NumberValueImpl) return { NS: toTexts(values) };
   if (typeof first === "number") {
     return { NS: values.map((data) => fromNumber({ data, options }).N) };
   }
-  if (typeof first === "bigint") return { NS: values.map(String) };
-  if (typeof first === "string") return { SS: values.map(String) };
+  if (typeof first === "bigint") return { NS: toTexts(values) };
+  if (typeof first === "string") return { SS: toTexts(values) };
   if (isBinary(first)) return { BS: values };
   throw new Error(
     "Only Number Set (NS), Binary Set (BS) or String Set (SS) are allowed.",

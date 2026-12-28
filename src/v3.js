@@ -25,7 +25,7 @@ import {
   values,
   when,
 } from "riocuru";
-import { resolveConfig } from "./v3Config.js";
+import { createOnce, resolveCredentials, resolveSettings } from "./v3Config.js";
 import { correctedDate, createClock, markSkew, withClock } from "./v3Clock.js";
 import { toStrategy } from "./v3RetryStrategy.js";
 import { withRetries } from "./v3Retry.js";
@@ -40,6 +40,7 @@ import {
 } from "./v3Transport.js";
 import { followRedirect } from "./v3Redirect.js";
 import { encodeUpload } from "./v3Upload.js";
+import { isUnreadable } from "./serviceError.js";
 import { abortError, toSignal } from "./signal.js";
 import { cacheCredentials } from "./credentials.js";
 
@@ -117,7 +118,7 @@ const keepResponse = ({ $response }) =>
 // An error of aws-client => an instance of the class of the AWS SDK. The other ones,
 // a wrong input for example, do not come from the service.
 const toException = (service) =>
-  when(get("$metadata.httpStatusCode"), (error) =>
+  when(and(get("$metadata.httpStatusCode"), not(isUnreadable)), (error) =>
     pipe(error, toOptions, instantiate(service), keepResponse(error)),
   );
 
@@ -142,25 +143,27 @@ const bindCaller = (getConfig) => (provider) =>
     },
   );
 
-const connect = pipe(
-  assign({ resolved: resolveConfig }),
+// What is kept for all the requests of a client: as in the AWS SDK, the first maxAttempts and
+// retryMode are the ones of the strategy.
+const createShared = pipe(
   // Before the first request: a wrong strategy is an error.
   assign({
     retryStrategy: pipe(
       all({
         retryStrategy: get("config.retryStrategy"),
-        retryMode: get("resolved.retryMode"),
-        maxAttempts: get("resolved.maxAttempts"),
+        retryMode: get("settings.retryMode"),
+        maxAttempts: get("settings.maxAttempts"),
         baseDelay: get("baseDelay"),
       }),
       toStrategy,
     ),
+    provider: resolveCredentials,
   }),
   assign({
     clock: pipe(
       all({
         now: get("config.clock"),
-        isDisabled: get("resolved.disableClockSkewCorrection"),
+        isDisabled: get("settings.disableClockSkewCorrection"),
       }),
       createClock,
     ),
@@ -178,71 +181,90 @@ const connect = pipe(
   }),
   assign({
     credentials: switchCase(
-      pipe(get("resolved.credentials"), isFunction),
-      ({ cache, resolved, getConfig }) =>
-        pipe(resolved, get("credentials"), cache, bindCaller(getConfig)),
-      get("resolved.credentials"),
+      pipe(get("provider"), isFunction),
+      ({ cache, getConfig, ...context }) =>
+        pipe(context, get("provider"), cache, bindCaller(getConfig)),
+      get("provider"),
     ),
   }),
-  assign({
-    options: ({
-      config,
-      clock,
-      transport,
-      credentials,
-      resolved: {
-        region,
-        endpoint,
-        disableS3ExpressSessionAuth,
-        useFipsEndpoint,
-        useDualstackEndpoint,
-        useAccelerateEndpoint,
-      },
-    }) => ({
-      region,
-      credentials,
-      endpoint,
-      clock: correctedDate(clock),
-      forcePathStyle: config.forcePathStyle,
-      disableS3ExpressSessionAuth,
-      useFipsEndpoint,
-      useDualstackEndpoint,
-      useAccelerateEndpoint,
-      fetch: withClock({ clock, transport }),
-    }),
-  }),
-  ({
-    config,
-    factory,
-    clock,
-    options,
-    resolved,
-    credentials,
-    retryStrategy,
-  }) => ({
-    ...resolved,
-    retryStrategy,
-    credentials,
-    clock,
-    // fetch decompresses the answers, a requestHandler does not.
-    isRaw: Boolean(config.requestHandler?.handle),
-    algorithms: toAlgorithms(config.checksumAlgorithms ?? {}),
-    followRegionRedirects: config.followRegionRedirects,
-    invoke: factory(options),
-    // A client for each region, which keeps its credentials
-    inRegion: memoize()((region) => factory({ ...options, region })),
-  }),
+  pick(["retryStrategy", "clock", "transport", "credentials"]),
 );
 
-// The configuration is read once, and again after an error.
-const connectOnce = (options, state = {}) =>
-  tryCatch(
-    () => (state.pending ??= connect(options)),
+const ENDPOINT_SETTINGS = [
+  "region",
+  "endpoint",
+  "forcePathStyle",
+  "disableS3ExpressSessionAuth",
+  "useFipsEndpoint",
+  "useDualstackEndpoint",
+  "useAccelerateEndpoint",
+];
+
+const toInvokers = ({ factory, options }) => ({
+  invoke: factory(options),
+  // A client for each region, which keeps its credentials
+  inRegion: memoize()((region) => factory({ ...options, region })),
+});
+
+const createInvokers = pipe(
+  all({
+    factory: get("factory"),
+    options: ({ settings, shared }) => ({
+      ...settings,
+      credentials: shared.credentials,
+      clock: correctedDate(shared.clock),
+      fetch: withClock(shared),
+    }),
+  }),
+  toInvokers,
+);
+
+const keyOf = pipe(get("settings"), pick(ENDPOINT_SETTINGS), JSON.stringify);
+
+// The last ones are kept while the settings are the same: they have the sessions of S3.
+const keepInvokers =
+  (state = {}) =>
+  (context) =>
     pipe(
-      tap(() => (state.pending = undefined)),
-      reject,
-    ),
-  );
+      context,
+      keyOf,
+      unless(
+        eq(() => state.key),
+        (key) => {
+          state.invokers = createInvokers(context);
+          state.key = key;
+        },
+      ),
+      () => state.invokers,
+    );
+
+const toConnection = ({ config, settings, shared, invokers }) => ({
+  ...settings,
+  ...shared,
+  ...invokers,
+  // fetch decompresses the answers, a requestHandler does not.
+  isRaw: Boolean(config.requestHandler?.handle),
+  algorithms: toAlgorithms(config.checksumAlgorithms ?? {}),
+  followRegionRedirects: config.followRegionRedirects,
+});
+
+const loadShared = ({ once, ...context }) =>
+  once({ name: "shared", load: () => createShared(context) });
+
+// For each request: a function of the configuration may give another value.
+const createConnect =
+  ({ once = createOnce(), invokersOf = keepInvokers(), ...options }) =>
+  () =>
+    pipe(
+      { ...options, once },
+      assign({ settings: resolveSettings }),
+      assign({ shared: loadShared }),
+      tap(({ settings, shared }) => {
+        shared.clock.isDisabled = settings.disableClockSkewCorrection;
+      }),
+      assign({ invokers: invokersOf }),
+      toConnection,
+    );
 
 const isWithoutToken = and(
   get("token"),
@@ -445,7 +467,7 @@ const createClient = (service) =>
       constructor(options = {}) {
         super();
         const config = pipe(options, withHandler(service));
-        this.connect = connectOnce({
+        this.connect = createConnect({
           ...service,
           config,
           getConfig: () => this.config,

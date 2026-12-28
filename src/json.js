@@ -12,17 +12,21 @@ import {
   identity,
   isEmpty,
   isIn,
+  includes,
   isPlainObject,
   isString,
   last,
   map,
+  memoize,
   not,
   omit,
   or,
   prepend,
+  some,
   switchCase,
   tryCatch,
   unless,
+  values,
   when,
 } from "riocuru";
 import {
@@ -82,6 +86,26 @@ const decoding = {
 // The structure which contains the field: a value of DynamoDB contains other values.
 export const SELF = 7;
 
+const isRecursive = memoize()(pipe(values, some(includes(SELF))));
+
+// AWS may add a type to the values of DynamoDB: as in the AWS SDK, it is kept as it is.
+const unknownFields = switchCase(
+  pipe(get("shape"), isRecursive),
+  ({ direction, shape, input }) =>
+    pipe(
+      input,
+      omit(
+        pipe(
+          shape,
+          Object.entries,
+          map(pipe(field, direction.names, get("from"))),
+        ),
+      ),
+      filter(direction.isKept),
+    ),
+  () => ({}),
+);
+
 // Converts a value, field by field. The fields without a value are left out.
 const convertShape = ({ direction, shape, path = "", self }) =>
   switchCase(
@@ -133,6 +157,10 @@ const convertShape = ({ direction, shape, path = "", self }) =>
           ),
         ),
         Object.fromEntries,
+        (known) => ({
+          ...known,
+          ...unknownFields({ direction, shape, input }),
+        }),
       ),
     () => pipe(shape, eq(3)),
     direction.seconds(path),
@@ -208,13 +236,17 @@ export const decode = ({ shape, text }) =>
 // An operation without output answers nothing.
 const parse = switchCase(isEmpty, () => ({}), JSON.parse);
 
+// A proxy may answer null, which has no field.
+const toContent = when(isEmpty, () => ({}));
+
 export const read =
   ({ output: shape, errorShapes }) =>
   (response) =>
     pipe(
       response,
       callProp("text"),
-      tryCatch(parse, unreadable({ response, format: "JSON" })),
+      tryCatch(parse, unreadable({ response })),
+      toContent,
       (content) => ({
         response,
         content,

@@ -117,6 +117,8 @@ const addResponse = ({ status, headers }) =>
       value: {
         statusCode: pipe(error, get("$metadata.httpStatusCode", status)),
         headers: Object.fromEntries(headers),
+        // The text of an answer which could not be read
+        body: error.$responseBodyText,
       },
     }),
   );

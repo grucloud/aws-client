@@ -13,7 +13,9 @@ import {
   pipe,
   prepend,
   reject,
+  set,
   switchCase,
+  tap,
   tryCatch,
   unless,
   when,
@@ -45,10 +47,33 @@ const readSettings = ({ config, loadDefaults, selectors, preferredFile }) =>
     applyTo(),
   );
 
+// Reads the environment and the files once, and again after an error. The functions of the
+// code are called for each request, as the AWS SDK does.
+export const createOnce =
+  (state = {}) =>
+  ({ name, load }) =>
+    pipe(
+      state,
+      tryCatch(
+        () => (state[name] ??= load()),
+        pipe(
+          tap(() => (state[name] = undefined)),
+          reject,
+        ),
+      ),
+    );
+
+const readOnce = (read) => (context) =>
+  context.once({ name: context.field, load: () => read(context) });
+
 const isGiven = not(eq(({ config, field }) => config[field], undefined));
 
 const setting = pipe(
-  switchCase(isGiven, ({ config, field }) => config[field], readSettings),
+  switchCase(
+    isGiven,
+    ({ config, field }) => config[field],
+    readOnce(readSettings),
+  ),
   when(isFunction, applyTo()),
 );
 
@@ -255,8 +280,13 @@ const readIsIgnored = pipe(
 );
 
 const configuredEndpoint = pipe(
-  assign({ isIgnored: readIsIgnored, selectors: endpointSelectors }),
-  switchCase(get("isIgnored"), undefined, readSettings),
+  set("field", "endpoint"),
+  readOnce(
+    pipe(
+      assign({ isIgnored: readIsIgnored, selectors: endpointSelectors }),
+      switchCase(get("isIgnored"), undefined, readSettings),
+    ),
+  ),
 );
 
 // As in the AWS SDK, "" and null are not an endpoint.
@@ -276,26 +306,32 @@ const defaultCredentials = ({ config, loadDefaults }) =>
     fromNodeProviderChain({ profile: config.profile }),
   );
 
-const credentials = switchCase(
+const withLoader = assign({
+  loadDefaults: ({ loadDefaults }) => tryCatch(loadDefaults, explainMissing),
+});
+
+export const resolveCredentials = switchCase(
   get("config.credentials"),
   get("config.credentials"),
-  defaultCredentials,
+  pipe(withLoader, defaultCredentials),
 );
 
-// { config, serviceId, loadDefaults } => { region, credentials, endpoint, maxAttempts… }
-export const resolveConfig = pipe(
-  assign({
-    loadDefaults: ({ loadDefaults }) => tryCatch(loadDefaults, explainMissing),
-  }),
+// A setting of S3 which is only in the code
+const given = (name) =>
+  pipe(get(["config", name]), when(isFunction, applyTo()), Boolean);
+
+// { config, serviceId, loadDefaults, once } => { region, endpoint, maxAttempts… }
+export const resolveSettings = pipe(
+  withLoader,
   all({
     region,
-    credentials,
     maxAttempts,
     retryMode,
     endpoint,
     useFipsEndpoint,
     useDualstackEndpoint,
-    useAccelerateEndpoint: pipe(get("config.useAccelerateEndpoint"), Boolean),
+    useAccelerateEndpoint: given("useAccelerateEndpoint"),
+    forcePathStyle: given("forcePathStyle"),
     disableClockSkewCorrection,
     disableS3ExpressSessionAuth: switchCase(
       eq(get("serviceId"), "S3"),

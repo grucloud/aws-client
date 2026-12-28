@@ -1,4 +1,4 @@
-import { isEmpty, pipe, reject, when } from "riocuru";
+import { isEmpty, pipe, reject, tap, when } from "riocuru";
 import { metadataOf } from "./metadata.js";
 
 // The error of AWS, as the AWS SDK gives it: its name, the code of AWS in Code, and
@@ -24,12 +24,29 @@ export const serviceError = ({
     reject,
   );
 
-// A proxy or a load balancer may answer with HTML, plain text or nothing.
+const UNREADABLE = new WeakSet();
+
+// An error which does not come from the service, although it has the status of the answer
+export const isUnreadable = (error) => UNREADABLE.has(error);
+
+const HINT =
+  "\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.";
+
+// A proxy or a load balancer may answer with HTML or plain text. As in the AWS SDK, this is
+// the error of the parser: a SyntaxError for JSON.
 export const unreadable =
-  ({ response, format }) =>
-  (cause) =>
-    serviceError({
-      message: `HTTP ${response.status}: the response is not valid ${format}`,
-      metadata: metadataOf(response),
-      cause,
-    });
+  ({ response, prefix = "" }) =>
+  // eslint-disable-next-line riocuru/no-multiple-params -- The API of tryCatch.
+  (error, text) =>
+    pipe(
+      error,
+      tap(() => UNREADABLE.add(error)),
+      tap(() =>
+        Object.defineProperty(error, "$responseBodyText", { value: text }),
+      ),
+      tap(() => {
+        error.message = prefix + error.message + HINT;
+        error.$metadata = metadataOf(response);
+      }),
+      reject,
+    );

@@ -123,7 +123,10 @@ const fromPrefix = switchCase(get("output.prefix"), withPrefix, () => ({}));
 const parseBody = ({ response, source }) =>
   pipe(
     source,
-    unless(isEmpty, tryCatch(parse(), unreadable({ response, format: "XML" }))),
+    unless(
+      isEmpty,
+      tryCatch(parse(), unreadable({ response, prefix: "XML parse error: " })),
+    ),
   );
 
 // The answers to HEAD have no body. The AWS SDK only names this status.

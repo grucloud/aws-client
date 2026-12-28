@@ -409,7 +409,7 @@ const errors = [
   [
     "a proxy answers with HTML",
     ["<html><br></html>", { status: 502 }],
-    { name: "ServiceError", message: /HTTP 502.*not valid XML/ },
+    { name: "Error", message: /^XML parse error/ },
   ],
 ];
 

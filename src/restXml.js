@@ -11,6 +11,7 @@ import {
   keys,
   map,
   not,
+  omit,
   or,
   pick,
   pipe,
@@ -143,8 +144,6 @@ const toHeaders = pipe(
   all([defaultHeaders, pairsOf("headers"), metadataPairs]),
   callProp("flat"),
   map(lowerCase),
-  // fetch computes the length.
-  filterOut(eq(first, "content-length")),
   Object.fromEntries,
 );
 
@@ -222,9 +221,13 @@ const addChecksum = when(
   }),
 );
 
+const withoutLength = pipe(get("headers"), omit(["content-length"]));
+
 const withBytes = pipe(
   assign({ digest: ({ body = "" }) => sha256(body) }),
   switchCase(get("checksum"), addAnyChecksum, addChecksum),
+  // fetch computes the length, and the requestHandler of a v3 client gets the one of the input.
+  unless(get("checksum"), assign({ headers: withoutLength })),
   ({ headers, body, digest }) => ({
     headers: { ...headers, "x-amz-content-sha256": digest.toHex() },
     body,
@@ -233,6 +236,8 @@ const withBytes = pipe(
 
 const withStream = pipe(
   assign({
+    // The one of the chunks is not the one of the object.
+    headers: withoutLength,
     algorithm: algorithmToCompute,
     contentLength: get("input.ContentLength"),
   }),

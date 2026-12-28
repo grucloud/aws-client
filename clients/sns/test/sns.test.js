@@ -217,11 +217,11 @@ test("SNS Publish preserves message and sequence identifiers as strings", () =>
     }),
   ));
 
-const fails = ({ body, status, message }) =>
+const fails = ({ body, status, message, name }) =>
   assert.rejects(
     sns({ ...base, fetch: () => new Response(body, { status }) })("ListTopics"),
     {
-      name: "ServiceError",
+      name,
       message,
       $metadata: { httpStatusCode: status, requestId: undefined },
     },
@@ -231,21 +231,24 @@ test("an empty error response keeps the HTTP status", () =>
   fails({
     body: "",
     status: 503,
-    message: "HTTP 503: the response is not valid XML",
+    name: "ServiceError",
+    message: "HTTP 503",
   }));
 
 test("a plain text error response keeps the HTTP status", () =>
   fails({
     body: "Bad gateway",
     status: 502,
-    message: "HTTP 502: the response is not valid XML",
+    name: "Error",
+    message: /^XML parse error/,
   }));
 
 test("an HTML error response keeps the HTTP status", () =>
   fails({
     body: "<html><body>Service Unavailable<br></body></html>",
     status: 503,
-    message: "HTTP 503: the response is not valid XML",
+    name: "Error",
+    message: /^XML parse error/,
   }));
 
 test("an XML error response without a message shows the HTTP status", () =>

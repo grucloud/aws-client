@@ -22,6 +22,7 @@ import {
   switchCase,
   tap,
   tryCatch,
+  unless,
 } from "riocuru";
 
 const element = ({ name, attributes }) => ({
@@ -179,7 +180,13 @@ export const read =
     pipe(
       response,
       callProp("text"),
-      tryCatch(parse(), unreadable({ response, format: "XML" })),
+      unless(
+        isEmpty,
+        tryCatch(
+          parse(),
+          unreadable({ response, prefix: "XML parse error: " }),
+        ),
+      ),
       (root) => ({
         root,
         metadata: withRequestId({

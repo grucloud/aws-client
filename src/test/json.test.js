@@ -93,11 +93,12 @@ const errors = [
     error: { name: "ValidationException", message: "HTTP 400" },
   },
   { body: "", error: { name: "ServiceError", message: "HTTP 400" } },
+  { body: "null", error: { name: "ServiceError", message: "HTTP 400" } },
   {
     body: "<html>",
     error: {
-      name: "ServiceError",
-      message: "HTTP 400: the response is not valid JSON",
+      name: "SyntaxError",
+      $metadata: { httpStatusCode: 400, requestId: undefined },
     },
   },
 ];

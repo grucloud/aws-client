@@ -119,6 +119,11 @@ As with the AWS SDK:
 
 - `region`, `credentials`, `endpoint` and `maxAttempts` come from the configuration, a value
   or a function, then from the environment, then from the files of AWS.
+- The functions of the configuration are called for each request: `region`, `endpoint`, `useFipsEndpoint` and the other ones
+  may change. `retryMode` and the number of attempts are the ones of the first request, and the credentials are kept, as
+  explained below. The environment and the files are read once.
+- An answer which is not JSON or XML, from a proxy for example, has the error of the parser, a `SyntaxError` for JSON, and not
+  a `SNSServiceException`. It has `$metadata`, and the text of the answer is in `$response.body`.
 - `endpoint` may have a path, for a proxy. `ignoreConfiguredEndpointUrls`,
   `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS` or `ignore_configured_endpoint_urls` in a profile ignore the
   endpoint of the environment and of the files.
@@ -244,6 +249,12 @@ These are different on purpose:
 - The regions `aws-global`, `aws-cn-global` and `aws-us-gov-global` are not supported: use a real one.
 - The errors of EC2, IAM, SNS and STS have the `requestId` of the answer when it is not in its headers, and all the
   fields of the answer. The AWS SDK leaves out the ones which are not in the model of an exception.
+- An answer 200 which is valid XML, but not the one of the operation, is an error for EC2, IAM, SNS and STS. The AWS SDK gives
+  an empty result. An answer 200 with only `null` is an empty result for the services in JSON, where the AWS SDK has
+  a `TypeError`.
+- The message of an answer which is not XML starts with `XML parse error`, and the rest is not the one of the AWS SDK.
+- A union with a member which is not in the model, in an answer of ECS for example, is `{}`. The AWS SDK, and the types, have
+  `$unknown`. The values of DynamoDB are kept as they are by both.
 - An error of AWS without a message has `HTTP 403` as its message, where the AWS SDK has `UnknownError`.
 
 ## Workspaces
