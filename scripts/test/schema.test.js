@@ -147,6 +147,7 @@ test("--all selects each supported client once", () =>
       { service: "route53-recovery-control-config" },
       { service: "route53-recovery-readiness" },
       { service: "route53resolver" },
+      { service: "rum" },
       { service: "s3" },
       { service: "secrets-manager" },
       { service: "service-catalog" },
@@ -182,7 +183,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(147)));
+  pipe([], select, size, expect(148)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

@@ -442,3 +442,6 @@ Source SHA-256: d63ef56d94031b9ffddcdb31a99e49f13cf371f269fd7fd79fdde031e3c26508
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/route53-recovery-readiness/service/2019-12-02/route53-recovery-readiness-2019-12-02.json
 Source SHA-256: 22dd4f313cf7f5c42204f571247d7169bc0042d7eb7588b036d271db4a5cef5b
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/rum/service/2018-05-10/rum-2018-05-10.json
+Source SHA-256: 4145928ccd5ccd2880a238caca1f7fa74a2dd21b1112d8430c233edfc6b00f26

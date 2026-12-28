@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  rum: { name: "RUM", action: "ListAppMonitors" },
   "route53-recovery-readiness": {
     name: "Route53RecoveryReadiness",
     action: "ListCells",

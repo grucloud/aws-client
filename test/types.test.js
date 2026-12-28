@@ -156,6 +156,7 @@ const SERVICES = [
   "route53-recovery-control-config",
   "route53-recovery-readiness",
   "route53resolver",
+  "rum",
   "s3",
   "secrets-manager",
   "service-catalog",
