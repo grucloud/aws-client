@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  cloudformation: { name: "CloudFormation", action: "ListExports" },
   budgets: { name: "Budgets", action: "DescribeBudgets" },
   batch: { name: "Batch", action: "ListConsumableResources" },
   "auto-scaling-plans": {

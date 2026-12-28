@@ -45,6 +45,7 @@ const SERVICES = [
   "backup",
   "batch",
   "budgets",
+  "cloudformation",
   "cloudfront",
   "cloudhsm-v2",
   "cloudtrail",

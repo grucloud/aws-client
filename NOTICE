@@ -307,3 +307,6 @@ Source SHA-256: 9e5de8ef21a92d9402fe624c8f9871a9dc0c1e10e991f72e4c6132e33221453e
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/budgets/service/2016-10-20/budgets-2016-10-20.json
 Source SHA-256: 9777e2ecdf8d084cfd6b96d262ec89b18dfe2bf4d566986e92863edf532d8b08
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
+Source SHA-256: 32154777316f6320a9f6bc6e6393f63cd774c670f8cbbd2690abd108dde05578

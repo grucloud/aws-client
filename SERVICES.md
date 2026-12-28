@@ -1,4 +1,4 @@
-# Supported services (102)
+# Supported services (103)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -29,6 +29,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-backup                    | backup                  |        116 | REST-JSON |
 | @grucloud/aws-client-batch                     | batch                   |         48 | REST-JSON |
 | @grucloud/aws-client-budgets                   | budgets                 |         28 | AWS JSON  |
+| @grucloud/aws-client-cloudformation            | cloudformation          |         95 | AWS Query |
 | @grucloud/aws-client-cloudfront                | cloudfront              |        167 | REST-XML  |
 | @grucloud/aws-client-cloudhsm-v2               | cloudhsmV2              |         18 | AWS JSON  |
 | @grucloud/aws-client-cloudtrail                | cloudtrail              |         60 | AWS JSON  |

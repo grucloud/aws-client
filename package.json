@@ -37,6 +37,7 @@
     "@aws-sdk/client-backup": "3.1197.0",
     "@aws-sdk/client-batch": "3.1197.0",
     "@aws-sdk/client-budgets": "3.1197.0",
+    "@aws-sdk/client-cloudformation": "3.1197.0",
     "@aws-sdk/client-cloudfront": "3.1197.0",
     "@aws-sdk/client-cloudhsm-v2": "3.1197.0",
     "@aws-sdk/client-cloudtrail": "3.1197.0",
