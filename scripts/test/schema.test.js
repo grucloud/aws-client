@@ -68,6 +68,7 @@ test("--all selects each supported client once", () =>
       { service: "direct-connect" },
       { service: "directory-service" },
       { service: "docdb" },
+      { service: "docdb-elastic" },
       { service: "dynamodb" },
       { service: "ec2" },
       { service: "ecr" },
@@ -147,7 +148,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(112)));
+  pipe([], select, size, expect(113)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
