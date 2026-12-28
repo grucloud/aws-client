@@ -22,10 +22,6 @@ export const joinPath = ({ url, path }) =>
   pipe(
     url,
     prefixOf,
-    switchCase(
-      () => path,
-      (prefix) => prefix + path,
-      addSlash,
-    ),
+    switchCase(() => path, append(path), addSlash),
     (path) => new URL(url.origin + path),
   );
