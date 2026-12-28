@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test '**/*.test.js'",
-    "lint": "eslint src clients credential-providers node-config-provider node-http-handler scripts test",
+    "lint": "eslint .",
     "download": "node scripts/download.js",
     "compile": "node scripts/compile.js",
     "release:publish": "node scripts/publish.js",
