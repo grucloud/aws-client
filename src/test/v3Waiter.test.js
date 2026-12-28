@@ -22,6 +22,7 @@ import {
   tryCatch,
 } from "riocuru";
 import * as sdkAcm from "@aws-sdk/client-acm";
+import * as sdkAcmPca from "@aws-sdk/client-acm-pca";
 import * as sdkEcr from "@aws-sdk/client-ecr";
 import * as sdkAppStream from "@aws-sdk/client-appstream";
 import * as sdkTransfer from "@aws-sdk/client-transfer";
@@ -29,6 +30,7 @@ import * as sdkCodeDeploy from "@aws-sdk/client-codedeploy";
 import * as sdkRekognition from "@aws-sdk/client-rekognition";
 import * as sdkCloudfront from "@aws-sdk/client-cloudfront";
 import * as sdkDynamodb from "@aws-sdk/client-dynamodb";
+import * as sdkDirectoryService from "@aws-sdk/client-directory-service";
 import * as sdkEc2 from "@aws-sdk/client-ec2";
 import * as sdkEcs from "@aws-sdk/client-ecs";
 import * as sdkElb from "@aws-sdk/client-elastic-load-balancing-v2";
@@ -38,6 +40,7 @@ import * as sdkRds from "@aws-sdk/client-rds";
 import * as sdkRoute53 from "@aws-sdk/client-route-53";
 import * as sdkS3 from "@aws-sdk/client-s3";
 import * as acm from "@grucloud/aws-client-acm/v3";
+import * as acmPca from "@grucloud/aws-client-acm-pca/v3";
 import * as ecr from "@grucloud/aws-client-ecr/v3";
 import * as appstream from "@grucloud/aws-client-appstream/v3";
 import * as transfer from "@grucloud/aws-client-transfer/v3";
@@ -45,6 +48,7 @@ import * as codedeploy from "@grucloud/aws-client-codedeploy/v3";
 import * as rekognition from "@grucloud/aws-client-rekognition/v3";
 import * as cloudfront from "@grucloud/aws-client-cloudfront/v3";
 import * as dynamodb from "@grucloud/aws-client-dynamodb/v3";
+import * as directoryService from "@grucloud/aws-client-directory-service/v3";
 import * as ssm from "@grucloud/aws-client-ssm/v3";
 import * as sdkSsm from "@aws-sdk/client-ssm";
 import * as ec2 from "@grucloud/aws-client-ec2/v3";
@@ -384,8 +388,10 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       S3,
       EC2,
       DYNAMODB,
+      [directoryService, sdkDirectoryService],
       IAM,
       [acm, sdkAcm],
+      [acmPca, sdkAcmPca],
       [ecr, sdkEcr],
       [appstream, sdkAppStream],
       [transfer, sdkTransfer],

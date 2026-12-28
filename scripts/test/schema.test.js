@@ -17,12 +17,15 @@ test("--all selects each supported client once", () =>
     expect([
       { service: "account" },
       { service: "acm" },
+      { service: "acm-pca" },
       { service: "api-gateway" },
       { service: "apigatewayv2" },
+      { service: "application-auto-scaling" },
       { service: "apprunner" },
       { service: "appstream" },
       { service: "athena" },
       { service: "cloudfront" },
+      { service: "cloudhsm-v2" },
       { service: "cloudtrail" },
       { service: "cloudwatch-events" },
       { service: "cloudwatch-logs" },
@@ -31,8 +34,11 @@ test("--all selects each supported client once", () =>
       { service: "codedeploy" },
       { service: "codepipeline" },
       { service: "comprehend" },
+      { service: "config-service" },
       { service: "datasync" },
       { service: "dax" },
+      { service: "direct-connect" },
+      { service: "directory-service" },
       { service: "dynamodb" },
       { service: "ec2" },
       { service: "ecr" },
@@ -52,12 +58,16 @@ test("--all selects each supported client once", () =>
       { service: "route53resolver" },
       { service: "s3" },
       { service: "secrets-manager" },
+      { service: "service-catalog" },
+      { service: "service-quotas" },
       { service: "sfn" },
       { service: "sns" },
       { service: "sqs" },
       { service: "ssm" },
+      { service: "ssm-contacts" },
       { service: "sts" },
       { service: "transfer" },
+      { service: "wafv2" },
       { service: "workspaces" },
     ]),
   ));
@@ -79,7 +89,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(44)));
+  pipe([], select, size, expect(54)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

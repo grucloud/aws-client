@@ -1,0 +1,5 @@
+The DirectConnect schema is derived from the Amazon Web Services Smithy model,
+licensed under Apache-2.0 (see LICENSE-AWS).
+Changes: retained operation names, version and compact request/response shapes.
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/direct-connect/service/2012-10-25/direct-connect-2012-10-25.json

@@ -133,3 +133,33 @@ Source SHA-256: 140a94683a76fcb724196193970fa1bdb4ae1df36f156c1cb1988390f1fcb441
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/route53resolver/service/2018-04-01/route53resolver-2018-04-01.json
 Source SHA-256: 07966091be08be2c70c114061f285c41c8fd8f73658b86ec9566bd76669d9e4a
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json
+Source SHA-256: d30c06f5efcb3eb04adb2503125d8f7abbd6416a438b069a315706b4a1ebfd58
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/application-auto-scaling/service/2016-02-06/application-auto-scaling-2016-02-06.json
+Source SHA-256: 6f6c87db5ae37323a7674ddb8aff419bbb05f1d3f0750e0fd08e88da8d60293e
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/config-service/service/2014-11-12/config-service-2014-11-12.json
+Source SHA-256: 18c37f27ad142f2e237c48f37199322d5c17600afbe33ec8698d82f7f545b074
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/service-catalog/service/2015-12-10/service-catalog-2015-12-10.json
+Source SHA-256: 8adc56cb9aef2577dadb7a1ddd40d9735f54c0dfcc93545d5b3c310b1808bb7d
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/service-quotas/service/2019-06-24/service-quotas-2019-06-24.json
+Source SHA-256: c72ffe9ca0aaad122036627e7075a3e82a1d2faf25cd6e965eb9f56d41f5ae3b
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cloudhsm-v2/service/2017-04-28/cloudhsm-v2-2017-04-28.json
+Source SHA-256: 234d797e23f00928ccc6d25a76037fd64a46ac1e5ddd07e6f500eb2d613bab5a
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/direct-connect/service/2012-10-25/direct-connect-2012-10-25.json
+Source SHA-256: 019d7c53213333e2aebf592ae3f09f5aeec90bd3b813e25d66bf65194b078b08
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/directory-service/service/2015-04-16/directory-service-2015-04-16.json
+Source SHA-256: 8b9061ad7ee151d402f2d28e301fa44472164d7d12be36571b95c6416843495c
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/ssm-contacts/service/2021-05-03/ssm-contacts-2021-05-03.json
+Source SHA-256: a1d987df161a04961cc6c44a5b155d3a06d14ce5eb77137a17878f30f06079ad
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/wafv2/service/2019-07-29/wafv2-2019-07-29.json
+Source SHA-256: 597c265ed3c7ac0c5c51d000d002b4383b3c64e69e11d13b3895276fc847aa72

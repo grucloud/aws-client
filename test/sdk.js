@@ -47,6 +47,7 @@ const scalars = [
   date,
   undefined,
   { S: "leaf" },
+  {}, // 8 refers to the parent structure. Stop recursive lists with an empty object.
 ];
 
 const structure = (value) =>
@@ -132,6 +133,7 @@ const jsonValues = [
   date.toISOString(),
   undefined,
   { S: "leaf" },
+  {}, // 8 refers to the parent structure. Stop recursive lists with an empty object.
 ];
 
 export const json = switchCase(

@@ -8,12 +8,15 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | ---------------------------------------------- | ---------------------- | ---------: | --------- |
 | @grucloud/aws-client-account                   | account                |         21 | REST-JSON |
 | @grucloud/aws-client-acm                       | acm                    |         55 | AWS JSON  |
+| @grucloud/aws-client-acm-pca                   | acmPca                 |         29 | AWS JSON  |
 | @grucloud/aws-client-api-gateway               | apiGateway             |        124 | REST-JSON |
 | @grucloud/aws-client-apigatewayv2              | apigatewayv2           |        103 | REST-JSON |
+| @grucloud/aws-client-application-auto-scaling  | applicationAutoScaling |         14 | AWS JSON  |
 | @grucloud/aws-client-apprunner                 | apprunner              |         37 | AWS JSON  |
 | @grucloud/aws-client-appstream                 | appstream              |         90 | AWS JSON  |
 | @grucloud/aws-client-athena                    | athena                 |         76 | REST-JSON |
 | @grucloud/aws-client-cloudfront                | cloudfront             |        167 | REST-XML  |
+| @grucloud/aws-client-cloudhsm-v2               | cloudhsmV2             |         18 | AWS JSON  |
 | @grucloud/aws-client-cloudtrail                | cloudtrail             |         60 | AWS JSON  |
 | @grucloud/aws-client-cloudwatch-events         | cloudwatchEvents       |         51 | AWS JSON  |
 | @grucloud/aws-client-cloudwatch-logs           | cloudwatchLogs         |        118 | AWS JSON  |
@@ -22,8 +25,11 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-codedeploy                | codedeploy             |         47 | AWS JSON  |
 | @grucloud/aws-client-codepipeline              | codepipeline           |         44 | AWS JSON  |
 | @grucloud/aws-client-comprehend                | comprehend             |         85 | AWS JSON  |
+| @grucloud/aws-client-config-service            | configService          |        102 | AWS JSON  |
 | @grucloud/aws-client-datasync                  | datasync               |         53 | AWS JSON  |
 | @grucloud/aws-client-dax                       | dax                    |         21 | AWS JSON  |
+| @grucloud/aws-client-direct-connect            | directConnect          |         73 | AWS JSON  |
+| @grucloud/aws-client-directory-service         | directoryService       |         80 | AWS JSON  |
 | @grucloud/aws-client-dynamodb                  | dynamodb               |         62 | AWS JSON  |
 | @grucloud/aws-client-ec2                       | ec2                    |        869 | AWS Query |
 | @grucloud/aws-client-ecr                       | ecr                    |         62 | AWS JSON  |
@@ -43,10 +49,14 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-route53resolver           | route53resolver        |         73 | AWS JSON  |
 | @grucloud/aws-client-s3                        | s3                     |        114 | REST-XML  |
 | @grucloud/aws-client-secrets-manager           | secretsManager         |         26 | AWS JSON  |
+| @grucloud/aws-client-service-catalog           | serviceCatalog         |         90 | AWS JSON  |
+| @grucloud/aws-client-service-quotas            | serviceQuotas          |         26 | AWS JSON  |
 | @grucloud/aws-client-sfn                       | sfn                    |         37 | AWS JSON  |
 | @grucloud/aws-client-sns                       | sns                    |         42 | AWS Query |
 | @grucloud/aws-client-sqs                       | sqs                    |         23 | AWS JSON  |
 | @grucloud/aws-client-ssm                       | ssm                    |        154 | AWS JSON  |
+| @grucloud/aws-client-ssm-contacts              | ssmContacts            |         39 | AWS JSON  |
 | @grucloud/aws-client-sts                       | sts                    |         15 | AWS Query |
 | @grucloud/aws-client-transfer                  | transfer               |         71 | AWS JSON  |
+| @grucloud/aws-client-wafv2                     | wafv2                  |         64 | AWS JSON  |
 | @grucloud/aws-client-workspaces                | workspaces             |        128 | AWS JSON  |
