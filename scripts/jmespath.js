@@ -39,7 +39,7 @@ const fail = (toMessage) => (state) => {
 
 // The second group is a character which starts no token.
 const TOKENS =
-  /\s*(?:(\|\||&&|[=!<>]=|[<>!()]|\[\?|\[\]|\]|\.|'[^']*'|`[^`]*`|[A-Za-z_]\w*)|(\S))/g;
+  /\s*(?:(\|\||&&|[=!<>]=|[<>!()]|\[\?|\[\]|\[|,|\]|\.|'[^']*'|`[^`]*`|[A-Za-z_]\w*)|(\S))/g;
 
 const tokenize = pipe(
   all({
@@ -117,13 +117,26 @@ const readFields = pipe(
 );
 
 // The rest of a path, after a list, applies to each of its items.
+// A single expression in a multiselect list, as in Groups[].[length(Instances) >= MinSize][].
+const projectList = pipe(
+  readOnly("["),
+  assign({ scope: get("item") }),
+  (state) => readOr(state),
+  readOnly("]"),
+  writeAround((source) => `[${source}]`),
+);
+
 const project = switchCase(
   isNext("."),
   pipe(
     nameItem,
     readInto({
       field: "path",
-      parser: pipe(write(get("item")), readFields),
+      parser: switchCase(
+        eq(get("tokens.1"), "["),
+        pipe(readOnly("."), projectList),
+        pipe(write(get("item")), readFields),
+      ),
     }),
     write(({ source, item, path }) => `${source}.map((${item}) => ${path})`),
     (state) => readSteps(state),
@@ -174,6 +187,14 @@ const readOperand = pipe(
     pipe(
       readGroup,
       writeAround((source) => `(${source})`),
+    ),
+    and(isToken("contains"), isNext("(")),
+    pipe(
+      read,
+      readInto({ field: "collection", parser: (state) => readOr(state) }),
+      readOnly(","),
+      readGroup,
+      write(({ collection, source }) => `${collection}.includes(${source})`),
     ),
     and(isToken("length"), isNext("(")),
     pipe(read, readGroup, writeAround(append(".length"))),

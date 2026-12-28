@@ -4,6 +4,8 @@ import { forEach, pipe } from "riocuru";
 import { toSource } from "../jmespath.js";
 
 const EXPRESSIONS = {
+  "contains(Groups[].[length(Instances[?State=='Ready']) >= MinSize][], `false`)":
+    '(x) => x.Groups.flat().map((x1) => [x1.Instances.filter((x2) => x2.State === "Ready").length >= x1.MinSize]).flat().includes(false)',
   "Table.Status": "(x) => x.Table.Status",
   "a[].b[].c.d":
     "(x) => x.a.flat().map((x1) => x1.b).flat().map((x2) => x2.c.d)",

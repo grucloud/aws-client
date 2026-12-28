@@ -22,7 +22,10 @@ import { operationOf } from "../src/schema.js";
 import { sign } from "../src/sign.js";
 import { eventsReply, readEvents } from "./events.js";
 import { config } from "./mock.js";
-import { json, regions, sample } from "./sdk.js";
+import { jsonOf, regions, sampleOf } from "./sdk.js";
+
+const sample = sampleOf({});
+const json = jsonOf({});
 
 // Compare a REST-JSON client with the one of the AWS SDK, without network: both send
 // the same input, and decode the same answer.

@@ -264,7 +264,11 @@ const named = {
     output,
     protocol: awsJson("1.1"),
   }),
-  restJson1: (operation) => ({ operation, protocol: boundJson }),
+  restJson1: all({
+    hostPrefix: get("hostPrefix"),
+    operation: identity,
+    protocol: () => boundJson,
+  }),
 };
 
 // See README.md for the format of the operations of each protocol.

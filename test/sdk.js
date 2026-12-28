@@ -59,15 +59,23 @@ const structure = (value) =>
   );
 
 // An input with all the fields of a shape
-export const sample = switchCase(
-  list,
-  ([type]) => [sample(type), sample(type)],
-  Array.isArray,
-  ([, , type]) => ({ k1: sample(type), k2: sample(type) }),
-  isPlainObject,
-  structure((type) => sample(type)),
-  (type) => pipe(scalars, get([type])),
-);
+const sampleWith = (values) =>
+  switchCase(
+    list,
+    ([type]) => [sampleWith(values)(type), sampleWith(values)(type)],
+    Array.isArray,
+    ([, , type]) => ({
+      k1: sampleWith(values)(type),
+      k2: sampleWith(values)(type),
+    }),
+    isPlainObject,
+    structure((type) => sampleWith(values)(type)),
+    (type) => pipe(values, get([type])),
+  );
+
+export const sampleOf = (leaf) => sampleWith(scalars.with(7, leaf));
+
+export const sample = sampleOf({ S: "leaf" });
 
 const texts = [
   "s +&amp;é&lt;",
@@ -136,22 +144,30 @@ const jsonValues = [
   {}, // 8 refers to the parent structure. Stop recursive lists with an empty object.
 ];
 
-export const json = switchCase(
-  eq("json"),
-  '{"matched":true}',
-  list,
-  ([type]) => [json(type), json(type)],
-  Array.isArray,
-  ([, , type]) => ({ k1: json(type), k2: json(type) }),
-  isPlainObject,
-  pipe(
-    Object.entries,
-    map(field),
-    map(({ name, type }) => [name, json(type)]),
-    Object.fromEntries,
-  ),
-  (type) => pipe(jsonValues, get([type])),
-);
+const jsonWith = (values) =>
+  switchCase(
+    eq("json"),
+    '{"matched":true}',
+    list,
+    ([type]) => [jsonWith(values)(type), jsonWith(values)(type)],
+    Array.isArray,
+    ([, , type]) => ({
+      k1: jsonWith(values)(type),
+      k2: jsonWith(values)(type),
+    }),
+    isPlainObject,
+    pipe(
+      Object.entries,
+      map(field),
+      map(({ name, type }) => [name, jsonWith(values)(type)]),
+      Object.fromEntries,
+    ),
+    (type) => pipe(values, get([type])),
+  );
+
+export const jsonOf = (leaf) => jsonWith(jsonValues.with(7, leaf));
+
+export const json = jsonOf({ S: "leaf" });
 
 const xmlAnswer = ({ action, output, ec2Query, names = {} }) =>
   pipe(

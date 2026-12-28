@@ -2,7 +2,7 @@ import {
   all,
   and,
   assign,
-  callProp,
+  eq,
   filter,
   filterOut,
   find,
@@ -112,11 +112,17 @@ const sections = ({ shapes, describe }) =>
   );
 
 const compileOperation = (options) =>
-  all({
-    http: pipe(trait("http"), ({ method, uri }) => [method, uri]),
-    input: pipe(get("input"), sections(options)),
-    output: pipe(get("output"), sections(options)),
-  });
+  pipe(
+    all({
+      http: pipe(trait("http"), ({ method, uri }) => [method, uri]),
+      input: pipe(get("input"), sections(options)),
+      output: pipe(get("output"), sections(options)),
+      hostPrefix: get(["traits", "smithy.api#endpoint", "hostPrefix"]),
+    }),
+    Object.entries,
+    filterOut(pipe(last, eq(undefined))),
+    Object.fromEntries,
+  );
 
 export const restJsonOperations = ({ shapes, describe }) =>
   pipe(

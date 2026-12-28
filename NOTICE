@@ -253,3 +253,18 @@ Source SHA-256: 705b4d3b9174ccb6e93ddf0750013631134fb5b6f2fec709ac9f863794cc6ce8
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/xray/service/2016-04-12/xray-2016-04-12.json
 Source SHA-256: f87a6270537693d7b8ac6268c7eb7bf33de23474c5c3a0f6fd47fc8efde0431a
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/kinesis-video/service/2017-09-30/kinesis-video-2017-09-30.json
+Source SHA-256: 1913e53822ef95ac902b3b233cc79f3b2e23526277e580148989eee1ab6681c3
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json
+Source SHA-256: da67f3c8070ffbf61b08b9fa09a22562b8f61b06fd92a22b32379700fa87df23
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/lex-models-v2/service/2020-08-07/lex-models-v2-2020-08-07.json
+Source SHA-256: 8b134d3313b8e642d52afba585d9a9f9d57b912532c18cca8fbcf315bbbf2a09
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/macie2/service/2020-01-01/macie2-2020-01-01.json
+Source SHA-256: 955d6cb7818b30536daa0a7f928044b0349f7e84cec9400022b024b10c70a6cf
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/mediaconnect/service/2018-11-14/mediaconnect-2018-11-14.json
+Source SHA-256: 11c5c8002a9204d8b799cda9d1f320fcc70a608d61a928d966547a375fdeccc8
