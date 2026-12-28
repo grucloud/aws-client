@@ -139,6 +139,7 @@ test("--all selects each supported client once", () =>
       { service: "redshift-serverless" },
       { service: "rekognition" },
       { service: "resiliencehub" },
+      { service: "resource-explorer-2" },
       { service: "route-53" },
       { service: "route-53-domains" },
       { service: "route53resolver" },
@@ -177,7 +178,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(142)));
+  pipe([], select, size, expect(143)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

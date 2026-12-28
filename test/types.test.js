@@ -148,6 +148,7 @@ const SERVICES = [
   "redshift",
   "rekognition",
   "resiliencehub",
+  "resource-explorer-2",
   "route-53-domains",
   "route-53",
   "route53resolver",

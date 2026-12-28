@@ -427,3 +427,6 @@ Source SHA-256: 6f373a5f48c095584d94d1e1d908addea83c068651696d4f1312c174ea8cc417
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/redshift/service/2012-12-01/redshift-2012-12-01.json
 Source SHA-256: 3118ed21920f8a67687b743c2066739d38a7480936a070fbbc8459b1443d260c
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/resource-explorer-2/service/2022-07-28/resource-explorer-2-2022-07-28.json
+Source SHA-256: b2918cfe1a52a6bbbb5a5bd0ea6496830dd87bd4bfc5e8e79d8bff31086af87f
