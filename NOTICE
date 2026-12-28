@@ -373,3 +373,6 @@ Source SHA-256: 855cb22403c29b089d72c85074f0a2fc3df1d969ebc2ef09fdee2f415b14dbb7
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/imagebuilder/service/2019-12-02/imagebuilder-2019-12-02.json
 Source SHA-256: d5f91d253b7b693a2e15cfa317087f7f6dae8b5b017a4de5ee6b58ed08d21aa9
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/internetmonitor/service/2021-06-03/internetmonitor-2021-06-03.json
+Source SHA-256: 7290eac49fbb1bbff6c958df3b369590edc97c50b7f85112a2196a23e29d53e4

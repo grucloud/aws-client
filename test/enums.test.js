@@ -110,6 +110,7 @@ const SERVICES = [
   "identitystore",
   "imagebuilder",
   "inspector2",
+  "internetmonitor",
   "ivs",
   "kendra",
   "kinesis-analytics-v2",
