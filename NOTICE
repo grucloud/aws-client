@@ -340,3 +340,6 @@ Source SHA-256: f229eb6b04fd7d30f3984f4119721070eeb3f71487d17e919e97e9703d9483d7
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/docdb-elastic/service/2022-11-28/docdb-elastic-2022-11-28.json
 Source SHA-256: a096d665ac8fdd8fe7d2bbe636cc9b5e12e41f2df97f2bf30bf7018ec8fd94f5
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/eks/service/2017-11-01/eks-2017-11-01.json
+Source SHA-256: f2ed20f883b647d0b6210103877a91ab5b9c200115e83dc33cc1abfebcd7b18f

@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  eks: { name: "EKS", action: "ListAccessPolicies" },
   "docdb-elastic": { name: "DocDBElastic", action: "ListClusterSnapshots" },
   docdb: { name: "DocDB", action: "DescribeCertificates" },
   databrew: { name: "DataBrew", action: "ListDatasets" },
