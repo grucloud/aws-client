@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  accessanalyzer: { name: "AccessAnalyzer", action: "ListAnalyzers" },
   account: { name: "Account", action: "ListRegions" },
   acm: { name: "ACM", action: "ListCertificates" },
   athena: { name: "Athena", action: "ListWorkGroups" },

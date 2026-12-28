@@ -22,6 +22,7 @@ import {
 // The declarations are compared with the ones of the AWS SDK by the compiler of TypeScript.
 
 const SERVICES = [
+  "accessanalyzer",
   "account",
   "acm",
   "acm-pca",

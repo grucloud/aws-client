@@ -30,6 +30,7 @@ import * as sdkDocument from "@aws-sdk/lib-dynamodb";
 // The constants and the base classes of the v3 clients, compared with the ones of the AWS SDK
 
 const SERVICES = [
+  "accessanalyzer",
   "account",
   "acm",
   "acm-pca",

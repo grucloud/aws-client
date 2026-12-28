@@ -1,4 +1,4 @@
-# Supported services (94)
+# Supported services (95)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -6,6 +6,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 
 | Import                                         | Factory                 | Operations | Protocol  |
 | ---------------------------------------------- | ----------------------- | ---------: | --------- |
+| @grucloud/aws-client-accessanalyzer            | accessanalyzer          |         39 | REST-JSON |
 | @grucloud/aws-client-account                   | account                 |         21 | REST-JSON |
 | @grucloud/aws-client-acm                       | acm                     |         55 | AWS JSON  |
 | @grucloud/aws-client-acm-pca                   | acmPca                  |         29 | AWS JSON  |
