@@ -1,0 +1,5 @@
+The Storage Gateway schema is derived from the Amazon Web Services Smithy model,
+licensed under Apache-2.0 (see LICENSE-AWS).
+Changes: retained operation names, version and compact request/response shapes.
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json

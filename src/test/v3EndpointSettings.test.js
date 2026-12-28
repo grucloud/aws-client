@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "storage-gateway": {
+    name: "StorageGateway",
+    action: "ListAutomaticTapeCreationPolicies",
+  },
   "sso-admin": { name: "SSOAdmin", action: "ListApplicationProviders" },
   "ssm-incidents": { name: "SSMIncidents", action: "ListIncidentRecords" },
   signer: { name: "Signer", action: "ListSigningJobs" },
