@@ -23,6 +23,7 @@ test("--all selects each supported client once", () =>
       { service: "amplify" },
       { service: "api-gateway" },
       { service: "apigatewayv2" },
+      { service: "appconfig" },
       { service: "appflow" },
       { service: "application-auto-scaling" },
       { service: "apprunner" },
@@ -130,7 +131,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(95)));
+  pipe([], select, size, expect(96)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

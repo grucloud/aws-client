@@ -45,6 +45,7 @@ import * as sdkMediaConnect from "@aws-sdk/client-mediaconnect";
 import * as sdkMediaLive from "@aws-sdk/client-medialive";
 import * as sdkRds from "@aws-sdk/client-rds";
 import * as sdkRoute53 from "@aws-sdk/client-route-53";
+import * as sdkAppconfig from "@aws-sdk/client-appconfig";
 import * as sdkS3 from "@aws-sdk/client-s3";
 import * as acm from "@grucloud/aws-client-acm/v3";
 import * as acmPca from "@grucloud/aws-client-acm-pca/v3";
@@ -72,6 +73,7 @@ import * as mediaconnect from "@grucloud/aws-client-mediaconnect/v3";
 import * as medialive from "@grucloud/aws-client-medialive/v3";
 import * as route53 from "@grucloud/aws-client-route-53/v3";
 import * as rds from "@grucloud/aws-client-rds/v3";
+import * as appconfig from "@grucloud/aws-client-appconfig/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import { expect } from "../../test/mock.js";
 
@@ -424,6 +426,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       [medialive, sdkMediaLive],
       [rds, sdkRds],
       [route53, sdkRoute53],
+      [appconfig, sdkAppconfig],
       [ssm, sdkSsm],
     ],
     flatMap(toCases),
