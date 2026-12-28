@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  identitystore: { name: "Identitystore", action: "ListIdentityStores" },
   guardduty: {
     name: "GuardDuty",
     action: "ListCustomDetectionRuleAssociations",

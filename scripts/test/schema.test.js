@@ -92,6 +92,7 @@ test("--all selects each supported client once", () =>
       { service: "grafana" },
       { service: "guardduty" },
       { service: "iam" },
+      { service: "identitystore" },
       { service: "inspector2" },
       { service: "ivs" },
       { service: "kendra" },
@@ -157,7 +158,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(122)));
+  pipe([], select, size, expect(123)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

@@ -107,6 +107,7 @@ const SERVICES = [
   "grafana",
   "guardduty",
   "iam",
+  "identitystore",
   "inspector2",
   "ivs",
   "kendra",
