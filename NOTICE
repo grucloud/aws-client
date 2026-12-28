@@ -304,3 +304,6 @@ Source SHA-256: e22bfd08c0b3c533f7f7388e1f973af6678c33df03fea46d003067244d9b7c82
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/batch/service/2016-08-10/batch-2016-08-10.json
 Source SHA-256: 9e5de8ef21a92d9402fe624c8f9871a9dc0c1e10e991f72e4c6132e33221453e
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/budgets/service/2016-10-20/budgets-2016-10-20.json
+Source SHA-256: 9777e2ecdf8d084cfd6b96d262ec89b18dfe2bf4d566986e92863edf532d8b08

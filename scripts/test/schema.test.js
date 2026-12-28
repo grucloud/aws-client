@@ -37,6 +37,7 @@ test("--all selects each supported client once", () =>
       { service: "auto-scaling-plans" },
       { service: "backup" },
       { service: "batch" },
+      { service: "budgets" },
       { service: "cloudfront" },
       { service: "cloudhsm-v2" },
       { service: "cloudtrail" },
@@ -136,7 +137,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(101)));
+  pipe([], select, size, expect(102)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
