@@ -216,6 +216,10 @@ const toPlain = switchCase(
   }),
   (value) => value instanceof Uint8Array,
   (bytes) => Uint8Array.from(bytes),
+  Array.isArray,
+  map((item) => toPlain(item)),
+  isPlainObject,
+  map((value) => toPlain(value)),
   identity,
 );
 

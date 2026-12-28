@@ -403,3 +403,6 @@ Source SHA-256: 9203d3a2c6e31da63bc5639cb36fb50d6ec1ae8e3513140b41170de954328ab7
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/neptune/service/2014-10-31/neptune-2014-10-31.json
 Source SHA-256: 99e273a32afe0af7d78e9fd7724144a16673693bdb7940ff09b86bf259ba5b8e
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
+Source SHA-256: 80de7e261194f38cc50cfb6b79b4d9124329af4bc607482f1ca787c4bce0b76a

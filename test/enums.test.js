@@ -139,6 +139,7 @@ const SERVICES = [
   "mwaa",
   "neptune",
   "network-firewall",
+  "networkmanager",
   "opensearch",
   "opensearchserverless",
   "organizations",

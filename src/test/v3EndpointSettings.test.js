@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  networkmanager: {
+    name: "NetworkManager",
+    action: "ListAttachmentNatConfigurations",
+  },
   neptune: { name: "Neptune", action: "DescribeDBClusterEndpoints" },
   mwaa: { name: "MWAA", action: "ListEnvironments" },
   mediaconvert: { name: "MediaConvert", action: "ListJobTemplates" },
