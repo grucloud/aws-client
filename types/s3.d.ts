@@ -2809,6 +2809,8 @@ export interface S3ClientConfig extends core.NodeClientConfig {
   followRegionRedirects?: boolean;
   requestChecksumCalculation?: core.Setting<core.ChecksumMode>;
   responseChecksumValidation?: core.Setting<core.ChecksumMode>;
+  /** Used in place of the ones of the client: { XXHASH64: class } */
+  checksumAlgorithms?: Record<string, core.ChecksumConstructor>;
 }
 export declare class S3Client extends core.Client<"S3", S3ClientConfig> {}
 export declare class S3ServiceException extends core.ServiceException {}

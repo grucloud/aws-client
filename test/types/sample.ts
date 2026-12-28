@@ -2,6 +2,7 @@
 // the AWS SDK. A line after @ts-expect-error has to be refused by both.
 import { createReadStream } from "node:fs";
 import type { Readable } from "node:stream";
+import { Xxh64 } from "@aws-sdk/checksums/xxh";
 import { ConfiguredRetryStrategy } from "@smithy/core/retry";
 import {
   type AttributeValue,
@@ -82,6 +83,7 @@ export const settings = async () => {
     followRegionRedirects: true,
     useAccelerateEndpoint: true,
     requestChecksumCalculation: "WHEN_REQUIRED",
+    checksumAlgorithms: { XXHASH64: Xxh64 },
   });
   // @ts-expect-error -- a region is a text
   new SNSClient({ region: 1 });

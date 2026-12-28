@@ -327,7 +327,9 @@ const SETTINGS = {
   /** Sends a request again to the region of its bucket */
   followRegionRedirects?: boolean;
   requestChecksumCalculation?: core.Setting<core.ChecksumMode>;
-  responseChecksumValidation?: core.Setting<core.ChecksumMode>;`,
+  responseChecksumValidation?: core.Setting<core.ChecksumMode>;
+  /** Used in place of the ones of the client: { XXHASH64: class } */
+  checksumAlgorithms?: Record<string, core.ChecksumConstructor>;`,
 };
 
 // The one of S3 accepts more in requestHandler.

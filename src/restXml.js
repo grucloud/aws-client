@@ -190,7 +190,11 @@ const addAnyChecksum = pipe(
     pipe(
       assign({
         computed: ({ algorithm, body = "", checksum }) =>
-          checksum.compute({ algorithm, body }),
+          checksum.compute({
+            algorithms: checksum.algorithms,
+            algorithm,
+            body,
+          }),
       }),
       assign({
         // The ContentMD5 of the input is kept, as the AWS SDK does.
@@ -229,7 +233,8 @@ const withStream = pipe(
     algorithm: algorithmToCompute,
     contentLength: get("input.ContentLength"),
   }),
-  ({ checksum, ...request }) => checksum.encodeUpload(request),
+  ({ checksum, ...request }) =>
+    checksum.encodeUpload({ ...request, algorithms: checksum.algorithms }),
   pick(["headers", "body"]),
 );
 

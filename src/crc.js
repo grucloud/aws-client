@@ -28,14 +28,14 @@ const toTables = (polynomial) => {
 
 // The same input and output as createHash: a string is in UTF-8, and a digest without an
 // encoding is a buffer.
-const toBytes = (data) =>
+export const toBytes = (data) =>
   isString(data)
     ? Buffer.from(data)
     : data instanceof Uint8Array
       ? data
       : Buffer.from(data.buffer, data.byteOffset, data.byteLength);
 
-const encode = ({ bytes, encoding }) =>
+export const encode = ({ bytes, encoding }) =>
   encoding ? bytes.toString(encoding) : bytes;
 
 class Crc {

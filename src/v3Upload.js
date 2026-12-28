@@ -86,8 +86,8 @@ const toBlocks = async function* (body) {
   }
 };
 
-const toChunked = async function* ({ body, algorithm }) {
-  const hasher = createHasher(algorithm);
+const toChunked = async function* ({ body, algorithms, algorithm }) {
+  const hasher = createHasher({ algorithms, algorithm });
   for await (const block of toBlocks(body)) {
     hasher.update(block);
     yield Buffer.from(`${block.length.toString(16)}\r\n`);
@@ -95,7 +95,7 @@ const toChunked = async function* ({ body, algorithm }) {
     yield Buffer.from("\r\n");
   }
   yield Buffer.from(
-    `0\r\n${checksumHeader(algorithm)}:${hasher.digest("base64")}\r\n\r\n`,
+    `0\r\n${checksumHeader(algorithm)}:${await hasher.digest("base64")}\r\n\r\n`,
   );
 };
 /* eslint-enable riocuru/no-imperative-control-flow, riocuru/no-mutable-binding, riocuru/no-strict-equality */
@@ -110,7 +110,7 @@ const encodingOf = pipe(
 const chunked = pipe(
   checkAlgorithm,
   assign({ encoding: encodingOf }),
-  ({ headers, encoding, algorithm, contentLength, body }) => ({
+  ({ headers, encoding, algorithms, algorithm, contentLength, body }) => ({
     headers: {
       ...headers,
       "content-encoding": encoding,
@@ -119,7 +119,7 @@ const chunked = pipe(
       "x-amz-content-sha256": "STREAMING-UNSIGNED-PAYLOAD-TRAILER",
       "x-amz-trailer": checksumHeader(algorithm),
     },
-    body: pipe({ body, algorithm }, toChunked, toReadable),
+    body: pipe({ body, algorithms, algorithm }, toChunked, toReadable),
   }),
 );
 
@@ -142,7 +142,7 @@ const askBefore = when(
   }),
 );
 
-// { headers, body, contentLength, algorithm } => { headers, body }, where algorithm is
+// { headers, body, contentLength, algorithms, algorithm } => { headers, body }, where algorithm is
 // undefined without a checksum to compute
 export const encodeUpload = pipe(
   askBefore,

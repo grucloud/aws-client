@@ -8,8 +8,8 @@ import {
   find,
   get,
   identity,
-  isIn,
   keys,
+  map,
   not,
   or,
   pipe,
@@ -21,12 +21,13 @@ import {
   when,
 } from "riocuru";
 import { crc32, crc32c, crc64nvme } from "./crc.js";
+import { xxhash128, xxhash3, xxhash64 } from "./xxhash.js";
 
 // Compares the bytes that S3 sends with the checksum of the object, as the AWS SDK does.
 
 const hash = (name) => () => createHash(name);
 
-// The first one of the answer is used. XXHASH is not supported.
+// The first one of the answer is used, in the order of the AWS SDK.
 const ALGORITHMS = {
   SHA256: hash("sha256"),
   SHA1: hash("sha1"),
@@ -35,7 +36,32 @@ const ALGORITHMS = {
   CRC64NVME: crc64nvme,
   SHA512: hash("sha512"),
   MD5: hash("md5"),
+  XXHASH64: xxhash64,
+  XXHASH3: xxhash3,
+  XXHASH128: xxhash128,
 };
+
+// A class for the AWS SDK: update(bytes), then digest(), which may be a promise
+const fromChecksum = (checksum) => ({
+  update(bytes) {
+    checksum.update(bytes);
+    return this;
+  },
+  digest: (encoding) =>
+    pipe(
+      () => checksum.digest(),
+      Buffer.from,
+      callProp("toString", encoding),
+    )(),
+});
+
+const fromClass = (Checksum) => pipe(() => new Checksum(), fromChecksum);
+
+// The option checksumAlgorithms of a client: { XXHASH64: class }
+export const toAlgorithms = pipe(map(fromClass), (own) => ({
+  ...ALGORITHMS,
+  ...own,
+}));
 
 export const checksumHeader = switchCase(
   eq("MD5"),
@@ -43,30 +69,32 @@ export const checksumHeader = switchCase(
   pipe(callProp("toLowerCase"), prepend("x-amz-checksum-")),
 );
 
-// The ones that the AWS SDK computes
-const REQUEST_ALGORITHMS = ["CRC32", "CRC32C", "CRC64NVME", "SHA1", "SHA256"];
-
-const unsupported = ({ algorithm }) =>
+const unsupported = ({ algorithms, algorithm }) =>
   reject(
     new Error(
       `The checksum algorithm "${algorithm}" is not supported by the client.` +
-        ` Select one of ${REQUEST_ALGORITHMS}.`,
+        ` Select one of ${keys(algorithms)}, or provide an implementation to` +
+        ` the client constructor checksumAlgorithms field.`,
     ),
   );
 
 export const checkAlgorithm = unless(
-  pipe(get("algorithm"), isIn([...REQUEST_ALGORITHMS, "MD5"])),
+  ({ algorithms, algorithm }) => Object.hasOwn(algorithms, algorithm),
   unsupported,
 );
 
-export const createHasher = (algorithm) => ALGORITHMS[algorithm]();
+export const createHasher = ({ algorithms, algorithm }) =>
+  algorithms[algorithm]();
 
-// { algorithm: "CRC32", body } => { "x-amz-checksum-crc32": "NSRBwg==" }
-export const computeChecksum = pipe(checkAlgorithm, ({ algorithm, body }) => ({
-  [checksumHeader(algorithm)]: createHasher(algorithm)
-    .update(Buffer.from(body))
-    .digest("base64"),
-}));
+// { algorithms, algorithm: "CRC32", body } => { "x-amz-checksum-crc32": "NSRBwg==" }
+export const computeChecksum = pipe(
+  checkAlgorithm,
+  assign({
+    digest: ({ body, ...options }) =>
+      createHasher(options).update(Buffer.from(body)).digest("base64"),
+  }),
+  ({ algorithm, digest }) => ({ [checksumHeader(algorithm)]: digest }),
+);
 
 const MODE = "ChecksumMode:x-amz-checksum-mode";
 
@@ -92,8 +120,8 @@ const isComposite = callProp("match", /-[1-9]\d*$/);
 const isUsable = (output) =>
   pipe((name) => output["Checksum" + name], and(Boolean, not(isComposite)));
 
-const findAlgorithm = (output) =>
-  pipe(ALGORITHMS, keys, find(isUsable(output)));
+const findAlgorithm = ({ algorithms, output }) =>
+  pipe(algorithms, keys, find(isUsable(output)));
 
 // fetch gives the decompressed bytes: the checksum is for the compressed ones.
 const isDecoded = and(
@@ -133,8 +161,8 @@ const verifyIterator = ({ iterator, ...context }) => ({
   return: () => iterator.return(),
 });
 
-const verifyChunks = ({ name, output }) =>
-  pipe(ALGORITHMS, get([name]), (create) => (chunks) => ({
+const verifyChunks = ({ algorithms, name, output }) =>
+  pipe(algorithms, get([name]), (create) => (chunks) => ({
     [Symbol.asyncIterator]: () =>
       pipe(
         chunks,
@@ -148,9 +176,9 @@ const verifyChunks = ({ name, output }) =>
       ),
   }));
 
-// { input, output, isRaw } => a function which adds the verification to the chunks
+// { algorithms, input, output, isRaw } => a function which adds the verification to the chunks
 export const verifier = pipe(
-  assign({ name: pipe(get("output"), findAlgorithm) }),
+  assign({ name: findAlgorithm }),
   switchCase(
     or(
       not(eq(get("input.ChecksumMode"), "ENABLED")),

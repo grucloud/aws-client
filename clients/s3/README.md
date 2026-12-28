@@ -107,7 +107,10 @@ The first three do not apply to the `v3` entry point.
   For another algorithm, pass its value, `ChecksumCRC32` for instance.
 - With the `v3` entry point, a stream is sent as it is read when its length is known: pass `ContentLength`
   if it is not a file. Otherwise it is read before, and the object is in memory.
-- Only the `v3` entry point verifies the checksum of an object. It does not for XXHASH.
+- Only the `v3` entry point verifies the checksum of an object.
+  When S3 gives several ones, it verifies the first of `SHA256`, `SHA1`, `CRC32`, `CRC32C` and `CRC64NVME`, as the AWS SDK does.
+- The `v3` entry point also computes and verifies `SHA512` and XXHASH. The AWS SDK refuses them, and refuses to read
+  such an object, unless its option `checksumAlgorithms` has an implementation. Here, this option only takes the algorithms that S3 has.
 - An object with a `Content-Encoding` such as `gzip` is given as it is by the `v3` entry point, and
   decompressed by the other one, which uses `fetch`. With the option `fetch`, `v3` decompresses it too, and
   does not verify its checksum.

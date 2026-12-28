@@ -213,7 +213,7 @@ const explainEvents = switchCase(
   () => identity,
 );
 
-export const convertOutput = ({ operation, input, isRaw }) =>
+export const convertOutput = ({ operation, input, isRaw, algorithms }) =>
   pipe(
     pipe(operation, get("schema.output.events"), explainEvents),
     when(
@@ -233,7 +233,7 @@ export const convertOutput = ({ operation, input, isRaw }) =>
           assign({
             [field]: pipe(
               all({ body: get([field]), output: identity }),
-              toBody({ operation, input, isRaw }),
+              toBody({ operation, input, isRaw, algorithms }),
             ),
           }),
         () => identity,

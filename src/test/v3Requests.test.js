@@ -199,19 +199,19 @@ describe("the checksum of a request of S3", () => {
       forEach(sameChecksums),
     ));
 
-  test("is refused with an algorithm that the AWS SDK does not compute", () =>
+  test("is refused with an unknown algorithm", () =>
     pipe(
       {
         service: "S3",
         action: "PutObject",
-        input: { ...PUT, ChecksumAlgorithm: "SHA512" },
+        input: { ...PUT, ChecksumAlgorithm: "CRC8" },
       },
       callBoth,
       forEach(({ request, output }) => {
         assert.equal(request, undefined);
         assert.match(
           output.message,
-          /^The checksum algorithm "SHA512" is not supported by the client\. Select one of CRC32,CRC32C,CRC64NVME,SHA1,SHA256/,
+          /^The checksum algorithm "CRC8" is not supported by the client\. Select one of [\w,]+, or provide an implementation to/,
         );
       }),
     ));

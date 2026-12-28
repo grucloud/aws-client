@@ -46,6 +46,15 @@ export interface Endpoint {
   path: string;
 }
 
+/** Computes a checksum, as the ones of @aws-sdk/checksums */
+export interface Checksum {
+  update(chunk: Uint8Array): void;
+  digest(): Promise<Uint8Array>;
+  reset(): void;
+}
+
+export type ChecksumConstructor = new () => Checksum;
+
 export type ChecksumMode = "WHEN_SUPPORTED" | "WHEN_REQUIRED";
 
 export type RetryErrorType =

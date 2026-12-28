@@ -41,6 +41,9 @@ const CHECKSUMS = {
   sha256: "LPJNul+wow4m6DsqxbninhsWHlwfp0JecwQzYpOLmCQ=",
   sha512: createHash("sha512").update("hello").digest("base64"),
   md5: createHash("md5").update("hello").digest("base64"),
+  xxhash64: "JseCfYifbaM=",
+  xxhash3: "lVXoVVxi3P0=",
+  xxhash128: "tenBrQcbPn/Hec+qXlI4GA==",
 };
 
 const toHeaders = ([name, value]) => ({ ["x-amz-checksum-" + name]: value });
@@ -148,7 +151,7 @@ describe("the checksum of an object", () => {
     pipe(
       [
         { "x-amz-checksum-crc32": "AAAAAA==-3" },
-        { "x-amz-checksum-xxhash64": "AAAAAA==" },
+        { "x-amz-checksum-crc8": "AAAAAA==" },
         {},
       ],
       map(objOf("headers")),

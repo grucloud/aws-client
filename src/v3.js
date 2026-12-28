@@ -29,7 +29,7 @@ import { resolveConfig } from "./v3Config.js";
 import { correctedDate, createClock, markSkew, withClock } from "./v3Clock.js";
 import { toStrategy } from "./v3RetryStrategy.js";
 import { withRetries } from "./v3Retry.js";
-import { computeChecksum } from "./v3Checksum.js";
+import { computeChecksum, toAlgorithms } from "./v3Checksum.js";
 import { convertOutput, prepareInput } from "./v3S3.js";
 import {
   explainNetworkErrors,
@@ -213,6 +213,7 @@ const connect = pipe(
     clock,
     // fetch decompresses the answers, a requestHandler does not.
     isRaw: Boolean(config.requestHandler?.handle),
+    algorithms: toAlgorithms(config.checksumAlgorithms ?? {}),
     followRegionRedirects: config.followRegionRedirects,
     invoke: factory(options),
     // A client for each region, which keeps its credentials
@@ -265,7 +266,12 @@ const send = ({
     },
     retryHeaders,
     streaming: true,
-    checksum: { isDefault, compute: computeChecksum, encodeUpload },
+    checksum: {
+      isDefault,
+      algorithms: connection.algorithms,
+      compute: computeChecksum,
+      encodeUpload,
+    },
   });
 
 const invoke = pipe(assign({ isDefault: isChecksumDefault }), send);
@@ -359,6 +365,7 @@ const sendAndConvert = pipe(
       all({
         operation: get("command.operation"),
         isRaw: get("connection.isRaw"),
+        algorithms: get("connection.algorithms"),
         input: get("input"),
       }),
       convertOutput,
@@ -392,8 +399,7 @@ const settings = pipe(
   all({
     region: applyTo("region"),
     maxAttempts: applyTo("maxAttempts"),
-    // The AWS SDK leaves the one of the code as it is.
-    retryMode: get("config.retryMode", applyTo("retryMode")),
+    retryMode: applyTo("retryMode"),
     retryStrategy: applyTo("retryStrategy"),
     credentials: applyTo("credentials"),
     useFipsEndpoint: applyTo("useFipsEndpoint"),

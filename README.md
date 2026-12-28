@@ -151,7 +151,9 @@ As with the AWS SDK:
   in advance: read it to the end or destroy it, to release its connection. Its checksum is verified
   at the end, unless `responseChecksumValidation` is `WHEN_REQUIRED`.
 - S3 gets a CRC32 of the body, or the `ChecksumAlgorithm` of the input: `CRC32C`, `CRC64NVME`, `SHA1`,
-  `SHA256` or `MD5`. With `requestChecksumCalculation: "WHEN_REQUIRED"`, only when S3 needs one or
+  `SHA256` or `MD5`. `SHA512`, `XXHASH64`, `XXHASH3` and `XXHASH128` also work, without the option
+  `checksumAlgorithms` that the AWS SDK needs for them. This option replaces the ones of the client.
+  With `requestChecksumCalculation: "WHEN_REQUIRED"`, only when S3 needs one or
   when the input asks for it.
 
 - `Body` may be a stream. S3 gets it as it is read, once, when its length is known: from
