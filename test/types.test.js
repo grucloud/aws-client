@@ -111,6 +111,7 @@ const SERVICES = [
   "keyspaces",
   "kinesis-analytics-v2",
   "kinesis-video",
+  "kinesis",
   "kms",
   "lakeformation",
   "lambda",

@@ -1,4 +1,4 @@
-# Supported services (129)
+# Supported services (130)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -93,6 +93,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-kafka                      | kafka                    |         73 | REST-JSON |
 | @grucloud/aws-client-kendra                     | kendra                   |         66 | AWS JSON  |
 | @grucloud/aws-client-keyspaces                  | keyspaces                |         19 | AWS JSON  |
+| @grucloud/aws-client-kinesis                    | kinesis                  |         57 | AWS JSON  |
 | @grucloud/aws-client-kinesis-analytics-v2       | kinesisAnalyticsV2       |         41 | AWS JSON  |
 | @grucloud/aws-client-kinesis-video              | kinesisVideo             |         32 | REST-JSON |
 | @grucloud/aws-client-kms                        | kms                      |         56 | AWS JSON  |

@@ -388,3 +388,6 @@ Source SHA-256: 0eb66238bd634ee4a11d2d10bb999691733192442ec99f7520626d80256eb8f0
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/keyspaces/service/2022-02-10/keyspaces-2022-02-10.json
 Source SHA-256: de2904448cf475e148bcaac06d9f1d6921d61b4acac48e2416c9e357b785f76b
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/kinesis/service/2013-12-02/kinesis-2013-12-02.json
+Source SHA-256: 60883fbd3be4e916d8049e1250154552e478a8bf85a37d1cc3d4172f332624c0

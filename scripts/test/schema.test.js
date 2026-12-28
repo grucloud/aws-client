@@ -102,6 +102,7 @@ test("--all selects each supported client once", () =>
       { service: "kafka" },
       { service: "kendra" },
       { service: "keyspaces" },
+      { service: "kinesis" },
       { service: "kinesis-analytics-v2" },
       { service: "kinesis-video" },
       { service: "kms" },
@@ -164,7 +165,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(129)));
+  pipe([], select, size, expect(130)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
