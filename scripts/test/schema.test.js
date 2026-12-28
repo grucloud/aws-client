@@ -81,6 +81,7 @@ test("--all selects each supported client once", () =>
       { service: "emr" },
       { service: "emr-containers" },
       { service: "emr-serverless" },
+      { service: "eventbridge" },
       { service: "firehose" },
       { service: "fms" },
       { service: "fsx" },
@@ -153,7 +154,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(118)));
+  pipe([], select, size, expect(119)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

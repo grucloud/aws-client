@@ -355,3 +355,6 @@ Source SHA-256: e9d72801c63d87fb1e63be151d5cc8dbfd463322c3e681771ae8fbd741eaa7ae
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/emr-serverless/service/2021-07-13/emr-serverless-2021-07-13.json
 Source SHA-256: 1bfae136de0d873c76aa0365a85fafefb12bea7f64a6cad37eb2c8216c80a3a5
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json
+Source SHA-256: 827b198895a92c2682123f331b103c0dcc39b491d0cffd9fbf20dfc1d5136360

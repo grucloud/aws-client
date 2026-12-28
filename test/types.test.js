@@ -88,6 +88,7 @@ const SERVICES = [
   "emr-containers",
   "emr-serverless",
   "emr",
+  "eventbridge",
   "firehose",
   "fms",
   "fsx",
