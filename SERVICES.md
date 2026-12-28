@@ -1,4 +1,4 @@
-# Supported services (131)
+# Supported services (132)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -105,6 +105,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-location                   | location                 |         64 | REST-JSON |
 | @grucloud/aws-client-macie2                     | macie2                   |         81 | REST-JSON |
 | @grucloud/aws-client-mediaconnect               | mediaconnect             |         96 | REST-JSON |
+| @grucloud/aws-client-mediaconvert               | mediaconvert             |         34 | REST-JSON |
 | @grucloud/aws-client-medialive                  | medialive                |        123 | REST-JSON |
 | @grucloud/aws-client-mediapackage               | mediapackage             |         19 | REST-JSON |
 | @grucloud/aws-client-mediastore                 | mediastore               |         21 | AWS JSON  |

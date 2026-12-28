@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  mediaconvert: { name: "MediaConvert", action: "ListJobTemplates" },
   location: { name: "Location", action: "ListGeofenceCollections" },
   kinesis: { name: "Kinesis", action: "ListChannels" },
   keyspaces: { name: "Keyspaces", action: "ListKeyspaces" },

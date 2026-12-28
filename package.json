@@ -113,6 +113,7 @@
     "@aws-sdk/client-location": "3.1197.0",
     "@aws-sdk/client-macie2": "3.1197.0",
     "@aws-sdk/client-mediaconnect": "3.1197.0",
+    "@aws-sdk/client-mediaconvert": "3.1197.0",
     "@aws-sdk/client-medialive": "3.1197.0",
     "@aws-sdk/client-mediapackage": "3.1197.0",
     "@aws-sdk/client-mediastore": "3.1197.0",

@@ -121,6 +121,7 @@ const SERVICES = [
   "location",
   "macie2",
   "mediaconnect",
+  "mediaconvert",
   "medialive",
   "mediapackage",
   "mediastore",
