@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   callProp,
+  eq,
   get,
   gt,
   noop,
@@ -111,4 +112,91 @@ test("rejects after exhausting retry attempts", (context) =>
     ),
     get("waits"),
     expect([50, 100]),
+  ));
+
+const record = (list) => (value) => list.push(value);
+
+const nextResponse = pipe(callProp("shift"), respond);
+
+const firstPackage = [packages[0]];
+
+test("continues to the next package when npm confirms a failed publish", (context) =>
+  pipe(
+    { context, attempts: [], checks: [], responses: [404, 404, 200] },
+    tap(({ context, checks, responses }) =>
+      pipe(
+        context,
+        stub(pipe(tap(record(checks)), () => nextResponse(responses))),
+      ),
+    ),
+    tap(({ attempts }) =>
+      pipe(
+        packages,
+        publishPackages({
+          publish: pipe(
+            get("name"),
+            tap(record(attempts)),
+            switchCase(
+              eq("@grucloud/old"),
+              () => reject(new Error("duplicate")),
+              noop,
+            ),
+          ),
+          wait: assert.fail,
+        }),
+      ),
+    ),
+    pick(["attempts", "checks"]),
+    expect({
+      attempts: ["@grucloud/old", "@grucloud/new"],
+      checks: [
+        "https://registry.npmjs.org/@grucloud%2fold/0.1.0",
+        "https://registry.npmjs.org/@grucloud%2fnew/0.2.0",
+        "https://registry.npmjs.org/@grucloud%2fold/0.1.0",
+      ],
+    }),
+  ));
+
+test("rechecks even the final failed publish attempt", (context) =>
+  pipe(
+    [404, 404, 200],
+    tap((responses) =>
+      pipe(
+        context,
+        stub(() => nextResponse(responses)),
+      ),
+    ),
+    tap(() =>
+      pipe(
+        firstPackage,
+        publishPackages({
+          publish: () => reject(new Error("connection lost")),
+          maxAttempts: 2,
+          wait: noop,
+        }),
+      ),
+    ),
+    expect([]),
+  ));
+
+test("stops if npm cannot confirm the version after a publish failure", (context) =>
+  pipe(
+    [404, 503],
+    tap((responses) =>
+      pipe(
+        context,
+        stub(() => nextResponse(responses)),
+      ),
+    ),
+    () =>
+      assert.rejects(
+        pipe(
+          firstPackage,
+          publishPackages({
+            publish: () => reject(new Error("connection lost")),
+            wait: assert.fail,
+          }),
+        ),
+        /registry request for @grucloud\/old failed with code 503/,
+      ),
   ));

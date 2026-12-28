@@ -110,6 +110,9 @@ const retry = (state) =>
       pipe(
         state,
         switchCase(
+          // npm may have accepted the version before the client reported failure.
+          pipe(get("npmPackage"), isPublished),
+          pipe(get("npmPackage"), logPublished),
           pipe(get("count"), gt(state.maxAttempts)),
           pipe(tap(backoff), set("count", state.count + 1), retry),
           () => reject(error),
