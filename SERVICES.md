@@ -1,4 +1,4 @@
-# Supported services (150)
+# Supported services (151)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -142,6 +142,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-s3                              | s3                           |        114 | REST-XML  |
 | @grucloud/aws-client-s3-control                      | s3Control                    |          5 | REST-XML  |
 | @grucloud/aws-client-sagemaker                       | sagemaker                    |        454 | AWS JSON  |
+| @grucloud/aws-client-scheduler                       | scheduler                    |         12 | REST-JSON |
 | @grucloud/aws-client-secrets-manager                 | secretsManager               |         26 | AWS JSON  |
 | @grucloud/aws-client-service-catalog                 | serviceCatalog               |         90 | AWS JSON  |
 | @grucloud/aws-client-service-quotas                  | serviceQuotas                |         26 | AWS JSON  |

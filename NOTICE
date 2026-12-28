@@ -451,3 +451,6 @@ Source SHA-256: ee01ab667b2d2ffe44b770cbcebe81ace165b2275aa605ab172aff31583f5066
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 Source SHA-256: 6d4e5da637b20fdfe217ac4b604e539a8a44c6bbb39babf62d0c322f87a37797
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/scheduler/service/2021-06-30/scheduler-2021-06-30.json
+Source SHA-256: 275f9e955563b99984d052e384b27b65b48a2f3a3a1d3a1c9b82c95e6f5d9dd1
