@@ -77,6 +77,7 @@ test("--all selects each supported client once", () =>
       { service: "eks" },
       { service: "elastic-beanstalk" },
       { service: "elastic-load-balancing-v2" },
+      { service: "elasticache" },
       { service: "emr-containers" },
       { service: "firehose" },
       { service: "fms" },
@@ -150,7 +151,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(115)));
+  pipe([], select, size, expect(116)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

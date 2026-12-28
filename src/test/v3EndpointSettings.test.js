@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  elasticache: {
+    name: "ElastiCache",
+    action: "ListAllowedNodeTypeModifications",
+  },
   "elastic-beanstalk": {
     name: "ElasticBeanstalk",
     action: "ListAvailableSolutionStacks",

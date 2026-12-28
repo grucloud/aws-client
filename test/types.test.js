@@ -84,6 +84,7 @@ const SERVICES = [
   "eks",
   "elastic-beanstalk",
   "elastic-load-balancing-v2",
+  "elasticache",
   "emr-containers",
   "firehose",
   "fms",
