@@ -289,3 +289,6 @@ Source SHA-256: 076f59239b4b449e4851a8d7ce81e3a3f2d938a82fd290662102d870b2ed4042
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/appconfig/service/2019-10-09/appconfig-2019-10-09.json
 Source SHA-256: ae80951fcaa00840d0b273ee198998789aafb452cd34107599fb48590c9428e3
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/appintegrations/service/2020-07-29/appintegrations-2020-07-29.json
+Source SHA-256: dc7212bc8e7c919a60ac88b8f6a03bb6ae100989d71c77e12181fdc84ebc30ff

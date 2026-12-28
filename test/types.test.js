@@ -32,6 +32,7 @@ const SERVICES = [
   "apigatewayv2",
   "appconfig",
   "appflow",
+  "appintegrations",
   "application-auto-scaling",
   "apprunner",
   "appstream",
