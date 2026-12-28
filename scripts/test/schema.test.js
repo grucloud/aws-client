@@ -167,6 +167,7 @@ test("--all selects each supported client once", () =>
       { service: "ssm" },
       { service: "ssm-contacts" },
       { service: "ssm-incidents" },
+      { service: "sso-admin" },
       { service: "sts" },
       { service: "transfer" },
       { service: "wafv2" },
@@ -192,7 +193,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(157)));
+  pipe([], select, size, expect(158)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "sso-admin": { name: "SSOAdmin", action: "ListApplicationProviders" },
   "ssm-incidents": { name: "SSMIncidents", action: "ListIncidentRecords" },
   signer: { name: "Signer", action: "ListSigningJobs" },
   shield: { name: "Shield", action: "ListAttacks" },

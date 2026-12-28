@@ -472,3 +472,6 @@ Source SHA-256: 1145d7c9e3867eeb629d1aa934b8da3a2031102c9f5382dcb898fd8ae7cd19d3
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/ssm-incidents/service/2018-05-10/ssm-incidents-2018-05-10.json
 Source SHA-256: e131fb5df18bdf4f596122b1f7d4dd6995a1607cb682aa2093a20b64ec2efed9
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/sso-admin/service/2020-07-20/sso-admin-2020-07-20.json
+Source SHA-256: 71623e2c7092a4af245574bded1beedbedae80dff3ab93f7ebc55bd183e24e60

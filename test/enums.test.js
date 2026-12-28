@@ -182,6 +182,7 @@ const SERVICES = [
   "ssm-contacts",
   "ssm-incidents",
   "ssm",
+  "sso-admin",
   "sts",
   "transfer",
   "wafv2",
