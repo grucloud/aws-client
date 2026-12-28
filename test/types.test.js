@@ -139,6 +139,7 @@ const SERVICES = [
   "opensearchserverless",
   "organizations",
   "osis",
+  "pipes",
   "rds",
   "redshift-serverless",
   "rekognition",

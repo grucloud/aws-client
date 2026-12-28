@@ -412,3 +412,6 @@ Source SHA-256: 52f25b52eb74ff487d23e0a22c3b978bc7dc3ae441aefef7cb091ec17197e229
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/osis/service/2022-01-01/osis-2022-01-01.json
 Source SHA-256: 51ba0f20cbbc4f2ba10769e4ebdcc468366552daff97ca295229d1ca79f84c98
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/pipes/service/2015-10-07/pipes-2015-10-07.json
+Source SHA-256: 9ab8abf2fa45ef8dd89a0ec37aca1b374a889ba472d2f52e88057f66b79e4f05

@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  pipes: { name: "Pipes", action: "ListPipes" },
   osis: { name: "OSIS", action: "ListPipelineBlueprints" },
   oam: { name: "OAM", action: "ListLinks" },
   networkmanager: {
