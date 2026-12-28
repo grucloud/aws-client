@@ -1,0 +1,54 @@
+{
+  "name": "@grucloud/aws-client-mediastore",
+  "version": "0.1.0",
+  "awsApiVersion": "2017-09-01",
+  "description": "AWS MediaStore client for GruCloud",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "clients/mediastore"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "main": "./mediastore.js",
+  "exports": {
+    ".": "./mediastore.js",
+    "./v3": "./v3.js",
+    "./all": "./all.js"
+  },
+  "files": [
+    "mediastore.js",
+    "LICENSE-AWS",
+    "NOTICE",
+    "v3.js",
+    "v3.d.ts",
+    "all.js",
+    "operations.js",
+    "enums.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@grucloud/aws-client-core": "^0.1.5",
+    "riocuru": "0.13.0"
+  },
+  "peerDependencies": {
+    "@grucloud/credential-providers": "^0.2.0",
+    "@grucloud/aws-client-types": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@grucloud/credential-providers": {
+      "optional": true
+    },
+    "@grucloud/aws-client-types": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

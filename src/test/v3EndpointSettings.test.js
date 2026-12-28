@@ -119,6 +119,20 @@ const SERVICES = {
     name: "RedshiftServerless",
     action: "ListNamespaces",
   },
+  "global-accelerator": {
+    name: "GlobalAccelerator",
+    action: "ListAccelerators",
+  },
+  "license-manager": {
+    name: "LicenseManager",
+    action: "ListDistributedGrants",
+  },
+  mediastore: { name: "MediaStore", action: "ListContainers" },
+  opensearchserverless: {
+    name: "OpenSearchServerless",
+    action: "ListCollections",
+  },
+  "route-53-domains": { name: "Route53Domains", action: "ListDomains" },
   dax: { name: "DAX", action: "DescribeClusters" },
   fsx: { name: "FSx", action: "DescribeFileSystems" },
   lightsail: { name: "Lightsail", action: "GetInstances" },

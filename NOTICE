@@ -193,3 +193,18 @@ Source SHA-256: a12fcf28fcf452b342a432c0528863d4ffcd1c11b9cbc194bd41789ffdfa986b
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/redshift-serverless/service/2021-04-21/redshift-serverless-2021-04-21.json
 Source SHA-256: 75ea8a2e64881f0551ff849aa8adf8ec30349e9fa27d10abf28c51dc0d34054f
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/global-accelerator/service/2018-08-08/global-accelerator-2018-08-08.json
+Source SHA-256: f8e0c94c3bb3be333d7cb4b0e854e8fe73fcc84920b39da04fc38434252f1d39
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/license-manager/service/2018-08-01/license-manager-2018-08-01.json
+Source SHA-256: 2d0354971eb4187084c9abd460714889a220e14cb48cc2c6fb371744dbeb47ec
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/mediastore/service/2017-09-01/mediastore-2017-09-01.json
+Source SHA-256: 1c666a44287d4890281a08330c07c7c4a1521530b4c529d0daf046efc70db392
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/opensearchserverless/service/2021-11-01/opensearchserverless-2021-11-01.json
+Source SHA-256: a5bc0a5a93d07d29b4d8d73a3bc1086dd91bd9eae60d42d745e35b54116bd84c
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json
+Source SHA-256: 26ad2cc5b46273ef50ad230d532e333a79ccbcd1ef4d6444306d01d8575a59a9
