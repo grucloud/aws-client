@@ -400,3 +400,6 @@ Source SHA-256: 29a45fded2d3401d752846f6c5e22bc258cf47513d3e2da694dffeb1a13567f7
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/mwaa/service/2020-07-01/mwaa-2020-07-01.json
 Source SHA-256: 9203d3a2c6e31da63bc5639cb36fb50d6ec1ae8e3513140b41170de954328ab7
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/neptune/service/2014-10-31/neptune-2014-10-31.json
+Source SHA-256: 99e273a32afe0af7d78e9fd7724144a16673693bdb7940ff09b86bf259ba5b8e

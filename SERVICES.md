@@ -1,4 +1,4 @@
-# Supported services (133)
+# Supported services (134)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -113,6 +113,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-memorydb                   | memorydb                 |         45 | AWS JSON  |
 | @grucloud/aws-client-mq                         | mq                       |         25 | REST-JSON |
 | @grucloud/aws-client-mwaa                       | mwaa                     |         12 | REST-JSON |
+| @grucloud/aws-client-neptune                    | neptune                  |         71 | AWS Query |
 | @grucloud/aws-client-network-firewall           | networkFirewall          |         72 | AWS JSON  |
 | @grucloud/aws-client-opensearch                 | opensearch               |        111 | REST-JSON |
 | @grucloud/aws-client-opensearchserverless       | opensearchserverless     |         54 | AWS JSON  |

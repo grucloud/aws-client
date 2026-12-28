@@ -122,6 +122,7 @@ test("--all selects each supported client once", () =>
       { service: "memorydb" },
       { service: "mq" },
       { service: "mwaa" },
+      { service: "neptune" },
       { service: "network-firewall" },
       { service: "opensearch" },
       { service: "opensearchserverless" },
@@ -168,7 +169,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(133)));
+  pipe([], select, size, expect(134)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

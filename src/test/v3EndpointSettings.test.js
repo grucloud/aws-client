@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  neptune: { name: "Neptune", action: "DescribeDBClusterEndpoints" },
   mwaa: { name: "MWAA", action: "ListEnvironments" },
   mediaconvert: { name: "MediaConvert", action: "ListJobTemplates" },
   location: { name: "Location", action: "ListGeofenceCollections" },

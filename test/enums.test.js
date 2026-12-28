@@ -137,6 +137,7 @@ const SERVICES = [
   "memorydb",
   "mq",
   "mwaa",
+  "neptune",
   "network-firewall",
   "opensearch",
   "opensearchserverless",
