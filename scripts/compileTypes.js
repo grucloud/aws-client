@@ -39,6 +39,7 @@ const localName = pipe(callProp("split", "#"), last);
 // The names that TypeScript has too, as in the AWS SDK: _Object
 const GLOBALS = [
   "Error",
+  "Exclude",
   "InstanceType",
   "Object",
   "Parameters",
@@ -141,8 +142,17 @@ const memberType = pipe(
   ),
 );
 
-// The client fills an idempotency token.
-const isRequired = and(has("required"), not(has("idempotencyToken")));
+const isS3ControlAccountId = eq(
+  get("target"),
+  "com.amazonaws.s3control#AccountId",
+);
+
+// The client fills an idempotency token, and S3 Control makes AccountId optional in the SDK.
+const isRequired = and(
+  has("required"),
+  not(has("idempotencyToken")),
+  not(isS3ControlAccountId),
+);
 
 const lines = callProp("join", "\n");
 

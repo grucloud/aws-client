@@ -5,6 +5,7 @@ import {
   eq,
   filter,
   filterOut,
+  flatMap,
   get,
   isPlainObject,
   map,
@@ -74,9 +75,27 @@ export const toText = switchCase(
   pipe(get("value"), String),
 );
 
-// [[name, text]], for the query string and the headers
+const queryValues = ({ name, type, value, path }) =>
+  switchCase(
+    () => Array.isArray(type),
+    pipe(
+      () => value,
+      switchCase(
+        Array.isArray,
+        map((item) => [name, toText({ type: type[0], value: item, path })]),
+        expectedList(path),
+      ),
+    ),
+    () => [[name, toText({ type, value, path })]],
+  )();
+
+// [[name, text]], for the headers
 export const toPairs = ({ shape = {}, input }) =>
   pipe({ shape, value: input }, presentFields, map(all([get("name"), toText])));
+
+// [[name, text]], for the query string: lists repeat their key
+export const toQueryPairs = ({ shape = {}, input }) =>
+  pipe({ shape, value: input }, presentFields, flatMap(queryValues));
 
 const entities = {
   "&": "&amp;",

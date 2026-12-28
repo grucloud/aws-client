@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   all,
   and,
@@ -23,7 +24,7 @@ import {
 } from "riocuru";
 import { encodeCustomerKeys } from "./customerKey.js";
 import { missing, toBytes } from "./query.js";
-import { toPairs, toXml } from "./restXmlEncode.js";
+import { toPairs, toQueryPairs, toXml } from "./restXmlEncode.js";
 import { toUrl } from "./restXmlUrl.js";
 import { encodeUri, sha256 } from "./sign.js";
 
@@ -44,7 +45,8 @@ const toQuery = pipe(
   all([
     get("operation.http.2", ""),
     pipe(
-      pairsOf("query"),
+      all({ shape: get("operation.input.query"), input: get("input") }),
+      toQueryPairs,
       map(([name, value]) => `${name}=${encodeUri(value)}`),
       callProp("join", "&"),
     ),
@@ -221,11 +223,23 @@ const addChecksum = when(
   }),
 );
 
+const isMd5 = eq(get("operation.checksum"), "md5");
+
+const addMd5 = when(
+  and(isMd5, not(hasChecksum)),
+  assign({
+    headers: ({ headers, body = "" }) => ({
+      ...headers,
+      "content-md5": createHash("md5").update(body).digest("base64"),
+    }),
+  }),
+);
+
 const withoutLength = pipe(get("headers"), omit(["content-length"]));
 
 const withBytes = pipe(
   assign({ digest: ({ body = "" }) => sha256(body) }),
-  switchCase(get("checksum"), addAnyChecksum, addChecksum),
+  switchCase(isMd5, addMd5, get("checksum"), addAnyChecksum, addChecksum),
   // fetch computes the length, and the requestHandler of a v3 client gets the one of the input.
   unless(get("checksum"), assign({ headers: withoutLength })),
   ({ headers, body, digest }) => ({

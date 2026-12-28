@@ -10,6 +10,7 @@ import {
   callProp,
   eq,
   filterOut,
+  first,
   forEach,
   get,
   identity,
@@ -23,6 +24,7 @@ import {
   pipe,
   pluck,
   set,
+  size,
   some,
   switchCase,
   unless,
@@ -82,10 +84,10 @@ const LABEL = "a b/é+(1)&'*~.txt";
 
 // The fields of the path, besides the ones of S3
 const labelsOf = pipe(
-  callProp("matchAll", /\{(\w+)\}/g),
+  callProp("matchAll", /\{(\w+)\+?\}/g),
   (matches) => [...matches],
   pluck("1"),
-  filterOut(eq("Bucket")),
+  filterOut(or(eq("Bucket"), eq("Key"))),
   map((name) => [name, LABEL]),
 );
 
@@ -315,10 +317,21 @@ const summary = ({ request, output }) =>
     assign({ output: () => output }),
   );
 
-const requestOf = ({ host, pathname, searchParams }) => ({
-  host,
-  path: pathname,
-  query: Object.fromEntries(searchParams),
+const queryOf = (params) =>
+  pipe(
+    params,
+    (p) => [...new Set(p.keys())],
+    map((name) => [
+      name,
+      pipe(params, callProp("getAll", name), when(pipe(size, eq(1)), first)),
+    ]),
+    Object.fromEntries,
+  );
+
+const requestOf = all({
+  host: get("host"),
+  path: get("pathname"),
+  query: pipe(get("searchParams"), queryOf),
 });
 
 // A response without content cannot have an empty text.
@@ -389,7 +402,15 @@ const run = ({ send, requests = [], ...options }) =>
   );
 
 // algorithm: the checksum to compute, instead of the ones of the input
-const compare = ({ sdk, name, action, operation, algorithm, ...options }) =>
+const compare = ({
+  sdk,
+  name,
+  action,
+  operation,
+  algorithm,
+  fixInput = identity,
+  ...options
+}) =>
   pipe(
     [ours, theirs],
     map((send) =>
@@ -397,7 +418,7 @@ const compare = ({ sdk, name, action, operation, algorithm, ...options }) =>
         ...options,
         send,
         action,
-        input: pipe(operation, inputOf, withChecksums(algorithm)),
+        input: pipe(operation, inputOf, withChecksums(algorithm), fixInput),
         reply: replyOf(operation),
         headers: replyHeaders(operation),
         Client: sdk[name],

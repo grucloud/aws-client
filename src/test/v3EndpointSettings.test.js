@@ -62,6 +62,11 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "s3-control": {
+    name: "S3Control",
+    action: "ListAccessPoints",
+    input: { AccountId: "123456789012" },
+  },
   rum: { name: "RUM", action: "ListAppMonitors" },
   "route53-recovery-readiness": {
     name: "Route53RecoveryReadiness",
@@ -587,7 +592,7 @@ const stamp =
       next,
     );
 
-const checkStacks = ({ name, action }) =>
+const checkStacks = ({ name, action, input = {} }) =>
   pipe(
     all({
       client: (library) =>
@@ -596,7 +601,7 @@ const checkStacks = ({ name, action }) =>
           maxAttempts: 1,
           requestHandler: middlewareHandler,
         }),
-      command: (library) => new library[action + "Command"]({}),
+      command: (library) => new library[action + "Command"](input),
     }),
     tap(({ client }) =>
       client.middlewareStack.add(stamp("x-client", "clientName"), {

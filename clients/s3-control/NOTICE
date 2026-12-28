@@ -1,0 +1,5 @@
+The S3 Control schema is derived from the Amazon Web Services Smithy model,
+licensed under Apache-2.0 (see LICENSE-AWS).
+Changes: retained operation names, version and compact request/response shapes.
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json

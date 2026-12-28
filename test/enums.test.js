@@ -163,6 +163,7 @@ const SERVICES = [
   "route53-recovery-readiness",
   "route53resolver",
   "rum",
+  "s3-control",
   "s3",
   "secrets-manager",
   "service-catalog",

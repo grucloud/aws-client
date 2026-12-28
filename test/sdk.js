@@ -451,7 +451,7 @@ const errorOf = ({ isV3, ...options }) =>
   );
 
 const compareError =
-  ({ sdk, v3, name, action, format, ...options }) =>
+  ({ sdk, v3, name, action, format, input = {}, ...options }) =>
   (code) =>
     pipe(
       code,
@@ -462,7 +462,7 @@ const compareError =
         action,
         isV3: v3,
         region: config.region,
-        input: {},
+        input,
         status: 400,
         Client: sdk[name],
         Command: sdk[action + "Command"],

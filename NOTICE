@@ -445,3 +445,6 @@ Source SHA-256: 22dd4f313cf7f5c42204f571247d7169bc0042d7eb7588b036d271db4a5cef5b
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/rum/service/2018-05-10/rum-2018-05-10.json
 Source SHA-256: 4145928ccd5ccd2880a238caca1f7fa74a2dd21b1112d8430c233edfc6b00f26
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json
+Source SHA-256: ee01ab667b2d2ffe44b770cbcebe81ace165b2275aa605ab172aff31583f5066

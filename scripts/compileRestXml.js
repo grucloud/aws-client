@@ -295,6 +295,14 @@ const directoryOf = switchCase(
   undefined,
 );
 
+const checksumOf = switchCase(
+  get(["traits", CHECKSUM, "requestChecksumRequired"]),
+  true,
+  hasTrait("httpChecksumRequired"),
+  "md5",
+  undefined,
+);
+
 const compileOperation = (shapes) =>
   pipe(
     all({
@@ -304,7 +312,7 @@ const compileOperation = (shapes) =>
       ]),
       input: pipe(get("input"), inputOf(shapes)),
       output: pipe(get("output"), sections(shapes)),
-      checksum: get(["traits", CHECKSUM, "requestChecksumRequired"]),
+      checksum: checksumOf,
       directory: directoryOf,
       unwrapped: pipe(
         get(["traits", UNWRAPPED]),
@@ -339,7 +347,11 @@ export const errorLists = (shapes) =>
   );
 
 // WriteGetObjectResponse, which has the endpoint of S3 Object Lambda
-const isUnsupported = pipe(last, hasTrait("endpoint"));
+const isUnsupported = pipe(
+  last,
+  contextParameter("UseObjectLambdaEndpoint"),
+  Boolean,
+);
 
 export const restXmlOperations = (shapes) =>
   pipe(
