@@ -118,3 +118,18 @@ Source SHA-256: 743f9c171cbef6006624f524053800c6738a1e6a7832914566c8ca4c76c5afdb
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/workspaces/service/2015-04-08/workspaces-2015-04-08.json
 Source SHA-256: 492201933822961607634d2d174466631c1ccaa32bdc9351ea73b24da8867577
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/dax/service/2017-04-19/dax-2017-04-19.json
+Source SHA-256: 1d51e87a2c322e5d54b7f496472355269cabc3c92f0da41b51f0345633f064f9
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/fsx/service/2018-03-01/fsx-2018-03-01.json
+Source SHA-256: 7d86ade5430ff1f0f331b6658cdb6f8de4d6a09ea9bd9a1ab19096d170f241e2
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json
+Source SHA-256: af8770c321bfce978878a12d3459bf7338f8be099686dfa1191d6dcf2fe9edfc
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/memorydb/service/2021-01-01/memorydb-2021-01-01.json
+Source SHA-256: 140a94683a76fcb724196193970fa1bdb4ae1df36f156c1cb1988390f1fcb441
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/route53resolver/service/2018-04-01/route53resolver-2018-04-01.json
+Source SHA-256: 07966091be08be2c70c114061f285c41c8fd8f73658b86ec9566bd76669d9e4a

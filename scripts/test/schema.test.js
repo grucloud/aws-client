@@ -32,19 +32,24 @@ test("--all selects each supported client once", () =>
       { service: "codepipeline" },
       { service: "comprehend" },
       { service: "datasync" },
+      { service: "dax" },
       { service: "dynamodb" },
       { service: "ec2" },
       { service: "ecr" },
       { service: "ecs" },
       { service: "elastic-load-balancing-v2" },
       { service: "firehose" },
+      { service: "fsx" },
       { service: "iam" },
       { service: "kms" },
       { service: "lambda" },
+      { service: "lightsail" },
+      { service: "memorydb" },
       { service: "organizations" },
       { service: "rds" },
       { service: "rekognition" },
       { service: "route-53" },
+      { service: "route53resolver" },
       { service: "s3" },
       { service: "secrets-manager" },
       { service: "sfn" },
@@ -74,7 +79,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(39)));
+  pipe([], select, size, expect(44)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
