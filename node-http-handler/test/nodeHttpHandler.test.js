@@ -538,12 +538,16 @@ pipe(
   FAILURES,
   Object.entries,
   flatMap(([name, [createBody, expected]]) =>
-    Object.entries(PREPARATIONS).map(([detail, prepare]) => ({
-      name: `gives the error of a body which ${name}${detail}`,
-      createBody,
-      expected,
-      prepare,
-    })),
+    pipe(
+      PREPARATIONS,
+      Object.entries,
+      map(([detail, prepare]) => ({
+        name: `gives the error of a body which ${name}${detail}`,
+        createBody,
+        expected,
+        prepare,
+      })),
+    ),
   ),
   forEach(({ name, createBody, expected, prepare }) =>
     test(

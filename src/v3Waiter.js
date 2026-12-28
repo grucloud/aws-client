@@ -80,8 +80,7 @@ const check = pipe(
   assign({ state: stateOf, reason: get("outcome.reason") }),
 );
 
-const statusOf = (reason) =>
-  reason.$response?.statusCode ?? reason.$metadata?.httpStatusCode;
+const statusOf = get("$response.statusCode", get("$metadata.httpStatusCode"));
 
 // "403: Access Denied", the key of the answers that the waiter counts
 const messageOf = switchCase(

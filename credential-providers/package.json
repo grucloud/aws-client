@@ -26,7 +26,7 @@
     "@grucloud/aws-client-core": "^0.1.5",
     "@grucloud/aws-client-sts": "^0.2.1",
     "@grucloud/node-config-provider": "^0.1.0",
-    "riocuru": "0.12.1"
+    "riocuru": "0.13.0"
   },
   "scripts": {
     "test": "node --test"

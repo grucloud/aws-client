@@ -4,6 +4,7 @@ import plugin from "eslint-plugin-riocuru";
 const EXPRESSIONS = [
   "no-inline-negation",
   "no-logical-operators",
+  "no-method-chain",
   "no-strict-equality",
   "prefer-get",
   "prefer-is-empty",

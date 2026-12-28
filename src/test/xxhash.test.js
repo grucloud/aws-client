@@ -2,7 +2,16 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { describe, test } from "node:test";
 import { Xxh3_128, Xxh3_64, Xxh64 } from "@aws-sdk/checksums/xxh";
-import { all, assign, callProp, forEach, map, pipe, tap } from "riocuru";
+import {
+  all,
+  assign,
+  callProp,
+  forEach,
+  map,
+  pipe,
+  reduce,
+  tap,
+} from "riocuru";
 import { expect } from "../../test/mock.js";
 import { xxhash128, xxhash3, xxhash64 } from "../xxhash.js";
 
@@ -51,14 +60,20 @@ const sameDigest = (algorithm) => (length) =>
 
 const CUTS = [1, 31, 33, 700, 1024, 1500];
 
-const inPieces =
-  ({ create }) =>
-  (size) =>
-    Array.from({ length: Math.ceil(BYTES.length / size) }, (_, index) =>
-      BYTES.subarray(index * size, (index + 1) * size),
-    )
-      .reduce((hash, piece) => hash.update(piece), create())
-      .digest("hex");
+const toPieces = (size) =>
+  Array.from({ length: Math.ceil(BYTES.length / size) }, (_, index) =>
+    BYTES.subarray(index * size, (index + 1) * size),
+  );
+
+const inPieces = ({ create }) =>
+  pipe(
+    toPieces,
+    reduce(
+      (hash, piece) => hash.update(piece),
+      () => create(),
+    ),
+    callProp("digest", "hex"),
+  );
 
 const testAlgorithm = (algorithm) =>
   describe(algorithm.name, () => {

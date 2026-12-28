@@ -384,6 +384,7 @@ const isDefined = not(isUndefined);
 const hasValue = ([, value]) => isDefined(value);
 
 const entryOf = (data) =>
+  // eslint-disable-next-line riocuru/no-method-chain -- It runs for every value: the riocuru form makes unmarshall a sixth slower.
   Object.entries(data).find(hasValue) ?? [WITHOUT_VALUE, data];
 
 const convertEntry = ({ entry: [type, data], options }) =>

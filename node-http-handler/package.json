@@ -23,7 +23,7 @@
     "access": "public"
   },
   "dependencies": {
-    "riocuru": "0.12.1"
+    "riocuru": "0.13.0"
   },
   "scripts": {
     "test": "node --test"
