@@ -4,6 +4,7 @@ import { Readable } from "node:stream";
 import {
   pipe,
   get,
+  identity,
   map,
   keys,
   all,
@@ -134,6 +135,8 @@ const jsonValues = [
 ];
 
 export const json = switchCase(
+  eq("json"),
+  '{"matched":true}',
   list,
   ([type]) => [json(type), json(type)],
   Array.isArray,
@@ -266,11 +269,12 @@ const theirs = ({
   }).send(new Command(input));
 
 // Runs an operation, and keeps the request given to the transport.
-const run = ({ send, requests = [], ...options }) =>
+const run = ({ send, requests = [], normalize = identity, ...options }) =>
   pipe(
     { ...options, keep: (request) => requests.push(request) },
     send,
     map(readEvents),
+    normalize,
     (output) => ({ output, request: requests[0] }),
     summary,
   );

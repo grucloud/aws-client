@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { forEach, get, pipe } from "riocuru";
+import { callProp, forEach, get, pipe } from "riocuru";
 import { client } from "@grucloud/aws-client-core";
 import { config, expect } from "../../test/mock.js";
 
 const shape = {
   Name: 0,
+  Json: "json",
   Count: 1,
   Enabled: 2,
   Date: 3,
@@ -114,6 +115,34 @@ describe("REST-JSON", () => {
         ...values,
         $metadata: { httpStatusCode: 200, requestId: "id" },
       }),
+    ));
+
+  test("serializes JSON media strings once and parses them on demand", () =>
+    pipe(
+      {
+        input: { Json: { enabled: true } },
+        body: { Json: '{"enabled":true}' },
+        content: { Json: '{"enabled":true}' },
+      },
+      exchange,
+      get("Json"),
+      callProp("deserializeJSON"),
+      expect({ enabled: true }),
+    ));
+
+  test("invalid JSON media strings remain readable until parsed", () =>
+    pipe(
+      {
+        input: { Json: "plain" },
+        body: { Json: "plain" },
+        content: { Json: "invalid" },
+      },
+      exchange,
+      get("Json"),
+      (value) => {
+        assert.equal(String(value), "invalid");
+        assert.throws(value.deserializeJSON, SyntaxError);
+      },
     ));
 
   test("leaves out the fields without a value", () =>

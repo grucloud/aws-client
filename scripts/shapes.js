@@ -5,6 +5,11 @@ export const type = (name) => eq(get("type"), name);
 export const wire = (fallback) =>
   get(["traits", "smithy.api#xmlName"], fallback);
 
+export const isJsonString = eq(
+  get(["traits", "smithy.api#mediaType"]),
+  "application/json",
+);
+
 export const scalar = {
   string: 0,
   enum: 0,

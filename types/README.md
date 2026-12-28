@@ -27,7 +27,7 @@ const topics: Topic[] = Topics;
 Without this package, TypeScript does not find the declarations of a client. With `skipLibCheck`, it does not
 say why. A library which exports types of a client needs this package in its `dependencies`.
 
-It has the declarations of Account, ACM, API Gateway, API Gateway V2, Athena, CloudFront, CloudTrail, CloudWatch Events, CloudWatch Logs, CodeBuild, CodeCommit, DynamoDB, EC2, ECR, ECS, Elastic Load Balancing V2, IAM, KMS, Lambda, Organizations, RDS, Route 53, S3, Secrets Manager, SNS, SQS, SSM, Step Functions and STS. The main entry
+It has the declarations of Account, ACM, API Gateway, API Gateway V2, Athena, CloudFront, CloudTrail, CloudWatch Events, CloudWatch Logs, CodeBuild, CodeCommit, CodeDeploy, CodePipeline, Comprehend, DynamoDB, EC2, ECR, ECS, Elastic Load Balancing V2, Firehose, IAM, KMS, Lambda, Organizations, RDS, Rekognition, Route 53, S3, Secrets Manager, SNS, SQS, SSM, Step Functions and STS. The main entry
 points, such as `@grucloud/aws-client-sns`, have none.
 
 ## Differences with the AWS SDK

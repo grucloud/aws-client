@@ -30,14 +30,14 @@ import {
   values,
   when,
 } from "riocuru";
-import { findShape, toClassName, type } from "./shapes.js";
+import { findShape, isJsonString, toClassName, type } from "./shapes.js";
 
 // The declarations of the v3 clients, with the names of the AWS SDK
 
 const localName = pipe(callProp("split", "#"), last);
 
 // The names that TypeScript has too, as in the AWS SDK: _Object
-const GLOBALS = ["Error", "InstanceType", "Object"];
+const GLOBALS = ["Error", "InstanceType", "Object", "Record"];
 
 const capitalize = (name) => name[0].toUpperCase() + name.slice(1);
 
@@ -109,6 +109,8 @@ const describeType = switchCase(
   listType,
   pipe(get("shape"), type("map")),
   mapType,
+  pipe(get("shape"), and(type("string"), isJsonString)),
+  "Parameters<typeof JSON.stringify>[0]",
   scalarType,
 );
 

@@ -19,6 +19,7 @@ import {
   DATE_TIME,
   findShape,
   jsonName,
+  isJsonString,
   scalar,
   SELF,
   targetOf,
@@ -130,6 +131,8 @@ const describe = (config) =>
     // JSON has two formats of dates, AWS Query has only this one.
     and(() => config.restJson, isDateTime),
     DATE_TIME,
+    and(() => config.restJson, type("string"), isJsonString),
+    "json",
     ({ type }) => scalar[type],
   );
 

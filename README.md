@@ -1,6 +1,6 @@
 # aws-client
 
-AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations, KMS, RDS, CloudFront, ACM, Athena, CloudTrail, CodeBuild, CodeCommit, ECR and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations, KMS, RDS, CloudFront, ACM, Athena, CloudTrail, CodeBuild, CodeCommit, CodeDeploy, CodePipeline, Comprehend, ECR, Firehose, Rekognition and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
@@ -36,6 +36,11 @@ The workspace root is private.
 | @grucloud/aws-client-codebuild                 | codebuild              |         59 | AWS JSON  |
 | @grucloud/aws-client-codecommit                | codecommit             |         80 | AWS JSON  |
 | @grucloud/aws-client-ecr                       | ecr                    |         62 | AWS JSON  |
+| @grucloud/aws-client-codedeploy                | codedeploy             |         47 | AWS JSON  |
+| @grucloud/aws-client-codepipeline              | codepipeline           |         44 | AWS JSON  |
+| @grucloud/aws-client-comprehend                | comprehend             |         85 | AWS JSON  |
+| @grucloud/aws-client-firehose                  | firehose               |         12 | AWS JSON  |
+| @grucloud/aws-client-rekognition               | rekognition            |         75 | AWS JSON  |
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
@@ -377,6 +382,7 @@ value shape. Scalars use 0 for strings and enums, 1 for integers, 2 for booleans
 3 for timestamps and 4 for blobs. An operation of the REST-JSON protocol has its path as
 third element. There, 3 is a number of seconds and 5 an ISO 8601 date.
 
+In JSON, `"json"` marks a string containing JSON that the SDK parses on demand with `deserializeJSON()`.
 In JSON, 7 is the structure which contains the field: a value of DynamoDB contains other values. 8 is the structure which
 contains this one, and so on.
 

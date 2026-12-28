@@ -66,7 +66,26 @@ const isNotFinite = or(Number.isNaN, isIn([Infinity, -Infinity]));
 
 const toNumber = when(isString, (text) => pipe(NOT_FINITE, get([text], text)));
 
+// The SDK exposes JSON media strings as text until deserializeJSON is called.
+const jsonText = unless(isString, JSON.stringify);
+
+const method = (value) => ({
+  value,
+  enumerable: true,
+  writable: true,
+  configurable: true,
+});
+
+const lazyJson = pipe(jsonText, (text) =>
+  Object.defineProperties(new String(text), {
+    deserializeJSON: method(() => JSON.parse(text)),
+    toJSON: method(() => text),
+    toString: method(() => text),
+  }),
+);
+
 const encoding = {
+  json: jsonText,
   names: all({ from: get("key"), to: get("name"), type: get("type") }),
   whenMissing: expectedValue,
   seconds: (path) => switchCase(isDate, toSeconds, expectedDate(path)),
@@ -77,6 +96,7 @@ const encoding = {
 };
 
 const decoding = {
+  json: lazyJson,
   names: all({ from: get("name"), to: get("key"), type: get("type") }),
   whenMissing: () => identity,
   seconds: () => fromSeconds,
@@ -176,6 +196,8 @@ const convertShape = ({ direction, shape, path = "", parents = [] }) =>
     direction.binary(path),
     () => pipe(shape, eq(1)),
     direction.number,
+    () => pipe(shape, eq("json")),
+    direction.json,
     identity,
   );
 

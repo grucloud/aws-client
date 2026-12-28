@@ -88,3 +88,18 @@ Source SHA-256: ebd59e3b934ab7d055888b65a49b844655bde12b20c43586b512a7532a08089e
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/ecr/service/2015-09-21/ecr-2015-09-21.json
 Source SHA-256: f432a7216d92876ebfdca6617b16fcab55ec428970e66f3fe3d4a5bdc2cf121c
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json
+Source SHA-256: 903fd36ffd19f03ffee1a986d7fcda63a7346e40300c10aed9c95f99d9075fde
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json
+Source SHA-256: 59f46ca335ef1dee56404e2f3d66c1509e8b1ee24f5f24ba5a40a9fab29822e4
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/comprehend/service/2017-11-27/comprehend-2017-11-27.json
+Source SHA-256: 48ce438824e7e98410c5a5c680a5c9b63a31e23d847621d978f9f91cf5dd9b8b
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/firehose/service/2015-08-04/firehose-2015-08-04.json
+Source SHA-256: 467874a2c6ed3341efcecfc3c6057939af28fb19eb129baa03e94787f03a4ce5
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/rekognition/service/2016-06-27/rekognition-2016-06-27.json
+Source SHA-256: ed01faba21bb0b25b29f986152084e36831fe2b4d63a2a4486e8e699632efaaf
