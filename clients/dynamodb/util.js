@@ -166,12 +166,16 @@ const numberText = pipe(
   get("text"),
 );
 
-const fromNumber = pipe(numberText, objOf("N"));
-
-const isKept = and(
-  not(dataIs(isFunction)),
-  or(not(dataIs(isUndefined)), not(get("options.removeUndefinedValues"))),
+const fromNumber = switchCase(
+  // Neither special nor imprecise: most numbers
+  ({ data }) => Number.isSafeInteger(data),
+  ({ data }) => ({ N: data.toString() }),
+  pipe(numberText, objOf("N")),
 );
+
+const isKept = ({ data, options }) =>
+  // eslint-disable-next-line riocuru/no-logical-operators -- It runs for every value: and, or and not take a fifth of the time of marshall.
+  !isFunction(data) && !(isUndefined(data) && options.removeUndefinedValues);
 
 // flatMap leaves out the holes of a list.
 const itemsOf = ({ data, options }) =>
@@ -251,8 +255,8 @@ const fromSet = ({ data, options }) =>
   );
 
 const isConvertedEmpty = and(
-  dataIs(isEmpty),
   get("options.convertEmptyValues"),
+  dataIs(isEmpty),
 );
 
 const fromBinary = switchCase(isConvertedEmpty, toNull, ({ data }) => ({
@@ -344,7 +348,14 @@ const toSet = ({ data }) => new Set(data);
 
 const dataOf = get("data");
 
+const refuseWithoutValue = fail(
+  ({ data }) => `No value defined: ${JSON.stringify(data)}`,
+);
+
+const WITHOUT_VALUE = Symbol("without value");
+
 const NATIVES = new Map([
+  [WITHOUT_VALUE, refuseWithoutValue],
   ["NULL", () => null],
   ["BOOL", dataIs(Boolean)],
   ["N", toNumber],
@@ -366,28 +377,21 @@ const NATIVES = new Map([
   ["SS", toSet],
 ]);
 
-const refuseWithoutValue = fail(
-  ({ data }) => `No value defined: ${JSON.stringify(data)}`,
-);
-
 const refuseType = fail(({ type }) => `Unsupported type passed: ${type}`);
 
 const isDefined = not(isUndefined);
 
 const hasValue = ([, value]) => isDefined(value);
 
+const entryOf = (data) =>
+  Object.entries(data).find(hasValue) ?? [WITHOUT_VALUE, data];
+
 const convertEntry = ({ entry: [type, data], options }) =>
   (NATIVES.get(type) ?? refuseType)({ type, data, options });
 
 // { data: { S: "text" }, options } => "text"
-const toNative = pipe(
-  ({ data, options }) => ({
-    data,
-    options,
-    entry: Object.entries(data).find(hasValue),
-  }),
-  switchCase(get("entry"), convertEntry, refuseWithoutValue),
-);
+const toNative = ({ data, options }) =>
+  convertEntry({ entry: entryOf(data), options });
 
 /* eslint-disable riocuru/no-multiple-params -- The API of the AWS SDK. */
 

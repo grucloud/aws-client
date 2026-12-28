@@ -68,3 +68,7 @@ It has all the commands of `@aws-sdk/lib-dynamodb`, `DynamoDBDocument`, `paginat
 
 - The requests go to `dynamodb.<region>.amazonaws.com`, or `search-dynamodb.<region>.amazonaws.com` for `SearchVectors`, also when the credentials have an `accountId` or when the table is an ARN,
   for which the AWS SDK uses an endpoint of the account.
+- `marshall` gives a plain array for an instance of a class which extends `Array`, for which the AWS SDK
+  gives an instance of that class. The request is the same.
+- The error of a number which JavaScript would round names the `NumberValue` of
+  `@grucloud/aws-client-dynamodb/document`, not the one of `@aws-sdk/lib-dynamodb`.
