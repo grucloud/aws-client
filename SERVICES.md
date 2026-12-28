@@ -1,4 +1,4 @@
-# Supported services (144)
+# Supported services (145)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -132,6 +132,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-resiliencehub              | resiliencehub            |         63 | REST-JSON |
 | @grucloud/aws-client-resource-explorer-2        | resourceExplorer2        |         32 | REST-JSON |
 | @grucloud/aws-client-resource-groups            | resourceGroups           |         23 | REST-JSON |
+| @grucloud/aws-client-rolesanywhere              | rolesanywhere            |         30 | REST-JSON |
 | @grucloud/aws-client-route-53                   | route53                  |         83 | REST-XML  |
 | @grucloud/aws-client-route-53-domains           | route53Domains           |         36 | AWS JSON  |
 | @grucloud/aws-client-route53resolver            | route53resolver          |         73 | AWS JSON  |

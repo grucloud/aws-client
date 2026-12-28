@@ -150,6 +150,7 @@ const SERVICES = [
   "resiliencehub",
   "resource-explorer-2",
   "resource-groups",
+  "rolesanywhere",
   "route-53-domains",
   "route-53",
   "route53resolver",

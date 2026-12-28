@@ -141,6 +141,7 @@ test("--all selects each supported client once", () =>
       { service: "resiliencehub" },
       { service: "resource-explorer-2" },
       { service: "resource-groups" },
+      { service: "rolesanywhere" },
       { service: "route-53" },
       { service: "route-53-domains" },
       { service: "route53resolver" },
@@ -179,7 +180,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(144)));
+  pipe([], select, size, expect(145)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

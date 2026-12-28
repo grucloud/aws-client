@@ -433,3 +433,6 @@ Source SHA-256: b2918cfe1a52a6bbbb5a5bd0ea6496830dd87bd4bfc5e8e79d8bff31086af87f
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/resource-groups/service/2017-11-27/resource-groups-2017-11-27.json
 Source SHA-256: c126f36322cdb02d20657f0cee898ac94ecdf0ef2fe161db6f3982cb6e400f1b
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/rolesanywhere/service/2018-05-10/rolesanywhere-2018-05-10.json
+Source SHA-256: e0e1913b47e765558d8f2ca17f6f0727d2cd3f18a98a305f5980fc83b7618416

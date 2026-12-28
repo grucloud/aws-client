@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  rolesanywhere: { name: "RolesAnywhere", action: "ListCrls" },
   "resource-groups": { name: "ResourceGroups", action: "ListGroupResources" },
   "resource-explorer-2": { name: "ResourceExplorer2", action: "ListIndexes" },
   redshift: { name: "Redshift", action: "ListRecommendations" },
