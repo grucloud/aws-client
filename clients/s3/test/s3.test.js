@@ -296,16 +296,24 @@ test("the spaces of a header are signed as S3 reads them", () =>
   pipe(
     {
       action: "PutObject",
-      input: { Bucket, Key, ContentLength: 12, CacheControl: "a  b" },
+      input: {
+        Bucket,
+        Key,
+        ContentLength: 12,
+        ContentDisposition: "a  b",
+        CacheControl: "no-cache",
+      },
     },
     requestOf,
     get("headers"),
     ({ authorization, ...headers }) => [
-      authorization.includes("cache-control;"),
+      authorization.includes("content-disposition;"),
+      headers["content-disposition"],
+      authorization.includes("cache-control"),
       headers["cache-control"],
       headers["content-length"],
     ],
-    expect([true, "a  b", undefined]),
+    expect([true, "a  b", false, "no-cache", undefined]),
   ));
 
 const objectAnswer = answer("abc", {

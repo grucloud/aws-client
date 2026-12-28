@@ -6,6 +6,7 @@ import {
   isEmpty,
   isIn,
   isString,
+  or,
   unless,
   switchCase,
   all,
@@ -208,17 +209,31 @@ const withScope = pipe(
   }),
 );
 
-// A proxy may change these ones.
-const UNSIGNED = ["content-length", "expect"];
+// A proxy may change these ones. The list is the one of the AWS SDK, and content-length: fetch writes it.
+const UNSIGNED = [
+  "authorization",
+  "cache-control",
+  "connection",
+  "content-length",
+  "expect",
+  "from",
+  "keep-alive",
+  "max-forwards",
+  "pragma",
+  "referer",
+  "te",
+  "trailer",
+  "transfer-encoding",
+  "upgrade",
+  "user-agent",
+  "x-amzn-trace-id",
+];
+
+const isUnsigned = or(isIn(UNSIGNED), callProp("match", /^(proxy|sec)-/));
 
 const withSignature = pipe(
   assign({
-    names: pipe(
-      get("headers"),
-      keys,
-      filterOut(isIn(UNSIGNED)),
-      callProp("sort"),
-    ),
+    names: pipe(get("headers"), keys, filterOut(isUnsigned), callProp("sort")),
   }),
   assign({ signedHeaders: pipe(get("names"), callProp("join", ";")) }),
   assign({ signed: signRequest }),

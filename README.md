@@ -219,6 +219,8 @@ These are different on purpose:
   without a value is left out by both.
 - A date in `Retry-After` is compared with the corrected clock. The AWS SDK uses the one of the computer: when it is
   late, the wait is too long, and when it is ahead, too short.
+- `content-length` is not signed, since `fetch` writes it, and `x-amz-content-sha256` is only sent to S3. The AWS SDK
+  signs both. The other headers that a proxy may change, such as `cache-control`, are left out of the signature by both.
 - A waiter which is aborted cancels its request. The AWS SDK leaves it, and sends it again if it fails. With a signal which
   is already aborted, a waiter does not send anything, where the AWS SDK waits for the first answer.
 - A waiter makes its last attempt 500 ms before the end of `maxWaitTime`, where the AWS SDK sends requests without
