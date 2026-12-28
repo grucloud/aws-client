@@ -68,7 +68,7 @@ const scalarType = ({ shape }) => SCALARS[shape.type] ?? "number";
 // { shapes, target } => the text of a type
 const typeOf = pipe(
   assign({ shape: findShape }),
-  // eslint-disable-next-line riocuru/no-passthrough-wrapper -- describeType is not defined yet.
+  // describeType is not defined yet.
   (described) => describeType(described),
 );
 
@@ -316,8 +316,7 @@ const reach = ({ shapes, seen, targets }) =>
           seen: new Set([...seen, ...targets]),
           targets: targets.flatMap((target) => usedBy({ shapes, target })),
         }),
-        // eslint-disable-next-line riocuru/no-passthrough-wrapper -- reach is not defined yet.
-        (next) => reach(next),
+        reach,
       ),
     ),
   );

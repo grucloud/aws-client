@@ -70,7 +70,7 @@ const toSource = ({ files, options, region, settings, visited, profile }) =>
     visited: [...visited, name],
   }));
 
-// eslint-disable-next-line riocuru/no-nested-call-arrow -- resolve is defined below: a source is resolved like a profile.
+// resolve is defined below: a source is resolved like a profile.
 const fromSourceProfile = (context) => resolve(toSource(context));
 
 const isCycle = ({ visited, profile }) =>

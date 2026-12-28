@@ -122,7 +122,7 @@ const missingToken = all({
 
 const waitForToken = pipe(
   tap((context) => pipe(context, missingToken, context.limiter.pause)),
-  // eslint-disable-next-line riocuru/no-passthrough-wrapper -- take is defined below.
+  // take is defined below.
   (context) => take(context),
 );
 

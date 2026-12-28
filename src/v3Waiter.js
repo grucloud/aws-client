@@ -131,7 +131,7 @@ const again = pipe(
     pipe(
       tap(wait),
       assign({ attempts: ({ attempts }) => attempts + 1 }),
-      // eslint-disable-next-line riocuru/no-passthrough-wrapper -- poll is defined below.
+      // poll is defined below.
       (context) => poll(context),
     ),
   ),

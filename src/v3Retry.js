@@ -175,7 +175,7 @@ const tryAgain = pipe(
       sleep,
     ),
   ),
-  // eslint-disable-next-line riocuru/no-passthrough-wrapper -- attempt is defined below.
+  // attempt is defined below.
   (options) => attempt(options),
 );
 
