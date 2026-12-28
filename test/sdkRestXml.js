@@ -363,6 +363,9 @@ const theirs = ({ Client, Command, region, input, mode, keep, ...reply }) =>
 const readStream = switchCase(
   get("transformToByteArray"),
   pipe(callProp("transformToByteArray"), (bytes) => new Uint8Array(bytes)),
+  (value) => value instanceof Uint8Array,
+  // Without the method transformToString
+  (bytes) => Uint8Array.from(bytes),
   identity,
 );
 

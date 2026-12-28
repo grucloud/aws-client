@@ -33,6 +33,7 @@ const SERVICES = [
   "account",
   "api-gateway",
   "apigatewayv2",
+  "cloudfront",
   "cloudwatch-events",
   "cloudwatch-logs",
   "dynamodb",

@@ -1,0 +1,5 @@
+The CloudFront schema is derived from the Amazon Web Services Smithy model,
+licensed under Apache-2.0 (see LICENSE-AWS).
+Changes: retained operation names, version and compact request/response shapes.
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json

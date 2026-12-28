@@ -11,6 +11,7 @@ import {
   isEmpty,
   isString,
   not,
+  omit,
   or,
   pipe,
   switchCase,
@@ -89,7 +90,8 @@ const prepareBody = pipe(
   ),
 );
 
-const isS3 = eq(get("service"), "s3");
+// The only client with streams
+export const isS3 = eq(get("service"), "s3");
 
 const addLocation = (region) =>
   assign({
@@ -205,6 +207,13 @@ const toBody = ({ operation, ...options }) =>
     pipe(get("body"), unless(isEmpty, toBlobAdapter)),
   );
 
+// As in the AWS SDK, an answer without a body has no field in REST-XML. It is null in REST-JSON.
+const isWithoutBytes = ({ operation, field }) =>
+  and(
+    () => pipe(operation, not(isS3)),
+    pipe(get([field]), and(Boolean, isEmpty)),
+  );
+
 // The network errors have the names of Node.js, as when the request is sent.
 const explainEvents = ({ events, explain }) =>
   pipe(
@@ -247,12 +256,16 @@ export const convertOutput = ({
       switchCase(
         Boolean,
         (field) =>
-          assign({
-            [field]: pipe(
-              all({ body: get([field]), output: identity }),
-              toBody({ operation, input, isRaw, algorithms }),
-            ),
-          }),
+          switchCase(
+            isWithoutBytes({ operation, field }),
+            omit([field]),
+            assign({
+              [field]: pipe(
+                all({ body: get([field]), output: identity }),
+                toBody({ operation, input, isRaw, algorithms }),
+              ),
+            }),
+          ),
         () => identity,
       ),
     ),

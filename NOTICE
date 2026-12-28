@@ -67,3 +67,6 @@ Source SHA-256: d3903b1a6918d1f78728a3aaa0d0469defb6035454ff9911311205bc82c998b9
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/rds/service/2014-10-31/rds-2014-10-31.json
 Source SHA-256: 18a7bf0e78bfad224508600f734c3124f90f07d0e17c58b9aa189095b345a62a
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json
+Source SHA-256: 8e184abfc9b9e32459d83ee630587b14d86dddd2a5900d3747739cb6212fd3be

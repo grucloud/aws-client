@@ -21,6 +21,7 @@ import {
   tap,
   tryCatch,
 } from "riocuru";
+import * as sdkCloudfront from "@aws-sdk/client-cloudfront";
 import * as sdkDynamodb from "@aws-sdk/client-dynamodb";
 import * as sdkEc2 from "@aws-sdk/client-ec2";
 import * as sdkEcs from "@aws-sdk/client-ecs";
@@ -30,6 +31,7 @@ import * as sdkLambda from "@aws-sdk/client-lambda";
 import * as sdkRds from "@aws-sdk/client-rds";
 import * as sdkRoute53 from "@aws-sdk/client-route-53";
 import * as sdkS3 from "@aws-sdk/client-s3";
+import * as cloudfront from "@grucloud/aws-client-cloudfront/v3";
 import * as dynamodb from "@grucloud/aws-client-dynamodb/v3";
 import * as ssm from "@grucloud/aws-client-ssm/v3";
 import * as sdkSsm from "@aws-sdk/client-ssm";
@@ -371,6 +373,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       EC2,
       DYNAMODB,
       IAM,
+      [cloudfront, sdkCloudfront],
       [ecs, sdkEcs],
       [elb, sdkElb],
       [lambda, sdkLambda],
