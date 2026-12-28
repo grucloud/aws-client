@@ -310,3 +310,6 @@ Source SHA-256: 9777e2ecdf8d084cfd6b96d262ec89b18dfe2bf4d566986e92863edf532d8b08
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
 Source SHA-256: 32154777316f6320a9f6bc6e6393f63cd774c670f8cbbd2690abd108dde05578
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cloudsearch/service/2013-01-01/cloudsearch-2013-01-01.json
+Source SHA-256: 2e2724d7960b530d0bd9c7ec4d25f2201cb9abd312a9248c62a2362d27cf7c70

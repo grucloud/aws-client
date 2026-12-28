@@ -48,6 +48,7 @@ const SERVICES = [
   "cloudformation",
   "cloudfront",
   "cloudhsm-v2",
+  "cloudsearch",
   "cloudtrail",
   "cloudwatch-events",
   "cloudwatch-logs",

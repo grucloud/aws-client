@@ -1,0 +1,47 @@
+import test from "node:test";
+import * as sdk from "@aws-sdk/client-cloudsearch";
+import { cloudsearch } from "@grucloud/aws-client-cloudsearch/all";
+import * as v3 from "@grucloud/aws-client-cloudsearch/v3";
+import * as bindings from "../operations.js";
+import { toModel } from "../../../test/model.js";
+import {
+  compareErrors,
+  compareOperations,
+  compareRegions,
+} from "../../../test/sdk.js";
+import {
+  asClient,
+  compareDefaults,
+  compareExceptions,
+} from "../../../test/v3.js";
+
+const model = toModel(bindings);
+
+const options = { client: cloudsearch, sdk, name: "CloudSearchClient" };
+
+test("CloudSearch sends and decodes every operation as the AWS SDK does", () =>
+  compareOperations({ ...options, model }));
+
+test("CloudSearch uses the endpoints of the AWS SDK in every partition", () =>
+  compareRegions({ ...options, action: "DescribeDomains" }));
+
+test("CloudSearch gives the errors of the AWS SDK for every code", () =>
+  compareErrors({ ...options, model, action: "DescribeDomains" }));
+
+const v3Options = {
+  ...options,
+  v3,
+  client: asClient({ v3, name: options.name }),
+};
+
+test("CloudSearch v3 sends and decodes every operation as the AWS SDK does", () =>
+  compareOperations({ ...v3Options, model }));
+
+test("CloudSearch v3 has the exceptions of the AWS SDK", () =>
+  compareExceptions(v3Options));
+
+test("CloudSearch v3 fills the same missing fields as the AWS SDK", () =>
+  compareDefaults({ ...v3Options, model }));
+
+test("CloudSearch v3 gives the errors of the AWS SDK for every code", () =>
+  compareErrors({ ...v3Options, model, action: "DescribeDomains" }));
