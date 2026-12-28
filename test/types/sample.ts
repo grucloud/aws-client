@@ -66,10 +66,13 @@ export const settings = async () => {
     endpoint: "https://127.0.0.1:9297",
     maxAttempts: 5,
     ignoreConfiguredEndpointUrls: true,
+    useFipsEndpoint: async () => true,
+    useDualstackEndpoint: false,
   });
   new S3Client({
     forcePathStyle: true,
     followRegionRedirects: true,
+    useAccelerateEndpoint: true,
     requestChecksumCalculation: "WHEN_REQUIRED",
   });
   // @ts-expect-error -- a region is a text
@@ -82,8 +85,9 @@ export const settings = async () => {
   const { accessKeyId } = await client.config.credentials({
     forceRefresh: true,
   });
+  const isFips: boolean = await client.config.useFipsEndpoint();
   client.destroy();
-  return [region, accessKeyId];
+  return [region, accessKeyId, isFips];
 };
 
 export const commands = async (client: SNSClient, s3: S3Client) => {

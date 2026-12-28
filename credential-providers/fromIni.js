@@ -68,12 +68,13 @@ const fromCredentialSource = switchCase(
   ),
 );
 
-const toSource = ({ files, options, region, visited, profile }) =>
+const toSource = ({ files, options, region, settings, visited, profile }) =>
   pipe(profile, get("source_profile"), (name) => ({
     name,
     files,
     options,
     region,
+    settings,
     visited: [...visited, name],
   }));
 
@@ -117,6 +118,7 @@ const resolve = pipe(
   // As in the AWS SDK, the first profile gives the region of all the roles.
   assign({
     region: switchCase(isNested, get("region"), get("profile.region")),
+    settings: switchCase(isNested, get("settings"), get("profile")),
   }),
   switchCase(
     not(get("profile")),

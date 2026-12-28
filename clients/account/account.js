@@ -1,4 +1,4 @@
-import { eq, get, pipe, when } from "riocuru";
+import { assign, eq, get, pipe, when } from "riocuru";
 import { client, endpointFor, partition } from "@grucloud/aws-client-core";
 import { model } from "./operations.js";
 export * from "./operations.js";
@@ -13,6 +13,9 @@ const signingRegion = pipe(
 export const account = client({
   service: "account",
   model,
-  endpointForRegion: pipe(signingRegion, endpointFor("account")),
+  endpointForRegion: pipe(
+    assign({ region: pipe(get("region"), signingRegion) }),
+    endpointFor({ service: "account" }),
+  ),
   signingRegion,
 });

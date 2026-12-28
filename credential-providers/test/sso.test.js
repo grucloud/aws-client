@@ -24,6 +24,7 @@ import {
   tap,
   tryCatch,
   when,
+  reject,
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
 import { fromIni } from "@grucloud/credential-providers";
@@ -71,6 +72,7 @@ const tokens = {
   shared: { ...client, accessToken: "OLD", expiresAt: inMinutes(1) },
   refused: { ...client, accessToken: "OLD", expiresAt: inMinutes(-1) },
   soon: { ...client, accessToken: "SOON", expiresAt: inMinutes(4) },
+  fips: { ...client, accessToken: "OLD", expiresAt: inMinutes(1) },
   cooldown: { ...client, accessToken: "SOON", expiresAt: inMinutes(4) },
 };
 
@@ -290,6 +292,21 @@ test("a token which cannot be renewed is used until it expires", () =>
 const COOLDOWN = { profile: "cooldown", answer: refuse };
 
 const hostsOf = pipe(compare, get("requests"), pluck("host"));
+
+test("the environment chooses the FIPS endpoints", () =>
+  pipe(
+    { profile: "fips" },
+    tap(() => {
+      process.env.AWS_USE_FIPS_ENDPOINT = "true";
+    }),
+    tryCatch(hostsOf, reject, () => {
+      delete process.env.AWS_USE_FIPS_ENDPOINT;
+    }),
+    expect([
+      "oidc-fips.us-west-2.amazonaws.com",
+      "portal.sso-fips.us-west-2.amazonaws.com",
+    ]),
+  ));
 
 test("a renewal which fails is tried again after 30 seconds", (t) =>
   pipe(

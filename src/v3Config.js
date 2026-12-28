@@ -51,6 +51,9 @@ const setting = pipe(
   when(isFunction, applyTo()),
 );
 
+// true, false, or undefined for another text: the next source is read
+const toBoolean = (text) => pipe({ true: true, false: false }, get([text]));
+
 const readSetting = (options) => (parameters) =>
   setting({ ...parameters, ...options });
 
@@ -88,6 +91,50 @@ const disableS3ExpressSessionAuth = pipe(
   }),
   String,
   eq("true"),
+);
+
+// The settings of the endpoints: anything but "" and false in the code, as in the AWS SDK
+const booleanSetting = ({ field, name }) =>
+  pipe(
+    readSetting({
+      field,
+      selectors: {
+        environmentVariableSelector: pipe(
+          get("AWS_" + name.toUpperCase()),
+          toBoolean,
+        ),
+        configFileSelector: pipe(get(name), toBoolean),
+        default: false,
+      },
+    }),
+    Boolean,
+  );
+
+const useFipsEndpoint = booleanSetting({
+  field: "useFipsEndpoint",
+  name: "use_fips_endpoint",
+});
+
+const useDualstackEndpoint = booleanSetting({
+  field: "useDualstackEndpoint",
+  name: "use_dualstack_endpoint",
+});
+
+const isFipsRegion = or(
+  callProp("startsWith", "fips-"),
+  callProp("endsWith", "-fips"),
+);
+
+// An old name, fips-us-east-1 or us-east-1-fips, is the region and useFipsEndpoint.
+const resolveFipsRegion = when(
+  pipe(get("region"), isFipsRegion),
+  assign({
+    region: pipe(
+      get("region"),
+      callProp("replace", /fips-(dkr-|prod-)?|-fips/, ""),
+    ),
+    useFipsEndpoint: () => true,
+  }),
 );
 
 const disableClockSkewCorrection = pipe(
@@ -177,9 +224,6 @@ const endpointSelectors = ({ serviceId }) => ({
     ] ?? profile.endpoint_url,
 });
 
-// true, false, or undefined for another text: the next source is read
-const toBoolean = (text) => pipe({ true: true, false: false }, get([text]));
-
 // Only the endpoint of the code is used, with ignoreConfiguredEndpointUrls: true, or this
 // setting in the environment or in the profile.
 const readIsIgnored = pipe(
@@ -237,6 +281,9 @@ export const resolveConfig = pipe(
     credentials,
     maxAttempts,
     endpoint,
+    useFipsEndpoint,
+    useDualstackEndpoint,
+    useAccelerateEndpoint: pipe(get("config.useAccelerateEndpoint"), Boolean),
     disableClockSkewCorrection,
     disableS3ExpressSessionAuth: switchCase(
       eq(get("serviceId"), "S3"),
@@ -246,4 +293,5 @@ export const resolveConfig = pipe(
     responseChecksumValidation,
     requestChecksumCalculation,
   }),
+  resolveFipsRegion,
 );

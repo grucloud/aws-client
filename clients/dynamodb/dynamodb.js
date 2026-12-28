@@ -4,8 +4,7 @@ import { model } from "./operations.js";
 export * from "./operations.js";
 
 const searchUrl = pipe(
-  get("region"),
-  endpointFor("search-dynamodb"),
+  endpointFor({ service: "search-dynamodb", isGovFips: true }),
   (endpoint) => new URL(endpoint),
 );
 
@@ -16,4 +15,9 @@ const adapter = () => () =>
     assign({ url: searchUrl }),
   );
 
-export const dynamodb = client({ service: "dynamodb", model, adapter });
+export const dynamodb = client({
+  service: "dynamodb",
+  model,
+  adapter,
+  isGovFips: true,
+});

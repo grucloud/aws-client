@@ -1,0 +1,351 @@
+import { directory, setEnv } from "../../test/fakeAwsEnv.js";
+import assert from "node:assert/strict";
+import { join } from "node:path";
+import { Readable } from "node:stream";
+import { beforeEach, describe, test } from "node:test";
+import {
+  all,
+  assign,
+  callProp,
+  first,
+  flatMap,
+  forEach,
+  get,
+  identity,
+  keys,
+  map,
+  pick,
+  pipe,
+  reject,
+  size,
+  switchCase,
+  tap,
+  tryCatch,
+} from "riocuru";
+import { regions } from "../../test/sdk.js";
+import { config, expect } from "../../test/mock.js";
+
+// useFipsEndpoint, useDualstackEndpoint and useAccelerateEndpoint, compared with the AWS SDK
+
+const VARIABLES = [
+  "AWS_USE_FIPS_ENDPOINT",
+  "AWS_USE_DUALSTACK_ENDPOINT",
+  "AWS_ENDPOINT_URL",
+  "AWS_PROFILE",
+];
+
+beforeEach(() =>
+  pipe(
+    VARIABLES,
+    forEach((name) => Reflect.deleteProperty(process.env, name)),
+  ),
+);
+
+const FIPS = { useFipsEndpoint: true };
+
+const DUALSTACK = { useDualstackEndpoint: true };
+
+const ACCELERATE = { useAccelerateEndpoint: true };
+
+const ENDPOINT = { endpoint: "https://proxy.example.com" };
+
+const VARIANTS = [{}, FIPS, DUALSTACK, { ...FIPS, ...DUALSTACK }];
+
+const S3_VARIANTS = pipe(
+  VARIANTS,
+  flatMap((variant) => [
+    variant,
+    { ...variant, ...ACCELERATE },
+    { ...variant, forcePathStyle: true },
+    { ...variant, ...ACCELERATE, forcePathStyle: true },
+  ]),
+);
+
+const SERVICES = {
+  account: { name: "Account", action: "ListRegions" },
+  dynamodb: { name: "DynamoDB", action: "ListTables" },
+  ec2: { name: "EC2", action: "DescribeVpcs" },
+  ecs: { name: "ECS", action: "ListClusters" },
+  iam: { name: "IAM", action: "ListUsers" },
+  lambda: { name: "Lambda", action: "ListFunctions" },
+  s3: { name: "S3", action: "ListBuckets" },
+  sns: { name: "SNS", action: "ListTopics" },
+  sts: { name: "STS", action: "GetCallerIdentity" },
+};
+
+const SEARCH = {
+  service: "dynamodb",
+  name: "DynamoDB",
+  action: "SearchVectors",
+  input: {
+    TableName: "table",
+    IndexName: "index",
+    QueryVector: [1],
+    TopK: 1,
+  },
+};
+
+const load = (service) =>
+  Promise.all([
+    import(`@grucloud/aws-client-${service}/v3`),
+    import(`@aws-sdk/client-${service}`),
+  ]);
+
+const scopeOf = pipe(
+  get("headers.authorization"),
+  callProp("match", /Credential=\w+\/\d+\/([^/]+\/[^/]+)/),
+  get(1),
+);
+
+// Our client has no / after the bucket, which is the same for S3.
+const describeRequest = pipe(
+  all({
+    address: ({ protocol, hostname, path }) =>
+      `${protocol}//${hostname}${path.replace(/^(\/[^/]+)\/$/, "$1")}`,
+    scope: scopeOf,
+  }),
+  ({ address, scope }) => `${address} ${scope}`,
+);
+
+const session = `<CreateSessionResult><Credentials><AccessKeyId>SESSION</AccessKeyId><SecretAccessKey>s</SecretAccessKey><SessionToken>t</SessionToken><Expiration>2099-01-01T00:00:00Z</Expiration></Credentials></CreateSessionResult>`;
+
+const sessionResponse = () => ({
+  response: {
+    statusCode: 200,
+    headers: {},
+    body: Readable.from([Buffer.from(session)]),
+  },
+});
+
+const isSession = ({ query }) => "session" in Object(query);
+
+const createHandler = ({ requests }) => ({
+  handle: pipe(
+    tap(
+      pipe(describeRequest, (text) => {
+        requests.push(text);
+      }),
+    ),
+    switchCase(isSession, sessionResponse, () => reject(new Error("not sent"))),
+  ),
+});
+
+const send = tryCatch(
+  ({ library, name, action, input = {}, options, requestHandler }) =>
+    new library[name + "Client"]({
+      ...config,
+      maxAttempts: 1,
+      requestHandler,
+      ...options,
+    }).send(new library[action + "Command"](input)),
+  pick(["name", "message"]),
+);
+
+const observe = pipe(
+  assign({ requests: () => [] }),
+  assign({ requestHandler: createHandler }),
+  assign({ error: send }),
+  pick(["requests", "error"]),
+);
+
+// Gives what our client sent, once it is the same as the AWS SDK
+const compare = ({ service, ...context }) =>
+  pipe(
+    service,
+    load,
+    map((library) => observe({ ...context, library })),
+    tap(([ours, theirs]) =>
+      assert.deepEqual(ours, theirs, JSON.stringify(context)),
+    ),
+    first,
+  );
+
+const compareAll = pipe(map(compare), size);
+
+const REGIONS = [...regions, "fips-us-west-2", "us-west-2-fips"];
+
+const inRegions = (context) =>
+  pipe(
+    REGIONS,
+    flatMap((region) =>
+      VARIANTS.map((variant) => ({
+        ...context,
+        options: { ...variant, region },
+      })),
+    ),
+  );
+
+describe("the endpoints of the AWS SDK, in every partition", () =>
+  pipe(
+    SERVICES,
+    keys,
+    forEach((service) =>
+      test(service, () =>
+        pipe(
+          SERVICES,
+          get([service]),
+          assign({ service: () => service }),
+          inRegions,
+          compareAll,
+        ),
+      ),
+    ),
+  ));
+
+test("the search of DynamoDB has its own endpoint", () =>
+  pipe(SEARCH, inRegions, compareAll));
+
+const BUCKETS = ["bucket", "my.bucket", "Old_Bucket", "b--usw2-az1--x-s3"];
+
+const S3 = { service: "s3", name: "S3" };
+
+const S3_REQUESTS = [
+  ...BUCKETS.flatMap((Bucket) => [
+    { ...S3, action: "GetObject", input: { Bucket, Key: "key" } },
+    { ...S3, action: "DeleteBucket", input: { Bucket } },
+  ]),
+  { ...S3, action: "ListBuckets" },
+  { ...S3, action: "ListDirectoryBuckets" },
+  { ...S3, action: "CreateBucket", input: { Bucket: "bucket" } },
+];
+
+const withS3Variants = (settings) =>
+  pipe(
+    S3_REQUESTS,
+    flatMap((request) =>
+      S3_VARIANTS.map((variant) => ({
+        ...request,
+        options: { region: "us-west-2", ...variant, ...settings },
+      })),
+    ),
+  );
+
+// Without these settings, the requests to another endpoint are compared in v3Endpoint.test.js.
+const REFUSED = [
+  FIPS,
+  DUALSTACK,
+  ACCELERATE,
+  { ...FIPS, ...DUALSTACK },
+  { ...FIPS, ...ACCELERATE },
+  { ...DUALSTACK, ...ACCELERATE },
+];
+
+const withRefused = (settings) =>
+  pipe(
+    S3_REQUESTS,
+    flatMap((request) =>
+      REFUSED.map((variant) => ({
+        ...request,
+        options: { region: "us-west-2", ...variant, ...settings },
+      })),
+    ),
+  );
+
+describe("the requests of S3", () => {
+  test("have the endpoints and the errors of the AWS SDK", () =>
+    pipe({}, withS3Variants, compareAll));
+
+  test("in China and in an isolated partition", () =>
+    pipe(
+      [{ region: "cn-north-1" }, { region: "us-iso-east-1" }],
+      flatMap(withS3Variants),
+      compareAll,
+    ));
+
+  test("refuse the settings with another endpoint", () =>
+    pipe(ENDPOINT, withRefused, compareAll));
+
+  test("are accelerated", () =>
+    pipe(
+      {
+        ...S3,
+        action: "GetObject",
+        input: { Bucket: "bucket", Key: "key" },
+        options: { ...ACCELERATE, region: "eu-west-1" },
+      },
+      compare,
+      get("requests"),
+      expect(["https://bucket.s3-accelerate.amazonaws.com/key eu-west-1/s3"]),
+    ));
+});
+
+test("the other services refuse the settings with another endpoint", () =>
+  pipe(
+    ["sns", "iam", "dynamodb", "account"],
+    flatMap((service) =>
+      [FIPS, DUALSTACK, { ...FIPS, ...DUALSTACK }].map((variant) => ({
+        service,
+        ...SERVICES[service],
+        options: { ...variant, ...ENDPOINT },
+      })),
+    ),
+    compareAll,
+  ));
+
+const listTopics = (options) => ({
+  service: "sns",
+  ...SERVICES.sns,
+  options: { region: "us-west-2", ...options },
+});
+
+const hostOf = pipe(
+  listTopics,
+  compare,
+  get("requests.0"),
+  callProp("replace", /^https:\/\/([^/]+).*/, "$1"),
+);
+
+const USUAL = "sns.us-west-2.amazonaws.com";
+
+const BOTH = "sns-fips.us-west-2.api.aws";
+
+const OFF = { useFipsEndpoint: false, useDualstackEndpoint: false };
+
+const inFile = (name) => ({
+  AWS_CONFIG_FILE: join(directory, "fixtures", "v3-config"),
+  AWS_PROFILE: name,
+});
+
+const variables = all({
+  AWS_USE_FIPS_ENDPOINT: identity,
+  AWS_USE_DUALSTACK_ENDPOINT: identity,
+});
+
+const SOURCES = [
+  ["a function", {}, { useFipsEndpoint: () => true, ...DUALSTACK }, BOTH],
+  ["the environment", variables("true"), {}, BOTH],
+  ["the code, before the environment", variables("true"), OFF, USUAL],
+  ["another text in the environment", variables("yes"), {}, USUAL],
+  ["the profile", inFile("endpoints"), {}, BOTH],
+  [
+    "the environment, before the profile",
+    { ...inFile("endpoints"), ...variables("false") },
+    {},
+    USUAL,
+  ],
+];
+
+describe("the settings come from", () =>
+  pipe(
+    SOURCES,
+    forEach(([name, env, options, host]) =>
+      test(name, () => pipe(env, setEnv, () => options, hostOf, expect(host))),
+    ),
+  ));
+
+const readConfig = pipe(
+  ([{ SNSClient }]) => new SNSClient({ region: "fips-us-west-2" }).config,
+  all({
+    region: callProp("region"),
+    isFips: callProp("useFipsEndpoint"),
+    isDualstack: callProp("useDualstackEndpoint"),
+  }),
+);
+
+test("the configuration of a client has the settings", () =>
+  pipe(
+    "sns",
+    load,
+    readConfig,
+    expect({ region: "us-west-2", isFips: true, isDualstack: false }),
+  ));

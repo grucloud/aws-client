@@ -21,7 +21,8 @@ import {
   tryCatch,
   when,
 } from "riocuru";
-import { partition } from "@grucloud/aws-client-core";
+import { endpointFor } from "@grucloud/aws-client-core";
+import { endpointSettings } from "./endpointSettings.js";
 import { fail } from "./fail.js";
 
 // Gets { name, profile, files, options }, like the other sources.
@@ -124,8 +125,14 @@ const readAnswer = pipe(
   switchCase(get("ok"), get("body"), fail(failure)),
 );
 
-const urlOf = ({ service, path, profile: { sso_region: region } }) =>
-  new URL(`https://${service}.${region}.${partition(region).suffix}${path}`);
+const urlOf = ({ service, path, profile, options, settings }) =>
+  pipe(
+    { options, settings },
+    endpointSettings,
+    assign({ region: () => profile.sso_region }),
+    endpointFor({ service, isGovFips: true }),
+    (endpoint) => new URL(path, endpoint),
+  );
 
 // The requests are not signed: the token is the secret.
 const send = pipe(
@@ -138,10 +145,11 @@ const send = pipe(
   readAnswer,
 );
 
-const createToken = ({ profile, options, token }) =>
+const createToken = ({ profile, options, settings, token }) =>
   send({
     profile,
     options,
+    settings,
     service: "oidc",
     path: "/token",
     method: "POST",
@@ -230,6 +238,7 @@ const getRoleCredentials = pipe(
   all({
     profile: get("profile"),
     options: get("options"),
+    settings: get("settings"),
     service: () => "portal.sso",
     path: credentialsPath,
     method: () => "GET",

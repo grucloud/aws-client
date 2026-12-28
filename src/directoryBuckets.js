@@ -8,6 +8,7 @@ import {
   not,
   or,
   pipe,
+  prepend,
   reject,
   switchCase,
   tap,
@@ -15,6 +16,7 @@ import {
   when,
 } from "riocuru";
 import { cacheCredentials } from "./credentials.js";
+import { endpointError } from "./endpoint.js";
 import { partition } from "./partitions.js";
 
 // The directory buckets of S3 Express One Zone, name--zone--x-s3. Their objects have an
@@ -25,7 +27,7 @@ import { partition } from "./partitions.js";
 const NAME =
   /^(?=.{3,63}$)[a-z0-9]([a-z0-9-]*[a-z0-9])?--(?<zone>[a-z0-9]+(-[a-z0-9]+)+)--xa?-s3$/;
 
-const isDirectoryName = (bucket) => /--xa?-s3$/.test(bucket);
+export const isDirectoryName = (bucket) => /--xa?-s3$/.test(bucket);
 
 const isDirectory = pipe(get("input.Bucket"), isDirectoryName);
 
@@ -39,11 +41,7 @@ const isList = and(
 
 // The error of the AWS SDK
 const invalidName = () =>
-  reject(
-    Object.assign(new Error("Unrecognized S3Express bucket name format."), {
-      name: "EndpointError",
-    }),
-  );
+  endpointError("Unrecognized S3Express bucket name format.");
 
 const zoneOf = pipe(
   get("input.Bucket"),
@@ -52,20 +50,43 @@ const zoneOf = pipe(
   unless(Boolean, invalidName),
 );
 
-const endpointOf = ({ name, region }) =>
-  new URL(`https://s3express-${name}.${region}.${partition(region).suffix}`);
+// s3express-control-fips, but s3express-fips-usw2-az1
+const endpointOf = pipe(
+  all({
+    name: get("name"),
+    region: get("region"),
+    dualstack: switchCase(get("useDualstackEndpoint"), ".dualstack", ""),
+    suffix: pipe(get("region"), partition, get("suffix")),
+  }),
+  ({ name, region, dualstack, suffix }) =>
+    new URL(`https://s3express-${name}${dualstack}.${region}.${suffix}`),
+);
 
 // As in the AWS SDK, all the buckets of another endpoint are in its host name.
 const locate = switchCase(
   get("isEndpoint"),
   all({ url: get("url"), isCustom: false }),
   isControl,
-  ({ region }) => ({
-    url: endpointOf({ name: "control", region }),
+  all({
+    url: pipe(
+      assign({
+        name: switchCase(get("useFipsEndpoint"), "control-fips", "control"),
+      }),
+      endpointOf,
+    ),
     isCustom: true,
   }),
-  ({ region, zone }) => ({
-    url: endpointOf({ name: zone, region }),
+  all({
+    url: pipe(
+      assign({
+        name: switchCase(
+          get("useFipsEndpoint"),
+          pipe(get("zone"), prepend("fips-")),
+          get("zone"),
+        ),
+      }),
+      endpointOf,
+    ),
     isCustom: false,
   }),
 );

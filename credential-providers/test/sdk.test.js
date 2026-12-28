@@ -15,6 +15,7 @@ import {
   map,
   omit,
   pick,
+  pluck,
   tap,
   tryCatch,
   when,
@@ -188,6 +189,17 @@ test("fromIni sends the MFA code", () =>
       SerialNumber: "arn:aws:iam::123456789012:mfa/me",
       TokenCode: "32000",
     }),
+  ));
+
+test("fromIni calls the endpoints of clientConfig for a chain of roles", () =>
+  pipe(
+    {
+      profile: "chain",
+      clientConfig: { useFipsEndpoint: true, useDualstackEndpoint: true },
+    },
+    requestsOf,
+    pluck("host"),
+    expect(["sts-fips.us-east-1.api.aws", "sts-fips.us-east-1.api.aws"]),
   ));
 
 test("fromIni uses the region of clientConfig first", () =>

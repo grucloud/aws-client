@@ -320,6 +320,8 @@ const shapeSources = pipe(
 const SETTINGS = {
   s3: `
   forcePathStyle?: boolean;
+  /** Sends the requests for a bucket through CloudFront */
+  useAccelerateEndpoint?: boolean;
   /** Signs the requests for the directory buckets without a session */
   disableS3ExpressSessionAuth?: core.Setting<boolean>;
   /** Sends a request again to the region of its bucket */

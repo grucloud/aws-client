@@ -57,6 +57,10 @@ export interface ClientConfig {
   endpoint?: Setting<string | URL | { url: string | URL } | Endpoint>;
   /** Ignores the endpoint of the environment and of the files */
   ignoreConfiguredEndpointUrls?: boolean;
+  /** The endpoints which are validated for FIPS 140 */
+  useFipsEndpoint?: Setting<boolean>;
+  /** The endpoints for IPv4 and IPv6 */
+  useDualstackEndpoint?: Setting<boolean>;
   /** 3 by default, 4 for DynamoDB */
   maxAttempts?: Setting<number>;
   requestHandler?: RequestHandler;
@@ -75,6 +79,8 @@ export interface ResolvedClientConfig {
   region: Provider<string>;
   credentials: CredentialProvider;
   maxAttempts: Provider<number>;
+  useFipsEndpoint: Provider<boolean>;
+  useDualstackEndpoint: Provider<boolean>;
   requestHandler?: RequestHandler;
 }
 

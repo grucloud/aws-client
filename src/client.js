@@ -35,10 +35,16 @@ import * as xmlRest from "./restXml.js";
 import * as xml from "./xml.js";
 import { sign, signUrl } from "./sign.js";
 import { cacheCredentials } from "./credentials.js";
+import {
+  checkEndpoint,
+  endpointError,
+  endpointFor,
+  suffixOf,
+} from "./endpoint.js";
 import { partition } from "./partitions.js";
 import { joinPath } from "./url.js";
 
-export { cacheCredentials, partition };
+export { cacheCredentials, endpointFor, partition, suffixOf };
 
 const invalid = (message) => () => reject(new TypeError(message));
 
@@ -328,21 +334,15 @@ const invalidUrl = or(
   pipe(get("protocol"), not(isIn(["https:", "http:"]))),
 );
 
-export const endpointFor = (service) => (region) =>
-  pipe(
-    region,
-    partition,
-    get("suffix"),
-    prepend(`https://${service}.${region}.`),
-  );
-
 const create =
   ({
     service,
     model,
     send = request,
     ec2Query = false,
-    endpointForRegion = endpointFor(service),
+    isGovFips,
+    endpointForRegion = endpointFor({ service, isGovFips }),
+    check = checkEndpoint,
     signingRegion = identity,
     adapter = noop,
   }) =>
@@ -354,16 +354,34 @@ const create =
     fetch: transport = globalThis.fetch,
     clock = () => new Date(),
     disableS3ExpressSessionAuth = false,
+    useFipsEndpoint = false,
+    useDualstackEndpoint = false,
+    useAccelerateEndpoint = false,
   }) =>
     pipe(
-      { service, ec2Query, region, credentials, transport, clock },
+      {
+        service,
+        ec2Query,
+        region,
+        credentials,
+        transport,
+        clock,
+        endpoint,
+        useFipsEndpoint,
+        useDualstackEndpoint,
+        useAccelerateEndpoint,
+      },
       assign({
+        problem: check,
         region: pipe(get("region"), signingRegion),
         credentials: pipe(
           get("credentials"),
           when(isFunction, cacheCredentials({ clock })),
         ),
-        url: () => new URL(endpoint ?? endpointForRegion(region)),
+        url: pipe(
+          switchCase(get("endpoint"), get("endpoint"), endpointForRegion),
+          (url) => new URL(url),
+        ),
         isCustom: () => forcePathStyle,
         isEndpoint: () => Boolean(endpoint),
         isSessionDisabled: () => disableS3ExpressSessionAuth,
@@ -372,6 +390,10 @@ const create =
       switchCase(
         pipe(get("url"), invalidUrl),
         () => badEndpoint,
+        get("problem"),
+        ({ problem }) =>
+          () =>
+            endpointError(problem),
         invoke({ model, send }),
       ),
     );

@@ -86,6 +86,9 @@ When AWS refuses credentials before they expire, for example because the session
 `v3` clients call `invalidate({ accessKeyId })` of the provider, then try again: the source is read again. If it gives the
 same key, it is not asked again for a minute.
 
+The requests to STS and to SSO follow `useFipsEndpoint` and `useDualstackEndpoint`: from `clientConfig`, then
+`AWS_USE_FIPS_ENDPOINT` and `AWS_USE_DUALSTACK_ENDPOINT`, then the profile.
+
 ## Differences with the AWS SDK
 
 - `aws login` (`login_session`) is not supported.
@@ -98,6 +101,8 @@ same key, it is not asked again for a minute.
 - When AWS refuses credentials and new ones cannot be loaded, the error is the one of the source. The AWS SDK may keep the
   old ones, and give `ExpiredToken`.
 - A `credential_process` with an `Expiration` is run again when AWS refuses its credentials. The AWS SDK does not do it.
+- `fromIni({ profile })` follows `use_fips_endpoint` and `use_dualstack_endpoint` of this profile. The AWS SDK reads the ones
+  of the default profile, unless a client has the same `profile`.
 - A role without `role_session_name` gets a session named `grucloud-<time>`, where the
   AWS SDK uses `aws-sdk-js-<time>`.
 - When the role of a container or of an instance cannot be read, the error is always a `CredentialsProviderError`,

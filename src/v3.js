@@ -163,7 +163,14 @@ const connect = pipe(
       clock,
       transport,
       credentials,
-      resolved: { region, endpoint, disableS3ExpressSessionAuth },
+      resolved: {
+        region,
+        endpoint,
+        disableS3ExpressSessionAuth,
+        useFipsEndpoint,
+        useDualstackEndpoint,
+        useAccelerateEndpoint,
+      },
     }) => ({
       region,
       credentials,
@@ -171,6 +178,9 @@ const connect = pipe(
       clock: correctedDate(clock),
       forcePathStyle: config.forcePathStyle,
       disableS3ExpressSessionAuth,
+      useFipsEndpoint,
+      useDualstackEndpoint,
+      useAccelerateEndpoint,
       fetch: withClock({ clock, transport }),
     }),
   }),
@@ -349,6 +359,8 @@ const settings = pipe(
     region: applyTo("region"),
     maxAttempts: applyTo("maxAttempts"),
     credentials: applyTo("credentials"),
+    useFipsEndpoint: applyTo("useFipsEndpoint"),
+    useDualstackEndpoint: applyTo("useDualstackEndpoint"),
   }),
 );
 

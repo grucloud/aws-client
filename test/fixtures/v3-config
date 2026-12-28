@@ -18,3 +18,7 @@ endpoint_url = https://files.example.com
 [profile unclear]
 ignore_configured_endpoint_urls = yes
 endpoint_url = https://files.example.com
+
+[profile endpoints]
+use_fips_endpoint = true
+use_dualstack_endpoint = true

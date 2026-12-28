@@ -112,3 +112,12 @@ sso_start_url = https://other.awsapps.com/start
 sso_region = us-east-1
 sso_account_id = 123456789012
 sso_role_name = admin
+
+[sso-session fips]
+sso_start_url = https://corp.awsapps.com/start
+sso_region = us-west-2
+
+[profile fips]
+sso_session = fips
+sso_account_id = 123456789012
+sso_role_name = admin

@@ -16,6 +16,7 @@
   "exports": {
     ".": "./client.js",
     "./directoryBuckets": "./directoryBuckets.js",
+    "./s3Endpoint": "./s3Endpoint.js",
     "./v3": "./v3.js"
   },
   "files": [

@@ -23,6 +23,7 @@ import {
   AssumeRole,
   AssumeRoleWithWebIdentity,
 } from "@grucloud/aws-client-sts";
+import { endpointSettings } from "./endpointSettings.js";
 import { fail } from "./fail.js";
 import { readToken } from "./tokenFile.js";
 
@@ -120,9 +121,10 @@ const regionOf = pipe(
 );
 
 const createSts = pipe(
-  assign({ region: regionOf }),
-  ({ options, region, credentials }) => ({
+  assign({ region: regionOf, endpoint: endpointSettings }),
+  ({ options, region, credentials, endpoint }) => ({
     ...options.clientConfig,
+    ...endpoint,
     region,
     credentials,
   }),

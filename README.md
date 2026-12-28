@@ -122,6 +122,10 @@ As with the AWS SDK:
 - `endpoint` may have a path, for a proxy. `ignoreConfiguredEndpointUrls`,
   `AWS_IGNORE_CONFIGURED_ENDPOINT_URLS` or `ignore_configured_endpoint_urls` in a profile ignore the
   endpoint of the environment and of the files.
+- `useFipsEndpoint` and `useDualstackEndpoint` choose the endpoints of FIPS and of IPv6. They also come from
+  `AWS_USE_FIPS_ENDPOINT` and `AWS_USE_DUALSTACK_ENDPOINT`, or from `use_fips_endpoint` and `use_dualstack_endpoint` in
+  a profile. The region `fips-us-east-1` is `us-east-1` with `useFipsEndpoint`. With an `endpoint`, they give an
+  `EndpointError`. The clients do not know which services have such an endpoint in a region: the host may not exist.
 - The credentials are kept until 5 minutes before their expiration.
   `client.config.credentials({ forceRefresh: true })` loads them again, for the next requests too.
 - When AWS refuses them before, with `ExpiredToken` or `ExpiredTokenException`, `invalidate` of the provider forgets them
@@ -191,8 +195,6 @@ These options are **ignored, without an error**:
 
 | Option                                                      | What happens                                                       |
 | ----------------------------------------------------------- | ------------------------------------------------------------------ |
-| `useFipsEndpoint`, `AWS_USE_FIPS_ENDPOINT`                  | The usual endpoint is used, **not the FIPS one**: set `endpoint`   |
-| `useDualstackEndpoint`, `AWS_USE_DUALSTACK_ENDPOINT`        | The usual endpoint is used: set `endpoint`                         |
 | `retryStrategy`, `retryMode`                                | The retries are always the ones described above                    |
 | `logger`                                                    | Nothing is logged                                                  |
 | `headers` of an `endpoint`                                  | They are not sent                                                  |
@@ -222,6 +224,9 @@ These are different on purpose:
 - `error instanceof NotFoundException` needs an instance of this very class. The AWS SDK also accepts an error with the
   same `name`, `$fault` and `$metadata`, such as the one of another copy of the client: compare its `name`. The
   exceptions have no `isInstance` and no `shapeId`.
+- With an `endpoint`, the requests of IAM and of Account are signed for the region which serves them, `us-east-1`. The AWS
+  SDK signs them for the region of the client.
+- The regions `aws-global`, `aws-cn-global` and `aws-us-gov-global` are not supported: use a real one.
 - An error of AWS without a message has `HTTP 403` as its message, where the AWS SDK has `UnknownError`.
 
 ## Workspaces

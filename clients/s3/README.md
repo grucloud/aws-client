@@ -33,6 +33,11 @@ You can also supply an async credentials provider. Pagination and retries are ma
 
 The bucket is in the host name. It is in the path with a custom `endpoint`, or when its name has a dot.
 
+With the `v3` entry point, `useAccelerateEndpoint: true` sends the requests for a bucket to `s3-accelerate.amazonaws.com`.
+[Enable it](https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html) on the bucket before. As in the
+AWS SDK, it gives an `EndpointError` with a name which has a dot, a directory bucket, `forcePathStyle`, `useFipsEndpoint`,
+an `endpoint`, or in China.
+
 ## Signed URLs
 
 Anyone with the URL can make the request, for `expiresIn` seconds, 900 by default and
@@ -117,7 +122,6 @@ The first three do not apply to the `v3` entry point.
 
 With the `v3` entry point, these are also different from the AWS SDK:
 
-- `useAccelerateEndpoint` is ignored, without an error: the usual endpoint is used.
 - With an `endpoint`, the bucket is in the path, as with `forcePathStyle: true`. The AWS SDK puts it in the name of the host.
 - An operation without output, such as `DeleteBucket`, also fails when S3 answers 200 with an error.
   The AWS SDK takes it for a success.
