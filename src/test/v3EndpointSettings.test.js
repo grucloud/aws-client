@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "cost-explorer": {
+    name: "CostExplorer",
+    action: "ListCommitmentPurchaseAnalyses",
+  },
   controltower: { name: "ControlTower", action: "ListBaselines" },
   "codestar-notifications": {
     name: "CodestarNotifications",

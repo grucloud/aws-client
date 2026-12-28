@@ -325,3 +325,6 @@ Source SHA-256: 6e510ac68990a7f7b3a3e82c8dd8a61826789d8b5f74e2d7c047c00355bfc629
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/controltower/service/2018-05-10/controltower-2018-05-10.json
 Source SHA-256: 0edd3161f77dfc488508ead339b89031d0d799d81bde5eaf955b1c6639712b3d
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cost-explorer/service/2017-10-25/cost-explorer-2017-10-25.json
+Source SHA-256: 6a88946d691cb17e0a104b3ddae17670986495eb5c56abef067dd4f62d2c8e02

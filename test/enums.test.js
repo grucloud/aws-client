@@ -73,6 +73,7 @@ const SERVICES = [
   "comprehend",
   "config-service",
   "controltower",
+  "cost-explorer",
   "datasync",
   "dax",
   "detective",
