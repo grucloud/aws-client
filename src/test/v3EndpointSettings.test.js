@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "route53-recovery-control-config": {
+    name: "Route53RecoveryControlConfig",
+    action: "ListClusters",
+  },
   rolesanywhere: { name: "RolesAnywhere", action: "ListCrls" },
   "resource-groups": { name: "ResourceGroups", action: "ListGroupResources" },
   "resource-explorer-2": { name: "ResourceExplorer2", action: "ListIndexes" },

@@ -436,3 +436,6 @@ Source SHA-256: c126f36322cdb02d20657f0cee898ac94ecdf0ef2fe161db6f3982cb6e400f1b
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/rolesanywhere/service/2018-05-10/rolesanywhere-2018-05-10.json
 Source SHA-256: e0e1913b47e765558d8f2ca17f6f0727d2cd3f18a98a305f5980fc83b7618416
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/route53-recovery-control-config/service/2020-11-02/route53-recovery-control-config-2020-11-02.json
+Source SHA-256: d63ef56d94031b9ffddcdb31a99e49f13cf371f269fd7fd79fdde031e3c26508

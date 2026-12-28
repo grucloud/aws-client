@@ -153,6 +153,7 @@ const SERVICES = [
   "rolesanywhere",
   "route-53-domains",
   "route-53",
+  "route53-recovery-control-config",
   "route53resolver",
   "s3",
   "secrets-manager",

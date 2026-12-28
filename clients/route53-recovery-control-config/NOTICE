@@ -1,0 +1,5 @@
+The Route53 Recovery Control Config schema is derived from the Amazon Web Services Smithy model,
+licensed under Apache-2.0 (see LICENSE-AWS).
+Changes: retained operation names, version and compact request/response shapes.
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/route53-recovery-control-config/service/2020-11-02/route53-recovery-control-config-2020-11-02.json
