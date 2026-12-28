@@ -460,3 +460,6 @@ Source SHA-256: 801f795ec5f7973bcd2c6bae14dc03859c3e54e718f3e4b85b8445f47d798a68
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
 Source SHA-256: 31bdc7e3f016da77fcf2fa63fd322f2024967bdc18aabd61e971552d8b6c7dc9
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json
+Source SHA-256: 08c593e0edd815bca8112f92db6abe741a9a1d346e57a376e30a740d12560680

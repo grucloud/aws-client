@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  sesv2: { name: "SESv2", action: "ListConfigurationSets" },
   securityhub: { name: "SecurityHub", action: "ListAggregatorsV2" },
   schemas: { name: "Schemas", action: "ListDiscoverers" },
   scheduler: { name: "Scheduler", action: "ListScheduleGroups" },

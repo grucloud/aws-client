@@ -173,6 +173,7 @@ const SERVICES = [
   "service-catalog",
   "service-quotas",
   "servicediscovery",
+  "sesv2",
   "sfn",
   "sns",
   "sqs",
