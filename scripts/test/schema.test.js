@@ -129,6 +129,7 @@ test("--all selects each supported client once", () =>
       { service: "opensearch" },
       { service: "opensearchserverless" },
       { service: "organizations" },
+      { service: "osis" },
       { service: "rds" },
       { service: "redshift-serverless" },
       { service: "rekognition" },
@@ -171,7 +172,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(136)));
+  pipe([], select, size, expect(137)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

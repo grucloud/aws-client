@@ -128,6 +128,7 @@
     "@aws-sdk/client-opensearch": "3.1197.0",
     "@aws-sdk/client-opensearchserverless": "3.1197.0",
     "@aws-sdk/client-organizations": "3.1197.0",
+    "@aws-sdk/client-osis": "3.1197.0",
     "@aws-sdk/client-rds": "3.1197.0",
     "@aws-sdk/client-redshift-serverless": "3.1197.0",
     "@aws-sdk/client-rekognition": "3.1197.0",

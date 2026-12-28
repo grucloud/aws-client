@@ -409,3 +409,6 @@ Source SHA-256: 80de7e261194f38cc50cfb6b79b4d9124329af4bc607482f1ca787c4bce0b76a
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/oam/service/2022-06-10/oam-2022-06-10.json
 Source SHA-256: 52f25b52eb74ff487d23e0a22c3b978bc7dc3ae441aefef7cb091ec17197e229
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/osis/service/2022-01-01/osis-2022-01-01.json
+Source SHA-256: 51ba0f20cbbc4f2ba10769e4ebdcc468366552daff97ca295229d1ca79f84c98

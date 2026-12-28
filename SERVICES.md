@@ -1,4 +1,4 @@
-# Supported services (136)
+# Supported services (137)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -120,6 +120,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-opensearch                 | opensearch               |        111 | REST-JSON |
 | @grucloud/aws-client-opensearchserverless       | opensearchserverless     |         54 | AWS JSON  |
 | @grucloud/aws-client-organizations              | organizations            |         64 | AWS JSON  |
+| @grucloud/aws-client-osis                       | osis                     |         22 | REST-JSON |
 | @grucloud/aws-client-rds                        | rds                      |        193 | AWS Query |
 | @grucloud/aws-client-redshift-serverless        | redshiftServerless       |         70 | AWS JSON  |
 | @grucloud/aws-client-rekognition                | rekognition              |         75 | AWS JSON  |
