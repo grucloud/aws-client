@@ -191,6 +191,32 @@ test("the values of a set are the ones of the AWS SDK", () =>
     options: [undefined, { removeUndefinedValues: true }],
   }));
 
+const PROMISE = Promise.resolve(1);
+
+// Nothing waits for a promise: the functions give their result, or throw, at once.
+const UNUSUAL = [
+  PROMISE,
+  [PROMISE],
+  { a: PROMISE },
+  { set: new Set([PROMISE]) },
+  { set: new Set(["a", PROMISE]) },
+  { set: new Set([1, PROMISE]) },
+  { set: new Set([BYTES, PROMISE]) },
+  { then: "a" },
+  // A list with holes
+  // prettier-ignore
+  [, "a"],
+  { set: new Set([new String("a")]) },
+  { set: new Set([new Number(1)]) },
+];
+
+test("the unusual values have the result of the AWS SDK", () =>
+  compareAll({
+    name: "marshall",
+    values: UNUSUAL.map(objOf("value")),
+    options: OPTIONS,
+  }));
+
 test("a set with null is refused, instead of sending the text null", () =>
   assert.throws(() => ours.marshall({ set: new Set(["a", null]) }), TypeError));
 

@@ -1,27 +1,76 @@
-/* eslint-disable riocuru/prefer-get, riocuru/no-imperative-control-flow, riocuru/no-strict-equality, riocuru/no-logical-operators, riocuru/no-ternary, riocuru/no-block-arrow, riocuru/no-class, riocuru/no-multiple-params, riocuru/no-typeof, riocuru/no-inline-call-argument -- The API of the AWS SDK, which throws. It runs for each value of each item. */
-import { callProp, get, identity, isEmpty, map } from "riocuru";
+import {
+  and,
+  append,
+  assign,
+  filter,
+  filterOut,
+  first,
+  get,
+  gt,
+  identity,
+  isEmpty,
+  isFunction,
+  isIn,
+  lt,
+  map,
+  not,
+  objOf,
+  or,
+  pipe,
+  some,
+  switchCase,
+  tap,
+  tryCatch,
+} from "riocuru";
 
 // The values of JavaScript and the ones of DynamoDB, { S: "text" }, as @aws-sdk/util-dynamodb
-// converts them, with the same errors.
+// converts them, with the same errors. A value may be anything, even a promise, which riocuru
+// would wait for: it is always in a context, { data, options }.
 
-const isUnsafe = (value) =>
-  value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER;
+const fail =
+  (toMessage) =>
+  // eslint-disable-next-line riocuru/no-block-arrow -- An arrow without a block cannot throw.
+  (context) => {
+    // eslint-disable-next-line riocuru/no-imperative-control-flow -- As in the AWS SDK, at once: reject would give a promise.
+    throw new Error(toMessage(context));
+  };
+
+// Not with eq, which would wait for a promise
+const isUndefined = (value) => Object.is(value, undefined);
+
+const isNull = (value) => Object.is(value, null);
+
+// eslint-disable-next-line riocuru/no-typeof, riocuru/no-strict-equality -- riocuru has no predicate for a number and a bigint, and its other ones accept objects such as new String("a").
+const typeIs = (type) => (value) => typeof value === type;
+
+const isNumber = typeIs("number");
+
+const isBigInt = typeIs("bigint");
+
+const isText = typeIs("string");
+
+const isObject = typeIs("object");
+
+const isUnsafe = or(lt(Number.MAX_SAFE_INTEGER), gt(Number.MIN_SAFE_INTEGER));
+
+const checkPrecision = tap.if(
+  and(isNumber, or(isUnsafe, Number.isNaN)),
+  fail(
+    (number) =>
+      `NumberValue should not be initialized with an imprecise number=${number}. Use a string instead.`,
+  ),
+);
+
+const isNumberAttribute = and(isObject, (value) => "N" in value);
+
+const toText = pipe(switchCase(isNumberAttribute, get("N"), identity), String);
 
 // A number which JavaScript would round
+// eslint-disable-next-line riocuru/no-class -- The class of the AWS SDK.
 export class NumberValueImpl {
   constructor(value) {
-    this.value = String(
-      typeof value === "object" && "N" in value ? value.N : value,
-    );
-    const number = value.valueOf();
-    if (
-      typeof number === "number" &&
-      (isUnsafe(number) || Number.isNaN(number))
-    ) {
-      throw new Error(
-        `NumberValue should not be initialized with an imprecise number=${number}. Use a string instead.`,
-      );
-    }
+    this.value = toText(value);
+    checkPrecision(value.valueOf());
   }
 
   static from(value) {
@@ -45,7 +94,9 @@ export class NumberValueImpl {
   }
 }
 
-const BINARY = new Set([
+const isNumberValue = (value) => value instanceof NumberValueImpl;
+
+const BINARY = [
   "ArrayBuffer",
   "Blob",
   "Buffer",
@@ -62,206 +113,310 @@ const BINARY = new Set([
   "Float64Array",
   "BigInt64Array",
   "BigUint64Array",
-]);
+];
 
 // Not with get, which reads the entries of a Map
 const typeOf = (data) => data?.constructor?.name;
 
-const isBinary = (data) => BINARY.has(typeOf(data));
+const isBinary = (data) => BINARY.includes(typeOf(data));
 
 const toNull = () => ({ NULL: true });
 
-const checkDefined = (data) => {
-  if (data === undefined) {
-    throw new Error(
-      "Pass options.removeUndefinedValues=true to remove undefined values from map/array/set.",
-    );
-  }
-};
+// eslint-disable-next-line riocuru/prefer-get -- A stage after get would wait for a promise.
+const dataIs = (predicate) => (context) => predicate(context.data);
 
-const checkNumber = ({ data, options }) => {
-  const number = Number(data);
-  if (Number.isNaN(data.valueOf()) || Math.abs(number) === Infinity) {
-    throw new Error(`Special numeric value ${data} is not allowed`);
-  }
-  if (!options.allowImpreciseNumbers && isUnsafe(number)) {
-    const [comparison, limit] =
-      number > 0 ? ["greater", "MAX"] : ["lesser", "MIN"];
-    throw new Error(
-      `Number ${data} is ${comparison} than Number.${limit}_SAFE_INTEGER. Use NumberValue from @grucloud/aws-client-dynamodb/document.`,
-    );
-  }
-};
+const refuseUndefined = fail(
+  () =>
+    "Pass options.removeUndefinedValues=true to remove undefined values from map/array/set.",
+);
 
-const fromNumber = ({ data, options }) => {
-  const N = data.toString();
-  checkNumber({ data, options });
-  return { N };
-};
+const isSpecial = or(
+  ({ data }) => Number.isNaN(data.valueOf()),
+  pipe(get("number"), isIn([Infinity, -Infinity])),
+);
 
-const isKept =
-  ({ removeUndefinedValues }) =>
-  (value) =>
-    typeof value !== "function" &&
-    (value !== undefined || !removeUndefinedValues);
+const refuseSpecial = fail(
+  ({ data }) => `Special numeric value ${data} is not allowed`,
+);
 
-const fromArray = ({ data, options }) => ({
-  L: data.filter(isKept(options)).map((item) => convertToAttr(item, options)),
-});
+const isImprecise = and(
+  not(get("options.allowImpreciseNumbers")),
+  pipe(get("number"), isUnsafe),
+);
 
-const fromEntries = ({ entries, options }) => {
-  const keep = isKept(options);
-  return {
-    M: Object.fromEntries(
-      entries
-        .filter(([, value]) => keep(value))
-        .map(([key, value]) => [key, convertToAttr(value, options)]),
-    ),
-  };
-};
+const limitOf = switchCase(
+  pipe(get("number"), lt(0)),
+  "greater than Number.MAX_SAFE_INTEGER",
+  "lesser than Number.MIN_SAFE_INTEGER",
+);
+
+const refuseImprecise = fail(
+  (context) =>
+    `Number ${context.data} is ${limitOf(context)}. Use NumberValue from @grucloud/aws-client-dynamodb/document.`,
+);
+
+const textOf = ({ data }) => data.toString();
+
+const numberText = pipe(
+  // The text first: it has the error of null.
+  ({ data, options }) => ({
+    data,
+    options,
+    text: data.toString(),
+    number: Number(data),
+  }),
+  tap.if(isSpecial, refuseSpecial),
+  tap.if(isImprecise, refuseImprecise),
+  get("text"),
+);
+
+const fromNumber = pipe(numberText, objOf("N"));
+
+const isKept = and(
+  not(dataIs(isFunction)),
+  or(not(dataIs(isUndefined)), not(get("options.removeUndefinedValues"))),
+);
+
+// flatMap leaves out the holes of a list.
+const itemsOf = ({ data, options }) =>
+  // eslint-disable-next-line riocuru/prefer-all -- all would wait for a promise.
+  data.flatMap((item) => ({ data: item, options }));
+
+const toEntry = (context) => [context.key, convert(context)];
+
+const fromArray = pipe(
+  itemsOf,
+  filter(isKept),
+  map((context) => convert(context)),
+  objOf("L"),
+);
+
+const fromEntries = pipe(
+  ({ entries, options }) =>
+    entries.map(([key, data]) => ({ key, data, options })),
+  filter(isKept),
+  map(toEntry),
+  Object.fromEntries,
+  objOf("M"),
+);
 
 // With the inherited fields, as the AWS SDK does
+/* eslint-disable riocuru/no-block-arrow, riocuru/no-imperative-control-flow -- Only for...in gives the inherited fields. */
 const entriesOf = (data) => {
   const entries = [];
   for (const key in data) entries.push([key, data[key]]);
   return entries;
 };
+/* eslint-enable riocuru/no-block-arrow, riocuru/no-imperative-control-flow */
 
 const fromObject = ({ data, options }) =>
   fromEntries({ entries: entriesOf(data), options });
 
-// Not with String, which would send null as the text "null"
-const toTexts = map(callProp("toString"));
+const firstIs = (predicate) => pipe(first, dataIs(predicate));
 
 // The first value gives the type of the set.
-const fromValues = ({ values, options }) => {
-  const [first] = values;
-  if (first instanceof NumberValueImpl) return { NS: toTexts(values) };
-  if (typeof first === "number") {
-    return { NS: values.map((data) => fromNumber({ data, options }).N) };
-  }
-  if (typeof first === "bigint") return { NS: toTexts(values) };
-  if (typeof first === "string") return { SS: toTexts(values) };
-  if (isBinary(first)) return { BS: values };
-  throw new Error(
-    "Only Number Set (NS), Binary Set (BS) or String Set (SS) are allowed.",
-  );
-};
+const fromValues = switchCase(
+  firstIs(or(isNumberValue, isBigInt)),
+  pipe(map(textOf), objOf("NS")),
+  firstIs(isNumber),
+  pipe(map(numberText), objOf("NS")),
+  firstIs(isText),
+  pipe(map(textOf), objOf("SS")),
+  firstIs(isBinary),
+  (values) => ({ BS: values.map(dataIs(identity)) }),
+  fail(
+    () =>
+      "Only Number Set (NS), Binary Set (BS) or String Set (SS) are allowed.",
+  ),
+);
 
-const fromSet = ({ data, options }) => {
-  const values = [...data].filter(
-    (value) => value !== undefined || !options.removeUndefinedValues,
-  );
-  values.forEach(checkDefined);
-  if (values.length) return fromValues({ values, options });
-  if (options.convertEmptyValues) return toNull();
-  throw new Error("Pass a non-empty set, or options.convertEmptyValues=true.");
-};
+const refuseEmpty = fail(
+  () => "Pass a non-empty set, or options.convertEmptyValues=true.",
+);
 
-const fromSized =
-  (type) =>
+const isRemoved = and(
+  dataIs(isUndefined),
+  get("options.removeUndefinedValues"),
+);
+
+const fromSet = ({ data, options }) =>
+  pipe(
+    { data: [...data], options },
+    itemsOf,
+    filterOut(isRemoved),
+    tap.if(some(dataIs(isUndefined)), refuseUndefined),
+    switchCase(
+      not(isEmpty),
+      fromValues,
+      () => options.convertEmptyValues,
+      toNull,
+      refuseEmpty,
+    ),
+  );
+
+const isConvertedEmpty = and(
+  dataIs(isEmpty),
+  get("options.convertEmptyValues"),
+);
+
+const fromBinary = switchCase(isConvertedEmpty, toNull, ({ data }) => ({
+  B: data,
+}));
+
+const fromText = switchCase(isConvertedEmpty, toNull, ({ data }) => ({
+  S: data.toString(),
+}));
+
+const CONVERTERS = new Map([
+  ...BINARY.map((name) => [name, fromBinary]),
+  ["Array", fromArray],
+  ["Set", fromSet],
+  ["Map", ({ data, options }) => fromEntries({ entries: [...data], options })],
+  ["Object", fromObject],
+  ["Boolean", ({ data }) => ({ BOOL: data.valueOf() })],
+  ["Number", fromNumber],
+  ["BigInt", ({ data }) => ({ N: data.toString() })],
+  ["String", fromText],
+]);
+
+const hasConstructor = ({ data }) => data.constructor;
+
+const isRecord = and(
+  dataIs(isObject),
+  or(not(hasConstructor), get("options.convertClassInstanceToMap")),
+);
+
+const convertOther = switchCase(
+  dataIs(isUndefined),
+  refuseUndefined,
+  dataIs(isNull),
+  toNull,
+  // A class which extends Array
+  dataIs(Array.isArray),
+  fromArray,
+  dataIs(isNumberValue),
+  ({ data }) => data.toAttributeValue(),
+  isRecord,
+  fromObject,
+  fail(
+    ({ data }) =>
+      `Unsupported type passed: ${data}. Pass options.convertClassInstanceToMap=true to marshall typeof object as map attribute.`,
+  ),
+);
+
+// { data: "text", options } => { S: "text" }
+const convert = (context) =>
+  (CONVERTERS.get(typeOf(context.data)) ?? convertOther)(context);
+
+// { M: { a: … } } => { a: … }
+const unwrap = switchCase(
+  get("options.convertTopLevelContainer"),
+  get("attribute"),
+  get("attribute.M"),
+  get("attribute.M"),
+  get("attribute.L"),
+  get("attribute.L"),
+  get("attribute"),
+);
+
+const refuseBigInt = fail(
+  append(
+    " can't be converted to BigInt. Set options.wrapNumbers to get string value.",
+  ),
+);
+
+const toBigInt = tryCatch(BigInt, (...[, text]) => refuseBigInt(text));
+
+const isLarge = and(isUnsafe, Number.isFinite);
+
+const convertNumber = switchCase(pipe(Number, isLarge), toBigInt, Number);
+
+const toNumber = switchCase(
+  not(get("options.wrapNumbers")),
+  dataIs(convertNumber),
+  pipe(get("options.wrapNumbers"), isFunction),
+  ({ data, options: { wrapNumbers } }) => wrapNumbers(data),
+  dataIs(NumberValueImpl.from),
+);
+
+const toNatives =
+  (toNative) =>
   ({ data, options }) =>
-    isEmpty(data) && options.convertEmptyValues
-      ? toNull()
-      : { [type]: type === "S" ? data.toString() : data };
+    data.map((item) => toNative({ data: item, options }));
 
-const fromBinary = fromSized("B");
+const toSet = ({ data }) => new Set(data);
 
-const CONVERTERS = {
-  Array: fromArray,
-  Set: fromSet,
-  Map: ({ data, options }) => fromEntries({ entries: [...data], options }),
-  Object: fromObject,
-  Boolean: ({ data }) => ({ BOOL: data.valueOf() }),
-  Number: fromNumber,
-  BigInt: ({ data }) => ({ N: data.toString() }),
-  String: fromSized("S"),
-};
+const dataOf = get("data");
 
-const converterOf = ({ data, options }) => {
-  if (Array.isArray(data)) return fromArray;
-  if (data instanceof NumberValueImpl) return () => data.toAttributeValue();
-  if (isBinary(data)) return fromBinary;
-  const type = typeOf(data);
-  if (type && Object.hasOwn(CONVERTERS, type)) return CONVERTERS[type];
-  const isObject = typeof data === "object";
-  return isObject && (!data.constructor || options.convertClassInstanceToMap)
-    ? fromObject
-    : undefined;
-};
+const NATIVES = new Map([
+  ["NULL", () => null],
+  ["BOOL", dataIs(Boolean)],
+  ["N", toNumber],
+  ["B", dataOf],
+  ["S", dataOf],
+  ["L", (context) => toNatives(toNative)(context)],
+  [
+    "M",
+    ({ data, options }) =>
+      pipe(
+        data,
+        Object.entries,
+        map(([key, item]) => [key, toNative({ data: item, options })]),
+        Object.fromEntries,
+      ),
+  ],
+  ["NS", (context) => new Set(toNatives(toNumber)(context))],
+  ["BS", toSet],
+  ["SS", toSet],
+]);
+
+const refuseWithoutValue = fail(
+  ({ data }) => `No value defined: ${JSON.stringify(data)}`,
+);
+
+const refuseType = fail(({ type }) => `Unsupported type passed: ${type}`);
+
+const isDefined = not(isUndefined);
+
+const hasValue = ([, value]) => isDefined(value);
+
+const convertEntry = ({ entry: [type, data], options }) =>
+  (NATIVES.get(type) ?? refuseType)({ type, data, options });
+
+// { data: { S: "text" }, options } => "text"
+const toNative = pipe(
+  ({ data, options }) => ({
+    data,
+    options,
+    entry: Object.entries(data).find(hasValue),
+  }),
+  switchCase(get("entry"), convertEntry, refuseWithoutValue),
+);
+
+/* eslint-disable riocuru/no-multiple-params -- The API of the AWS SDK. */
 
 // "text" => { S: "text" }
-export const convertToAttr = (data, options) => {
-  checkDefined(data);
-  if (data === null) return toNull();
-  const context = { data, options: options ?? {} };
-  const converter = converterOf(context);
-  if (!converter) {
-    throw new Error(
-      `Unsupported type passed: ${data}. Pass options.convertClassInstanceToMap=true to marshall typeof object as map attribute.`,
-    );
-  }
-  return converter(context);
-};
+export const convertToAttr = (data, options) =>
+  convert({ data, options: { ...options } });
 
 // { a: 1 } => { a: { N: "1" } }, the item of a table
-export const marshall = (data, options) => {
-  const attribute = convertToAttr(data, options);
-  return options?.convertTopLevelContainer
-    ? attribute
-    : (attribute.M ?? attribute.L ?? attribute);
-};
-
-const toBigInt = (text) => {
-  try {
-    return BigInt(text);
-  } catch {
-    throw new Error(
-      `${text} can't be converted to BigInt. Set options.wrapNumbers to get string value.`,
-    );
-  }
-};
-
-const toNumber = (text, { wrapNumbers }) => {
-  if (typeof wrapNumbers === "function") return wrapNumbers(text);
-  if (wrapNumbers) return NumberValueImpl.from(text);
-  const number = Number(text);
-  return isUnsafe(number) && Number.isFinite(number) ? toBigInt(text) : number;
-};
-
-const NATIVES = {
-  NULL: () => null,
-  BOOL: Boolean,
-  N: toNumber,
-  B: identity,
-  S: identity,
-  L: (list, options) => list.map((item) => convertToNative(item, options)),
-  M: (map, options) =>
-    Object.fromEntries(
-      Object.entries(map).map(([key, value]) => [
-        key,
-        convertToNative(value, options),
-      ]),
-    ),
-  NS: (list, options) => new Set(list.map((item) => toNumber(item, options))),
-  BS: (list) => new Set(list),
-  SS: (list) => new Set(list),
-};
+export const marshall = (data, options) =>
+  unwrap({
+    attribute: convertToAttr(data, options),
+    options: { ...options },
+  });
 
 // { S: "text" } => "text"
-export const convertToNative = (data, options) => {
-  const entry = Object.entries(data).find(([, value]) => value !== undefined);
-  if (!entry) throw new Error(`No value defined: ${JSON.stringify(data)}`);
-  const [type, value] = entry;
-  if (!Object.hasOwn(NATIVES, type)) {
-    throw new Error(`Unsupported type passed: ${type}`);
-  }
-  return NATIVES[type](value, options ?? {});
-};
+export const convertToNative = (data, options) =>
+  toNative({ data, options: { ...options } });
 
 // { a: { N: "1" } } => { a: 1 }
 export const unmarshall = (data, options) =>
   convertToNative(
-    options?.convertWithoutMapWrapper ? data : { M: data },
+    switchCase(
+      () => options?.convertWithoutMapWrapper,
+      data,
+      () => ({ M: data }),
+    )(),
     options,
   );
