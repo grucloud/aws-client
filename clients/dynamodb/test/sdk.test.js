@@ -4,7 +4,11 @@ import { dynamodb } from "@grucloud/aws-client-dynamodb/all";
 import * as v3 from "@grucloud/aws-client-dynamodb/v3";
 import * as bindings from "../operations.js";
 import { toModel } from "../../../test/model.js";
-import { compareOperations, compareRegions } from "../../../test/sdk.js";
+import {
+  compareErrors,
+  compareOperations,
+  compareRegions,
+} from "../../../test/sdk.js";
 import {
   asClient,
   compareDefaults,
@@ -24,6 +28,9 @@ test("DynamoDB uses the endpoints of the AWS SDK in every partition", () =>
 test("DynamoDB searches at the endpoints of the AWS SDK", () =>
   compareRegions({ ...options, action: "SearchVectors", isJson: true }));
 
+test("DynamoDB gives the errors of the AWS SDK for every code", () =>
+  compareErrors({ ...options, model, action: "ListTables", format: "json" }));
+
 const v3Options = {
   ...options,
   v3,
@@ -38,3 +45,6 @@ test("DynamoDB v3 has the exceptions of the AWS SDK", () =>
 
 test("DynamoDB v3 fills the same missing fields as the AWS SDK", () =>
   compareDefaults({ ...v3Options, model }));
+
+test("DynamoDB v3 gives the errors of the AWS SDK for every code", () =>
+  compareErrors({ ...v3Options, model, action: "ListTables", format: "json" }));

@@ -11,6 +11,7 @@ import {
   compareRegions,
   compareSignature,
 } from "../../../test/sdkRestJson.js";
+import { compareErrors } from "../../../test/sdk.js";
 import { asClient, compareExceptions } from "../../../test/v3.js";
 
 const model = toModel(bindings);
@@ -44,6 +45,9 @@ test("Lambda signs an ARN in the path as the AWS SDK does", () =>
     search: "?tagKeys=b%20c&tagKeys=a&Qualifier=%24LATEST",
   }));
 
+test("Lambda gives the errors of the AWS SDK for every code", () =>
+  compareErrors({ ...options, action: "ListFunctions", format: "json" }));
+
 const v3Options = {
   ...options,
   v3,
@@ -58,3 +62,6 @@ test("Lambda v3 sends every operation without its optional fields", () =>
 
 test("Lambda v3 has the exceptions of the AWS SDK", () =>
   compareExceptions(v3Options));
+
+test("Lambda v3 gives the errors of the AWS SDK for every code", () =>
+  compareErrors({ ...v3Options, action: "ListFunctions", format: "json" }));

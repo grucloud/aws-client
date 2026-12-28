@@ -20,6 +20,7 @@ import {
   unless,
   when,
 } from "riocuru";
+import { encodeCustomerKeys } from "./customerKey.js";
 import { missing, toBytes } from "./query.js";
 import { toPairs, toXml } from "./restXmlEncode.js";
 import { toUrl } from "./restXmlUrl.js";
@@ -155,11 +156,6 @@ const hasChecksum = pipe(
 
 const ALGORITHM = "x-amz-sdk-checksum-algorithm";
 
-const wantsChecksum = or(
-  get("operation.checksum"),
-  eq(get(["headers", ALGORITHM]), "SHA256"),
-);
-
 const takesChecksum = eq(
   get(["operation", "input", "headers", "ChecksumAlgorithm:" + ALGORITHM]),
   0,
@@ -169,6 +165,13 @@ const hasOwnChecksum = pipe(
   get("headers"),
   keys,
   some(callProp("startsWith", "x-amz-checksum-")),
+);
+
+// ContentMD5 is enough for an operation which needs a checksum, but not when the input also
+// asks for one.
+const wantsChecksum = or(
+  and(get("operation.checksum"), not(hasChecksum)),
+  and(eq(get(["headers", ALGORITHM]), "SHA256"), not(hasOwnChecksum)),
 );
 
 // The algorithm of the input, or CRC32 as the AWS SDK does
@@ -210,7 +213,7 @@ const addAnyChecksum = pipe(
 
 // S3 accepts any algorithm: this digest is already there for the signature.
 const addChecksum = when(
-  and(wantsChecksum, not(hasChecksum)),
+  wantsChecksum,
   assign({
     headers: ({ headers, digest }) => ({
       ...headers,
@@ -239,6 +242,7 @@ const withStream = pipe(
 );
 
 export const toRequest = pipe(
+  assign({ input: pipe(get("input"), encodeCustomerKeys) }),
   assign({ template: get("operation.http.1"), query: toQuery, body: toBody }),
   assign({
     url: toUrl,

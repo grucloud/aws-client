@@ -9,8 +9,11 @@ import {
   all,
   assign,
   forEach,
+  isEmpty,
   isPlainObject,
   switchCase,
+  tap,
+  unless,
   eq,
   size,
   omit,
@@ -199,36 +202,56 @@ const summary = ({ request, output }) =>
     assign({ output: () => pipe(output, omit(["$metadata"])) }),
   );
 
-const ours = ({ client, region, action, input, reply, status, keep }) =>
+const ours = ({
+  client,
+  region,
+  action,
+  input,
+  reply,
+  status,
+  headers,
+  keep,
+}) =>
   client({
     ...config,
+    maxAttempts: 1,
     region,
     fetch: (...[{ host, pathname }, options]) =>
       pipe(
         { host, path: pathname, ...options },
         keep,
-        () => new Response(reply, { status }),
+        () => new Response(reply, { status, headers }),
       ),
   })(action, input);
 
-const sdkResponse = ({ reply, status = 200 }) => ({
+const sdkResponse = ({ reply, status = 200, headers = {} }) => ({
   response: {
     statusCode: status,
-    headers: {},
+    headers,
     body: Readable.from([Buffer.from(reply)]),
   },
 });
 
-const theirs = ({ Client, Command, region, input, reply, status, keep }) =>
+const theirs = ({
+  Client,
+  Command,
+  region,
+  input,
+  reply,
+  status,
+  headers: answered,
+  keep,
+}) =>
   new Client({
     ...config,
+    maxAttempts: 1,
     region,
     requestHandler: {
       handle: ({ hostname, path, headers, body }) =>
         pipe(
           { host: hostname, path, headers, body },
           keep,
-          () => ({ reply, status }),
+          () => ({ reply, status, headers: answered }),
           sdkResponse,
         ),
     },
@@ -330,50 +353,126 @@ export const compareRegions = ({
     ),
   );
 
-const failure = pipe(
-  tag("Code"),
-  (code) => code + tag("Message")("reason"),
-  tag("Error"),
-  tag("ErrorResponse"),
-);
+const inHeader = (code) => ({
+  headers: { "x-amzn-errortype": code },
+  reply: JSON.stringify({ message: "reason", Detail: "more" }),
+});
 
-const errorOf = (options) => (send) =>
-  pipe({ ...options, send }, tryCatch(run, pick(["name", "message", "Code"])));
+const inBody = (content) => ({
+  reply: JSON.stringify({ Message: "reason", Detail: "more", ...content }),
+});
+
+const inXml = (fields) => (code) =>
+  pipe(
+    { Code: code, Message: "reason", ...fields },
+    Object.entries,
+    map(([name, value]) => tag(name)(value)),
+    join,
+    tag("Error"),
+  );
+
+const toReply = (reply) => [{ reply }];
+
+// The answers which give a code, by protocol
+const FAILURES = {
+  // This client also keeps the fields which are not in the model.
+  query: pipe(inXml({ Type: "Sender" }), tag("ErrorResponse"), toReply),
+  ec2: pipe(inXml({ Detail: "more" }), tag("Errors"), tag("Response"), toReply),
+  restXml: pipe(inXml({ Detail: "more", RequestId: "id" }), toReply),
+  json: (code) => [
+    inHeader(code),
+    inHeader(code + ":http://internal.amazon.com/coral/"),
+    inBody({ __type: "com.amazonaws.test#" + code }),
+    inBody({ code }),
+  ],
+};
+
+const describeError = (error) =>
+  pipe(
+    error,
+    all({
+      name: get("name"),
+      message: get("message"),
+      requestId: get("$metadata.requestId"),
+      type: get("constructor.name"),
+    }),
+    (described) => ({ ...error, ...described }),
+  );
+
+// The functions, such as sns, have no class of errors.
+const comparable = (isV3) =>
+  pipe(
+    omit(["$metadata"]),
+    unless(() => isV3, omit(["$fault", "$retryable", "type"])),
+    // Without the fields which are undefined
+    JSON.stringify,
+    JSON.parse,
+  );
+
+const errorOf = ({ isV3, ...options }) =>
+  pipe(
+    (send) => ({ ...options, send }),
+    tryCatch(
+      pipe(run, () => ({})),
+      describeError,
+    ),
+    comparable(isV3),
+  );
 
 const compareError =
-  ({ sdk, name, action, ...options }) =>
+  ({ sdk, v3, name, action, format, ...options }) =>
   (code) =>
     pipe(
-      [ours, theirs],
-      map(
-        errorOf({
-          ...options,
-          action,
-          region: config.region,
-          input: {},
-          status: 400,
-          reply: failure(code),
-          Client: sdk[name],
-          Command: sdk[action + "Command"],
-        }),
+      code,
+      FAILURES[format],
+      map((failure) => ({
+        ...options,
+        ...failure,
+        action,
+        isV3: v3,
+        region: config.region,
+        input: {},
+        status: 400,
+        Client: sdk[name],
+        Command: sdk[action + "Command"],
+      })),
+      forEach((options) =>
+        pipe(
+          [ours, theirs],
+          map(errorOf(options)),
+          tap(([{ name }]) => assert.ok(name)),
+          ([actual, expected]) => assert.deepEqual(actual, expected, code),
+        ),
       ),
-      ([actual, expected]) => assert.deepEqual(actual, expected, code),
     );
 
-// The names of the errors: the codes of the model, and the ones derived from every
-// error class of the AWS SDK, to find a code missing from the model.
-export const compareErrors = ({ model, sdk, ...options }) =>
+const isException = and(
+  ([, value]) => value?.prototype instanceof Error,
+  // The base class of the errors of a service
+  not(([name]) => name.endsWith("ServiceException")),
+);
+
+// EC2 has no class of errors.
+const checkFound = (format) =>
+  pipe(isEmpty, (isNothing) => assert.equal(isNothing, format in NO_CLASS));
+
+const NO_CLASS = { ec2: true };
+
+// The names, the messages, the fields and the classes of the errors: the codes of the model, and
+// the ones derived from every error class of the AWS SDK, to find a code missing from the model.
+// format: "query", "ec2", "json" or "restXml"
+export const compareErrors = ({
+  model = {},
+  sdk,
+  format = "query",
+  ...options
+}) =>
   pipe(
     sdk,
-    keys,
-    filter(
-      and(
-        callProp("endsWith", "Exception"),
-        // The base class of the errors of a service
-        not(callProp("endsWith", "ServiceException")),
-      ),
-    ),
-    flatMap((name) => [name, name.replace(/Exception$/, "")]),
+    Object.entries,
+    filter(isException),
+    tap(checkFound(format)),
+    flatMap(([name]) => [name, name.replace(/Exception$/, "")]),
     (names) => [...keys(model.errors), ...names, "NotInTheModel"],
-    forEach(compareError({ sdk, ...options })),
+    forEach(compareError({ sdk, format, ...options })),
   );

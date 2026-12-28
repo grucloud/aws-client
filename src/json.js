@@ -195,7 +195,7 @@ const failed = ({
     message: content.message ?? content.Message,
     name,
     details: {
-      ...pipe(content, omit(["message", "Message", "code", "__type"])),
+      ...pipe(content, omit(["message", "Message"])),
       ...convertedDetails({ errorShapes, name, response, content }),
     },
     metadata,

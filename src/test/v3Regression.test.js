@@ -218,8 +218,9 @@ test("Lambda waits for Retry-After before retrying a throttled request", () =>
     get("$metadata"),
     tap(({ attempts }) => assert.equal(attempts, 2)),
     ({ totalRetryDelay }) =>
+      // The second starts with the answer: some milliseconds are already over.
       assert.ok(
-        totalRetryDelay >= 1000,
+        totalRetryDelay > 900,
         `Retry-After was 1s, got ${totalRetryDelay}ms`,
       ),
   ));

@@ -1,13 +1,15 @@
 import { operationOf } from "../src/schema.js";
 import assert from "node:assert/strict";
+import { hash } from "node:crypto";
+import { crc32 } from "node:zlib";
 import { Readable } from "node:stream";
 import {
   all,
+  and,
   assign,
   callProp,
   eq,
   filterOut,
-  first,
   forEach,
   get,
   identity,
@@ -19,6 +21,7 @@ import {
   not,
   or,
   pipe,
+  set,
   some,
   switchCase,
   unless,
@@ -74,10 +77,6 @@ const sample = switchCase(
   (type) => pipe(values, get([type])),
 );
 
-// The SDK checks or computes these fields: another checksum, the MD5 of a customer key.
-const isComputed = ([name]) =>
-  /^Checksum|SSECustomerKey|^Content(Length|MD5)$/.test(name);
-
 const has = (label) => pipe(get("http.1"), includes(label));
 
 const payloadSample = switchCase(
@@ -85,6 +84,21 @@ const payloadSample = switchCase(
   () => [],
   ([key, type]) => [[key, sample(type)]],
 );
+
+// The client computes a checksum, unless the input has one.
+const isChecksum = ([name]) =>
+  /^(Checksum(?!Algorithm|Mode|Type)|ContentMD5$)/.test(name);
+
+const withChecksums = (algorithm) =>
+  pipe(
+    filterOut(and(() => algorithm, isChecksum)),
+    Object.fromEntries,
+    when(
+      get("ChecksumAlgorithm"),
+      assign({ ChecksumAlgorithm: () => algorithm ?? "SHA256" }),
+    ),
+    when(get("ChecksumMode"), set("ChecksumMode", "ENABLED")),
+  );
 
 const inputOf = pipe(
   all([
@@ -109,8 +123,6 @@ const inputOf = pipe(
     pipe(get("input.body", {}), structure, Object.entries),
   ]),
   callProp("flat"),
-  filterOut(isComputed),
-  Object.fromEntries,
 );
 
 const tag =
@@ -168,13 +180,15 @@ const bodyOfEvent = switchCase(
   pipe((shape) => ({ name: "Event", type: shape[1] ?? shape }), xml),
 );
 
+const CONTENT = "the content";
+
 const replyOf = switchCase(
   get("output.events"),
   eventsReply(bodyOfEvent),
   get("unwrapped"),
   () => location,
   or(eq(get("output.payload.1"), 0), eq(get("output.payload.1"), 4)),
-  "the content",
+  CONTENT,
   get("output.payload"),
   pipe(get("output.payload"), all({ name: last, type: get(1) }), xml),
   get("output.body"),
@@ -205,25 +219,48 @@ const replyHeaders = pipe(
     pipe(get("prefix"), prefixHeaders),
   ]),
   callProp("flat"),
-  // The SDK verifies the checksum.
-  filterOut(pipe(first, callProp("startsWith", "x-amz-checksum-"))),
   Object.fromEntries,
+  // The checksum which is verified first: the other ones are not the ones of the content.
+  when(
+    get(["x-amz-checksum-sha256"]),
+    assign({ "x-amz-checksum-sha256": () => pipe(CONTENT, digest("sha256")) }),
+  ),
 );
 
-// The SDK computes a CRC32, and its signature is in the headers.
 const isIgnored = ([name]) =>
-  /^(x-amz-(checksum-.*|sdk-checksum-algorithm|date|content-sha256|user-agent)|content-(md5|length)|amz-sdk-.*|user-agent|host|authorization)$/.test(
+  /^(x-amz-(date|content-sha256|user-agent)|content-length|amz-sdk-.*|user-agent|host|authorization)$/.test(
     name,
   );
 
-const headersOf = pipe(
-  get("headers"),
-  Object.entries,
-  map(([name, value]) => [name.toLowerCase(), String(value)]),
-  filterOut(isIgnored),
-  map(([name, value]) => [name, value.replace(".000Z", "Z")]),
-  Object.fromEntries,
-);
+const digest = (algorithm) => (body) => hash(algorithm, body, "base64");
+
+const toBytes = (number) =>
+  Uint8Array.of(...[24, 16, 8, 0].map((shift) => number >>> shift));
+
+const DIGESTS = {
+  "content-md5": digest("md5"),
+  "x-amz-checksum-sha1": digest("sha1"),
+  "x-amz-checksum-sha256": digest("sha256"),
+  "x-amz-checksum-crc32": pipe(crc32, toBytes, callProp("toBase64")),
+};
+
+// The elements of the two bodies are not in the same order: each checksum is the one of its body.
+const hideChecksum = (body = "") =>
+  when(
+    eq(get(1), ([name]) => DIGESTS[name]?.(body)),
+    ([name]) => [name, "the one of the body"],
+  );
+
+const headersOf = ({ headers, body }) =>
+  pipe(
+    headers,
+    Object.entries,
+    map(([name, value]) => [name.toLowerCase(), String(value)]),
+    filterOut(isIgnored),
+    map(hideChecksum(body)),
+    map(([name, value]) => [name, value.replace(".000Z", "Z")]),
+    Object.fromEntries,
+  );
 
 const scope = pipe(
   get("headers.authorization", ""),
@@ -275,9 +312,10 @@ const requestOf = ({ host, pathname, searchParams }) => ({
 const toResponse = ({ reply, headers }) =>
   pipe(reply, unless(Boolean, null), (body) => new Response(body, { headers }));
 
-const ours = ({ client, region, action, input, keep, ...reply }) =>
+const ours = ({ client, region, action, input, mode, keep, ...reply }) =>
   client({
     ...config,
+    requestChecksumCalculation: mode,
     region,
     fetch: (...[url, options]) =>
       pipe(
@@ -298,11 +336,11 @@ const sdkResponse = ({ reply, headers }) => ({
   },
 });
 
-const theirs = ({ Client, Command, region, input, keep, ...reply }) =>
+const theirs = ({ Client, Command, region, input, mode, keep, ...reply }) =>
   new Client({
     ...config,
     region,
-    requestChecksumCalculation: "WHEN_REQUIRED",
+    requestChecksumCalculation: mode,
     requestHandler: {
       handle: ({ hostname, ...request }) =>
         pipe({ ...request, host: hostname }, keep, () => reply, sdkResponse),
@@ -334,7 +372,8 @@ const run = ({ send, requests = [], ...options }) =>
     summary,
   );
 
-const compare = ({ sdk, name, action, operation, ...options }) =>
+// algorithm: the checksum to compute, instead of the ones of the input
+const compare = ({ sdk, name, action, operation, algorithm, ...options }) =>
   pipe(
     [ours, theirs],
     map((send) =>
@@ -342,7 +381,7 @@ const compare = ({ sdk, name, action, operation, ...options }) =>
         ...options,
         send,
         action,
-        input: inputOf(operation),
+        input: pipe(operation, inputOf, withChecksums(algorithm)),
         reply: replyOf(operation),
         headers: replyHeaders(operation),
         Client: sdk[name],
@@ -353,7 +392,11 @@ const compare = ({ sdk, name, action, operation, ...options }) =>
   );
 
 // Every operation, with all the fields of its input and of its output
-export const compareOperations = ({ model, ...options }) =>
+export const compareOperations = ({
+  model,
+  mode = "WHEN_REQUIRED",
+  ...options
+}) =>
   pipe(
     model,
     operationOf,
@@ -365,7 +408,7 @@ export const compareOperations = ({ model, ...options }) =>
         map((action) => [action, lookup(action)]),
       ),
     forEach(([action, operation]) =>
-      compare({ ...options, region: config.region, action, operation }),
+      compare({ ...options, mode, region: config.region, action, operation }),
     ),
   );
 

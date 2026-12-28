@@ -3,23 +3,25 @@ import { metadataOf } from "./metadata.js";
 import { serviceError, unreadable } from "./serviceError.js";
 import { SaxesParser } from "saxes";
 import {
-  pipe,
+  all,
+  and,
   assign,
+  callProp,
   eq,
-  get,
-  map,
   filter,
+  find,
+  get,
+  isEmpty,
   isPlainObject,
+  last,
+  map,
+  not,
+  objOf,
+  pipe,
+  size,
   switchCase,
   tap,
-  callProp,
   tryCatch,
-  find,
-  last,
-  size,
-  isEmpty,
-  and,
-  not,
 } from "riocuru";
 
 const element = ({ name, attributes }) => ({
@@ -122,6 +124,17 @@ export const detailsOf = pipe(
 export const messageOf = ({ node, root }) =>
   text("Message")(node) ?? pipe(root, get("text", ""), callProp("trim"));
 
+// As in the AWS SDK, these fields are also in Error.
+const repeated = switchCase(
+  text("Code"),
+  pipe(
+    all({ Type: text("Type"), Code: text("Code"), Message: text("Message") }),
+    filter(Boolean),
+    objOf("Error"),
+  ),
+  () => ({}),
+);
+
 const failed = ({
   root,
   metadata,
@@ -133,7 +146,7 @@ const failed = ({
     message: messageOf({ node: error, root }),
     name: errorName({ errors, code }),
     code,
-    details: detailsOf(error),
+    details: { ...detailsOf(error), ...repeated(error) },
     metadata,
   });
 

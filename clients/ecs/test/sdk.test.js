@@ -4,7 +4,11 @@ import { ecs } from "@grucloud/aws-client-ecs/all";
 import * as v3 from "@grucloud/aws-client-ecs/v3";
 import * as bindings from "../operations.js";
 import { toModel } from "../../../test/model.js";
-import { compareOperations, compareRegions } from "../../../test/sdk.js";
+import {
+  compareErrors,
+  compareOperations,
+  compareRegions,
+} from "../../../test/sdk.js";
 import {
   asClient,
   compareDefaults,
@@ -21,6 +25,9 @@ test("ECS sends and decodes every operation as the AWS SDK does", () =>
 test("ECS uses the endpoints of the AWS SDK in every partition", () =>
   compareRegions({ ...options, action: "ListClusters", isJson: true }));
 
+test("ECS gives the errors of the AWS SDK for every code", () =>
+  compareErrors({ ...options, model, action: "ListClusters", format: "json" }));
+
 const v3Options = {
   ...options,
   v3,
@@ -35,3 +42,11 @@ test("ECS v3 has the exceptions of the AWS SDK", () =>
 
 test("ECS v3 fills the same missing fields as the AWS SDK", () =>
   compareDefaults({ ...v3Options, model }));
+
+test("ECS v3 gives the errors of the AWS SDK for every code", () =>
+  compareErrors({
+    ...v3Options,
+    model,
+    action: "ListClusters",
+    format: "json",
+  }));

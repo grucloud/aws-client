@@ -3,7 +3,11 @@ import * as sdk from "@aws-sdk/client-ec2";
 import { ec2 } from "@grucloud/aws-client-ec2/all";
 import * as bindings from "../operations.js";
 import { toModel } from "../../../test/model.js";
-import { compareOperations, compareRegions } from "../../../test/sdk.js";
+import {
+  compareErrors,
+  compareOperations,
+  compareRegions,
+} from "../../../test/sdk.js";
 import * as v3 from "@grucloud/aws-client-ec2/v3";
 import {
   asClient,
@@ -36,6 +40,14 @@ test("EC2 sends and decodes every operation as the AWS SDK does", () =>
 test("EC2 uses the endpoints of the AWS SDK in every partition", () =>
   compareRegions({ ...options, action: "DescribeRegions" }));
 
+test("EC2 gives the errors of the AWS SDK for every code", () =>
+  compareErrors({
+    ...options,
+    model,
+    action: "DescribeRegions",
+    format: "ec2",
+  }));
+
 const v3Options = {
   ...options,
   v3,
@@ -51,3 +63,11 @@ test("EC2 v3 has the exceptions of the AWS SDK", () =>
 // The SDK also signs a URL for CopySnapshot.
 test("EC2 v3 fills the same missing fields as the AWS SDK", () =>
   compareDefaults({ ...v3Options, model, except: ["CopySnapshot"] }));
+
+test("EC2 v3 gives the errors of the AWS SDK for every code", () =>
+  compareErrors({
+    ...v3Options,
+    model,
+    action: "DescribeRegions",
+    format: "ec2",
+  }));

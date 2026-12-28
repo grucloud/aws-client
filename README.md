@@ -242,6 +242,8 @@ These are different on purpose:
 - With an `endpoint`, the requests of IAM and of Account are signed for the region which serves them, `us-east-1`. The AWS
   SDK signs them for the region of the client.
 - The regions `aws-global`, `aws-cn-global` and `aws-us-gov-global` are not supported: use a real one.
+- The errors of EC2, IAM, SNS and STS have the `requestId` of the answer when it is not in its headers, and all the
+  fields of the answer. The AWS SDK leaves out the ones which are not in the model of an exception.
 - An error of AWS without a message has `HTTP 403` as its message, where the AWS SDK has `UnknownError`.
 
 ## Workspaces

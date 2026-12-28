@@ -130,13 +130,19 @@ const parseBody = ({ response, source }) =>
 const nameOfStatus = ({ httpStatusCode }) =>
   pipe({ 404: "NotFound" }, get([httpStatusCode]));
 
+// The id of the headers, or the one of the answer
+const withRequestId = ({ root, metadata }) => ({
+  ...metadata,
+  requestId: metadata.requestId ?? text("RequestId")(root),
+});
+
 const failed = ({ root, metadata, code = text("Code")(root) }) =>
   serviceError({
     message: messageOf({ node: root, root }),
     name: code ?? nameOfStatus(metadata),
     code,
     details: detailsOf(root),
-    metadata,
+    metadata: withRequestId({ root, metadata }),
   });
 
 const fromRoot = switchCase(
