@@ -1,4 +1,4 @@
-# Supported services (135)
+# Supported services (136)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -116,6 +116,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-neptune                    | neptune                  |         71 | AWS Query |
 | @grucloud/aws-client-network-firewall           | networkFirewall          |         72 | AWS JSON  |
 | @grucloud/aws-client-networkmanager             | networkmanager           |        132 | REST-JSON |
+| @grucloud/aws-client-oam                        | oam                      |         15 | REST-JSON |
 | @grucloud/aws-client-opensearch                 | opensearch               |        111 | REST-JSON |
 | @grucloud/aws-client-opensearchserverless       | opensearchserverless     |         54 | AWS JSON  |
 | @grucloud/aws-client-organizations              | organizations            |         64 | AWS JSON  |

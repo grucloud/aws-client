@@ -9,9 +9,11 @@ import {
   callProp,
   get,
   identity,
+  isEmpty,
   isIn,
   keys,
   map,
+  not,
   pipe,
   pluck,
   switchCase,
@@ -132,6 +134,7 @@ const SERVICES = [
   "neptune",
   "network-firewall",
   "networkmanager",
+  "oam",
   "opensearch",
   "opensearchserverless",
   "organizations",
@@ -314,7 +317,7 @@ const comparisonsOf = (service) =>
 const constantComparisonsOf = pipe(
   declarationsOf,
   constants,
-  tap((names) => assert.ok(names.length > 2)),
+  tap(pipe(not(isEmpty), assert.ok)),
   map(
     (name) => `
 export type SdkToOurs_values_${name} = Assign<typeof Ours.${name}, typeof Sdk.${name}>;

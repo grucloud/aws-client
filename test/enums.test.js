@@ -140,6 +140,7 @@ const SERVICES = [
   "neptune",
   "network-firewall",
   "networkmanager",
+  "oam",
   "opensearch",
   "opensearchserverless",
   "organizations",
