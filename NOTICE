@@ -46,3 +46,6 @@ Source SHA-256: 6b434c67b06a084b647fee698fa45f6961a889be0d3eda78759f55b69d343695
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/sfn/service/2016-11-23/sfn-2016-11-23.json
 Source SHA-256: 38dd64c074f5c05320978970dafa6e0f199ab2e33b6065232002e8a603c5f6ed
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/secrets-manager/service/2017-10-17/secrets-manager-2017-10-17.json
+Source SHA-256: a762c0e0f4190250cc1e6d8df1a731fa9d26b172f252f7da387a6eef1c94e26d

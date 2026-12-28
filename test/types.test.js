@@ -33,6 +33,7 @@ const SERVICES = [
   "lambda",
   "route-53",
   "s3",
+  "secrets-manager",
   "sfn",
   "sns",
   "sqs",

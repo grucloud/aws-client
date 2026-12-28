@@ -1,32 +1,32 @@
 # aws-client
 
-AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
 
-| Import                                 | Factory          | Operations |
-| -------------------------------------- | ---------------- | ---------: |
-| @grucloud/aws-client-s3                | s3               |        114 |
-| @grucloud/aws-client-sns               | sns              |         42 |
-| @grucloud/aws-client-ec2               | ec2              |        869 |
-| @grucloud/aws-client-iam               | iam              |        210 |
-| @grucloud/aws-client-sts               | sts              |         15 |
-| @grucloud/aws-client-account           | account          |         21 |
-| @grucloud/aws-client-dynamodb          | dynamodb         |         62 |
-| @grucloud/aws-client-ecs               | ecs              |         88 |
-| @grucloud/aws-client-lambda            | lambda           |         99 |
-| @grucloud/aws-client-sqs               | sqs              |         23 |
-| @grucloud/aws-client-route-53          | route53          |         83 |
-| @grucloud/aws-client-api-gateway       | apiGateway       |        124 |
-| @grucloud/aws-client-cloudwatch-logs   | cloudwatchLogs   |        118 |
-| @grucloud/aws-client-cloudwatch-events | cloudwatchEvents |         51 |
-| @grucloud/aws-client-sfn               | sfn              |         37 |
+| Import                                 | Factory          | Operations | Protocol  |
+| -------------------------------------- | ---------------- | ---------: | --------- |
+| @grucloud/aws-client-s3                | s3               |        114 | REST-XML  |
+| @grucloud/aws-client-sns               | sns              |         42 | AWS Query |
+| @grucloud/aws-client-ec2               | ec2              |        869 | AWS Query |
+| @grucloud/aws-client-iam               | iam              |        210 | AWS Query |
+| @grucloud/aws-client-sts               | sts              |         15 | AWS Query |
+| @grucloud/aws-client-account           | account          |         21 | REST-JSON |
+| @grucloud/aws-client-dynamodb          | dynamodb         |         62 | AWS JSON  |
+| @grucloud/aws-client-ecs               | ecs              |         88 | AWS JSON  |
+| @grucloud/aws-client-lambda            | lambda           |         99 | REST-JSON |
+| @grucloud/aws-client-sqs               | sqs              |         23 | AWS JSON  |
+| @grucloud/aws-client-route-53          | route53          |         83 | REST-XML  |
+| @grucloud/aws-client-api-gateway       | apiGateway       |        124 | REST-JSON |
+| @grucloud/aws-client-cloudwatch-logs   | cloudwatchLogs   |        118 | AWS JSON  |
+| @grucloud/aws-client-cloudwatch-events | cloudwatchEvents |         51 | AWS JSON  |
+| @grucloud/aws-client-sfn               | sfn              |         37 | AWS JSON  |
+| @grucloud/aws-client-secrets-manager   | secretsManager   |         26 | AWS JSON  |
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
-S3 and Route 53 use the REST-XML protocol, Account, Lambda and API Gateway REST-JSON, DynamoDB, ECS, SQS, CloudWatch Logs
-and CloudWatch Events AWS JSON, the others AWS Query. The counts describe model coverage: every operation is compared with the AWS SDK,
+The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
 [S3](clients/s3/README.md) and [DynamoDB](clients/dynamodb/README.md) for what their clients do not support.
 
