@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  cloudwatch: { name: "CloudWatch", action: "ListAlarmMuteRules" },
   cloudsearch: { name: "CloudSearch", action: "DescribeDomains" },
   cloudformation: { name: "CloudFormation", action: "ListExports" },
   budgets: { name: "Budgets", action: "DescribeBudgets" },

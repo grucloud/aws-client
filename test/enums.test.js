@@ -60,6 +60,7 @@ const SERVICES = [
   "cloudtrail",
   "cloudwatch-events",
   "cloudwatch-logs",
+  "cloudwatch",
   "codeartifact",
   "codebuild",
   "codecommit",

@@ -1,4 +1,4 @@
-# Supported services (104)
+# Supported services (105)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -34,6 +34,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-cloudhsm-v2               | cloudhsmV2              |         18 | AWS JSON  |
 | @grucloud/aws-client-cloudsearch               | cloudsearch             |         26 | AWS Query |
 | @grucloud/aws-client-cloudtrail                | cloudtrail              |         60 | AWS JSON  |
+| @grucloud/aws-client-cloudwatch                | cloudwatch              |         59 | AWS JSON  |
 | @grucloud/aws-client-cloudwatch-events         | cloudwatchEvents        |         51 | AWS JSON  |
 | @grucloud/aws-client-cloudwatch-logs           | cloudwatchLogs          |        118 | AWS JSON  |
 | @grucloud/aws-client-codeartifact              | codeartifact            |         48 | REST-JSON |

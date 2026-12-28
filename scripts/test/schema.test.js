@@ -43,6 +43,7 @@ test("--all selects each supported client once", () =>
       { service: "cloudhsm-v2" },
       { service: "cloudsearch" },
       { service: "cloudtrail" },
+      { service: "cloudwatch" },
       { service: "cloudwatch-events" },
       { service: "cloudwatch-logs" },
       { service: "codeartifact" },
@@ -139,7 +140,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(104)));
+  pipe([], select, size, expect(105)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

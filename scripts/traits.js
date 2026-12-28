@@ -6,6 +6,7 @@ import {
   filter,
   get,
   identity,
+  isIn,
   find,
   first,
   last,
@@ -28,17 +29,25 @@ const WAITABLE = "smithy.waiters#waitable";
 
 const nameOf = pipe(callProp("split", "#"), last);
 
+const errorNames = pipe(
+  Object.entries,
+  filter(pipe(last, get(["traits", "smithy.api#error"]))),
+  map(pipe(first, nameOf)),
+);
+
 // AWS Query answers a code, NotFound, for the error that the model and the AWS SDK
 // name NotFoundException. Keep the names that differ: { NotFound: "NotFoundException" }
-export const errors = pipe(
-  Object.entries,
-  map(([id, { traits }]) => [
-    traits?.["aws.protocols#awsQueryError"]?.code,
-    nameOf(id),
-  ]),
-  filter(and(first, ([code, name]) => not(eq(code, name))())),
-  Object.fromEntries,
-);
+export const errors = (shapes) =>
+  pipe(
+    shapes,
+    Object.entries,
+    map(([id, { traits }]) => [
+      traits?.["aws.protocols#awsQueryError"]?.code,
+      nameOf(id),
+    ]),
+    filter(and(first, pipe(first, not(isIn(errorNames(shapes)))))),
+    Object.fromEntries,
+  );
 
 // { ListTopics: trait }, for the operations which have it
 const traitsOf = (name) =>
