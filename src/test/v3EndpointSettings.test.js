@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "database-migration-service": {
+    name: "DatabaseMigrationService",
+    action: "DescribeAccountAttributes",
+  },
   "cost-explorer": {
     name: "CostExplorer",
     action: "ListCommitmentPurchaseAnalyses",

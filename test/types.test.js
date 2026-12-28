@@ -66,6 +66,7 @@ const SERVICES = [
   "config-service",
   "controltower",
   "cost-explorer",
+  "database-migration-service",
   "datasync",
   "dax",
   "detective",

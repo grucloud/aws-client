@@ -49,6 +49,7 @@ import * as sdkAppconfig from "@aws-sdk/client-appconfig";
 import * as sdkAutoScaling from "@aws-sdk/client-auto-scaling";
 import * as sdkCloudformation from "@aws-sdk/client-cloudformation";
 import * as sdkCloudwatch from "@aws-sdk/client-cloudwatch";
+import * as sdkDatabaseMigrationService from "@aws-sdk/client-database-migration-service";
 import * as sdkS3 from "@aws-sdk/client-s3";
 import * as acm from "@grucloud/aws-client-acm/v3";
 import * as acmPca from "@grucloud/aws-client-acm-pca/v3";
@@ -80,6 +81,7 @@ import * as appconfig from "@grucloud/aws-client-appconfig/v3";
 import * as autoScaling from "@grucloud/aws-client-auto-scaling/v3";
 import * as cloudformation from "@grucloud/aws-client-cloudformation/v3";
 import * as cloudwatch from "@grucloud/aws-client-cloudwatch/v3";
+import * as databaseMigrationService from "@grucloud/aws-client-database-migration-service/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import { expect } from "../../test/mock.js";
 
@@ -436,6 +438,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       [autoScaling, sdkAutoScaling],
       [cloudformation, sdkCloudformation],
       [cloudwatch, sdkCloudwatch],
+      [databaseMigrationService, sdkDatabaseMigrationService],
       [ssm, sdkSsm],
     ],
     flatMap(toCases),
