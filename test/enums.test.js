@@ -48,6 +48,7 @@ const SERVICES = [
   "appsync",
   "athena",
   "auditmanager",
+  "auto-scaling-plans",
   "auto-scaling",
   "backup",
   "cloudfront",

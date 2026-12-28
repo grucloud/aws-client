@@ -298,3 +298,6 @@ Source SHA-256: 0ad569df3a276e3f6fc4484631e75faa784a5683e44b2fe0b2f1fd1e4b151bd3
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/auto-scaling/service/2011-01-01/auto-scaling-2011-01-01.json
 Source SHA-256: 637cdd272bea0f7d80c9a0e677d73bb3fb1fb5920d64f1766a98678623f2df49
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/auto-scaling-plans/service/2018-01-06/auto-scaling-plans-2018-01-06.json
+Source SHA-256: e22bfd08c0b3c533f7f7388e1f973af6678c33df03fea46d003067244d9b7c82
