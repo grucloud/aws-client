@@ -27,13 +27,9 @@ import {
 // converts them, with the same errors. A value may be anything, even a promise, which riocuru
 // would wait for: it is always in a context, { data, options }.
 
-const fail =
-  (toMessage) =>
-  // eslint-disable-next-line riocuru/no-block-arrow -- An arrow without a block cannot throw.
-  (context) => {
-    // eslint-disable-next-line riocuru/no-imperative-control-flow -- As in the AWS SDK, at once: reject would give a promise.
-    throw new Error(toMessage(context));
-  };
+const fail = (toMessage) => (context) => {
+  throw new Error(toMessage(context));
+};
 
 // Not with eq, which would wait for a promise
 const isUndefined = (value) => Object.is(value, undefined);

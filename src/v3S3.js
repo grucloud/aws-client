@@ -127,9 +127,7 @@ export const prepareInput = pipe(
 const toText = (bytes) => (encoding) => Buffer.from(bytes).toString(encoding);
 
 // As in the AWS SDK, transformToWebStream throws: it does not return a promise.
-// eslint-disable-next-line riocuru/no-block-arrow -- See above.
 const refuse = (message) => () => {
-  // eslint-disable-next-line riocuru/no-imperative-control-flow -- See above.
   throw new Error(message);
 };
 
