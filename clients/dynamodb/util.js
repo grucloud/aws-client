@@ -36,7 +36,7 @@ const isUndefined = (value) => Object.is(value, undefined);
 
 const isNull = (value) => Object.is(value, null);
 
-// eslint-disable-next-line riocuru/no-typeof, riocuru/no-strict-equality -- riocuru has no predicate for a number and a bigint, and its other ones accept objects such as new String("a").
+// Not with isString, which accepts objects such as new String("a")
 const typeIs = (type) => (value) => typeof value === type;
 
 const isNumber = typeIs("number");
