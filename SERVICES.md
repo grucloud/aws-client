@@ -1,4 +1,4 @@
-# Supported services (105)
+# Supported services (106)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -42,6 +42,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-codecommit                | codecommit              |         80 | AWS JSON  |
 | @grucloud/aws-client-codedeploy                | codedeploy              |         47 | AWS JSON  |
 | @grucloud/aws-client-codepipeline              | codepipeline            |         44 | AWS JSON  |
+| @grucloud/aws-client-codestar-connections      | codestarConnections     |         27 | AWS JSON  |
 | @grucloud/aws-client-cognito-identity          | cognitoIdentity         |         23 | AWS JSON  |
 | @grucloud/aws-client-cognito-identity-provider | cognitoIdentityProvider |        160 | AWS JSON  |
 | @grucloud/aws-client-comprehend                | comprehend              |         85 | AWS JSON  |

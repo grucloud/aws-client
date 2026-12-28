@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "codestar-connections": {
+    name: "CodeStarConnections",
+    action: "ListConnections",
+  },
   cloudwatch: { name: "CloudWatch", action: "ListAlarmMuteRules" },
   cloudsearch: { name: "CloudSearch", action: "DescribeDomains" },
   cloudformation: { name: "CloudFormation", action: "ListExports" },

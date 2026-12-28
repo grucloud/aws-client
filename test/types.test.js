@@ -58,6 +58,7 @@ const SERVICES = [
   "codecommit",
   "codedeploy",
   "codepipeline",
+  "codestar-connections",
   "cognito-identity-provider",
   "cognito-identity",
   "comprehend",

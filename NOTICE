@@ -316,3 +316,6 @@ Source SHA-256: 2e2724d7960b530d0bd9c7ec4d25f2201cb9abd312a9248c62a2362d27cf7c70
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json
 Source SHA-256: ca1b23f7d1c70faa6ab5c32eb91c3240bbe1a6680df2c4da96f0142959c1ecfe
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/codestar-connections/service/2019-12-01/codestar-connections-2019-12-01.json
+Source SHA-256: 7a88b767bb489aba8892e784e5658bc37be9cfa8558e15e9727de6922af889a8
