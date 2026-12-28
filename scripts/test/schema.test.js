@@ -111,6 +111,7 @@ test("--all selects each supported client once", () =>
       { service: "lex-models-v2" },
       { service: "license-manager" },
       { service: "lightsail" },
+      { service: "location" },
       { service: "macie2" },
       { service: "mediaconnect" },
       { service: "medialive" },
@@ -165,7 +166,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(130)));
+  pipe([], select, size, expect(131)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

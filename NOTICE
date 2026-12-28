@@ -391,3 +391,6 @@ Source SHA-256: de2904448cf475e148bcaac06d9f1d6921d61b4acac48e2416c9e357b785f76b
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/kinesis/service/2013-12-02/kinesis-2013-12-02.json
 Source SHA-256: 60883fbd3be4e916d8049e1250154552e478a8bf85a37d1cc3d4172f332624c0
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/location/service/2020-11-19/location-2020-11-19.json
+Source SHA-256: bbc44224cd9e22739f65f6499c6294f94f00941fa87b4bdae30feadaca05b0c8

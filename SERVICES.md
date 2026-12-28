@@ -1,4 +1,4 @@
-# Supported services (130)
+# Supported services (131)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -102,6 +102,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-lex-models-v2              | lexModelsV2              |        107 | REST-JSON |
 | @grucloud/aws-client-license-manager            | licenseManager           |         62 | AWS JSON  |
 | @grucloud/aws-client-lightsail                  | lightsail                |        167 | AWS JSON  |
+| @grucloud/aws-client-location                   | location                 |         64 | REST-JSON |
 | @grucloud/aws-client-macie2                     | macie2                   |         81 | REST-JSON |
 | @grucloud/aws-client-mediaconnect               | mediaconnect             |         96 | REST-JSON |
 | @grucloud/aws-client-medialive                  | medialive                |        123 | REST-JSON |

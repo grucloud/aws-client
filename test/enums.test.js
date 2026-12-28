@@ -126,6 +126,7 @@ const SERVICES = [
   "lex-models-v2",
   "license-manager",
   "lightsail",
+  "location",
   "macie2",
   "mediaconnect",
   "medialive",
