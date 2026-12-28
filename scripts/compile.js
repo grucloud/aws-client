@@ -55,8 +55,8 @@ import {
 const upper = (name) => name[0].toUpperCase() + name.slice(1);
 
 // EC2 Query uses separate request and response field names.
-const requestName = (key) => (member) =>
-  member.traits?.["aws.protocols#ec2QueryName"] ?? upper(wire(key)(member));
+const requestName = (key) =>
+  get(["traits", "aws.protocols#ec2QueryName"], pipe(wire(key), upper));
 
 const fieldName =
   (direction) =>

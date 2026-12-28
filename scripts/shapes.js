@@ -2,8 +2,8 @@ import { all, callProp, eq, get, objOf, pipe, switchCase } from "riocuru";
 
 export const type = (name) => eq(get("type"), name);
 
-export const wire = (fallback) => (member) =>
-  member.traits?.["smithy.api#xmlName"] ?? fallback;
+export const wire = (fallback) =>
+  get(["traits", "smithy.api#xmlName"], fallback);
 
 export const scalar = {
   string: 0,
@@ -45,5 +45,5 @@ export const HTTP_DATE = 6;
 // The structure which contains the field, in JSON only
 export const SELF = 7;
 
-export const jsonName = (fallback) => (member) =>
-  member.traits?.["smithy.api#jsonName"] ?? fallback;
+export const jsonName = (fallback) =>
+  get(["traits", "smithy.api#jsonName"], fallback);
