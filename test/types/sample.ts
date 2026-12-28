@@ -12,6 +12,7 @@ import {
 import { TooManyRequestsException } from "@grucloud/aws-client-account/v3";
 import {
   type Instance,
+  DescribeRegionsCommand,
   paginateDescribeInstances,
   EC2Client,
 } from "@grucloud/aws-client-ec2/v3";
@@ -211,6 +212,27 @@ export const unions = async (client: DynamoDBClient) => {
     new PutItemCommand({ TableName: "table", Item: { id: value } }),
   );
   return { number, both, text };
+};
+
+export const middleware = (client: EC2Client) => {
+  const command = new DescribeRegionsCommand({});
+  command.middlewareStack.add(
+    (next) => (args) =>
+      next({
+        ...args,
+        input: { ...args.input, DryRun: true },
+      }),
+    { step: "initialize" },
+  );
+  client.middlewareStack.add(
+    (next, context) => (args) => {
+      const name: string | undefined = context.commandName;
+      return next(args);
+    },
+    { step: "build", name: "audit" },
+  );
+  client.middlewareStack.remove("audit");
+  return client.send(command);
 };
 
 export const pages = async (client: EC2Client) => {

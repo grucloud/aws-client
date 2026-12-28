@@ -185,6 +185,57 @@ npm install --save-dev @grucloud/aws-client-types
 A bundler keeps the commands which are imported. `SNS`, with a method for each operation,
 keeps all of them.
 
+### Experimental v3 middleware
+
+All `/v3` clients and commands expose `middlewareStack`. Use `initialize` to
+change input before serialization and `build` to add headers before signing.
+
+```js
+import { EC2Client, DescribeRegionsCommand } from "@grucloud/aws-client-ec2/v3";
+
+const client = new EC2Client({ region: "us-east-1" });
+const command = new DescribeRegionsCommand({});
+
+client.middlewareStack.add(
+  (next, context) => (args) => {
+    console.log(context.commandName);
+    return next(args);
+  },
+  { step: "initialize", name: "logCommand" },
+);
+
+command.middlewareStack.add(
+  (next) => (args) => {
+    args.request.headers["x-example"] = "hello";
+    return next(args);
+  },
+  { step: "build", name: "exampleHeader" },
+);
+
+const result = await client.send(command);
+client.middlewareStack.remove("logCommand");
+```
+
+- Register with `add` or a plugin's `applyToStack` via `use`. Remove by name or
+  function. A duplicate name within one stack requires `override: true`.
+- Within a step, entries run in high, normal, then low priority order. Ties
+  preserve registration order, with client entries before command entries.
+- `initialize` wraps the send. Each attempt runs `serialize` and `build` on the
+  serialized request, then `finalizeRequest` and `deserialize` after signing.
+  Retry attempts repeat the build phase. Keep request changes idempotent.
+- `deserialize` receives the HTTP response from `next` before decoding.
+  Reading the body consumes it. Other steps can inspect the decoded `output`
+  on successful requests.
+
+This prototype exposes `clientName` and `commandName` in the context. It supports
+method, header and body edits before signing. The destination URL is fixed.
+It omits relative placement, tags, aliases, SDK built-in middleware names and
+stack introspection. The native function API has no middleware stack.
+
+For S3, change the input in `initialize` so the checksum matches the body.
+DynamoDB document clients share their underlying client's stack. Document commands
+run middleware on the translated DynamoDB request and response.
+
 ### Differences with the AWS SDK
 
 See [SDK compatibility gaps](GAPS.md) for ignored options, missing APIs, behavior differences and service-specific notes.

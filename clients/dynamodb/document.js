@@ -25,6 +25,7 @@ import {
   pipe,
   size,
   switchCase,
+  tap,
   unless,
 } from "riocuru";
 import * as v3 from "./v3.js";
@@ -106,6 +107,9 @@ const toUnmarshall =
   (value) =>
     unmarshall(value, { convertWithoutMapWrapper: true, ...unmarshallOptions });
 
+const sendTranslated = (client, options) => (command) =>
+  client.send(command, options);
+
 export class DynamoDBDocumentClientCommand extends Command {
   constructor(input = {}) {
     super();
@@ -119,7 +123,11 @@ export class DynamoDBDocumentClientCommand extends Command {
     const toInput = input(toMarshall(translateConfig));
     return pipe(
       () => Promise.try(toInput, this.input),
-      (input) => client.send(new ClientCommand(input), options),
+      (input) => new ClientCommand(input),
+      tap((command) => {
+        command.middlewareStack = this.middlewareStack;
+      }),
+      sendTranslated(client, options),
       output(toUnmarshall(translateConfig)),
     )();
   }
@@ -226,6 +234,7 @@ export class DynamoDBDocumentClient extends Client {
   constructor(client, translateConfig) {
     super();
     this.client = client;
+    this.middlewareStack = client.middlewareStack;
     this.config = { ...client.config, translateConfig };
   }
 

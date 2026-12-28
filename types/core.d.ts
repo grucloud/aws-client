@@ -158,6 +158,59 @@ export interface SendOptions {
   requestTimeout?: number;
 }
 
+type Step =
+  | "initialize"
+  | "serialize"
+  | "build"
+  | "finalizeRequest"
+  | "deserialize";
+
+interface Request {
+  readonly protocol: string;
+  readonly hostname: string;
+  readonly path: string;
+  method: string;
+  headers: Record<string, string>;
+  body?:
+    | string
+    | Uint8Array
+    | AsyncIterable<Uint8Array>
+    | ReadableStream<Uint8Array>
+    | Blob;
+}
+
+interface Result {
+  response: {
+    statusCode: number;
+    headers: Record<string, string>;
+    body: ReadableStream<Uint8Array> | null;
+  };
+  output?: any;
+}
+
+type Handler<Input> = (args: {
+  input: Input;
+  request?: Request;
+}) => Promise<Result>;
+type Middleware<Input> = (
+  next: Handler<Input>,
+  context: { clientName: string; commandName: string },
+) => Handler<Input>;
+
+interface Stack<Input> {
+  add(
+    middleware: Middleware<Input>,
+    options?: {
+      name?: string;
+      step?: Step;
+      priority?: "high" | "normal" | "low";
+      override?: boolean;
+    },
+  ): void;
+  remove(target: string | Middleware<Input>): boolean;
+  use(plugin: { applyToStack(stack: Stack<Input>): void }): void;
+}
+
 /** Service is the name of a service, and refuses the commands of the other ones. */
 export declare class Command<
   Service extends string,
@@ -165,6 +218,7 @@ export declare class Command<
   Output extends object,
 > {
   readonly input: Input;
+  readonly middlewareStack: Stack<Input>;
   /** For the types only */
   readonly $types?: { service: Service; output: Output };
 }
@@ -174,6 +228,7 @@ export declare class Client<
   Config extends Omit<ClientConfig, "requestHandler"> = ClientConfig,
 > {
   constructor(config?: Config);
+  readonly middlewareStack: Stack<Record<string, any>>;
   readonly config: ResolvedClientConfig &
     Omit<Config, keyof ResolvedClientConfig>;
   send<Input extends object, Output extends object>(

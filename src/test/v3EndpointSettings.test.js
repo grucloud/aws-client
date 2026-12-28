@@ -387,3 +387,55 @@ test("the configuration of a client has the settings", () =>
     readConfig,
     expect({ region: "us-west-2", isFips: true, isDualstack: false }),
   ));
+
+// A handler that stops before the network, after the two stacks have run.
+const middlewareHandler = {
+  handle: ({ headers }) =>
+    reject(new Error(`${headers["x-client"]}/${headers["x-command"]}`)),
+};
+
+const stamp =
+  (header, field) =>
+  (...[next, context]) =>
+    pipe(
+      tap(({ request }) => {
+        request.headers[header] = context[field];
+      }),
+      next,
+    );
+
+const checkStacks = ({ name, action }) =>
+  pipe(
+    all({
+      client: (library) =>
+        new library[name + "Client"]({
+          ...config,
+          maxAttempts: 1,
+          requestHandler: middlewareHandler,
+        }),
+      command: (library) => new library[action + "Command"]({}),
+    }),
+    tap(({ client }) =>
+      client.middlewareStack.add(stamp("x-client", "clientName"), {
+        step: "build",
+      }),
+    ),
+    tap(({ command }) =>
+      command.middlewareStack.add(stamp("x-command", "commandName"), {
+        step: "build",
+      }),
+    ),
+    ({ client, command }) =>
+      assert.rejects(client.send(command), {
+        message: name + "Client/" + action + "Command",
+      }),
+  );
+
+describe("client and command middleware have the SDK context", () =>
+  pipe(
+    SERVICES,
+    Object.entries,
+    forEach(([service, options]) =>
+      test(service, () => pipe(service, load, map(checkStacks(options)))),
+    ),
+  ));

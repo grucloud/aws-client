@@ -1,4 +1,5 @@
 /* eslint-disable riocuru/no-class, riocuru/no-multiple-params -- The classes of the AWS SDK. */
+import { createStack, sendWithMiddleware } from "./middleware.js";
 import {
   applyTo,
   all,
@@ -296,6 +297,7 @@ const send = ({
 }) =>
   connection.invoke(command.operation, input, {
     abortSignal: signal,
+    composeRequest: command.composeRequest,
     handlerOptions,
     onCredentials: ({ accessKeyId }) => {
       signed.accessKeyId = accessKeyId;
@@ -475,7 +477,9 @@ const withHandler = ({ createHandler }) =>
   );
 
 // What all the clients extend: __Client of a service
-export class Client {}
+export class Client {
+  middlewareStack = createStack();
+}
 
 const createClient = (service) =>
   named({
@@ -499,21 +503,24 @@ const createClient = (service) =>
       // The requestHandler gets all the options, requestTimeout for example.
       send(command, handlerOptions = {}) {
         const signal = toSignal(handlerOptions.abortSignal);
+        const send = (current) =>
+          pipe(
+            { service, command: current, signal, handlerOptions },
+            assign({ connection: this.connect }),
+            run,
+          );
+        const target = { client: this, options: handlerOptions };
         return pipe(
-          { service, command, signal, handlerOptions },
+          command,
           switchCase(
-            // A command of a document client converts its values around another one.
-            get("command.sendTo"),
-            pipe(
-              assign({
-                target: ({ handlerOptions: options }) => ({
-                  client: this,
-                  options,
-                }),
-              }),
-              ({ command, target }) => command.sendTo(target),
-            ),
-            pipe(assign({ connection: this.connect }), run),
+            // The translated command carries the document middleware through the same send path.
+            get("sendTo"),
+            callProp("sendTo", target),
+            sendWithMiddleware({
+              clientName: service.className + "Client",
+              stack: this.middlewareStack,
+              send,
+            }),
           ),
         );
       }
@@ -553,7 +560,9 @@ export const createService = pipe(
 );
 
 // What all the commands extend: $Command of a service
-export class Command {}
+export class Command {
+  middlewareStack = createStack();
+}
 
 // The operation ListTopics => the class ListTopicsCommand
 // token: the field that AWS uses to recognize a request which is sent again

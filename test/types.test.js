@@ -111,8 +111,8 @@ const save = ({ file, source }) =>
 const namesIn = (pattern) =>
   pipe(callProp("matchAll", pattern), Array.from, pluck(1), uniq);
 
-// The shapes, the inputs, the outputs and the errors. The classes of the clients and of the commands
-// have no middlewareStack.
+// The shapes, the inputs, the outputs and the errors. Client and command classes
+// have different middleware support.
 const declaredTypes = namesIn(
   /^export (?:interface (?!\w+(?:ClientConfig|PaginationConfiguration)\s+extends\s+core)|type |declare class (?=\w+\s+extends\s+\w+ServiceException\s)|declare enum )(\w+)/gm,
 );

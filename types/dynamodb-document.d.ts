@@ -163,6 +163,7 @@ export declare class UpdateCommand extends DynamoDBDocumentClientCommand<
 > {}
 
 export declare class DynamoDBDocumentClient {
+  readonly middlewareStack: dynamodb.DynamoDBClient["middlewareStack"];
   readonly config: dynamodb.DynamoDBClient["config"] & {
     translateConfig?: TranslateConfig;
   };

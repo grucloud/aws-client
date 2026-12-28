@@ -152,6 +152,7 @@ const encodeAndSend = ({
   clock,
   signal,
   handlerOptions,
+  composeRequest = pipe,
   verify = noop,
   extraHeaders,
   ...config
@@ -160,29 +161,31 @@ const encodeAndSend = ({
     config,
     addHostPrefix,
     protocol.toRequest,
-    assign({
-      headers: pipe(
-        (request) => ({
-          ...config,
-          ...request,
-          headers: {
-            ...extraHeaders,
-            ...request.headers,
-            ...config.retryHeaders,
-          },
-          date: clock(),
-        }),
-        headersFor,
-      ),
-    }),
-    ({ url, ...request }) =>
-      transport(url, {
-        ...request,
-        handlerOptions,
-        signal,
-        redirect: protocol.redirect,
+    composeRequest(
+      assign({
+        headers: pipe(
+          (request) => ({
+            ...config,
+            ...request,
+            headers: {
+              ...extraHeaders,
+              ...request.headers,
+              ...config.retryHeaders,
+            },
+            date: clock(),
+          }),
+          headersFor,
+        ),
       }),
-    pipe(config, protocol.read, readWith),
+      ({ url, ...request }) =>
+        transport(url, {
+          ...request,
+          handlerOptions,
+          signal,
+          redirect: protocol.redirect,
+        }),
+      pipe(config, protocol.read, readWith),
+    ),
     tap(pipe((output) => ({ ...config, output }), verify)),
   );
 
@@ -331,6 +334,7 @@ const invoke =
               // In a function: assign would call it.
               onCredentials: () => options.onCredentials,
               retryHeaders: options.retryHeaders,
+              composeRequest: () => options.composeRequest,
               streaming: options.streaming,
               checksum: options.checksum,
               expiresIn: options.expiresIn ?? 900,
