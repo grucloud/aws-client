@@ -169,6 +169,7 @@ const SERVICES = [
   "scheduler",
   "schemas",
   "secrets-manager",
+  "securityhub",
   "service-catalog",
   "service-quotas",
   "servicediscovery",

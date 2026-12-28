@@ -1,0 +1,30 @@
+# @grucloud/aws-client-securityhub
+
+AWS SecurityHub client for Node.js. Tested on Node.js 26.
+
+```js
+import {
+  securityhub,
+  ListAggregatorsV2,
+} from "@grucloud/aws-client-securityhub";
+
+const client = securityhub({
+  region: "us-east-1",
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+    sessionToken: process.env.AWS_SESSION_TOKEN,
+  },
+});
+
+const { AggregatorsV2 } = await client(ListAggregatorsV2);
+```
+
+Pass an input object as the second argument. You can also supply an async
+credentials provider. Pagination and retries are managed by the caller.
+
+For string action names and the full `operations` list, import from
+`@grucloud/aws-client-securityhub/all`. This includes the full schema.
+
+To replace `@aws-sdk/client-securityhub`, import `SecurityHub`, `SecurityHubClient` and the commands from
+`@grucloud/aws-client-securityhub/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
