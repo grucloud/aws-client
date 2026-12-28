@@ -60,6 +60,7 @@ test("--all selects each supported client once", () =>
       { service: "controltower" },
       { service: "cost-explorer" },
       { service: "database-migration-service" },
+      { service: "databrew" },
       { service: "datasync" },
       { service: "dax" },
       { service: "detective" },
@@ -145,7 +146,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(110)));
+  pipe([], select, size, expect(111)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

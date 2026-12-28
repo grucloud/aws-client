@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  databrew: { name: "DataBrew", action: "ListDatasets" },
   "database-migration-service": {
     name: "DatabaseMigrationService",
     action: "DescribeAccountAttributes",
