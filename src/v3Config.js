@@ -79,6 +79,15 @@ const maxAttempts = pipe(
   Number,
 );
 
+const retryMode = readSetting({
+  field: "retryMode",
+  selectors: {
+    environmentVariableSelector: get("AWS_RETRY_MODE"),
+    configFileSelector: get("retry_mode"),
+    default: "standard",
+  },
+});
+
 // The usual credentials for the directory buckets of S3, without a session
 const disableS3ExpressSessionAuth = pipe(
   readSetting({
@@ -280,6 +289,7 @@ export const resolveConfig = pipe(
     region,
     credentials,
     maxAttempts,
+    retryMode,
     endpoint,
     useFipsEndpoint,
     useDualstackEndpoint,

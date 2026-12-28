@@ -15,6 +15,7 @@ import {
   objOf,
   pick,
   pipe,
+  set,
   tap,
   tryCatch,
 } from "riocuru";
@@ -30,7 +31,8 @@ import {
 } from "@grucloud/aws-client-s3/v3";
 import { NodeHttpHandler } from "@grucloud/node-http-handler";
 import { config, expect } from "../../test/mock.js";
-import { delayOf } from "../v3Retry.js";
+import { toErrorInfo } from "../v3Retry.js";
+import { delayOf } from "../v3RetryStrategy.js";
 
 const TIMEOUT = { timeout: 5e3 };
 
@@ -222,10 +224,18 @@ test("Lambda waits for Retry-After before retrying a throttled request", () =>
       ),
   ));
 
-const delayFor = (headers) =>
-  delayOf({ base: 0, attempts: 1, error: { $response: { headers } } });
+const delayAfter = pipe(
+  objOf("error"),
+  toErrorInfo,
+  objOf("info"),
+  set("base", 0),
+  set("count", 0),
+  delayOf,
+);
 
-test("the delay asked by the service is at most 5 seconds more than ours", () =>
+const delayFor = pipe(objOf("headers"), objOf("$response"), delayAfter);
+
+test("the delay asked by the service is at most 5 seconds more than ours", (context) =>
   pipe(
     [
       { "retry-after": "0.5" },
@@ -236,12 +246,13 @@ test("the delay asked by the service is at most 5 seconds more than ours", () =>
       { "x-amz-retry-after": "1500", "retry-after": "60" },
       {},
     ],
+    tap(() => context.mock.timers.enable({ apis: ["Date"] })),
     map(delayFor),
     expect([500, 5000, 5000, 0, 0, 1500, 0]),
   ));
 
 test("a network error has no delay asked by the service", () =>
-  pipe({ base: 0, attempts: 1, error: {} }, delayOf, expect(0)));
+  pipe({}, delayAfter, expect(0)));
 
 const expiresOf = pipe(
   objOf("expires"),

@@ -250,6 +250,7 @@ describe("the endpoint, as with the AWS SDK", () => {
     pipe(
       WITH_AND_WITHOUT_SLASH,
       tap(() => context.mock.timers.enable({ apis: ["Date"] })),
+      tap(() => context.mock.method(crypto, "randomUUID", () => "id")),
       map(signatureOf),
       ([without, with_]) => assert.equal(without, with_),
     ));

@@ -15,6 +15,7 @@ import {
   memoize,
   not,
   or,
+  pick,
   pipe,
   reject,
   switchCase,
@@ -26,7 +27,8 @@ import {
 } from "riocuru";
 import { resolveConfig } from "./v3Config.js";
 import { correctedDate, createClock, markSkew, withClock } from "./v3Clock.js";
-import { createQuota, withRetries } from "./v3Retry.js";
+import { toStrategy } from "./v3RetryStrategy.js";
+import { withRetries } from "./v3Retry.js";
 import { computeChecksum } from "./v3Checksum.js";
 import { convertOutput, prepareInput } from "./v3S3.js";
 import {
@@ -130,6 +132,18 @@ const transportOf = switchCase(
 
 const connect = pipe(
   assign({ resolved: resolveConfig }),
+  // Before the first request: a wrong strategy is an error.
+  assign({
+    retryStrategy: pipe(
+      all({
+        retryStrategy: get("config.retryStrategy"),
+        retryMode: get("resolved.retryMode"),
+        maxAttempts: get("resolved.maxAttempts"),
+        baseDelay: get("baseDelay"),
+      }),
+      toStrategy,
+    ),
+  }),
   assign({
     clock: pipe(
       all({
@@ -184,11 +198,19 @@ const connect = pipe(
       fetch: withClock({ clock, transport }),
     }),
   }),
-  ({ config, factory, clock, options, resolved, credentials }) => ({
+  ({
+    config,
+    factory,
+    clock,
+    options,
+    resolved,
+    credentials,
+    retryStrategy,
+  }) => ({
     ...resolved,
+    retryStrategy,
     credentials,
     clock,
-    quota: createQuota(),
     // fetch decompresses the answers, a requestHandler does not.
     isRaw: Boolean(config.requestHandler?.handle),
     followRegionRedirects: config.followRegionRedirects,
@@ -233,6 +255,7 @@ const send = ({
   handlerOptions,
   isDefault,
   signed,
+  retryHeaders,
 }) =>
   connection.invoke(command.operation, input, {
     abortSignal: signal,
@@ -240,6 +263,7 @@ const send = ({
     onCredentials: ({ accessKeyId }) => {
       signed.accessKeyId = accessKeyId;
     },
+    retryHeaders,
     streaming: true,
     checksum: { isDefault, compute: computeChecksum, encodeUpload },
   });
@@ -307,20 +331,30 @@ const explainErrors = tryCatch(
 );
 
 // The offset which signs this attempt: the next one may have another.
-const createSend = (context) => () =>
-  pipe(
-    context,
-    assign({ offset: get("connection.clock.offset"), signed: () => ({}) }),
-    explainErrors,
-  );
+const createSend =
+  (context) =>
+  ({ attempts }) =>
+    pipe(
+      context,
+      assign({
+        offset: get("connection.clock.offset"),
+        signed: () => ({}),
+        retryHeaders: ({ invocationId, connection }) => ({
+          "amz-sdk-invocation-id": invocationId,
+          "amz-sdk-request": `attempt=${attempts}; max=${connection.maxAttempts}`,
+        }),
+      }),
+      explainErrors,
+    );
 
+// AWS recognizes the attempts of a request with the identifier.
 const sendAndConvert = pipe(
+  assign({ invocationId: () => crypto.randomUUID() }),
   assign({
     send: createSend,
-    // A stream is read once.
-    maxAttempts: switchCase(hasStream, 1, get("connection.maxAttempts")),
-    quota: get("connection.quota"),
-    baseDelay: get("service.baseDelay"),
+    isStream: hasStream,
+    strategy: get("connection.retryStrategy"),
+    now: pipe(get("connection.clock"), correctedDate),
     convert: pipe(
       all({
         operation: get("command.operation"),
@@ -358,11 +392,17 @@ const settings = pipe(
   all({
     region: applyTo("region"),
     maxAttempts: applyTo("maxAttempts"),
+    // The AWS SDK leaves the one of the code as it is.
+    retryMode: get("config.retryMode", applyTo("retryMode")),
+    retryStrategy: applyTo("retryStrategy"),
     credentials: applyTo("credentials"),
     useFipsEndpoint: applyTo("useFipsEndpoint"),
     useDualstackEndpoint: applyTo("useDualstackEndpoint"),
   }),
 );
+
+// The AWS SDK leaves the one of the code as it is: a value, or a function.
+const givenMode = switchCase(get("retryMode"), pick(["retryMode"]), {});
 
 // The configuration of a client, with the requestHandler of its service if it has one.
 // As in the AWS SDK, requestHandler may be the options of this one.
@@ -383,7 +423,11 @@ const createClient = (service) =>
       constructor(options = {}) {
         const config = pipe(options, withHandler(service));
         this.connect = connectOnce({ ...service, config });
-        this.config = { ...config, ...settings(this.connect) };
+        this.config = {
+          ...config,
+          ...settings(this.connect),
+          ...givenMode(config),
+        };
       }
 
       // The requestHandler gets all the options, requestTimeout for example.

@@ -109,6 +109,7 @@ const toSessionRequest = ({ operation, context }) => ({
   input: { Bucket: context.input.Bucket },
   signal: undefined,
   handlerOptions: undefined,
+  retryHeaders: undefined,
   checksum: undefined,
 });
 

@@ -29,7 +29,8 @@ import { DynamoDB } from "@grucloud/aws-client-dynamodb/v3";
 import { SNS } from "@grucloud/aws-client-sns/v3";
 import { config, expect } from "../../test/mock.js";
 import { crc32 } from "../crc.js";
-import { createQuota, withRetries } from "../v3Retry.js";
+import { withRetries } from "../v3Retry.js";
+import { createStandardStrategy } from "../v3RetryStrategy.js";
 
 // The checksums of "hello", checked with the AWS SDK
 const CHECKSUMS = {
@@ -337,8 +338,13 @@ const down = () => reject({ $metadata: { httpStatusCode: 503 } });
 
 const ok = () => ({});
 
-const retryOnce = ({ quota, answers }) =>
-  withRetries({ quota, maxAttempts: 2, send: () => answers.shift()() });
+const retryOnce = ({ strategy, answers }) =>
+  withRetries({ strategy, send: () => answers.shift()() });
+
+const almostEmpty = () => ({
+  ...createStandardStrategy({ maxAttempts: 2 }),
+  capacity: 20,
+});
 
 test("the clients use the fetch of Node.js by default, except S3", (context) =>
   pipe(
@@ -364,10 +370,11 @@ describe("the quota of retries", () => {
 
   test("comes back with the successes", () =>
     pipe(
-      { quota: { capacity: 20 }, answers: [down, ok, ok] },
+      { answers: [down, ok, ok] },
+      assign({ strategy: almostEmpty }),
       tap(retryOnce),
       tap(retryOnce),
-      get("quota.capacity"),
+      get("strategy.capacity"),
       // 14 for the retry which succeeds, 1 for the other request
       expect(21),
     ));
@@ -379,9 +386,7 @@ const failWith = (status) => () =>
 // The longest delay before the second attempt
 const longestDelay = pipe(
   ({ status, baseDelay }) => ({
-    quota: createQuota(),
-    maxAttempts: 2,
-    baseDelay,
+    strategy: createStandardStrategy({ maxAttempts: 2, baseDelay }),
     send: failWith(status),
   }),
   tryCatch(withRetries, identity),

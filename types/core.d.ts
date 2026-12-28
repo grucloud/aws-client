@@ -48,6 +48,40 @@ export interface Endpoint {
 
 export type ChecksumMode = "WHEN_SUPPORTED" | "WHEN_REQUIRED";
 
+export type RetryErrorType =
+  | "TRANSIENT"
+  | "THROTTLING"
+  | "SERVER_ERROR"
+  | "CLIENT_ERROR";
+
+export interface RetryErrorInfo {
+  error?: Error;
+  errorType: RetryErrorType;
+  /** The date after which the service asks to try again */
+  retryAfterHint?: Date;
+}
+
+export interface RetryToken {
+  /** 0 for the first attempt */
+  getRetryCount(): number;
+  /** The time that the client waits, in milliseconds */
+  getRetryDelay(): number;
+  isLongPoll?(): boolean;
+  /** The time that the strategy has waited */
+  $retryLog?: { acquisitionDelay?: number };
+}
+
+/** Decides if a request is sent again: the one of the AWS SDK version 3 */
+export interface RetryStrategyV2 {
+  acquireInitialRetryToken(retryTokenScope: string): Promise<RetryToken>;
+  /** Is rejected when the request is not sent again */
+  refreshRetryTokenForRetry(
+    tokenToRenew: RetryToken,
+    errorInfo: RetryErrorInfo,
+  ): Promise<RetryToken>;
+  recordSuccess(token: RetryToken): void;
+}
+
 /** The missing settings come from the environment, then from the files of AWS. */
 export interface ClientConfig {
   region?: Setting<string>;
@@ -63,6 +97,10 @@ export interface ClientConfig {
   useDualstackEndpoint?: Setting<boolean>;
   /** 3 by default, 4 for DynamoDB */
   maxAttempts?: Setting<number>;
+  /** "standard" by default, or "adaptive": slows down when a service throttles */
+  retryMode?: Setting<string>;
+  /** Used in place of maxAttempts and retryMode */
+  retryStrategy?: RetryStrategyV2;
   requestHandler?: RequestHandler;
   /** Used without a requestHandler */
   fetch?: typeof globalThis.fetch;
@@ -79,6 +117,8 @@ export interface ResolvedClientConfig {
   region: Provider<string>;
   credentials: CredentialProvider;
   maxAttempts: Provider<number>;
+  retryMode: Setting<string>;
+  retryStrategy: Provider<RetryStrategyV2>;
   useFipsEndpoint: Provider<boolean>;
   useDualstackEndpoint: Provider<boolean>;
   requestHandler?: RequestHandler;

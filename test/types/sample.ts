@@ -2,6 +2,7 @@
 // the AWS SDK. A line after @ts-expect-error has to be refused by both.
 import { createReadStream } from "node:fs";
 import type { Readable } from "node:stream";
+import { ConfiguredRetryStrategy } from "@smithy/core/retry";
 import {
   type AttributeValue,
   DynamoDBClient,
@@ -68,7 +69,14 @@ export const settings = async () => {
     ignoreConfiguredEndpointUrls: true,
     useFipsEndpoint: async () => true,
     useDualstackEndpoint: false,
+    retryMode: "adaptive",
   });
+  const patient = new SNSClient({
+    retryStrategy: new ConfiguredRetryStrategy(5, (attempt) => attempt * 100),
+  });
+  await patient.config.retryStrategy();
+  // @ts-expect-error -- a strategy needs its functions
+  new SNSClient({ retryStrategy: {} });
   new S3Client({
     forcePathStyle: true,
     followRegionRedirects: true,

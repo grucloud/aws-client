@@ -139,6 +139,11 @@ As with the AWS SDK:
   idempotency token. The errors that AWS marks as temporary, such as `ReplicatedWriteConflictException`,
   have `$retryable`. It waits as long as `Retry-After` asks, up to 5 seconds more than usual.
   Each client has a quota of retries, which stops them when a service is down.
+- `retryMode: "adaptive"`, `AWS_RETRY_MODE` or `retry_mode` in a profile also slows down the requests of a client
+  once its service throttles. `retryStrategy` accepts a strategy of the AWS SDK, such as `ConfiguredRetryStrategy` of
+  `@smithy/core/retry`, or an object with `acquireInitialRetryToken`, `refreshRetryTokenForRetry` and `recordSuccess`.
+- Each attempt has the headers `amz-sdk-invocation-id`, the same for all the attempts of a request, and
+  `amz-sdk-request: attempt=1; max=3`.
 - The clock is corrected with the date of the answers, unless `disableClockSkewCorrection` is `true`.
 - `requestHandler` accepts a `NodeHttpHandler`. The default one is `fetch`, and a `NodeHttpHandler` for S3,
   whose `requestHandler` may also be the options: `{ httpsAgent: { maxSockets: 200 } }`.
@@ -195,7 +200,6 @@ These options are **ignored, without an error**:
 
 | Option                                                      | What happens                                                       |
 | ----------------------------------------------------------- | ------------------------------------------------------------------ |
-| `retryStrategy`, `retryMode`                                | The retries are always the ones described above                    |
 | `logger`                                                    | Nothing is logged                                                  |
 | `headers` of an `endpoint`                                  | They are not sent                                                  |
 | `customUserAgent`                                           | The requests do not have the user agent of the AWS SDK             |
@@ -205,12 +209,16 @@ These are missing:
 
 - `middlewareStack`, callbacks, the constants (`BucketCannedACL`) and the schemas (`ListTopics$`)
 - The paginators and waiters as methods of `SNS` or `S3`: use the functions
+- The strategies of the first version, which only have `retry`: `retryStrategy` refuses them with a `TypeError`
+- `amz-sdk-invocation-id` and `amz-sdk-request` in the requests which get credentials, and in `CreateSession` of S3
 
 These are different on purpose:
 
 - A list with `undefined` or `null` is refused with a `TypeError`, before any request. The AWS SDK leaves them out:
   `DescribeInstances` with `InstanceIds: [undefined]` would give all the instances. In a map, an entry
   without a value is left out by both.
+- A date in `Retry-After` is compared with the corrected clock. The AWS SDK uses the one of the computer: when it is
+  late, the wait is too long, and when it is ahead, too short.
 - A waiter which is aborted cancels its request. The AWS SDK leaves it, and sends it again if it fails. With a signal which
   is already aborted, a waiter does not send anything, where the AWS SDK waits for the first answer.
 - A waiter makes its last attempt 500 ms before the end of `maxWaitTime`, where the AWS SDK sends requests without

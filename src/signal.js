@@ -1,14 +1,20 @@
+import { once } from "node:events";
+import { setTimeout as wait } from "node:timers/promises";
 import {
   all,
   assign,
   get,
+  gt,
   identity,
   isFunction,
   not,
   or,
   pipe,
+  reject,
   switchCase,
   tap,
+  tryCatch,
+  when,
 } from "riocuru";
 
 // The signals that the AWS SDK accepts: the one of the platform, the one of a package such as
@@ -72,4 +78,30 @@ export const abortError = pipe(
   tap((error) => {
     error.name = "AbortError";
   }),
+);
+
+export const sleep = when(gt(get("delay"), 0), ({ delay, signal }) =>
+  wait(delay, undefined, { signal }),
+);
+
+const waitForAbort = tap(({ signal, done }) =>
+  once(signal, "abort", { signal: done.signal }),
+);
+
+const start = ({ call }) => Promise.try(call);
+
+const rejectOnAbort = pipe(waitForAbort, abortError, reject);
+
+const race = (context) =>
+  Promise.race([start(context), rejectOnAbort(context)]);
+
+// { signal, call } => what call gives, or the error of the signal
+export const raceAbort = switchCase(
+  get("signal"),
+  pipe(
+    assign({ done: () => new AbortController() }),
+    // The listener does not stay on the signal.
+    tryCatch(race, undefined, ({ done }) => done.abort()),
+  ),
+  start,
 );

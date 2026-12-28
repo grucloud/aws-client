@@ -139,7 +139,12 @@ const encodeAndSend = ({
     protocol.toRequest,
     assign({
       headers: pipe(
-        (request) => ({ ...config, ...request, date: clock() }),
+        (request) => ({
+          ...config,
+          ...request,
+          headers: { ...request.headers, ...config.retryHeaders },
+          date: clock(),
+        }),
         headersFor,
       ),
     }),
@@ -293,6 +298,7 @@ const invoke =
               handlerOptions: options.handlerOptions,
               // In a function: assign would call it.
               onCredentials: () => options.onCredentials,
+              retryHeaders: options.retryHeaders,
               streaming: options.streaming,
               checksum: options.checksum,
               expiresIn: options.expiresIn ?? 900,
