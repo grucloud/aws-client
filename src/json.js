@@ -24,6 +24,7 @@ import {
   or,
   pick,
   prepend,
+  set,
   some,
   switchCase,
   tryCatch,
@@ -131,77 +132,90 @@ const unknownFields = switchCase(
   () => ({}),
 );
 
+const convertList = (context) =>
+  switchCase(
+    not(Array.isArray),
+    expectedList(context.path),
+    map((...[value, index]) =>
+      pipe(
+        context,
+        assign({
+          shape: get("shape.0"),
+          path: pipe(get("path"), (path) => join(path)(index + 1)),
+        }),
+        convert,
+        applyTo(value),
+      ),
+    ),
+  );
+
+const convertMap = (context) =>
+  pipe(
+    filter(context.direction.isKept),
+    map((value) =>
+      pipe(context, set("shape", context.shape[2]), convert, applyTo(value)),
+    ),
+  );
+
+const convertStructure = (context) => (input) =>
+  pipe(
+    context,
+    get("shape"),
+    Object.entries,
+    map(field),
+    map(context.direction.names),
+    filter(({ from }) => input[from] != null),
+    map(({ from, to, type }) =>
+      pipe(
+        context,
+        assign({
+          shape: () => type,
+          path: pipe(get("path"), (path) => join(path)(from)),
+          parents: () => [context.shape, ...context.parents],
+        }),
+        convert,
+        applyTo(input[from]),
+        (value) => [to, value],
+      ),
+    ),
+    Object.fromEntries,
+    (known) => ({
+      ...known,
+      ...unknownFields({
+        direction: context.direction,
+        shape: context.shape,
+        input,
+      }),
+    }),
+  );
+
 // Converts a value, field by field. The fields without a value are left out.
 // parents: the structures which contain the value, the closest one first
-const convertShape = ({ direction, shape, path = "", parents = [] }) =>
+const convertShape = (context) =>
   switchCase(
     missing,
-    direction.whenMissing(path),
-    () => isList(shape),
-    switchCase(
-      not(Array.isArray),
-      expectedList(path),
-      map((...[value, index]) =>
-        pipe(
-          value,
-          convert({
-            direction,
-            shape: shape[0],
-            path: join(path)(index + 1),
-            parents,
-          }),
-        ),
-      ),
-    ),
-    () => Array.isArray(shape),
-    // An entry without a value is left out, as the AWS SDK does.
-    pipe(
-      filter(direction.isKept),
-      map((value) =>
-        convert({ direction, shape: shape[2], path, parents })(value),
-      ),
-    ),
-    () => isPlainObject(shape),
-    (input) =>
-      pipe(
-        shape,
-        Object.entries,
-        map(field),
-        map(direction.names),
-        filter(({ from }) => input[from] != null),
-        map(({ from, to, type }) =>
-          pipe(
-            input,
-            get([from]),
-            convert({
-              direction,
-              shape: type,
-              path: join(path)(from),
-              parents: [shape, ...parents],
-            }),
-            (value) => [to, value],
-          ),
-        ),
-        Object.fromEntries,
-        (known) => ({
-          ...known,
-          ...unknownFields({ direction, shape, input }),
-        }),
-      ),
-    () => pipe(shape, eq(3)),
-    direction.seconds(path),
-    () => pipe(shape, eq(5)),
-    direction.dateTime(path),
-    () => pipe(shape, eq(4)),
-    direction.binary(path),
-    () => pipe(shape, eq(1)),
-    direction.number,
-    () => pipe(shape, eq("json")),
-    direction.json,
+    context.direction.whenMissing(context.path),
+    () => isList(context.shape),
+    convertList(context),
+    () => Array.isArray(context.shape),
+    convertMap(context),
+    () => isPlainObject(context.shape),
+    convertStructure(context),
+    () => pipe(context, get("shape"), eq(3)),
+    context.direction.seconds(context.path),
+    () => pipe(context, get("shape"), eq(5)),
+    context.direction.dateTime(context.path),
+    () => pipe(context, get("shape"), eq(4)),
+    context.direction.binary(context.path),
+    () => pipe(context, get("shape"), eq(1)),
+    context.direction.number,
+    () => pipe(context, get("shape"), eq("json")),
+    context.direction.json,
     identity,
   );
 
 const convert = pipe(
+  assign({ path: get("path", ""), parents: get("parents", []) }),
   when(
     pipe(get("shape"), and(Number.isInteger, lte(SELF))),
     assign({

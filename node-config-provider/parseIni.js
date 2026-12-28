@@ -11,6 +11,7 @@ import {
   append,
   omit,
   all,
+  assign,
   when,
   prepend,
 } from "riocuru";
@@ -52,24 +53,26 @@ const openGroup =
   ({ setting }) => ({ ...state, group: setting[1] });
 
 const addSetting =
-  ({ settings, section, group }) =>
-  ({ setting: [, name, value] }) => ({
-    section,
-    group,
-    settings: pipe(
-      settings,
-      append([
-        {
-          section,
-          value,
-          name: pipe(
-            name,
-            when(() => group, prepend(group + ".")),
-          ),
-        },
-      ]),
-    ),
-  });
+  (state) =>
+  ({ setting: [, name, value] }) =>
+    pipe(
+      state,
+      assign({
+        settings: pipe(
+          get("settings"),
+          append([
+            {
+              section: state.section,
+              value,
+              name: pipe(
+                name,
+                when(() => state.group, prepend(state.group + ".")),
+              ),
+            },
+          ]),
+        ),
+      }),
+    );
 
 // The indented lines after "s3 =" are a group: s3.<name>
 const groupOf = ({ state, line }) =>

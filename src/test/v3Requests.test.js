@@ -12,6 +12,7 @@ import {
   get,
   identity,
   map,
+  objOf,
   pick,
   pipe,
   pluck,
@@ -39,15 +40,22 @@ const LIBRARIES = {
 
 const EMPTY_XML = "<R><ListTopicsResult/></R>";
 
-const createHandler = ({
-  statusCode = 200,
-  headers = {},
-  body = EMPTY_XML,
-}) => ({
+const toResponse = pipe(
+  assign({
+    statusCode: get("statusCode", 200),
+    headers: get("headers", {}),
+    body: pipe(
+      get("body", EMPTY_XML),
+      (body) => [Buffer.from(body)],
+      Readable.from,
+    ),
+  }),
+  objOf("response"),
+);
+
+const createHandler = (answer) => ({
   metadata: {},
-  handle: mock.fn(() => ({
-    response: { statusCode, headers, body: Readable.from([Buffer.from(body)]) },
-  })),
+  handle: mock.fn(() => toResponse(answer)),
 });
 
 const outcomeOf = tryCatch(

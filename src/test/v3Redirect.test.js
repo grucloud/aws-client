@@ -10,6 +10,7 @@ import {
   get,
   identity,
   map,
+  objOf,
   pipe,
   tryCatch,
 } from "riocuru";
@@ -30,9 +31,13 @@ const MOVED = {
   body: errorBody("PermanentRedirect"),
 };
 
-const toResponse = ({ statusCode, headers = {}, body = "" }) => ({
-  response: { statusCode, headers, body: Readable.from([body]) },
-});
+const toResponse = pipe(
+  assign({
+    headers: get("headers", {}),
+    body: pipe(get("body", ""), (body) => [body], Readable.from),
+  }),
+  objOf("response"),
+);
 
 // Gives the answers in order
 const createHandler = ({ answers }) => ({

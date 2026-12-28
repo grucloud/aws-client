@@ -63,13 +63,13 @@ const SNS = {
   input: {},
 };
 
-const toResponse = ({ statusCode, headers = {}, body = "" }) => ({
-  response: {
-    statusCode,
-    headers,
-    body: Readable.from([Buffer.from(body)]),
-  },
-});
+const toResponse = pipe(
+  assign({
+    headers: get("headers", {}),
+    body: pipe(get("body", ""), (body) => [Buffer.from(body)], Readable.from),
+  }),
+  objOf("response"),
+);
 
 const OK = { statusCode: 200, body: "<ListTopicsResponse/>" };
 
