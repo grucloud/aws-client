@@ -208,3 +208,18 @@ Source SHA-256: a5bc0a5a93d07d29b4d8d73a3bc1086dd91bd9eae60d42d745e35b54116bd84c
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json
 Source SHA-256: 26ad2cc5b46273ef50ad230d532e333a79ccbcd1ef4d6444306d01d8575a59a9
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/amplify/service/2017-07-25/amplify-2017-07-25.json
+Source SHA-256: 9033c233888c2fb8bd4bdf91d86a14933c5b046e89daf13680c126b5ea73a77d
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/appflow/service/2020-08-23/appflow-2020-08-23.json
+Source SHA-256: d97001fa887d6c81d6aa8aaa699b7b1162781abef81d2552994db6eaa8a618ac
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/backup/service/2018-11-15/backup-2018-11-15.json
+Source SHA-256: e9365d44b047a28572220b0c2633916dc5b92ace161bf6685594a83ac9003791
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/codeartifact/service/2018-09-22/codeartifact-2018-09-22.json
+Source SHA-256: b64da7480f3e3e9c91892517efdc5a9a14c6f9931d73dcc6a91ec0ede2da3a3a
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/efs/service/2015-02-01/efs-2015-02-01.json
+Source SHA-256: 7bce64e896376053c981e284eee6dc49e5290b65cb01e6d95907d1fff3887fb8

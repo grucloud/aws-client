@@ -9,17 +9,21 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-account                   | account                 |         21 | REST-JSON |
 | @grucloud/aws-client-acm                       | acm                     |         55 | AWS JSON  |
 | @grucloud/aws-client-acm-pca                   | acmPca                  |         29 | AWS JSON  |
+| @grucloud/aws-client-amplify                   | amplify                 |         37 | REST-JSON |
 | @grucloud/aws-client-api-gateway               | apiGateway              |        124 | REST-JSON |
 | @grucloud/aws-client-apigatewayv2              | apigatewayv2            |        103 | REST-JSON |
+| @grucloud/aws-client-appflow                   | appflow                 |         25 | REST-JSON |
 | @grucloud/aws-client-application-auto-scaling  | applicationAutoScaling  |         14 | AWS JSON  |
 | @grucloud/aws-client-apprunner                 | apprunner               |         37 | AWS JSON  |
 | @grucloud/aws-client-appstream                 | appstream               |         90 | AWS JSON  |
 | @grucloud/aws-client-athena                    | athena                  |         76 | REST-JSON |
+| @grucloud/aws-client-backup                    | backup                  |        116 | REST-JSON |
 | @grucloud/aws-client-cloudfront                | cloudfront              |        167 | REST-XML  |
 | @grucloud/aws-client-cloudhsm-v2               | cloudhsmV2              |         18 | AWS JSON  |
 | @grucloud/aws-client-cloudtrail                | cloudtrail              |         60 | AWS JSON  |
 | @grucloud/aws-client-cloudwatch-events         | cloudwatchEvents        |         51 | AWS JSON  |
 | @grucloud/aws-client-cloudwatch-logs           | cloudwatchLogs          |        118 | AWS JSON  |
+| @grucloud/aws-client-codeartifact              | codeartifact            |         48 | REST-JSON |
 | @grucloud/aws-client-codebuild                 | codebuild               |         59 | AWS JSON  |
 | @grucloud/aws-client-codecommit                | codecommit              |         80 | AWS JSON  |
 | @grucloud/aws-client-codedeploy                | codedeploy              |         47 | AWS JSON  |
@@ -37,6 +41,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-ec2                       | ec2                     |        869 | AWS Query |
 | @grucloud/aws-client-ecr                       | ecr                     |         62 | AWS JSON  |
 | @grucloud/aws-client-ecs                       | ecs                     |         88 | AWS JSON  |
+| @grucloud/aws-client-efs                       | efs                     |         32 | REST-JSON |
 | @grucloud/aws-client-elastic-load-balancing-v2 | elasticLoadBalancingV2  |         51 | AWS Query |
 | @grucloud/aws-client-firehose                  | firehose                |         12 | AWS JSON  |
 | @grucloud/aws-client-fms                       | fms                     |         42 | AWS JSON  |
