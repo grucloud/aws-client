@@ -1,4 +1,4 @@
-# Supported services (98)
+# Supported services (99)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -24,6 +24,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-appsync                   | appsync                 |         74 | REST-JSON |
 | @grucloud/aws-client-athena                    | athena                  |         76 | REST-JSON |
 | @grucloud/aws-client-auditmanager              | auditmanager            |         62 | REST-JSON |
+| @grucloud/aws-client-auto-scaling              | autoScaling             |         68 | AWS Query |
 | @grucloud/aws-client-backup                    | backup                  |        116 | REST-JSON |
 | @grucloud/aws-client-cloudfront                | cloudfront              |        167 | REST-XML  |
 | @grucloud/aws-client-cloudhsm-v2               | cloudhsmV2              |         18 | AWS JSON  |

@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "auto-scaling": { name: "AutoScaling", action: "DescribeAccountSettings" },
   "application-insights": {
     name: "ApplicationInsights",
     action: "ListApplications",

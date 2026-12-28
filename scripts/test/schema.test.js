@@ -33,6 +33,7 @@ test("--all selects each supported client once", () =>
       { service: "appsync" },
       { service: "athena" },
       { service: "auditmanager" },
+      { service: "auto-scaling" },
       { service: "backup" },
       { service: "cloudfront" },
       { service: "cloudhsm-v2" },
@@ -133,7 +134,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(98)));
+  pipe([], select, size, expect(99)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
