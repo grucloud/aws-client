@@ -179,7 +179,7 @@ const failures = [
     "a profile for a container, outside of it",
     {},
     { ...profile("container"), roleAssumerWithWebIdentity },
-    /Unable to find the role of the container/,
+    /No HTTP credential provider host provided/,
   ],
   [
     "a profile which fails is not skipped",

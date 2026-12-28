@@ -52,8 +52,14 @@ const nameOf = ({ method, url }) => `${method} ${url}`;
 
 const hasToken = get(["headers", "x-aws-ec2-metadata-token"]);
 
+const authorization = get(["headers", "authorization"]);
+
 const keepRequest = tap((request) => {
-  current.requests.push([nameOf(request), Boolean(hasToken(request))]);
+  current.requests.push([
+    nameOf(request),
+    Boolean(hasToken(request)),
+    authorization(request),
+  ]);
 });
 
 // Each address gives its answers in order, then the last one again.
@@ -89,6 +95,12 @@ const FILES = {
   endpoint: `ec2_metadata_service_endpoint = ${url}`,
   noImdsV1: "ec2_metadata_v1_disabled = true",
 };
+
+const tokenFile = fileOf("token");
+
+before(() => writeFile(tokenFile, "from-a-file"));
+
+after(() => rm(tokenFile));
 
 const eachFile = (use) => () => pipe(FILES, Object.entries, forEach(use));
 
@@ -137,18 +149,18 @@ const FIELDS = [
 
 const load = tryCatch(
   pipe(
-    ({ library, options }) =>
-      library.fromNodeProviderChain({ timeout: 100, ...options }),
+    ({ library, provider = "fromNodeProviderChain", options }) =>
+      library[provider]({ timeout: 100, ...options }),
     applyTo(),
     pick(FIELDS),
   ),
   pick(["name"]),
 );
 
-const run = ({ env = INSTANCE, answers, options }) =>
+const run = ({ env = INSTANCE, answers, options, provider }) =>
   map.series(
     pipe(
-      (library) => ({ library, options }),
+      (library) => ({ library, options, provider }),
       tap(() => useEnv(env)),
       tap(() => useAnswers(answers)),
       all({ result: load, requests: () => current.requests }),
@@ -222,6 +234,55 @@ const SAME = {
   "the account of a container": {
     env: CONTAINER,
     answers: { "GET /container": [role({ AccountId: "123456789012" })] },
+  },
+  "fromHttp and the variables": { provider: "fromHttp", env: CONTAINER },
+  "fromHttp and its options": {
+    provider: "fromHttp",
+    env: {},
+    options: {
+      awsContainerCredentialsFullUri: url + "/container",
+      awsContainerAuthorizationToken: "option",
+    },
+  },
+  "fromHttp and a file of token in the options": {
+    provider: "fromHttp",
+    env: { ...CONTAINER, AWS_CONTAINER_AUTHORIZATION_TOKEN: "variable" },
+    options: { awsContainerAuthorizationTokenFile: tokenFile },
+  },
+  "fromHttp without address": { provider: "fromHttp", env: {} },
+  "fromHttp and an error": {
+    provider: "fromHttp",
+    env: CONTAINER,
+    options: { maxRetries: 0 },
+    answers: { "GET /container": [FAILED] },
+  },
+  "fromContainerMetadata and the variables": {
+    provider: "fromContainerMetadata",
+    env: CONTAINER,
+  },
+  "fromContainerMetadata without variable": {
+    provider: "fromContainerMetadata",
+    env: {},
+  },
+  "fromContainerMetadata and maxRetries": {
+    provider: "fromContainerMetadata",
+    env: CONTAINER,
+    options: { maxRetries: 1 },
+    answers: { "GET /container": [FAILED, role()] },
+  },
+  "fromInstanceMetadata, before the variables": {
+    provider: "fromInstanceMetadata",
+    env: { ...INSTANCE, AWS_ACCESS_KEY_ID: "A", AWS_SECRET_ACCESS_KEY: "s" },
+  },
+  "fromInstanceMetadata and maxRetries": {
+    provider: "fromInstanceMetadata",
+    options: { maxRetries: 1 },
+    answers: { [MY_ROLE]: [FAILED, role()] },
+  },
+  "fromInstanceMetadata and ec2MetadataV1Disabled": {
+    provider: "fromInstanceMetadata",
+    options: { ec2MetadataV1Disabled: true },
+    ...refused(403),
   },
 };
 

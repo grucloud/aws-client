@@ -10,16 +10,16 @@ import {
   switchCase,
   tryCatch,
 } from "riocuru";
-import { cacheCredentials } from "@grucloud/aws-client-core";
-import { fail } from "./fail.js";
+import { fail, isMissing } from "./fail.js";
+import { env } from "./firstOf.js";
+import { keepByProfile } from "./keep.js";
 import { loadProfile } from "./fromIni.js";
 import { fromContainer, fromInstance, hasContainer } from "./remote.js";
 import { fromEnvironment, fromWebIdentity } from "./sources.js";
 
-const env = (name) => () => process.env[name];
-
 const hasKeys = and(
-  not(or(get("profile"), env("AWS_PROFILE"))),
+  // The profile of the calling client does not count, as in the AWS SDK.
+  not(or(get("ownProfile"), env("AWS_PROFILE"))),
   env("AWS_ACCESS_KEY_ID"),
   env("AWS_SECRET_ACCESS_KEY"),
 );
@@ -64,20 +64,9 @@ const load = switchCase(
   fromEnvironment,
   tryCatch(
     loadProfile,
-    switchCase(
-      get("tryNextLink"),
-      (...[, options]) => withoutProfile(options),
-      reject,
-    ),
+    switchCase(isMissing, (...[, options]) => withoutProfile(options), reject),
   ),
 );
 
-const CACHE = {
-  clock: () => new Date(),
-  keepPermanent: true,
-  canInvalidate: true,
-};
-
 // Like fromNodeProviderChain of @aws-sdk/credential-providers: the credentials of the first source found.
-export const fromNodeProviderChain = (options = {}) =>
-  cacheCredentials(CACHE)(() => load(options));
+export const fromNodeProviderChain = keepByProfile(load);

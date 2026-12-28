@@ -4,27 +4,27 @@ import {
   pipe,
   all,
   and,
+  applyTo,
   assign,
   callProp,
   eq,
+  filter,
   filterOut,
   find,
   get,
   identity,
+  isFunction,
   lt,
   not,
   or,
+  pick,
   switchCase,
   tryCatch,
   when,
 } from "riocuru";
-import {
-  sts,
-  AssumeRole,
-  AssumeRoleWithWebIdentity,
-} from "@grucloud/aws-client-sts";
 import { endpointSettings } from "./endpointSettings.js";
-import { fail } from "./fail.js";
+import { fail, failLast } from "./fail.js";
+import { env, firstOf } from "./firstOf.js";
 import { readToken } from "./tokenFile.js";
 
 // Every source gets { name, profile, region, options }.
@@ -59,8 +59,12 @@ export const fromEnvironment = pipe(
     sessionToken: get("AWS_SESSION_TOKEN"),
     accountId: get("AWS_ACCOUNT_ID"),
     credentialScope: get("AWS_CREDENTIAL_SCOPE"),
+    expiration: pipe(get("AWS_CREDENTIAL_EXPIRATION"), toDate),
   }),
-  compact,
+  // An empty variable is not set.
+  Object.entries,
+  filter(get(1)),
+  Object.fromEntries,
   switchCase(
     and(get("accessKeyId"), get("secretAccessKey")),
     identity,
@@ -110,31 +114,78 @@ export const fromProcess = pipe(
   compact,
 );
 
-const regionOf = pipe(
-  all([
-    get("options.clientConfig.region"),
-    get("region"),
-    () => process.env.AWS_REGION,
-    () => "us-east-1",
-  ]),
-  find(Boolean),
+const valueOf = (path) => pipe(get(path), when(isFunction, applyTo()));
+
+const ownRegion = valueOf("options.clientConfig.region");
+
+const callerRegion = valueOf("options.callerClientConfig.region");
+
+// In the order of the AWS SDK: the region of a profile is before the one of the client
+// for its role, and the last one for a token, or a role given in the code.
+const regionOfRole = firstOf([
+  ownRegion,
+  get("region"),
+  callerRegion,
+  env("AWS_REGION"),
+  () => "us-east-1",
+]);
+
+const regionOfCode = firstOf([
+  ownRegion,
+  callerRegion,
+  env("AWS_REGION"),
+  get("region"),
+  () => "us-east-1",
+]);
+
+const isHttp2 = eq(get("requestHandler.metadata.handlerProtocol"), "h2");
+
+const canSend = or(and(get("requestHandler"), not(isHttp2)), get("fetch"));
+
+// The one of clientConfig, or of the client. STS has no HTTP/2.
+const transportOf = pipe(
+  all([get("options.clientConfig", {}), get("options.callerClientConfig", {})]),
+  find(canSend),
+  switchCase(Boolean, pick(["requestHandler", "fetch"]), {}),
 );
 
+// Loaded when it is used: the v3 clients load this package.
 const createSts = pipe(
-  assign({ region: regionOf, endpoint: endpointSettings }),
-  ({ options, region, credentials, endpoint }) => ({
-    ...options.clientConfig,
-    ...endpoint,
-    region,
-    credentials,
+  assign({
+    library: () => import("@grucloud/aws-client-sts/v3"),
+    endpoint: endpointSettings,
+    transport: transportOf,
   }),
-  sts,
+  ({ library, options, region, credentials, endpoint, transport }) =>
+    new library.STS({
+      profile: options.callerClientConfig?.profile,
+      ...options.clientConfig,
+      ...endpoint,
+      requestHandler: undefined,
+      ...transport,
+      region,
+      credentials,
+    }),
 );
 
-const callSts = (action) =>
+const isInvalid = or(
+  not(get("answer.Credentials.AccessKeyId")),
+  not(get("answer.Credentials.SecretAccessKey")),
+);
+
+// Gets { options, settings, region, credentials, params }
+const callSts = (method) =>
   pipe(
-    assign({ send: createSts }),
-    ({ send, params }) => send(action, params),
+    assign({ client: createSts }),
+    assign({ answer: ({ client, params }) => client[method](params) }),
+    when(
+      isInvalid,
+      failLast(
+        ({ params }) =>
+          `Invalid response from STS.${method} call with role ${params.RoleArn}`,
+      ),
+    ),
+    get("answer"),
     all({
       accessKeyId: get("Credentials.AccessKeyId"),
       secretAccessKey: get("Credentials.SecretAccessKey"),
@@ -149,29 +200,42 @@ const callSts = (action) =>
     compact,
   );
 
-const sessionName = ({ profile }) =>
-  profile.role_session_name ?? "grucloud-" + Date.now();
+export const sessionName = (name) => name ?? "grucloud-" + Date.now();
+
+const assumeRole = pipe(
+  assign({ region: regionOfRole }),
+  callSts("assumeRole"),
+);
+
+export const assumeRoleOfCode = pipe(
+  assign({ region: regionOfCode }),
+  callSts("assumeRole"),
+);
+
+export const assumeRoleWithToken = switchCase(
+  get("options.roleAssumerWithWebIdentity"),
+  ({ options, params }) => options.roleAssumerWithWebIdentity(params),
+  pipe(assign({ region: regionOfCode }), callSts("assumeRoleWithWebIdentity")),
+);
+
+const nameOfProfile = pipe(get("profile.role_session_name"), sessionName);
 
 export const fromWebIdentity = pipe(
   assign({
     params: all({
       RoleArn: get("profile.role_arn"),
-      RoleSessionName: sessionName,
+      RoleSessionName: nameOfProfile,
       WebIdentityToken: pipe(get("profile.web_identity_token_file"), readToken),
     }),
   }),
-  switchCase(
-    get("options.roleAssumerWithWebIdentity"),
-    ({ options, params }) => options.roleAssumerWithWebIdentity(params),
-    callSts(AssumeRoleWithWebIdentity),
-  ),
+  assumeRoleWithToken,
 );
 
 const mfaCode = switchCase(
   not(get("profile.mfa_serial")),
   undefined,
   not(get("options.mfaCodeProvider")),
-  fail(
+  failLast(
     ({ name }) =>
       `Profile ${name} requires multi-factor authentication, but no MFA code callback was provided.`,
   ),
@@ -179,11 +243,11 @@ const mfaCode = switchCase(
 );
 
 // Also gets the credentials of the source
-export const assumeRole = pipe(
+export const fromRoleOfProfile = pipe(
   assign({
     params: all({
       RoleArn: get("profile.role_arn"),
-      RoleSessionName: sessionName,
+      RoleSessionName: nameOfProfile,
       ExternalId: get("profile.external_id"),
       DurationSeconds: pipe(get("profile.duration_seconds", 3600), Number),
       SerialNumber: get("profile.mfa_serial"),
@@ -194,6 +258,6 @@ export const assumeRole = pipe(
     get("options.roleAssumer"),
     ({ options, credentials, params }) =>
       options.roleAssumer(credentials, params),
-    callSts(AssumeRole),
+    assumeRole,
   ),
 );

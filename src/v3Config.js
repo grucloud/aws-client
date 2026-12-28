@@ -36,11 +36,12 @@ const explainMissing = switchCase(
   reject,
 );
 
-const readSettings = ({ config, loadDefaults, selectors }) =>
+const readSettings = ({ config, loadDefaults, selectors, preferredFile }) =>
   pipe(
     {},
     loadDefaults,
-    ({ loadConfig }) => loadConfig(selectors, { profile: config.profile }),
+    ({ loadConfig }) =>
+      loadConfig(selectors, { profile: config.profile, preferredFile }),
     applyTo(),
   );
 
@@ -59,6 +60,7 @@ const readSetting = (options) => (parameters) =>
 
 const region = readSetting({
   field: "region",
+  preferredFile: "credentials",
   selectors: {
     environmentVariableSelector: get("AWS_REGION"),
     configFileSelector: get("region"),

@@ -121,7 +121,8 @@ const toException = (service) =>
     pipe(error, toOptions, instantiate(service), keepResponse(error)),
   );
 
-const transportOf = switchCase(
+// A client has a requestHandler, or fetch.
+export const transportOf = switchCase(
   get("requestHandler.handle"),
   pipe(get("requestHandler"), fromRequestHandler),
   pipe(
@@ -129,6 +130,17 @@ const transportOf = switchCase(
     fromFetch,
   ),
 );
+
+// As in the AWS SDK, a provider is called with the configuration of its client, which has
+// the region, the profile and the requestHandler of the requests to STS.
+const bindCaller = (getConfig) => (provider) =>
+  Object.defineProperties(
+    (options) => provider({ ...options, callerClientConfig: getConfig() }),
+    {
+      memoized: { value: true },
+      invalidate: { get: () => provider.invalidate },
+    },
+  );
 
 const connect = pipe(
   assign({ resolved: resolveConfig }),
@@ -167,7 +179,8 @@ const connect = pipe(
   assign({
     credentials: switchCase(
       pipe(get("resolved.credentials"), isFunction),
-      ({ cache, resolved }) => cache(resolved.credentials),
+      ({ cache, resolved, getConfig }) =>
+        pipe(resolved, get("credentials"), cache, bindCaller(getConfig)),
       get("resolved.credentials"),
     ),
   }),
@@ -428,7 +441,11 @@ const createClient = (service) =>
     definition: class {
       constructor(options = {}) {
         const config = pipe(options, withHandler(service));
-        this.connect = connectOnce({ ...service, config });
+        this.connect = connectOnce({
+          ...service,
+          config,
+          getConfig: () => this.config,
+        });
         this.config = {
           ...config,
           ...settings(this.connect),

@@ -27,7 +27,8 @@ import {
   when,
 } from "riocuru";
 import { loadConfig } from "@grucloud/node-config-provider";
-import { fail } from "./fail.js";
+import { fail, failWith } from "./fail.js";
+import { env, firstOf } from "./firstOf.js";
 import { readToken } from "./tokenFile.js";
 
 // The role of a container of ECS or EKS, and the role of an EC2 instance.
@@ -57,8 +58,6 @@ const parseUrl = (name) =>
     fail(() => `The address of ${name} is not valid.`),
   );
 
-const env = (name) => () => process.env[name];
-
 // The hosts which receive the token without TLS, as in the AWS SDK: the ones of ECS and EKS.
 const HOSTS = [
   "169.254.170.2",
@@ -76,18 +75,28 @@ const isTrusted = or(
   isLoopback,
 );
 
-const isRelative = env("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI");
+const RELATIVE_URI = env("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI");
 
 export const hasContainer = or(
-  isRelative,
+  RELATIVE_URI,
   env("AWS_CONTAINER_CREDENTIALS_FULL_URI"),
 );
 
+const relativeUri = firstOf([
+  get("awsContainerCredentialsRelativeUri"),
+  RELATIVE_URI,
+]);
+
+const fullUri = firstOf([
+  get("awsContainerCredentialsFullUri"),
+  env("AWS_CONTAINER_CREDENTIALS_FULL_URI"),
+]);
+
 const containerUrl = pipe(
   switchCase(
-    isRelative,
-    pipe(isRelative, prepend("http://169.254.170.2")),
-    env("AWS_CONTAINER_CREDENTIALS_FULL_URI"),
+    relativeUri,
+    pipe(relativeUri, prepend("http://169.254.170.2")),
+    fullUri,
   ),
   parseUrl("the container credentials"),
 );
@@ -103,15 +112,21 @@ const checkUrl = tap(
   ),
 );
 
-const TOKEN_FILE = env("AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE");
+const tokenFile = firstOf([
+  get("options.awsContainerAuthorizationTokenFile"),
+  env("AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE"),
+]);
 
 const isToken = callProp("match", /^[ -~]*$/);
 
 const containerToken = pipe(
   switchCase(
-    TOKEN_FILE,
-    pipe(TOKEN_FILE, readToken),
-    env("AWS_CONTAINER_AUTHORIZATION_TOKEN"),
+    tokenFile,
+    pipe(tokenFile, readToken),
+    firstOf([
+      get("options.awsContainerAuthorizationToken"),
+      env("AWS_CONTAINER_AUTHORIZATION_TOKEN"),
+    ]),
   ),
   when(Boolean, callProp("trim")),
   // fetch would show it in its error.
@@ -197,12 +212,16 @@ const readContainer = pipe(
   omit(["accountId"]),
 );
 
-// options: timeout and maxRetries, as in the AWS SDK
+// options: timeout, maxRetries, and what replaces the variables, as in the AWS SDK
 export const fromContainer = switchCase(
-  not(hasContainer),
-  fail(() => "Unable to find the role of the container."),
+  not(or(relativeUri, fullUri)),
+  fail(
+    () =>
+      "No HTTP credential provider host provided.\nSet AWS_CONTAINER_CREDENTIALS_FULL_URI or AWS_CONTAINER_CREDENTIALS_RELATIVE_URI.",
+  ),
   pipe(
     all({
+      options: identity,
       url: pipe(containerUrl, checkUrl),
       from: () => "the container credentials",
       timeout: get("timeout", TIMEOUT),
@@ -278,11 +297,18 @@ const isV1Disabled = or(
   ),
 );
 
+const failV1 = failWith({ name: "InstanceMetadataV1FallbackError" })(
+  () =>
+    "AWS EC2 Metadata v1 fallback has been blocked by AWS SDK configuration.",
+);
+
 // Without a token, the instance is read with IMDSv1, as the AWS SDK does. The answer with a
 // token does not reach a container behind one more hop, for example.
 const withoutToken = switchCase(
-  or(pipe(first, eq(get("statusCode"), 400)), pipe(last, isV1Disabled)),
+  pipe(first, eq(get("statusCode"), 400)),
   pipe(first, reject),
+  pipe(last, isV1Disabled),
+  failV1,
   () => ({}),
 );
 

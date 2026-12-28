@@ -126,10 +126,11 @@ As with the AWS SDK:
   `AWS_USE_FIPS_ENDPOINT` and `AWS_USE_DUALSTACK_ENDPOINT`, or from `use_fips_endpoint` and `use_dualstack_endpoint` in
   a profile. The region `fips-us-east-1` is `us-east-1` with `useFipsEndpoint`. With an `endpoint`, they give an
   `EndpointError`. The clients do not know which services have such an endpoint in a region: the host may not exist.
+- `region` comes from `AWS_REGION`, then from `~/.aws/credentials`, then from `~/.aws/config`.
 - The credentials are kept until 5 minutes before their expiration.
   `client.config.credentials({ forceRefresh: true })` loads them again, for the next requests too.
 - When AWS refuses them before, with `ExpiredToken` or `ExpiredTokenException`, `invalidate` of the provider forgets them
-  and the request is sent again. `fromIni` and `fromNodeProviderChain` have it, unless their credentials have no
+  and the request is sent again. The providers of `@grucloud/credential-providers` have it, unless their credentials have no
   expiration. As in the AWS SDK, a function of yours is not called again: use `forceRefresh`.
 - `send(command, { requestTimeout: 1000 })` gives its options to the `requestHandler`. With `fetch`, each
   attempt has this time to get an answer. A `NodeHttpHandler` only warns, unless it has `throwOnRequestTimeout: true`.
@@ -212,7 +213,7 @@ These are missing:
 - `middlewareStack`, callbacks, the constants (`BucketCannedACL`) and the schemas (`ListTopics$`)
 - The paginators and waiters as methods of `SNS` or `S3`: use the functions
 - The strategies of the first version, which only have `retry`: `retryStrategy` refuses them with a `TypeError`
-- `amz-sdk-invocation-id` and `amz-sdk-request` in the requests which get credentials, and in `CreateSession` of S3
+- `amz-sdk-invocation-id` and `amz-sdk-request` in the requests to SSO, and in `CreateSession` of S3
 
 These are different on purpose:
 

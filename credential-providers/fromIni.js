@@ -10,22 +10,22 @@ import {
   or,
   switchCase,
 } from "riocuru";
-import { cacheCredentials } from "@grucloud/aws-client-core";
 import {
   findProfile,
   loadFiles,
   profileName,
 } from "@grucloud/node-config-provider/profiles.js";
-import { fail, failNext } from "./fail.js";
+import { fail, failLast, failMissing } from "./fail.js";
+import { keepByProfile } from "./keep.js";
 import {
-  assumeRole,
+  fromRoleOfProfile,
   fromEnvironment,
   fromProcess,
   fromStatic,
   fromWebIdentity,
 } from "./sources.js";
 import { fromContainer, fromInstance } from "./remote.js";
-import { fromSso } from "./sso.js";
+import { fromSso, isSso } from "./sso.js";
 
 const has = (setting) => get(["profile", setting]);
 
@@ -41,16 +41,8 @@ const isRole = and(
   ),
 );
 
-const isSso = or(
-  has("sso_session"),
-  has("sso_start_url"),
-  has("sso_account_id"),
-  has("sso_region"),
-  has("sso_role_name"),
-);
-
 const unsupported = (what) =>
-  fail(
+  failLast(
     ({ name }) =>
       `Profile ${name} uses ${what}, which @grucloud/credential-providers does not support. Use fromIni of @aws-sdk/credential-providers.`,
   );
@@ -99,7 +91,7 @@ const fromRole = pipe(
       fromCredentialSource,
     ),
   }),
-  assumeRole,
+  fromRoleOfProfile,
 );
 
 const describeUnknown = ({ name }) =>
@@ -109,7 +101,7 @@ const describeUnknown = ({ name }) =>
 const unknown = switchCase(
   isNested,
   fail(describeUnknown),
-  failNext(describeUnknown),
+  failMissing(describeUnknown),
 );
 
 // In the order of the AWS SDK
@@ -155,13 +147,6 @@ export const loadProfile = (options) =>
     resolve,
   );
 
-const CACHE = {
-  clock: () => new Date(),
-  keepPermanent: true,
-  canInvalidate: true,
-};
-
 // Like fromIni of @aws-sdk/credential-providers: a function which returns the
 // credentials of a profile. They are kept until shortly before they expire.
-export const fromIni = (options = {}) =>
-  cacheCredentials(CACHE)(() => loadProfile(options));
+export const fromIni = keepByProfile(loadProfile);

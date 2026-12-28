@@ -6,11 +6,13 @@ import {
   pipe,
   all,
   and,
+  applyTo,
   assign,
   callProp,
   filter,
   get,
   gt,
+  isFunction,
   keys,
   gte,
   memoize,
@@ -22,8 +24,10 @@ import {
   when,
 } from "riocuru";
 import { endpointFor } from "@grucloud/aws-client-core";
+import { firstOf } from "./firstOf.js";
+import { transportOf } from "@grucloud/aws-client-core/v3";
 import { endpointSettings } from "./endpointSettings.js";
-import { fail } from "./fail.js";
+import { failLast as fail } from "./fail.js";
 
 // Gets { name, profile, files, options }, like the other sources.
 // "aws sso login" writes the token in a file, which is exchanged for credentials.
@@ -40,6 +44,15 @@ const fileOf = (key) =>
   join(homedir(), ".aws", "sso", "cache", hash(key) + ".json");
 
 const readText = (encoding) => (file) => readFile(file, encoding);
+
+// One setting is enough: the missing ones are an error.
+export const isSso = or(
+  get("profile.sso_session"),
+  get("profile.sso_start_url"),
+  get("profile.sso_account_id"),
+  get("profile.sso_region"),
+  get("profile.sso_role_name"),
+);
 
 // The settings of the session win over the ones of the profile.
 const addSession = when(
@@ -125,11 +138,17 @@ const readAnswer = pipe(
   switchCase(get("ok"), get("body"), fail(failure)),
 );
 
-const urlOf = ({ service, path, profile, options, settings }) =>
+// As in the AWS SDK, the region of the code is for the credentials, not for the token.
+const portalRegion = pipe(
+  firstOf([get("options.clientConfig.region"), get("profile.sso_region")]),
+  when(isFunction, applyTo()),
+);
+
+const urlOf = ({ service, path, region, options, settings }) =>
   pipe(
     { options, settings },
     endpointSettings,
-    assign({ region: () => profile.sso_region }),
+    assign({ region: () => region }),
     endpointFor({ service, isGovFips: true }),
     (endpoint) => new URL(path, endpoint),
   );
@@ -138,7 +157,7 @@ const urlOf = ({ service, path, profile, options, settings }) =>
 const send = pipe(
   assign({
     url: urlOf,
-    transport: get("options.clientConfig.fetch", () => globalThis.fetch),
+    transport: pipe(get("options.clientConfig", {}), transportOf),
   }),
   ({ transport, url, method, headers, body }) =>
     transport(url, { method, headers, body, redirect: "error" }),
@@ -147,7 +166,7 @@ const send = pipe(
 
 const createToken = ({ profile, options, settings, token }) =>
   send({
-    profile,
+    region: profile.sso_region,
     options,
     settings,
     service: "oidc",
@@ -236,7 +255,7 @@ const credentialsPath = pipe(
 
 const getRoleCredentials = pipe(
   all({
-    profile: get("profile"),
+    region: portalRegion,
     options: get("options"),
     settings: get("settings"),
     service: () => "portal.sso",
@@ -255,9 +274,8 @@ const isComplete = and(
   get("expiration"),
 );
 
-export const fromSso = pipe(
-  addSession,
-  when(isIncomplete, incomplete),
+// Gets a complete profile
+export const exchangeToken = pipe(
   getToken,
   getRoleCredentials,
   switchCase(
@@ -270,4 +288,10 @@ export const fromSso = pipe(
     }),
     fail(() => "SSO returns an invalid temporary credential."),
   ),
+);
+
+export const fromSso = pipe(
+  addSession,
+  when(isIncomplete, incomplete),
+  exchangeToken,
 );
