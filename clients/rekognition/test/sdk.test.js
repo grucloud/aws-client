@@ -1,5 +1,4 @@
 import test from "node:test";
-import { all, callProp, get, pipe, set, when } from "riocuru";
 import * as sdk from "@aws-sdk/client-rekognition";
 import { rekognition } from "@grucloud/aws-client-rekognition/all";
 import * as v3 from "@grucloud/aws-client-rekognition/v3";
@@ -18,31 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-// Compare the values returned by the lazy JSON methods, not the functions themselves.
-const results =
-  "HumanLoopActivationOutput.HumanLoopActivationConditionsEvaluationResults";
-
-const normalize = when(
-  get(results),
-  set(
-    results,
-    pipe(
-      get(results),
-      all({
-        text: callProp("toString"),
-        json: callProp("toJSON"),
-        parsed: callProp("deserializeJSON"),
-      }),
-    ),
-  ),
-);
-
-const options = {
-  client: rekognition,
-  sdk,
-  name: "RekognitionClient",
-  normalize,
-};
+const options = { client: rekognition, sdk, name: "RekognitionClient" };
 
 test("Rekognition sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));
