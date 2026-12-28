@@ -183,6 +183,18 @@ const readEvents = pipe(
   ([events, $metadata]) => ({ ...events, $metadata }),
 );
 
+const isOutputBlob = eq(get("output.payload.1"), BLOB);
+
+const readPayload = ({ output, errorShapes, response }) =>
+  pipe(
+    response,
+    json.read({ output: output.payload[1], errorShapes }),
+    ({ $metadata, ...body }) => ({
+      [output.payload[0]]: body,
+      $metadata,
+    }),
+  );
+
 const readContent = switchCase(
   and(get("response.ok"), get("output.events")),
   readEvents,
@@ -191,8 +203,10 @@ const readContent = switchCase(
     [output.payload[0]]: response.body ?? new Blob().stream(),
     $metadata: metadataOf(response),
   }),
-  and(get("response.ok"), get("output.payload")),
+  and(get("response.ok"), isOutputBlob),
   readBytes,
+  and(get("response.ok"), get("output.payload")),
+  readPayload,
   readJson,
 );
 

@@ -93,6 +93,7 @@ const SERVICES = [
   "fis",
   "fms",
   "fsx",
+  "glacier",
   "global-accelerator",
   "glue",
   "grafana",
@@ -261,6 +262,7 @@ test("the declared values are the ones of the clients", () =>
 const NARROWER = [
   "athena.GetQueryResultStreamCommandOutput",
   "codeartifact.GetPackageVersionAssetCommandOutput",
+  "glacier.GetJobOutputCommandOutput",
   "lakeformation.GetWorkUnitResultsCommandOutput",
   "medialive.DescribeInputDeviceThumbnailCommandOutput",
   "s3.GetObjectAnnotationCommandOutput",

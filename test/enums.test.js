@@ -101,6 +101,7 @@ const SERVICES = [
   "fis",
   "fms",
   "fsx",
+  "glacier",
   "global-accelerator",
   "glue",
   "grafana",

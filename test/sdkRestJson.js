@@ -8,6 +8,7 @@ import {
   forEach,
   get,
   identity,
+  isPlainObject,
   keys,
   map,
   objOf,
@@ -77,6 +78,8 @@ const bodyOfEvent = switchCase(
 const replyOf = switchCase(
   get("output.events"),
   eventsReply(bodyOfEvent),
+  pipe(get("output.payload.1"), isPlainObject),
+  pipe(get("output.payload.1"), json, JSON.stringify),
   get("output.payload"),
   '{"b":1}',
   pipe(get("output.body", {}), json, JSON.stringify),

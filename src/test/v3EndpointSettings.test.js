@@ -62,6 +62,11 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  glacier: {
+    name: "Glacier",
+    action: "ListVaults",
+    input: { accountId: "-" },
+  },
   fis: { name: "Fis", action: "ListActions" },
   eventbridge: { name: "EventBridge", action: "ListApiDestinations" },
   "emr-serverless": { name: "EMRServerless", action: "ListApplications" },

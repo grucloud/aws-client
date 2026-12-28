@@ -1,4 +1,4 @@
-# Supported services (120)
+# Supported services (121)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -77,6 +77,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-fis                        | fis                      |         26 | REST-JSON |
 | @grucloud/aws-client-fms                        | fms                      |         42 | AWS JSON  |
 | @grucloud/aws-client-fsx                        | fsx                      |         68 | AWS JSON  |
+| @grucloud/aws-client-glacier                    | glacier                  |         33 | REST-JSON |
 | @grucloud/aws-client-global-accelerator         | globalAccelerator        |         56 | AWS JSON  |
 | @grucloud/aws-client-glue                       | glue                     |        318 | AWS JSON  |
 | @grucloud/aws-client-grafana                    | grafana                  |         25 | REST-JSON |
