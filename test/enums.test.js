@@ -160,6 +160,7 @@ const SERVICES = [
   "route-53-domains",
   "route-53",
   "route53-recovery-control-config",
+  "route53-recovery-readiness",
   "route53resolver",
   "s3",
   "secrets-manager",

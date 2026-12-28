@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "route53-recovery-readiness": {
+    name: "Route53RecoveryReadiness",
+    action: "ListCells",
+  },
   "route53-recovery-control-config": {
     name: "Route53RecoveryControlConfig",
     action: "ListClusters",
