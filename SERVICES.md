@@ -1,4 +1,4 @@
-# Supported services (156)
+# Supported services (157)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -157,6 +157,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-sqs                             | sqs                          |         23 | AWS JSON  |
 | @grucloud/aws-client-ssm                             | ssm                          |        154 | AWS JSON  |
 | @grucloud/aws-client-ssm-contacts                    | ssmContacts                  |         39 | AWS JSON  |
+| @grucloud/aws-client-ssm-incidents                   | ssmIncidents                 |         31 | REST-JSON |
 | @grucloud/aws-client-sts                             | sts                          |         15 | AWS Query |
 | @grucloud/aws-client-transfer                        | transfer                     |         71 | AWS JSON  |
 | @grucloud/aws-client-wafv2                           | wafv2                        |         64 | AWS JSON  |

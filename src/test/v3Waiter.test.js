@@ -65,6 +65,7 @@ import * as sdkRoute53RecoveryControlConfig from "@aws-sdk/client-route53-recove
 import * as sdkSagemaker from "@aws-sdk/client-sagemaker";
 import * as sdkSchemas from "@aws-sdk/client-schemas";
 import * as sdkSigner from "@aws-sdk/client-signer";
+import * as sdkSsmIncidents from "@aws-sdk/client-ssm-incidents";
 import * as sdkS3 from "@aws-sdk/client-s3";
 import * as acm from "@grucloud/aws-client-acm/v3";
 import * as acmPca from "@grucloud/aws-client-acm-pca/v3";
@@ -112,6 +113,7 @@ import * as route53RecoveryControlConfig from "@grucloud/aws-client-route53-reco
 import * as sagemaker from "@grucloud/aws-client-sagemaker/v3";
 import * as schemas from "@grucloud/aws-client-schemas/v3";
 import * as signer from "@grucloud/aws-client-signer/v3";
+import * as ssmIncidents from "@grucloud/aws-client-ssm-incidents/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import { expect } from "../../test/mock.js";
 
@@ -484,6 +486,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       [sagemaker, sdkSagemaker],
       [schemas, sdkSchemas],
       [signer, sdkSigner],
+      [ssmIncidents, sdkSsmIncidents],
       [ssm, sdkSsm],
     ],
     flatMap(toCases),

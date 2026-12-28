@@ -174,6 +174,7 @@ const SERVICES = [
   "sns",
   "sqs",
   "ssm-contacts",
+  "ssm-incidents",
   "ssm",
   "sts",
   "transfer",

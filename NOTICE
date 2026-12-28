@@ -469,3 +469,6 @@ Source SHA-256: 8cec0c155e30ed9c4be31a0f7e1028e79984aea42ecb33add0a086740a4ea8b5
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/signer/service/2017-08-25/signer-2017-08-25.json
 Source SHA-256: 1145d7c9e3867eeb629d1aa934b8da3a2031102c9f5382dcb898fd8ae7cd19d3
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/ssm-incidents/service/2018-05-10/ssm-incidents-2018-05-10.json
+Source SHA-256: e131fb5df18bdf4f596122b1f7d4dd6995a1607cb682aa2093a20b64ec2efed9
