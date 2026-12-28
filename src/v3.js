@@ -4,6 +4,7 @@ import {
   all,
   and,
   assign,
+  callProp,
   eq,
   find,
   forEach,
@@ -523,12 +524,18 @@ const createClient = (service) =>
     },
   });
 
+const capitalize = pipe(callProp("trim"), callProp("toUpperCase"));
+
+// "Elastic Load Balancing v2" => ElasticLoadBalancingV2Client
+const toClassName = callProp("replace", /(^| )./g, (letter) =>
+  capitalize(letter),
+);
+
 // { serviceId: "SNS", exceptions: { NotFoundException: "client" }, factory, loadDefaults }
 // and what is specific to a service: { retryable, createHandler, maxAttempts, baseDelay }
 // => { Client, Base, exceptions }
 export const createService = pipe(
-  // "CloudWatch Logs" => CloudWatchLogsClient
-  assign({ className: ({ serviceId }) => serviceId.replaceAll(" ", "") }),
+  assign({ className: pipe(get("serviceId"), toClassName) }),
   assign({
     Base: ({ className }) =>
       createBaseException(className + "ServiceException"),

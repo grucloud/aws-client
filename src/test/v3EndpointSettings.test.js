@@ -73,6 +73,7 @@ const SERVICES = {
   lambda: { name: "Lambda", action: "ListFunctions" },
   "route-53": { name: "Route53", action: "ListHostedZones" },
   s3: { name: "S3", action: "ListBuckets" },
+  sfn: { name: "SFN", action: "ListStateMachines" },
   sns: { name: "SNS", action: "ListTopics" },
   sqs: { name: "SQS", action: "ListQueues" },
   sts: { name: "STS", action: "GetCallerIdentity" },

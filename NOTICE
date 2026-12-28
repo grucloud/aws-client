@@ -43,3 +43,6 @@ Source SHA-256: 354b49922043bdb932419f520f4207939176ed5839f0133c1f15ac05316736b7
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/api-gateway/service/2015-07-09/api-gateway-2015-07-09.json
 Source SHA-256: 6b434c67b06a084b647fee698fa45f6961a889be0d3eda78759f55b69d343695
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/sfn/service/2016-11-23/sfn-2016-11-23.json
+Source SHA-256: 38dd64c074f5c05320978970dafa6e0f199ab2e33b6065232002e8a603c5f6ed

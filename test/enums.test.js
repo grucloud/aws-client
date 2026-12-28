@@ -41,6 +41,7 @@ const SERVICES = [
   "lambda",
   "route-53",
   "s3",
+  "sfn",
   "sns",
   "sqs",
   "sts",

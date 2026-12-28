@@ -38,8 +38,12 @@ export const targetOf = ({ shapes }) =>
 export const findShape = ({ shapes, target }) =>
   shapes[target] ?? builtIn(target);
 
-// "CloudWatch Logs" => CloudWatchLogs, in the names of the classes
-export const toClassName = callProp("replaceAll", " ", "");
+const capitalize = pipe(callProp("trim"), callProp("toUpperCase"));
+
+// "Elastic Load Balancing v2" => ElasticLoadBalancingV2, in the names of the classes
+export const toClassName = callProp("replace", /(^| )./g, (letter) =>
+  capitalize(letter),
+);
 
 export const DATE_TIME = 5;
 
