@@ -4,6 +4,7 @@ import { getEventListeners } from "node:events";
 import { describe, test } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
 import {
+  all,
   applyTo,
   callProp,
   filter,
@@ -15,6 +16,7 @@ import {
   map,
   pick,
   pipe,
+  prepend,
   reject,
   tap,
   tryCatch,
@@ -22,14 +24,18 @@ import {
 import * as sdkDynamodb from "@aws-sdk/client-dynamodb";
 import * as sdkEc2 from "@aws-sdk/client-ec2";
 import * as sdkEcs from "@aws-sdk/client-ecs";
+import * as sdkElb from "@aws-sdk/client-elastic-load-balancing-v2";
 import * as sdkIam from "@aws-sdk/client-iam";
 import * as sdkLambda from "@aws-sdk/client-lambda";
+import * as sdkRoute53 from "@aws-sdk/client-route-53";
 import * as sdkS3 from "@aws-sdk/client-s3";
 import * as dynamodb from "@grucloud/aws-client-dynamodb/v3";
 import * as ec2 from "@grucloud/aws-client-ec2/v3";
 import * as ecs from "@grucloud/aws-client-ecs/v3";
+import * as elb from "@grucloud/aws-client-elastic-load-balancing-v2/v3";
 import * as iam from "@grucloud/aws-client-iam/v3";
 import * as lambda from "@grucloud/aws-client-lambda/v3";
+import * as route53 from "@grucloud/aws-client-route-53/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import { expect } from "../../test/mock.js";
 
@@ -332,21 +338,40 @@ const isSameState = ({ libraries, ...context }) =>
     assert.equal(own, sdk, context.name),
   );
 
-const ANSWERS = [() => anything, answer()];
+const isError = (value) => value?.prototype instanceof Error;
+
+// A failure for every exception of the service
+const toFailures = pipe(
+  Object.entries,
+  filter(([, value]) => isError(value)),
+  map(([name]) => failWith({ name, status: 400 })),
+);
+
+const toAnswers = pipe(toFailures, prepend([() => anything, answer()]));
 
 const toCases = (libraries) =>
   pipe(
     libraries,
     first,
-    namesOf,
-    flatMap((name) =>
-      ANSWERS.map((answer) => ({ libraries, name, answers: [answer] })),
-    ),
+    all({ names: namesOf, answers: toAnswers }),
+    ({ names, answers }) =>
+      names.flatMap((name) =>
+        answers.map((answer) => ({ libraries, name, answers: [answer] })),
+      ),
   );
 
-test("all the waiters read the same fields as the AWS SDK", () =>
+test("all the waiters read the same fields and errors as the AWS SDK", () =>
   pipe(
-    [S3, EC2, DYNAMODB, IAM, [ecs, sdkEcs], [lambda, sdkLambda]],
+    [
+      S3,
+      EC2,
+      DYNAMODB,
+      IAM,
+      [ecs, sdkEcs],
+      [elb, sdkElb],
+      [lambda, sdkLambda],
+      [route53, sdkRoute53],
+    ],
     flatMap(toCases),
     forEach(isSameState),
   ));

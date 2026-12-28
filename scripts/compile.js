@@ -1,4 +1,4 @@
-import { paginators, waiters } from "./traits.js";
+import { errors, paginators, waiters } from "./traits.js";
 import { operationsSource } from "./compileOperations.js";
 import { v3Source } from "./compileV3.js";
 import { enumsSource, linkSource, typesSource } from "./compileTypes.js";
@@ -190,18 +190,6 @@ const queryNames = switchCase(
 );
 
 const jsonNames = { inputName: jsonName, outputName: jsonName };
-
-// AWS Query answers a code, NotFound, for the error that the model and the AWS SDK
-// name NotFoundException. Keep the names that differ: { NotFound: "NotFoundException" }
-const errors = pipe(
-  Object.entries,
-  map(([id, { traits }]) => [
-    traits?.["aws.protocols#awsQueryError"]?.code,
-    id.split("#")[1],
-  ]),
-  filter(and(first, ([code, name]) => not(eq(code, name))())),
-  Object.fromEntries,
-);
 
 const isAwsJson = or(hasProtocol("awsJson1_0"), hasProtocol("awsJson1_1"));
 

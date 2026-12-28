@@ -52,3 +52,6 @@ Source SHA-256: a762c0e0f4190250cc1e6d8df1a731fa9d26b172f252f7da387a6eef1c94e26d
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/apigatewayv2/service/2018-11-29/apigatewayv2-2018-11-29.json
 Source SHA-256: 423a8e8562ca06a12ee6c90f8d0b39ae05e184354de4d83c74d8118d9179fcc4
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
+Source SHA-256: aa37e2da84683d3638291310b8640e86d4edce8c0ea30e24b79cafb65bfda042

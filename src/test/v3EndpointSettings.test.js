@@ -70,6 +70,10 @@ const SERVICES = {
   dynamodb: { name: "DynamoDB", action: "ListTables" },
   ec2: { name: "EC2", action: "DescribeVpcs" },
   ecs: { name: "ECS", action: "ListClusters" },
+  "elastic-load-balancing-v2": {
+    name: "ElasticLoadBalancingV2",
+    action: "DescribeLoadBalancers",
+  },
   iam: { name: "IAM", action: "ListUsers" },
   lambda: { name: "Lambda", action: "ListFunctions" },
   "route-53": { name: "Route53", action: "ListHostedZones" },

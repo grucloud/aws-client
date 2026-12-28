@@ -38,6 +38,7 @@ const SERVICES = [
   "dynamodb",
   "ec2",
   "ecs",
+  "elastic-load-balancing-v2",
   "iam",
   "lambda",
   "route-53",

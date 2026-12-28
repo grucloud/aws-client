@@ -1,29 +1,30 @@
 # aws-client
 
-AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2 and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2 and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
 
-| Import                                 | Factory          | Operations | Protocol  |
-| -------------------------------------- | ---------------- | ---------: | --------- |
-| @grucloud/aws-client-s3                | s3               |        114 | REST-XML  |
-| @grucloud/aws-client-sns               | sns              |         42 | AWS Query |
-| @grucloud/aws-client-ec2               | ec2              |        869 | AWS Query |
-| @grucloud/aws-client-iam               | iam              |        210 | AWS Query |
-| @grucloud/aws-client-sts               | sts              |         15 | AWS Query |
-| @grucloud/aws-client-account           | account          |         21 | REST-JSON |
-| @grucloud/aws-client-dynamodb          | dynamodb         |         62 | AWS JSON  |
-| @grucloud/aws-client-ecs               | ecs              |         88 | AWS JSON  |
-| @grucloud/aws-client-lambda            | lambda           |         99 | REST-JSON |
-| @grucloud/aws-client-sqs               | sqs              |         23 | AWS JSON  |
-| @grucloud/aws-client-route-53          | route53          |         83 | REST-XML  |
-| @grucloud/aws-client-api-gateway       | apiGateway       |        124 | REST-JSON |
-| @grucloud/aws-client-cloudwatch-logs   | cloudwatchLogs   |        118 | AWS JSON  |
-| @grucloud/aws-client-cloudwatch-events | cloudwatchEvents |         51 | AWS JSON  |
-| @grucloud/aws-client-sfn               | sfn              |         37 | AWS JSON  |
-| @grucloud/aws-client-secrets-manager   | secretsManager   |         26 | AWS JSON  |
-| @grucloud/aws-client-apigatewayv2      | apigatewayv2     |        103 | REST-JSON |
+| Import                                         | Factory                | Operations | Protocol  |
+| ---------------------------------------------- | ---------------------- | ---------: | --------- |
+| @grucloud/aws-client-s3                        | s3                     |        114 | REST-XML  |
+| @grucloud/aws-client-sns                       | sns                    |         42 | AWS Query |
+| @grucloud/aws-client-ec2                       | ec2                    |        869 | AWS Query |
+| @grucloud/aws-client-iam                       | iam                    |        210 | AWS Query |
+| @grucloud/aws-client-sts                       | sts                    |         15 | AWS Query |
+| @grucloud/aws-client-account                   | account                |         21 | REST-JSON |
+| @grucloud/aws-client-dynamodb                  | dynamodb               |         62 | AWS JSON  |
+| @grucloud/aws-client-ecs                       | ecs                    |         88 | AWS JSON  |
+| @grucloud/aws-client-lambda                    | lambda                 |         99 | REST-JSON |
+| @grucloud/aws-client-sqs                       | sqs                    |         23 | AWS JSON  |
+| @grucloud/aws-client-route-53                  | route53                |         83 | REST-XML  |
+| @grucloud/aws-client-api-gateway               | apiGateway             |        124 | REST-JSON |
+| @grucloud/aws-client-cloudwatch-logs           | cloudwatchLogs         |        118 | AWS JSON  |
+| @grucloud/aws-client-cloudwatch-events         | cloudwatchEvents       |         51 | AWS JSON  |
+| @grucloud/aws-client-sfn                       | sfn                    |         37 | AWS JSON  |
+| @grucloud/aws-client-secrets-manager           | secretsManager         |         26 | AWS JSON  |
+| @grucloud/aws-client-apigatewayv2              | apigatewayv2           |        103 | REST-JSON |
+| @grucloud/aws-client-elastic-load-balancing-v2 | elasticLoadBalancingV2 |         51 | AWS Query |
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.

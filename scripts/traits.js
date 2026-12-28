@@ -1,5 +1,6 @@
 import {
   all,
+  and,
   callProp,
   eq,
   filter,
@@ -9,7 +10,9 @@ import {
   first,
   last,
   map,
+  not,
   pipe,
+  prepend,
   reject,
   switchCase,
   values,
@@ -24,6 +27,18 @@ const PAGINATED = "smithy.api#paginated";
 const WAITABLE = "smithy.waiters#waitable";
 
 const nameOf = pipe(callProp("split", "#"), last);
+
+// AWS Query answers a code, NotFound, for the error that the model and the AWS SDK
+// name NotFoundException. Keep the names that differ: { NotFound: "NotFoundException" }
+export const errors = pipe(
+  Object.entries,
+  map(([id, { traits }]) => [
+    traits?.["aws.protocols#awsQueryError"]?.code,
+    nameOf(id),
+  ]),
+  filter(and(first, ([code, name]) => not(eq(code, name))())),
+  Object.fromEntries,
+);
 
 // { ListTopics: trait }, for the operations which have it
 const traitsOf = (name) =>
@@ -67,38 +82,61 @@ const toExpected = switchCase(
   get("expected"),
 );
 
-// { output: { path, expected, comparator } } => [comparator, expected, source]
-const toMatcher = switchCase(
-  eq(first, "success"),
-  identity,
-  eq(first, "errorType"),
-  ([name, value]) => [name, nameOf(value)],
-  eq(first, "output"),
-  pipe(
-    get("1"),
-    all([get("comparator"), toExpected, pipe(get("path"), toSource)]),
-  ),
-  unsupported,
+const toOutput = pipe(
+  get("1"),
+  all([get("comparator"), toExpected, pipe(get("path"), toSource)]),
 );
 
-const toAcceptor = ({ state, matcher }) => [
-  STATES[state],
-  ...toMatcher(Object.entries(matcher)[0]),
-];
+// A model may give the code of an error: the client has its name.
+const toErrorType =
+  (names) =>
+  ([type, value]) =>
+    pipe(value, nameOf, (name) => [type, names[name] ?? name]);
 
-// { TableExists: { action, minDelay, maxDelay, acceptors } }
-export const waiters = pipe(
-  traitsOf(WAITABLE),
-  map(([action, trait]) =>
+// { output: { path, expected, comparator } } => [comparator, expected, source]
+const toMatcher = (names) =>
+  switchCase(
+    eq(first, "success"),
+    identity,
+    eq(first, "errorType"),
+    toErrorType(names),
+    eq(first, "output"),
+    toOutput,
+    unsupported,
+  );
+
+const toAcceptor =
+  (names) =>
+  ({ state, matcher }) =>
+    pipe(
+      matcher,
+      Object.entries,
+      first,
+      toMatcher(names),
+      prepend([STATES[state]]),
+    );
+
+const toWaiter =
+  (names) =>
+  ([action, trait]) =>
     pipe(
       trait,
       Object.entries,
       map(([name, { acceptors, minDelay = 2, maxDelay = 120 }]) => [
         name,
-        { action, minDelay, maxDelay, acceptors: acceptors.map(toAcceptor) },
+        {
+          action,
+          minDelay,
+          maxDelay,
+          acceptors: acceptors.map(toAcceptor(names)),
+        },
       ]),
-    ),
-  ),
+    );
+
+// { TableExists: { action, minDelay, maxDelay, acceptors } }
+export const waiters = pipe(
+  all({ names: errors, operations: traitsOf(WAITABLE) }),
+  ({ names, operations }) => operations.map(toWaiter(names)),
   callProp("flat"),
   Object.fromEntries,
 );

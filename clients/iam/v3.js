@@ -1255,7 +1255,7 @@ export const waitForPolicyExists = /* @__PURE__ */ createWaiter({
   maxDelay: 120,
   acceptors: [
     ["SUCCESS", "success", true],
-    ["RETRY", "errorType", "NoSuchEntity"],
+    ["RETRY", "errorType", "NoSuchEntityException"],
   ],
 });
 export const waitUntilPolicyExists =
@@ -1266,7 +1266,7 @@ export const waitForRoleExists = /* @__PURE__ */ createWaiter({
   maxDelay: 120,
   acceptors: [
     ["SUCCESS", "success", true],
-    ["RETRY", "errorType", "NoSuchEntity"],
+    ["RETRY", "errorType", "NoSuchEntityException"],
   ],
 });
 export const waitUntilRoleExists = /* @__PURE__ */ orFail(waitForRoleExists);
@@ -1276,7 +1276,7 @@ export const waitForUserExists = /* @__PURE__ */ createWaiter({
   maxDelay: 120,
   acceptors: [
     ["SUCCESS", "success", true],
-    ["RETRY", "errorType", "NoSuchEntity"],
+    ["RETRY", "errorType", "NoSuchEntityException"],
   ],
 });
 export const waitUntilUserExists = /* @__PURE__ */ orFail(waitForUserExists);
