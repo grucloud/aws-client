@@ -33,6 +33,7 @@ const SERVICES = [
   "elastic-load-balancing-v2",
   "iam",
   "lambda",
+  "organizations",
   "route-53",
   "s3",
   "secrets-manager",

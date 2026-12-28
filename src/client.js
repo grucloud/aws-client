@@ -41,10 +41,10 @@ import {
   endpointFor,
   suffixOf,
 } from "./endpoint.js";
-import { partition } from "./partitions.js";
+import { globalRegionOf, partition } from "./partitions.js";
 import { joinPath } from "./url.js";
 
-export { cacheCredentials, endpointFor, partition, suffixOf };
+export { cacheCredentials, endpointFor, globalRegionOf, partition, suffixOf };
 
 const invalid = (message) => () => reject(new TypeError(message));
 

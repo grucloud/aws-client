@@ -1,6 +1,6 @@
 # aws-client
 
-AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
@@ -26,6 +26,7 @@ The workspace root is private.
 | @grucloud/aws-client-apigatewayv2              | apigatewayv2           |        103 | REST-JSON |
 | @grucloud/aws-client-elastic-load-balancing-v2 | elasticLoadBalancingV2 |         51 | AWS Query |
 | @grucloud/aws-client-ssm                       | ssm                    |        154 | AWS JSON  |
+| @grucloud/aws-client-organizations             | organizations          |         64 | AWS JSON  |
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
@@ -257,8 +258,8 @@ These are different on purpose:
 - `error instanceof NotFoundException` needs an instance of this very class. The AWS SDK also accepts an error with the
   same `name`, `$fault` and `$metadata`, such as the one of another copy of the client: compare its `name`. The
   exceptions have no `isInstance` and no `shapeId`.
-- With an `endpoint`, the requests of IAM, of Account and of Route 53 are signed for the region which serves them, `us-east-1`. The AWS
-  SDK signs them for the region of the client.
+- With an `endpoint`, the requests of IAM, Account, Organizations and Route 53 are signed for the region which serves them,
+  `us-east-1`. The AWS SDK signs them for the region of the client.
 - The regions `aws-global`, `aws-cn-global` and `aws-us-gov-global` are not supported: use a real one.
 - The errors of EC2, IAM, SNS and STS have the `requestId` of the answer when it is not in its headers, and all the
   fields of the answer. The AWS SDK leaves out the ones which are not in the model of an exception.

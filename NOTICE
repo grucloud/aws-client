@@ -58,3 +58,6 @@ Source SHA-256: aa37e2da84683d3638291310b8640e86d4edce8c0ea30e24b79cafb65bfda042
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/ssm/service/2014-11-06/ssm-2014-11-06.json
 Source SHA-256: 3e9f18b3c806ea87af6d215431753f2db4694d502d3749cd6cc7b9b55a554030
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/organizations/service/2016-11-28/organizations-2016-11-28.json
+Source SHA-256: 768d49ac1267da6a47600a05d297b491e9dbfc9810b293a400deea9bf8117bd4

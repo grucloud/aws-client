@@ -1,4 +1,4 @@
-import { pipe, find } from "riocuru";
+import { eq, find, get, pipe, when } from "riocuru";
 
 const suffix = "amazonaws.com";
 
@@ -54,3 +54,10 @@ export const partition = (region) =>
     partitions,
     find(({ prefix }) => region.startsWith(prefix)),
   );
+
+// The region which serves and signs the global services, except IAM in China
+export const globalRegionOf = pipe(
+  partition,
+  get("globalRegion"),
+  when(eq("cn-north-1"), "cn-northwest-1"),
+);

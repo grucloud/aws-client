@@ -76,6 +76,7 @@ const SERVICES = {
   },
   iam: { name: "IAM", action: "ListUsers" },
   lambda: { name: "Lambda", action: "ListFunctions" },
+  organizations: { name: "Organizations", action: "ListAccounts" },
   "route-53": { name: "Route53", action: "ListHostedZones" },
   s3: { name: "S3", action: "ListBuckets" },
   "secrets-manager": { name: "SecretsManager", action: "ListSecrets" },

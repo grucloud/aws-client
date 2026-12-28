@@ -1,4 +1,4 @@
-import { client, partition, suffixOf } from "@grucloud/aws-client-core";
+import { client, globalRegionOf, suffixOf } from "@grucloud/aws-client-core";
 import {
   all,
   and,
@@ -17,13 +17,6 @@ import {
 import { model } from "./operations.js";
 export * from "./operations.js";
 
-// Route 53 is global: one region serves and signs all the regions of a partition.
-const signingRegion = pipe(
-  partition,
-  get("globalRegion"),
-  when(eq("cn-north-1"), "cn-northwest-1"),
-);
-
 const isCommercial = eq(get("region"), "us-east-1");
 
 // The other partitions have no "global" in the name of the host.
@@ -34,7 +27,7 @@ const hasGlobalName = pipe(
 
 // What precedes the suffix of the partition. In GovCloud, FIPS has no endpoint of its own.
 const nameOf = pipe(
-  assign({ region: pipe(get("region"), signingRegion) }),
+  assign({ region: pipe(get("region"), globalRegionOf) }),
   switchCase(
     eq(get("region"), "us-gov-west-1"),
     "route53.us-gov",
@@ -95,11 +88,12 @@ const adapter = () => () =>
     ),
   });
 
+// Route 53 is global: one region serves and signs all the regions of a partition.
 export const route53 = client({
   service: "route-53",
   signingName: "route53",
   model,
   endpointForRegion,
-  signingRegion,
+  signingRegion: globalRegionOf,
   adapter,
 });
