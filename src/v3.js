@@ -40,7 +40,7 @@ import {
 } from "./v3Transport.js";
 import { followRedirect } from "./v3Redirect.js";
 import { encodeUpload } from "./v3Upload.js";
-import { isUnreadable } from "./serviceError.js";
+import { isEventError, isUnreadable } from "./serviceError.js";
 import { abortError, toSignal } from "./signal.js";
 import { cacheCredentials } from "./credentials.js";
 
@@ -388,6 +388,21 @@ const createSend =
       explainErrors,
     );
 
+// The errors of a stream which are in the model have the classes of the service.
+const explainEvents =
+  ({ service }) =>
+  (read) =>
+    tryCatch(
+      explainNetworkErrors(read),
+      pipe(
+        when(
+          isEventError,
+          pipe(assign({ message: get("message") }), instantiate(service)),
+        ),
+        reject,
+      ),
+    );
+
 // AWS recognizes the attempts of a request with the identifier.
 const sendAndConvert = pipe(
   assign({ invocationId: () => crypto.randomUUID() }),
@@ -402,6 +417,7 @@ const sendAndConvert = pipe(
         isRaw: get("connection.isRaw"),
         algorithms: get("connection.algorithms"),
         input: get("input"),
+        explain: explainEvents,
       }),
       convertOutput,
     ),
@@ -462,7 +478,7 @@ export class Client {}
 
 const createClient = (service) =>
   named({
-    name: service.serviceId + "Client",
+    name: service.className + "Client",
     definition: class extends Client {
       constructor(options = {}) {
         super();
@@ -511,9 +527,11 @@ const createClient = (service) =>
 // and what is specific to a service: { retryable, createHandler, maxAttempts, baseDelay }
 // => { Client, Base, exceptions }
 export const createService = pipe(
+  // "CloudWatch Logs" => CloudWatchLogsClient
+  assign({ className: ({ serviceId }) => serviceId.replaceAll(" ", "") }),
   assign({
-    Base: ({ serviceId }) =>
-      createBaseException(serviceId + "ServiceException"),
+    Base: ({ className }) =>
+      createBaseException(className + "ServiceException"),
   }),
   assign({
     exceptions: ({ exceptions, ...options }) =>
@@ -560,9 +578,9 @@ const addMethod = (Aggregate) => (Command) =>
   );
 
 // SNSClient and all the commands => SNS, with a method for each operation
-export const createAggregate = ({ serviceId, Client }, commands) =>
+export const createAggregate = ({ className, Client }, commands) =>
   pipe(
-    { name: serviceId, definition: class extends Client {} },
+    { name: className, definition: class extends Client {} },
     tap(({ definition }) => pipe(commands, forEach(addMethod(definition)))),
     named,
   );

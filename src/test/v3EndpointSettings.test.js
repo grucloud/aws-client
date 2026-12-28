@@ -63,13 +63,18 @@ const S3_VARIANTS = pipe(
 
 const SERVICES = {
   account: { name: "Account", action: "ListRegions" },
+  "api-gateway": { name: "APIGateway", action: "GetRestApis" },
+  "cloudwatch-events": { name: "CloudWatchEvents", action: "ListRules" },
+  "cloudwatch-logs": { name: "CloudWatchLogs", action: "DescribeLogGroups" },
   dynamodb: { name: "DynamoDB", action: "ListTables" },
   ec2: { name: "EC2", action: "DescribeVpcs" },
   ecs: { name: "ECS", action: "ListClusters" },
   iam: { name: "IAM", action: "ListUsers" },
   lambda: { name: "Lambda", action: "ListFunctions" },
+  "route-53": { name: "Route53", action: "ListHostedZones" },
   s3: { name: "S3", action: "ListBuckets" },
   sns: { name: "SNS", action: "ListTopics" },
+  sqs: { name: "SQS", action: "ListQueues" },
   sts: { name: "STS", action: "GetCallerIdentity" },
 };
 

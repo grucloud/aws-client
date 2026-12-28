@@ -10,6 +10,8 @@ endpoint_url = https://files.example.com
 [services local]
 sns =
   endpoint_url = https://sns.example.com
+cloudwatch_logs =
+  endpoint_url = https://logs.example.com
 
 [profile ignored]
 ignore_configured_endpoint_urls = true

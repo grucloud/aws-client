@@ -1,0 +1,56 @@
+import test from "node:test";
+import * as sdk from "@aws-sdk/client-cloudwatch-events";
+import { cloudwatchEvents } from "@grucloud/aws-client-cloudwatch-events/all";
+import * as v3 from "@grucloud/aws-client-cloudwatch-events/v3";
+import * as bindings from "../operations.js";
+import { toModel } from "../../../test/model.js";
+import {
+  compareErrors,
+  compareOperations,
+  compareRegions,
+} from "../../../test/sdk.js";
+import {
+  asClient,
+  compareDefaults,
+  compareExceptions,
+} from "../../../test/v3.js";
+
+const model = toModel(bindings);
+
+const options = {
+  client: cloudwatchEvents,
+  sdk,
+  name: "CloudWatchEventsClient",
+};
+
+test("CloudWatch Events sends and decodes every operation as the AWS SDK does", () =>
+  compareOperations({ ...options, model }));
+
+test("CloudWatch Events uses the endpoints of the AWS SDK in every partition", () =>
+  compareRegions({ ...options, action: "ListRules", isJson: true }));
+
+test("CloudWatch Events gives the errors of the AWS SDK for every code", () =>
+  compareErrors({ ...options, model, action: "ListRules", format: "json" }));
+
+const v3Options = {
+  ...options,
+  v3,
+  client: asClient({ v3, name: options.name }),
+};
+
+test("CloudWatch Events v3 sends and decodes every operation as the AWS SDK does", () =>
+  compareOperations({ ...v3Options, model }));
+
+test("CloudWatch Events v3 has the exceptions of the AWS SDK", () =>
+  compareExceptions(v3Options));
+
+test("CloudWatch Events v3 fills the same missing fields as the AWS SDK", () =>
+  compareDefaults({ ...v3Options, model }));
+
+test("CloudWatch Events v3 gives the errors of the AWS SDK for every code", () =>
+  compareErrors({
+    ...v3Options,
+    model,
+    action: "ListRules",
+    format: "json",
+  }));

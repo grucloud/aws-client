@@ -6,10 +6,13 @@ import { compact } from "./compact.js";
 import { writeFile } from "node:fs/promises";
 import { clients, readText, select, validate, run } from "./schema.js";
 import {
+  errorLists,
+  eventsOf,
   isBound,
   members,
   nameOf,
   restXmlOperations,
+  withoutEmpty,
 } from "./compileRestXml.js";
 import { errorShapes, restJsonOperations } from "./compileRestJson.js";
 import {
@@ -49,7 +52,6 @@ import {
   isEmpty,
   omit,
   first,
-  last,
 } from "riocuru";
 
 const upper = (name) => name[0].toUpperCase() + name.slice(1);
@@ -65,9 +67,6 @@ const fieldName =
 
 const isStructure = or(type("structure"), type("union"));
 
-const unsupported = ({ target }) =>
-  reject(new Error(`Unsupported recursive shape: ${target}`));
-
 // The names of the structures which contain the shape, the closest one last
 const enter = ({ target, config: { ancestors = [], ...config } }) => ({
   ...config,
@@ -80,10 +79,9 @@ const enter = ({ target, config: { ancestors = [], ...config } }) => ({
 
 const shape = (config) =>
   switchCase(
-    eq(get("target"), () => last(config.ancestors ?? [""])),
-    SELF,
     ({ target }) => config.ancestors?.includes(target),
-    unsupported,
+    ({ target }) =>
+      SELF + config.ancestors.length - 1 - config.ancestors.indexOf(target),
     (member) =>
       pipe(
         member,
@@ -129,11 +127,33 @@ const hasProtocol = (name) =>
     Object.hasOwn(traits, `aws.protocols#${name}`),
   );
 
+const outputOf = ({ shapes, output }) =>
+  findShape({ shapes, target: output.target });
+
+// StartLiveTail of CloudWatch Logs: { events: [field, shapes], hostPrefix: "stream-" }
+const specific = pipe(
+  all({
+    events: ({ shapes, output, outputName }) =>
+      pipe(
+        { shapes, output },
+        outputOf,
+        eventsOf({
+          shapes,
+          shapeOf: shape({ shapes, restJson: true, direction: outputName }),
+        }),
+      ),
+    hostPrefix: get(["traits", "smithy.api#endpoint", "hostPrefix"]),
+  }),
+  withoutEmpty,
+);
+
 // The operations of AWS Query and AWS JSON are all sent to the same path.
-const path = switchCase(
+const others = switchCase(
   get("hasPath"),
   ({ traits }) => [traits["smithy.api#http"].uri],
+  pipe(specific, isEmpty),
   () => [],
+  pipe(specific, (options) => [options]),
 );
 
 const operations =
@@ -148,7 +168,7 @@ const operations =
         [
           shape({ shapes, restJson, direction: inputName })(input),
           shape({ shapes, restJson, direction: outputName })(output),
-          ...path({ hasPath, traits }),
+          ...others({ shapes, outputName, hasPath, output, traits }),
         ],
       ]),
       Object.fromEntries,
@@ -184,6 +204,15 @@ const errors = pipe(
 );
 
 const isAwsJson = or(hasProtocol("awsJson1_0"), hasProtocol("awsJson1_1"));
+
+// The name of an error comes from the answer, except for SQS: its errors have the codes of
+// AWS Query, which it used before.
+const isQueryCompatible = hasProtocol("awsQueryCompatible");
+
+const hasOwnNames = or(
+  and(isAwsJson, not(isQueryCompatible)),
+  hasProtocol("restXml"),
+);
 
 const operationShapes = (shapes) =>
   pipe(
@@ -310,12 +339,15 @@ export const compile = (service) =>
     all({
       version: pipe(values, find(type("service")), get("version")),
       unsigned,
-      errors: switchCase(isAwsJson, () => ({}), errors),
+      errors: switchCase(hasOwnNames, () => ({}), errors),
+      queryCompatible: switchCase(isQueryCompatible, true, undefined),
       protocol,
       target: switchCase(isAwsJson, serviceName, undefined),
       errorShapes: switchCase(
         hasJson,
         pipe(describeJson, errorShapes),
+        hasProtocol("restXml"),
+        errorLists,
         () => ({}),
       ),
       v3: all({

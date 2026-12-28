@@ -1,6 +1,7 @@
 import {
   pipe,
   all,
+  and,
   applyTo,
   assign,
   callProp,
@@ -16,11 +17,13 @@ import {
   isPlainObject,
   isString,
   last,
+  lte,
   map,
   memoize,
   not,
   omit,
   or,
+  pick,
   prepend,
   some,
   switchCase,
@@ -40,11 +43,12 @@ import {
   missing,
   timestamp,
 } from "./query.js";
+import { readEventStream } from "./eventStream.js";
 import { fromHeaders } from "./restXmlDecode.js";
 import { metadataOf } from "./metadata.js";
 import { serviceError, unreadable } from "./serviceError.js";
 
-// The REST-JSON protocol, for the shapes which are described in README.md
+// The JSON protocols, for the shapes which are described in README.md
 
 const join = (path) =>
   pipe(
@@ -83,10 +87,14 @@ const decoding = {
   number: toNumber,
 };
 
-// The structure which contains the field: a value of DynamoDB contains other values.
+// The structure which contains the field: a value of DynamoDB contains other values. 8 is the
+// one which contains this structure, and so on.
 export const SELF = 7;
 
-const isRecursive = memoize()(pipe(values, some(includes(SELF))));
+// Its lists and its maps have the same values.
+const isRecursive = memoize()(
+  pipe(values, some(and(Array.isArray, includes(SELF)))),
+);
 
 // AWS may add a type to the values of DynamoDB: as in the AWS SDK, it is kept as it is.
 const unknownFields = switchCase(
@@ -107,7 +115,8 @@ const unknownFields = switchCase(
 );
 
 // Converts a value, field by field. The fields without a value are left out.
-const convertShape = ({ direction, shape, path = "", self }) =>
+// parents: the structures which contain the value, the closest one first
+const convertShape = ({ direction, shape, path = "", parents = [] }) =>
   switchCase(
     missing,
     direction.whenMissing(path),
@@ -122,7 +131,7 @@ const convertShape = ({ direction, shape, path = "", self }) =>
             direction,
             shape: shape[0],
             path: join(path)(index + 1),
-            self,
+            parents,
           }),
         ),
       ),
@@ -132,7 +141,7 @@ const convertShape = ({ direction, shape, path = "", self }) =>
     pipe(
       filter(direction.isKept),
       map((value) =>
-        convert({ direction, shape: shape[2], path, self })(value),
+        convert({ direction, shape: shape[2], path, parents })(value),
       ),
     ),
     () => isPlainObject(shape),
@@ -151,7 +160,7 @@ const convertShape = ({ direction, shape, path = "", self }) =>
               direction,
               shape: type,
               path: join(path)(from),
-              self: shape,
+              parents: [shape, ...parents],
             }),
             (value) => [to, value],
           ),
@@ -174,7 +183,13 @@ const convertShape = ({ direction, shape, path = "", self }) =>
   );
 
 const convert = pipe(
-  when(eq(get("shape"), SELF), assign({ shape: get("self") })),
+  when(
+    pipe(get("shape"), and(Number.isInteger, lte(SELF))),
+    assign({
+      shape: ({ shape, parents }) => parents[shape - SELF],
+      parents: ({ shape, parents }) => parents.slice(shape - SELF + 1),
+    }),
+  ),
   convertShape,
 );
 
@@ -183,21 +198,24 @@ export const encode = ({ shape, input }) =>
 
 // com.amazonaws.account#AccessDeniedException:http://... => AccessDeniedException
 const toCode = pipe(
-  callProp("split", ":"),
+  String,
+  callProp("split", /[,:]/),
   first,
   callProp("split", "#"),
   last,
 );
 
-const errorName = pipe(
-  all([
-    ({ response }) => response.headers.get("x-amzn-errortype"),
-    get("content.code"),
-    get("content.__type"),
-  ]),
-  find(Boolean),
-  unless(isEmpty, toCode),
-);
+const isCode = pipe(first, callProp("toLowerCase"), eq("code"));
+
+const inHeader = ({ response }) => response.headers.get("x-amzn-errortype");
+
+const inCode = pipe(get("content"), Object.entries, find(isCode), get("1"));
+
+const inType = get("content.__type");
+
+// The first one which is in the answer, as in the AWS SDK: the protocols have another order.
+const errorName = (sources) =>
+  pipe(all(sources), find(Boolean), unless(isEmpty, toCode));
 
 // The fields of an error which are not JSON values: bytes, dates, and the headers
 const convertedDetails = ({ errorShapes, name, response, content }) =>
@@ -212,22 +230,63 @@ const convertedDetails = ({ errorShapes, name, response, content }) =>
     ([body, headers]) => ({ ...body, ...headers }),
   );
 
-const failed = ({
-  response,
-  content,
-  metadata,
-  errorShapes,
-  name = errorName({ response, content }),
-}) =>
+const failed = ({ response, content, metadata, errorShapes, name, details }) =>
   serviceError({
     message: content.message ?? content.Message,
     name,
     details: {
       ...pipe(content, omit(["message", "Message"])),
       ...convertedDetails({ errorShapes, name, response, content }),
+      ...details,
     },
     metadata,
   });
+
+// "AWS.SimpleQueueService.NonExistentQueue;Sender", the error of the older protocol of SQS
+const queryError = pipe(
+  ({ response }) => response.headers.get("x-amzn-query-error"),
+  unless(
+    isEmpty,
+    pipe(callProp("split", ";"), ([Code, Type]) => ({ Code, Type })),
+  ),
+);
+
+const addQueryCode = assign({
+  content: ({ content, query }) => ({ ...content, ...query }),
+});
+
+// As in the AWS SDK, all the fields are also in Error, and only its message without this header.
+const repeatedFields = switchCase(
+  get("query"),
+  pipe(
+    get("content"),
+    assign({ Message: ({ message, Message }) => message ?? Message }),
+    omit(["__type", "message"]),
+  ),
+  pipe(get("content"), pick(["Message"])),
+);
+
+const queryDetails = pipe(
+  all({ Error: repeatedFields, RequestId: get("metadata.requestId") }),
+  filter(Boolean),
+);
+
+// The errors of SQS have the names of the model, and the codes of the older protocol.
+const failedWithQuery = pipe(
+  assign({ query: queryError }),
+  addQueryCode,
+  assign({
+    name: pipe(
+      all({
+        code: errorName([inCode, inHeader, inType]),
+        errors: get("errors"),
+      }),
+      ({ code, errors }) => pipe(errors, get([code], code)),
+    ),
+    details: queryDetails,
+  }),
+  failed,
+);
 
 // The text of a structure, empty when it has no field
 export const decode = ({ shape, text }) =>
@@ -239,8 +298,9 @@ const parse = switchCase(isEmpty, () => ({}), JSON.parse);
 // A proxy may answer null, which has no field.
 const toContent = when(isEmpty, () => ({}));
 
-export const read =
-  ({ output: shape, errorShapes }) =>
+const readAs =
+  (fail) =>
+  ({ output: shape, errorShapes, errors }) =>
   (response) =>
     pipe(
       response,
@@ -251,6 +311,7 @@ export const read =
         response,
         content,
         errorShapes,
+        errors,
         metadata: metadataOf(response),
       }),
       switchCase(
@@ -261,6 +322,35 @@ export const read =
             convert({ direction: decoding, shape }),
             assign({ $metadata: () => metadata }),
           ),
-        failed,
+        fail,
       ),
     );
+
+const failAs = (sources) => pipe(assign({ name: errorName(sources) }), failed);
+
+// The REST-JSON protocol
+export const read = readAs(failAs([inHeader, inCode, inType]));
+
+const readEvents = (config) =>
+  pipe(
+    all([
+      (response) =>
+        readEventStream({ output: config, response, parse: decode }),
+      metadataOf,
+    ]),
+    ([events, $metadata]) => ({ ...events, $metadata }),
+  );
+
+const readAnswer = switchCase(
+  get("queryCompatible"),
+  readAs(failedWithQuery),
+  readAs(failAs([inType, inCode, inHeader])),
+);
+
+// The AWS JSON protocol: one shape, or a stream of events
+export const readRpc = (config) =>
+  switchCase(
+    and(get("ok"), () => config.events),
+    readEvents(config),
+    readAnswer(config),
+  );

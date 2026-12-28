@@ -1,28 +1,35 @@
 # aws-client
 
-AWS clients for S3, SNS, EC2, IAM, STS, DynamoDB, ECS, Lambda and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
 
-| Import                        | Factory  | Operations |
-| ----------------------------- | -------- | ---------: |
-| @grucloud/aws-client-s3       | s3       |        114 |
-| @grucloud/aws-client-sns      | sns      |         42 |
-| @grucloud/aws-client-ec2      | ec2      |        869 |
-| @grucloud/aws-client-iam      | iam      |        210 |
-| @grucloud/aws-client-sts      | sts      |         15 |
-| @grucloud/aws-client-account  | account  |         21 |
-| @grucloud/aws-client-dynamodb | dynamodb |         62 |
-| @grucloud/aws-client-ecs      | ecs      |         88 |
-| @grucloud/aws-client-lambda   | lambda   |         99 |
+| Import                                 | Factory          | Operations |
+| -------------------------------------- | ---------------- | ---------: |
+| @grucloud/aws-client-s3                | s3               |        114 |
+| @grucloud/aws-client-sns               | sns              |         42 |
+| @grucloud/aws-client-ec2               | ec2              |        869 |
+| @grucloud/aws-client-iam               | iam              |        210 |
+| @grucloud/aws-client-sts               | sts              |         15 |
+| @grucloud/aws-client-account           | account          |         21 |
+| @grucloud/aws-client-dynamodb          | dynamodb         |         62 |
+| @grucloud/aws-client-ecs               | ecs              |         88 |
+| @grucloud/aws-client-lambda            | lambda           |         99 |
+| @grucloud/aws-client-sqs               | sqs              |         23 |
+| @grucloud/aws-client-route-53          | route53          |         83 |
+| @grucloud/aws-client-api-gateway       | apiGateway       |        124 |
+| @grucloud/aws-client-cloudwatch-logs   | cloudwatchLogs   |        118 |
+| @grucloud/aws-client-cloudwatch-events | cloudwatchEvents |         51 |
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
-S3 uses the REST-XML protocol, Account and Lambda REST-JSON, DynamoDB and ECS AWS JSON, the others
-AWS Query. The counts describe model coverage: every operation is compared with the AWS SDK,
+S3 and Route 53 use the REST-XML protocol, Account, Lambda and API Gateway REST-JSON, DynamoDB, ECS, SQS, CloudWatch Logs
+and CloudWatch Events AWS JSON, the others AWS Query. The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
 [S3](clients/s3/README.md) and [DynamoDB](clients/dynamodb/README.md) for what their clients do not support.
+
+The name of a package ends as the one of the AWS SDK: `@aws-sdk/client-route-53` is `@grucloud/aws-client-route-53`.
 
 ```js
 import { sns, ListTopics } from "@grucloud/aws-client-sns";
@@ -198,9 +205,11 @@ keeps all of them.
 
 ### Differences with the AWS SDK
 
-Compared with version 3.1196.0 of its clients. [S3](clients/s3/README.md#differences-with-the-aws-sdk),
+Compared with version 3.1197.0 of its clients. [S3](clients/s3/README.md#differences-with-the-aws-sdk),
 [DynamoDB](clients/dynamodb/README.md#differences-with-the-aws-sdk),
-[EC2](clients/ec2/README.md#values-the-aws-sdk-fills-in), the
+[EC2](clients/ec2/README.md#values-the-aws-sdk-fills-in), [SQS](clients/sqs/README.md#differences-with-the-aws-sdk),
+[Route 53](clients/route-53/README.md#differences-with-the-aws-sdk),
+[CloudWatch Logs](clients/cloudwatch-logs/README.md#differences-with-the-aws-sdk), the
 [credentials](credential-providers/README.md#differences-with-the-aws-sdk) and
 [NodeHttpHandler](node-http-handler/README.md) have their own ones.
 
@@ -229,7 +238,7 @@ These are different on purpose:
   without a value is left out by both.
 - A date in `Retry-After` is compared with the corrected clock. The AWS SDK uses the one of the computer: when it is
   late, the wait is too long, and when it is ahead, too short.
-- `content-length` is not signed, since `fetch` writes it, and `x-amz-content-sha256` is only sent to S3. The AWS SDK
+- `content-length` is not signed, since `fetch` writes it, and `x-amz-content-sha256` is only sent to S3 and Route 53. The AWS SDK
   signs both. The other headers that a proxy may change, such as `cache-control`, are left out of the signature by both.
 - A waiter which is aborted cancels its request. The AWS SDK leaves it, and sends it again if it fails. With a signal which
   is already aborted, a waiter does not send anything, where the AWS SDK waits for the first answer.
@@ -244,7 +253,7 @@ These are different on purpose:
 - `error instanceof NotFoundException` needs an instance of this very class. The AWS SDK also accepts an error with the
   same `name`, `$fault` and `$metadata`, such as the one of another copy of the client: compare its `name`. The
   exceptions have no `isInstance` and no `shapeId`.
-- With an `endpoint`, the requests of IAM and of Account are signed for the region which serves them, `us-east-1`. The AWS
+- With an `endpoint`, the requests of IAM, of Account and of Route 53 are signed for the region which serves them, `us-east-1`. The AWS
   SDK signs them for the region of the client.
 - The regions `aws-global`, `aws-cn-global` and `aws-us-gov-global` are not supported: use a real one.
 - The errors of EC2, IAM, SNS and STS have the `requestId` of the answer when it is not in its headers, and all the
@@ -351,10 +360,15 @@ value shape. Scalars use 0 for strings and enums, 1 for integers, 2 for booleans
 3 for timestamps and 4 for blobs. An operation of the REST-JSON protocol has its path as
 third element. There, 3 is a number of seconds and 5 an ISO 8601 date.
 
-In JSON, 7 is the structure which contains the field: a value of DynamoDB contains other values.
+In JSON, 7 is the structure which contains the field: a value of DynamoDB contains other values. 8 is the structure which
+contains this one, and so on.
+
+An operation of AWS JSON may have options as third element: `events`, described below, and `hostPrefix`, which is added to
+the name of the host.
 
 The `protocol` of the model is `awsJson1_0`, `awsJson1_1` or `restJson1`. `target` is the prefix of the
-header `x-amz-target`. `errorShapes` has the fields of the errors which need a conversion, or
+header `x-amz-target`. `queryCompatible` is for SQS, whose errors have the codes of AWS Query: `errors` gives their names.
+`errorShapes` has the fields of the errors which need a conversion, or
 which are in a header. Without a `protocol`, the format of the operations tells which one it is.
 
 An operation of `restJson1` is an object, with the same sections as the ones of REST-XML below:
@@ -367,10 +381,10 @@ An operation of `restJson1` is an object, with the same sections as the ones of 
 }
 ```
 
-`body` is the shape of the JSON, `payload` the field which is the whole body, and `status` the
-field with the status of the answer.
+`body` is the shape of the JSON, `payload` the field which is the whole body, `status` the
+field with the status of the answer, and `queryMap` the field with names and values for the query string.
 
-`events`, in an output of both REST protocols, is for an answer in several parts
+`events`, in an output of both REST protocols, or in the options of AWS JSON, is for an answer in several parts
 (`application/vnd.amazon.eventstream`): the field, and the events by name. The shape of an event is
 the one of its body, or `["Payload", 4]` when one field is the whole body:
 

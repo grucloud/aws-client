@@ -106,6 +106,8 @@ export interface ClientConfig {
   useFipsEndpoint?: Setting<boolean>;
   /** The endpoints for IPv4 and IPv6 */
   useDualstackEndpoint?: Setting<boolean>;
+  /** Sends the streams of CloudWatch Logs to the usual endpoint, without "stream-" */
+  disableHostPrefix?: boolean;
   /** 3 by default, 4 for DynamoDB */
   maxAttempts?: Setting<number>;
   /** "standard" by default, or "adaptive": slows down when a service throttles */

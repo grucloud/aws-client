@@ -8,6 +8,7 @@ import {
   eq,
   identity,
   get,
+  isEmpty,
   isString,
   not,
   or,
@@ -19,7 +20,7 @@ import {
 } from "riocuru";
 import { askChecksum, verifier } from "./v3Checksum.js";
 import { readBody } from "./v3Body.js";
-import { isIterable, toChunks } from "./v3Transport.js";
+import { isIterable, toChunks, toChunksWith } from "./v3Transport.js";
 import { lengthOf } from "./v3Upload.js";
 
 // What the AWS SDK does for S3 only: the bodies are streams, Expires is a Date, and
@@ -201,19 +202,37 @@ const toBody = ({ operation, ...options }) =>
     () => isS3(operation),
     ({ body, output }) =>
       pipe({ ...options, output }, verifier, toStream, applyTo(body)),
-    pipe(get("body"), toBlobAdapter),
+    pipe(get("body"), unless(isEmpty, toBlobAdapter)),
   );
 
 // The network errors have the names of Node.js, as when the request is sent.
-const explainEvents = switchCase(
-  Boolean,
-  ([field]) => assign({ [field]: pipe(get([field]), toChunks) }),
-  () => identity,
-);
-
-export const convertOutput = ({ operation, input, isRaw, algorithms }) =>
+const explainEvents = ({ events, explain }) =>
   pipe(
-    pipe(operation, get("schema.output.events"), explainEvents),
+    events,
+    switchCase(
+      Boolean,
+      ([field]) =>
+        assign({ [field]: pipe(get([field]), toChunksWith(explain)) }),
+      () => identity,
+    ),
+  );
+
+// The options of AWS JSON are after its two shapes.
+const eventsOf = get("schema.output.events", get("schema.2.events"));
+
+export const convertOutput = ({
+  operation,
+  input,
+  isRaw,
+  algorithms,
+  explain,
+}) =>
+  pipe(
+    pipe(
+      operation,
+      all({ events: eventsOf, explain: () => explain }),
+      explainEvents,
+    ),
     when(
       pipe(get("Expires"), isString),
       assign({

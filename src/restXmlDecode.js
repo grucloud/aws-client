@@ -24,7 +24,15 @@ import { readEventStream } from "./eventStream.js";
 import { metadataOf } from "./metadata.js";
 import { field } from "./query.js";
 import { serviceError, unreadable } from "./serviceError.js";
-import { child, children, detailsOf, messageOf, parse, text } from "./xml.js";
+import {
+  child,
+  children,
+  detailsOf,
+  messageOf,
+  parse,
+  repeated,
+  text,
+} from "./xml.js";
 
 // The answers of the REST-XML protocol. See README.md for the shapes.
 
@@ -139,12 +147,40 @@ const withRequestId = ({ root, metadata }) => ({
   requestId: metadata.requestId ?? text("RequestId")(root),
 });
 
-const failed = ({ root, metadata, code = text("Code")(root) }) =>
+// The fields of an error which are lists. As in the AWS SDK, they are empty without a value.
+const listsOf = ({ errorShapes, code, error }) =>
+  pipe(
+    { ...errorShapes },
+    get([code], {}),
+    all([
+      pipe(
+        Object.entries,
+        map(([name, type]) => [field([name, type]).key, []]),
+        Object.fromEntries,
+      ),
+      (shape) => fromNode(shape)(error),
+    ]),
+    ([empty, lists]) => ({ ...empty, ...lists }),
+  );
+
+// The root is the error in S3, and contains it in Route 53.
+const failed = ({
+  root,
+  metadata,
+  errorShapes,
+  error = child("Error")(root) ?? root,
+  code = text("Code")(error),
+}) =>
   serviceError({
-    message: messageOf({ node: root, root }),
+    message: messageOf({ node: error, root }),
     name: code ?? nameOfStatus(metadata),
     code,
-    details: detailsOf(root),
+    details: {
+      ...detailsOf(root),
+      ...detailsOf(error),
+      ...repeated(child("Error")(root)),
+      ...listsOf({ errorShapes, code, error }),
+    },
     metadata: withRequestId({ root, metadata }),
   });
 
@@ -246,12 +282,13 @@ const contentOf = switchCase(
   fromXml,
 );
 
-export const read = ({ action, operation, streaming }) =>
+export const read = ({ action, operation, streaming, errorShapes }) =>
   pipe(
     all({
       action: () => action,
       operation: () => operation,
       streaming: () => streaming,
+      errorShapes: () => errorShapes,
       output: () => operation.output,
       response: identity,
       headers: get("headers"),

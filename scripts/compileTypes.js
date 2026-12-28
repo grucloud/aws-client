@@ -30,7 +30,7 @@ import {
   values,
   when,
 } from "riocuru";
-import { findShape, type } from "./shapes.js";
+import { findShape, toClassName, type } from "./shapes.js";
 
 // The declarations of the v3 clients, with the names of the AWS SDK
 
@@ -357,6 +357,8 @@ const namedShapes = pipe(
       service,
     })),
   filter(pipe(get("shape"), isNamed)),
+  // The exceptions of a stream of events are classes.
+  filterOut(pipe(get("shape"), has("error"))),
 );
 
 const shapeSources = pipe(namedShapes, map(declarationSource));
@@ -375,15 +377,20 @@ const SETTINGS = {
   responseChecksumValidation?: core.Setting<core.ChecksumMode>;
   /** Used in place of the ones of the client: { XXHASH64: class } */
   checksumAlgorithms?: Record<string, core.ChecksumConstructor>;`,
+  sqs: `
+  /** Sends the requests to the region of the QueueUrl, true by default */
+  useQueueUrlAsEndpoint?: boolean;
+  /** Verifies the MD5 of the messages in place of the one of Node.js, or false: they are not verified */
+  md5?: core.ChecksumConstructor | false;`,
 };
 
 // The one of S3 accepts more in requestHandler.
 const CONFIGS = { s3: "core.NodeClientConfig" };
 
-const clientSource = ({ service, serviceId }) => `
-export interface ${serviceId}ClientConfig extends ${CONFIGS[service] ?? "core.ClientConfig"} {${SETTINGS[service] ?? ""}}
-export declare class ${serviceId}Client extends core.Client<"${serviceId}", ${serviceId}ClientConfig> {}
-export declare class ${serviceId}ServiceException extends core.ServiceException {}`;
+const clientSource = ({ service, className }) => `
+export interface ${className}ClientConfig extends ${CONFIGS[service] ?? "core.ClientConfig"} {${SETTINGS[service] ?? ""}}
+export declare class ${className}Client extends core.Client<"${className}", ${className}ClientConfig> {}
+export declare class ${className}ServiceException extends core.ServiceException {}`;
 
 const retryableSource = switchCase(
   Boolean,
@@ -394,7 +401,7 @@ const retryableSource = switchCase(
   "",
 );
 
-const exceptionSource = ({ shapes, serviceId, retryable, name, shape }) =>
+const exceptionSource = ({ shapes, className, retryable, name, shape }) =>
   pipe(
     { shapes, shape },
     membersOf,
@@ -402,7 +409,7 @@ const exceptionSource = ({ shapes, serviceId, retryable, name, shape }) =>
     map(property),
     lines,
     (properties) => `
-export declare class ${name} extends ${serviceId}ServiceException {
+export declare class ${name} extends ${className}ServiceException {
   readonly name: "${name}";
   readonly $fault: "${traitOf("error")(shape)}";${retryableSource(retryable[name])}
   ${properties}
@@ -450,7 +457,7 @@ const commandBody = (direction) =>
 
 const operationSource = ({
   shapes,
-  serviceId,
+  className,
   action,
   mark,
   input,
@@ -458,46 +465,46 @@ const operationSource = ({
 }) => `
 export interface ${action}CommandInput ${commandBody("input")({ shapes, target: input.target, others: [] })}
 export interface ${action}CommandOutput ${commandBody("output")({ shapes, target: output.target, others: ["core.MetadataBearer"] })}
-export declare class ${action}Command extends core.Command<"${serviceId}", ${action}CommandInput, ${action}CommandOutput> {
+export declare class ${action}Command extends core.Command<"${className}", ${action}CommandInput, ${action}CommandOutput> {
   constructor(input${mark}: ${action}CommandInput);
 }`;
 
 const methodSource = ({ action, mark }) =>
   `${action[0].toLowerCase()}${action.slice(1)}(input${mark}: ${action}CommandInput, options?: core.SendOptions): Promise<${action}CommandOutput>;`;
 
-const aggregateSource = ({ serviceId, operations }) => `
-export declare class ${serviceId} extends ${serviceId}Client {
+const aggregateSource = ({ className, operations }) => `
+export declare class ${className} extends ${className}Client {
   ${pipe(operations, map(methodSource), lines)}
 }`;
 
-const paginatorSource = ({ serviceId, action }) =>
-  `export declare const paginate${action}: (config: ${serviceId}PaginationConfiguration, input: ${action}CommandInput, options?: core.SendOptions) => core.Paginator<${action}CommandOutput>;`;
+const paginatorSource = ({ className, action }) =>
+  `export declare const paginate${action}: (config: ${className}PaginationConfiguration, input: ${action}CommandInput, options?: core.SendOptions) => core.Paginator<${action}CommandOutput>;`;
 
-const paginationSource = ({ serviceId }) =>
-  `export interface ${serviceId}PaginationConfiguration extends core.PaginationConfiguration<${serviceId}Client> {}`;
+const paginationSource = ({ className }) =>
+  `export interface ${className}PaginationConfiguration extends core.PaginationConfiguration<${className}Client> {}`;
 
-const waiterSource = ({ serviceId, name, action }) => `
-export declare const waitFor${name}: (config: core.WaiterConfiguration<${serviceId}Client>, input: ${action}CommandInput) => Promise<core.WaiterResult<${action}CommandOutput | ${serviceId}ServiceException>>;
-export declare const waitUntil${name}: (config: core.WaiterConfiguration<${serviceId}Client>, input: ${action}CommandInput) => Promise<core.WaiterResult<${action}CommandOutput>>;`;
+const waiterSource = ({ className, name, action }) => `
+export declare const waitFor${name}: (config: core.WaiterConfiguration<${className}Client>, input: ${action}CommandInput) => Promise<core.WaiterResult<${action}CommandOutput | ${className}ServiceException>>;
+export declare const waitUntil${name}: (config: core.WaiterConfiguration<${className}Client>, input: ${action}CommandInput) => Promise<core.WaiterResult<${action}CommandOutput>>;`;
 
 const actionsOf = pipe(get("operations"), pluck("action"));
 
-const paginatorSources = ({ serviceId, paginators, ...context }) =>
+const paginatorSources = ({ className, paginators, ...context }) =>
   pipe(
     context,
     actionsOf,
     filter((action) => action in paginators),
-    map((action) => paginatorSource({ serviceId, action })),
-    unless(isEmpty, (sources) => [paginationSource({ serviceId }), ...sources]),
+    map((action) => paginatorSource({ className, action })),
+    unless(isEmpty, (sources) => [paginationSource({ className }), ...sources]),
   );
 
-const waiterSources = ({ serviceId, waiters, ...context }) =>
+const waiterSources = ({ className, waiters, ...context }) =>
   pipe(context, actionsOf, (actions) =>
     pipe(
       waiters,
       Object.entries,
       filter(pipe(get("1.action"), isIn(actions))),
-      map(([name, { action }]) => waiterSource({ serviceId, name, action })),
+      map(([name, { action }]) => waiterSource({ className, name, action })),
     ),
   );
 
@@ -548,6 +555,7 @@ const contextOf = ({ service, raw }) =>
   pipe(
     (data) => ({
       ...data.v3,
+      className: toClassName(data.v3.serviceId),
       service,
       data,
       shapes: JSON.parse(raw).shapes,

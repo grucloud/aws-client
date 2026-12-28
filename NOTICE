@@ -28,3 +28,18 @@ Source SHA-256: 4648a2eedcaa53fea43b9c641b16e3618b7f82ffa7cae6a4434e6da7bfff2d14
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/lambda/service/2015-03-31/lambda-2015-03-31.json
 Source SHA-256: 75228807ee5eaa1396208280f79e2c433ac0398797b153bef7e560e2e41dc8a7
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json
+Source SHA-256: 38088c05d2f4399980b2a66563931733acda18272d4385e835a44ff516c0c45a
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cloudwatch-events/service/2015-10-07/cloudwatch-events-2015-10-07.json
+Source SHA-256: 893cbb4e881172510ef092442a7681476f74b281a4a0bd6d5a91c5d89b3dcfec
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/sqs/service/2012-11-05/sqs-2012-11-05.json
+Source SHA-256: f34a7d2560fb9776206fb35958b8d0fc5f17d33f377bb7512d55a34a8c0c78f0
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/route-53/service/2013-04-01/route-53-2013-04-01.json
+Source SHA-256: 354b49922043bdb932419f520f4207939176ed5839f0133c1f15ac05316736b7
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/api-gateway/service/2015-07-09/api-gateway-2015-07-09.json
+Source SHA-256: 6b434c67b06a084b647fee698fa45f6961a889be0d3eda78759f55b69d343695

@@ -17,6 +17,7 @@ import {
   when,
 } from "riocuru";
 import { metadataOf } from "./metadata.js";
+import { eventError } from "./serviceError.js";
 
 // The answers in several parts, application/vnd.amazon.eventstream. A message is its
 // length, the length of its headers, a checksum of both, the headers, the body, and a
@@ -141,12 +142,29 @@ const toMessage = (bytes) => {
   };
 };
 
-const eventError = ({ name, message }) =>
+const otherError = ({ name, message }) =>
   reject(Object.assign(new Error(message), { name }));
 
 const isMessageType = (type) => eq(get(["headers", ":message-type"]), type);
 
-// As in the AWS SDK, these errors are not instances of the classes of the service.
+// SessionTimeoutException of CloudWatch Logs is one of the events of the model. As in the
+// AWS SDK, the other exceptions have the text of the body as message.
+const exceptionOf = switchCase(
+  ({ shapes, name }) => Object.hasOwn(shapes, name),
+  pipe(
+    all({
+      name: get("name"),
+      fields: ({ shapes, name, body, parse }) =>
+        parse({ shape: shapes[name], text: String(body) }),
+    }),
+    eventError,
+  ),
+  pipe(
+    all({ name: get("name"), message: pipe(get("body"), String) }),
+    otherError,
+  ),
+);
+
 const checkType = switchCase(
   isMessageType("event"),
   identity,
@@ -157,16 +175,10 @@ const checkType = switchCase(
       name: get([":error-code"]),
       message: pipe(get([":error-message"]), when(isEmpty, "UnknownError")),
     }),
-    eventError,
+    otherError,
   ),
   isMessageType("exception"),
-  pipe(
-    all({
-      name: get(["headers", ":exception-type"]),
-      message: pipe(get("body"), String),
-    }),
-    eventError,
-  ),
+  pipe(assign({ name: get(["headers", ":exception-type"]) }), exceptionOf),
   pipe(
     ({ headers }) => `Unrecognizable event type: ${headers[":event-type"]}`,
     fail,
@@ -196,7 +208,7 @@ const readEvent = switchCase(
 async function* readEvents({ body, shapes, parse }) {
   for await (const bytes of splitMessages(body)) {
     await checkMessage(bytes);
-    const message = await checkType(toMessage(bytes));
+    const message = await checkType({ ...toMessage(bytes), shapes, parse });
     const name = message.headers[":event-type"];
     if (Object.hasOwn(shapes, name)) {
       const shape = shapes[name];

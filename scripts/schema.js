@@ -59,14 +59,24 @@ const choose = (services) =>
 export const select = (args) =>
   pipe(args, discover, (services) => choose(services)(args));
 
+// "cloudwatch-logs" => cloudwatchLogs, the name of the function
+export const toIdentifier = callProp("replace", /-(\w)/g, (...[, letter]) =>
+  letter.toUpperCase(),
+);
+
+// "cloudwatch-logs" => com.amazonaws.cloudwatchlogs#
+const toNamespace = (service) =>
+  `com.amazonaws.${service.replaceAll("-", "")}#`;
+
+const isInNamespace = pipe(toNamespace, (namespace) =>
+  callProp("startsWith", namespace),
+);
+
 const matches = (service) =>
   pipe(
     Object.entries,
     find(
-      and(
-        pipe(first, callProp("startsWith", "com.amazonaws." + service + "#")),
-        eq(get("1.type"), "service"),
-      ),
+      and(pipe(first, isInNamespace(service)), eq(get("1.type"), "service")),
     ),
   );
 

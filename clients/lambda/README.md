@@ -28,7 +28,7 @@ To replace `@aws-sdk/client-lambda`, import `Lambda`, `LambdaClient` and the com
 
 ## Invoke a function
 
-`Payload` takes text or bytes, and gives bytes. With the `v3` entry point, they also have `transformToString`.
+`Payload` takes text or bytes, and gives bytes, or `null` without content: for `InvocationType: "Event"`. With the `v3` entry point, they also have `transformToString`.
 A function which fails does not reject: look at `FunctionError`.
 
 ```js

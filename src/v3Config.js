@@ -249,16 +249,22 @@ const toEndpoint = pipe(
   callProp("replace", /[?#].*$/, ""),
 );
 
+// "CloudWatch Logs" => cloudwatch_logs
+const settingName = pipe(
+  get("serviceId"),
+  callProp("toLowerCase"),
+  callProp("replaceAll", " ", "_"),
+);
+
 // AWS_ENDPOINT_URL_SNS, AWS_ENDPOINT_URL, or endpoint_url in the files
-const endpointSelectors = ({ serviceId }) => ({
+const endpointSelectors = pipe(settingName, (name) => ({
   environmentVariableSelector: (env) =>
-    env["AWS_ENDPOINT_URL_" + serviceId.toUpperCase()] ?? env.AWS_ENDPOINT_URL,
+    env["AWS_ENDPOINT_URL_" + name.toUpperCase()] ?? env.AWS_ENDPOINT_URL,
   // eslint-disable-next-line riocuru/no-multiple-params -- The API of loadConfig.
   configFileSelector: (profile, sections) =>
-    sections["services." + profile.services]?.[
-      serviceId.toLowerCase() + ".endpoint_url"
-    ] ?? profile.endpoint_url,
-});
+    sections["services." + profile.services]?.[name + ".endpoint_url"] ??
+    profile.endpoint_url,
+}));
 
 // Only the endpoint of the code is used, with ignoreConfiguredEndpointUrls: true, or this
 // setting in the environment or in the profile.
@@ -332,6 +338,11 @@ export const resolveSettings = pipe(
     useDualstackEndpoint,
     useAccelerateEndpoint: given("useAccelerateEndpoint"),
     forcePathStyle: given("forcePathStyle"),
+    disableHostPrefix: given("disableHostPrefix"),
+    // Of SQS only. In the AWS SDK, they are not functions.
+    useQueueUrlAsEndpoint: get("config.useQueueUrlAsEndpoint", true),
+    md5: get("config.md5"),
+    isEndpointConfigured: not(get("config.endpoint")),
     disableClockSkewCorrection,
     disableS3ExpressSessionAuth: switchCase(
       eq(get("serviceId"), "S3"),

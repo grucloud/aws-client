@@ -21,6 +21,7 @@ import {
   not,
   or,
   pipe,
+  pluck,
   set,
   some,
   switchCase,
@@ -77,6 +78,17 @@ const sample = switchCase(
   (type) => pipe(values, get([type])),
 );
 
+const LABEL = "a b/é+(1)&'*~.txt";
+
+// The fields of the path, besides the ones of S3
+const labelsOf = pipe(
+  callProp("matchAll", /\{(\w+)\}/g),
+  (matches) => [...matches],
+  pluck("1"),
+  filterOut(eq("Bucket")),
+  map((name) => [name, LABEL]),
+);
+
 const has = (label) => pipe(get("http.1"), includes(label));
 
 const payloadSample = switchCase(
@@ -112,6 +124,7 @@ const inputOf = pipe(
       () => [["Key", KEY]],
       () => [],
     ),
+    pipe(get("http.1"), labelsOf),
     pipe(get("input.query", {}), structure, Object.entries),
     pipe(get("input.headers", {}), structure, Object.entries),
     switchCase(

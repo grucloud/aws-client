@@ -61,6 +61,7 @@ const sections = ({ shapes, describe }) =>
     findShape,
     all({
       query: boundTo({ shapes, binding: "httpQuery", format: "date-time" }),
+      queryMap: nameOfBound("httpQueryParams"),
       headers: headersOf(shapes),
       status: nameOfBound("httpResponseCode"),
       payload: payloadOf({ shapes, describe }),
@@ -96,7 +97,7 @@ export const restJsonOperations = ({ shapes, describe }) =>
   );
 
 const isConverted = pipe(last, JSON.stringify, (text) =>
-  /(^|[:[,])[3-7]/.test(text),
+  /(^|[:[,])[3-9]/.test(text),
 );
 
 const convertedBody = (describe) =>

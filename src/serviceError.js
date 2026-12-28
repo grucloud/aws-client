@@ -29,6 +29,24 @@ const UNREADABLE = new WeakSet();
 // An error which does not come from the service, although it has the status of the answer
 export const isUnreadable = (error) => UNREADABLE.has(error);
 
+const EVENT_ERRORS = new WeakSet();
+
+const callOn = (set) => (error) => set.add(error);
+
+// An error in a stream of events, which is in the model of the service
+export const isEventError = (error) => EVENT_ERRORS.has(error);
+
+export const eventError = ({ name, fields }) =>
+  pipe(
+    fields,
+    ({ message, Message, ...others }) =>
+      Object.assign(new Error(message ?? Message ?? "Unknown"), others, {
+        name,
+      }),
+    tap(callOn(EVENT_ERRORS)),
+    reject,
+  );
+
 const HINT =
   "\n  Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.";
 

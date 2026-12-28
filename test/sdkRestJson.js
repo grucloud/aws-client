@@ -42,6 +42,12 @@ const payloadSample = switchCase(
   () => ({}),
 );
 
+const mapSample = switchCase(
+  Boolean,
+  (name) => ({ [name]: { "a b": "é&", other: "1" } }),
+  () => ({}),
+);
+
 const inputOf = pipe(
   all([
     labelsOf,
@@ -49,6 +55,7 @@ const inputOf = pipe(
     pipe(get("input.headers", {}), sample),
     pipe(get("input.body", {}), sample),
     pipe(get("input.payload"), payloadSample),
+    pipe(get("input.queryMap"), mapSample),
   ]),
   map(Object.entries),
   callProp("flat"),

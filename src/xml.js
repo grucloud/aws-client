@@ -126,7 +126,7 @@ export const messageOf = ({ node, root }) =>
   text("Message")(node) ?? pipe(root, get("text", ""), callProp("trim"));
 
 // As in the AWS SDK, these fields are also in Error.
-const repeated = switchCase(
+export const repeated = switchCase(
   text("Code"),
   pipe(
     all({ Type: text("Type"), Code: text("Code"), Message: text("Message") }),

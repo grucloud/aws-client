@@ -5,16 +5,17 @@ import {
   callProp,
   eq,
   filterOut,
+  first,
   flatMap,
   get,
   includes,
   isEmpty,
+  isIn,
+  last,
   map,
   not,
-  or,
   pipe,
   prepend,
-  reject,
   switchCase,
   unless,
   when,
@@ -25,7 +26,7 @@ import { metadataOf } from "./metadata.js";
 import { field, missing, toBytes } from "./query.js";
 import { toPairs, toText } from "./restXmlEncode.js";
 import { fromHeaders } from "./restXmlDecode.js";
-import { isDots } from "./restXmlUrl.js";
+import { toPath } from "./restPath.js";
 import { encodeUri } from "./sign.js";
 import { joinPath } from "./url.js";
 
@@ -33,36 +34,6 @@ import { joinPath } from "./url.js";
 // the headers. See README.md for the format of the operations.
 
 const BLOB = 4;
-
-// Without its name, DeleteFunction would be for another path.
-const checkLabel = (name) =>
-  when(or(missing, isEmpty, isDots), () =>
-    reject(new TypeError(`Expected a value for ${name}`)),
-  );
-
-const labelText = (input) => (name) =>
-  pipe(
-    input,
-    get([name]),
-    unless(missing, String),
-    checkLabel(name),
-    encodeUri,
-  );
-
-const toPath = ({ operation, input }) =>
-  pipe(
-    operation,
-    get("http.1"),
-    // "/functions/{FunctionName}" => ["/functions/", "FunctionName", ""]
-    callProp("split", /[{}]/),
-    map((...[text, index]) =>
-      pipe(
-        text,
-        when(() => index % 2, labelText(input)),
-      ),
-    ),
-    callProp("join", ""),
-  );
 
 // A list repeats its name: tagKeys=a&tagKeys=b
 const toItems = ({ label, type, value }) =>
@@ -86,9 +57,36 @@ const queryPairs = ({ shape, input }) =>
     map(all([get("name"), toText])),
   );
 
-const toQuery = pipe(
+const fieldPairs = pipe(
   all({ shape: get("operation.input.query", {}), input: get("input") }),
   queryPairs,
+);
+
+// GetExport: { parameters: { extensions: "apigateway" } }, a field with names and values
+const mapPairs = ({ operation, input }) =>
+  pipe(
+    input,
+    get([operation.input.queryMap]),
+    unless(missing, Object.entries),
+    unless(isEmpty, filterOut(pipe(last, missing))),
+  );
+
+// As in the AWS SDK, a field of the operation replaces the same name of the map.
+const withoutFields = ({ fields, others }) =>
+  pipe(others, filterOut(pipe(first, isIn(fields.map(first)))));
+
+const allPairs = switchCase(
+  pipe(mapPairs, isEmpty),
+  fieldPairs,
+  pipe(
+    all({ fields: fieldPairs, others: mapPairs }),
+    all([get("fields"), withoutFields]),
+    callProp("flat"),
+  ),
+);
+
+const toQuery = pipe(
+  allPairs,
   map(([name, value]) => `${name}=${encodeUri(value)}`),
   callProp("join", "&"),
 );
@@ -150,8 +148,9 @@ export const toRequest = pipe(
   }),
 );
 
+// As in the AWS SDK, an empty body is null: Invoke answers nothing for an event.
 const readBytes = ({ output, response }) =>
-  pipe(response, callProp("bytes"), (bytes) => ({
+  pipe(response, callProp("bytes"), when(isEmpty, null), (bytes) => ({
     [output.payload[0]]: bytes,
     $metadata: metadataOf(response),
   }));

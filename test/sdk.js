@@ -24,9 +24,11 @@ import {
   pick,
   and,
   not,
+  objOf,
   or,
 } from "riocuru";
 import { field } from "../src/query.js";
+import { eventsReply, readEvents } from "./events.js";
 import { config } from "./mock.js";
 
 // Compare a client with the one of the AWS SDK, without network: both send the
@@ -159,8 +161,12 @@ const xmlAnswer = ({ action, output, ec2Query, names = {} }) =>
     tag(action + "Response"),
   );
 
+const bodyOfEvent = pipe((shape) => json(shape), JSON.stringify);
+
 // Only the operations of the REST-JSON protocol have a path.
 const answer = switchCase(
+  get("path.events"),
+  pipe(get("path"), objOf("output"), eventsReply(bodyOfEvent)),
   or(get("path"), get("isJson")),
   pipe(get("output"), json, JSON.stringify),
   xmlAnswer,
@@ -211,9 +217,11 @@ const ours = ({
   status,
   headers,
   keep,
+  settings,
 }) =>
   client({
     ...config,
+    ...settings,
     maxAttempts: 1,
     region,
     fetch: (...[{ host, pathname }, options]) =>
@@ -241,9 +249,11 @@ const theirs = ({
   status,
   headers: answered,
   keep,
+  settings,
 }) =>
   new Client({
     ...config,
+    ...settings,
     maxAttempts: 1,
     region,
     requestHandler: {
@@ -262,6 +272,7 @@ const run = ({ send, requests = [], ...options }) =>
   pipe(
     { ...options, keep: (request) => requests.push(request) },
     send,
+    map(readEvents),
     (output) => ({ output, request: requests[0] }),
     summary,
   );

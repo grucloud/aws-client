@@ -2,6 +2,7 @@ import { crc32 } from "node:zlib";
 import {
   all,
   callProp,
+  filterOut,
   first,
   get,
   identity,
@@ -79,6 +80,8 @@ export const eventsReply = (toBody) =>
   pipe(
     get("output.events.1"),
     Object.entries,
+    // They are not events: see cloudwatch-logs.test.js.
+    filterOut(pipe(first, callProp("endsWith", "Exception"))),
     map(all({ name: first, body: pipe(get("1"), toBody) })),
     map(event),
     concat,

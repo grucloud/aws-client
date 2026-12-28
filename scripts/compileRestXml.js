@@ -220,6 +220,7 @@ const BINDINGS = [
   "httpPayload",
   "httpPrefixHeaders",
   "httpQuery",
+  "httpQueryParams",
   "httpResponseCode",
 ];
 
@@ -310,6 +311,31 @@ const compileOperation = (shapes) =>
         switchCase(Boolean, true, undefined),
       ),
     }),
+  );
+
+const isList = pipe(last, Array.isArray);
+
+// { InvalidChangeBatch: { messages: [0, "Message"] } }: the errors with lists. The texts do not
+// need a shape.
+export const errorLists = (shapes) =>
+  pipe(
+    shapes,
+    Object.entries,
+    filter(pipe(last, hasTrait("error"))),
+    map(
+      all([
+        pipe(first, nameOf),
+        pipe(
+          last,
+          bodyOf(shapes),
+          Object.entries,
+          filter(isList),
+          Object.fromEntries,
+        ),
+      ]),
+    ),
+    filterOut(pipe(last, isEmpty)),
+    Object.fromEntries,
   );
 
 // WriteGetObjectResponse, which has the endpoint of S3 Object Lambda

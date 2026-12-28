@@ -1,6 +1,7 @@
 import {
   all,
   and,
+  append,
   assign,
   callProp,
   get,
@@ -19,9 +20,10 @@ import {
   when,
 } from "riocuru";
 import { encodeUri } from "./sign.js";
-import { prefixOf } from "./url.js";
+import { isDots, toPath } from "./restPath.js";
+import { joinPath, prefixOf } from "./url.js";
 
-// The URL of a request to S3
+// The URL of a request to S3, or to another service with the REST-XML protocol
 
 const fail = (message) => () => reject(new TypeError(message));
 
@@ -38,8 +40,6 @@ export const isHostName = (bucket) =>
 
 // An ARN needs another endpoint.
 const isUnsupported = (bucket) => /[:/?#@\\]|^\.{1,2}$/.test(bucket);
-
-export const isDots = (segment) => /^\.{1,2}$/.test(segment);
 
 // Without its key, DeleteObject would be DeleteBucket.
 const checkText = (name) =>
@@ -110,8 +110,19 @@ const keyPath = pipe(get("key"), unless(isEmpty, encodePath));
 const pathOf = ({ bucket, key }) =>
   pipe(key, when(isEmpty, "/"), prepend(bucket));
 
-// { template: "/{Bucket}/{Key+}", input, url, isCustom, query } => URL
-export const toUrl = pipe(
+const addQuery = ({ query }) =>
+  unless(() => isEmpty(query), append("?" + query));
+
+// Route 53 has its fields in the path as they are.
+const plainUrl = pipe(
+  all({
+    url: get("url"),
+    path: (request) => pipe(request, toPath, addQuery(request)),
+  }),
+  joinPath,
+);
+
+const bucketUrl = pipe(
   assign({
     bucket: labelOf({ label: "{Bucket}", field: "Bucket", check: checkBucket }),
     key: labelOf({ label: "{Key+}", field: "Key", check: checkKey }),
@@ -127,3 +138,11 @@ export const toUrl = pipe(
   ({ protocol, host, prefix, bucket, key, query }) =>
     new URL(`${protocol}//${host}${prefix}${pathOf({ bucket, key })}${query}`),
 );
+
+// The templates of S3: "/", "/{Bucket}" and "/{Bucket}/{Key+}"
+const isBucket = pipe(get("template"), (template) =>
+  /^\/($|\{Bucket\})/.test(template),
+);
+
+// { template, operation, input, url, isCustom, query } => URL
+export const toUrl = switchCase(isBucket, bucketUrl, plainUrl);

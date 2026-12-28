@@ -58,8 +58,8 @@ export const isIterable = (value) => Symbol.asyncIterator in Object(value);
 // A request with a stream
 export const hasStream = pipe(get("input"), values, some(isIterable));
 
-const toIterator = ({ body, iterator }) => ({
-  next: explainNetworkErrors(() => iterator.next()),
+const toIterator = ({ body, iterator, explain }) => ({
+  next: explain(() => iterator.next()),
   // Without a first read, the iterator of a stream of Node.js does not close it.
   return: pipe(
     () => body.destroy?.(),
@@ -68,14 +68,21 @@ const toIterator = ({ body, iterator }) => ({
 });
 
 // The chunks of a stream, which is closed when its reader stops
-export const toChunks = (body) => ({
+// explain: a read => the same one with other errors
+export const toChunksWith = (explain) => (body) => ({
   [Symbol.asyncIterator]: () =>
     pipe(
       body,
-      all({ body: identity, iterator: callProp(Symbol.asyncIterator) }),
+      all({
+        body: identity,
+        iterator: callProp(Symbol.asyncIterator),
+        explain: () => explain,
+      }),
       toIterator,
     ),
 });
+
+export const toChunks = toChunksWith(explainNetworkErrors);
 
 // The Response of fetch refuses a body with these ones.
 const isEmptyStatus = pipe(get("statusCode"), isIn([204, 205, 304]));

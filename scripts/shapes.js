@@ -38,11 +38,15 @@ export const targetOf = ({ shapes }) =>
 export const findShape = ({ shapes, target }) =>
   shapes[target] ?? builtIn(target);
 
+// "CloudWatch Logs" => CloudWatchLogs, in the names of the classes
+export const toClassName = callProp("replaceAll", " ", "");
+
 export const DATE_TIME = 5;
 
 export const HTTP_DATE = 6;
 
-// The structure which contains the field, in JSON only
+// The structure which contains the field, in JSON only. 8 is the one which contains this
+// structure, and so on.
 export const SELF = 7;
 
 export const jsonName = (fallback) =>

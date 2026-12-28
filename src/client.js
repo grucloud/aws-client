@@ -90,10 +90,11 @@ const awsJson = (version) => ({
         headers: ({ headers }) => ({
           ...headers,
           "x-amz-target": toTarget(config),
+          ...(config.queryCompatible && { "x-amzn-query-mode": "true" }),
         }),
       }),
     ),
-  read: json.read,
+  read: json.readRpc,
   redirect: "error",
 });
 
@@ -109,6 +110,15 @@ const restXml = {
   // S3 answers 301 for another region, and tells which one.
   redirect: "manual",
 };
+
+// stream-logs.us-east-1.amazonaws.com, for the operations which have their own host
+const addHostPrefix = when(
+  and(get("hostPrefix"), not(get("disableHostPrefix"))),
+  assign({
+    url: ({ url, hostPrefix }) =>
+      new URL(url.href.replace("://", `://${hostPrefix}`)),
+  }),
+);
 
 // As in the AWS SDK, hidden from the fields of the error
 const addResponse = ({ status, headers }) =>
@@ -134,17 +144,24 @@ const encodeAndSend = ({
   clock,
   signal,
   handlerOptions,
+  verify = noop,
+  extraHeaders,
   ...config
 }) =>
   pipe(
     config,
+    addHostPrefix,
     protocol.toRequest,
     assign({
       headers: pipe(
         (request) => ({
           ...config,
           ...request,
-          headers: { ...request.headers, ...config.retryHeaders },
+          headers: {
+            ...extraHeaders,
+            ...request.headers,
+            ...config.retryHeaders,
+          },
           date: clock(),
         }),
         headersFor,
@@ -158,6 +175,7 @@ const encodeAndSend = ({
         redirect: protocol.redirect,
       }),
     pipe(config, protocol.read, readWith),
+    tap(pipe((output) => ({ ...config, output }), verify)),
   );
 
 const urlHeaders = (names) =>
@@ -223,12 +241,14 @@ const requestUrl = withCredentials(encodeAndSignUrl);
 
 // The protocols which are named in the model
 const named = {
-  awsJson1_0: ([shape, output]) => ({
+  awsJson1_0: ([shape, output, options]) => ({
+    ...options,
     shape,
     output,
     protocol: awsJson("1.0"),
   }),
-  awsJson1_1: ([shape, output]) => ({
+  awsJson1_1: ([shape, output, options]) => ({
+    ...options,
     shape,
     output,
     protocol: awsJson("1.1"),
@@ -271,7 +291,7 @@ const unknownAction = ({ operation, service }) =>
   `Import the operation from @grucloud/aws-client-${service}, or use its name with @grucloud/aws-client-${service}/all.`;
 
 const invoke =
-  ({ model, send, resolve = resolveOperation(model) }) =>
+  ({ model, signingName, send, resolve = resolveOperation(model) }) =>
   (config) =>
   // eslint-disable-next-line riocuru/no-multiple-params -- Public operation, input and optional transport settings.
   (operation, input = {}, options = {}) =>
@@ -296,6 +316,8 @@ const invoke =
               errorShapes: model.errorShapes,
               namespace: model.xmlNamespace,
               errors: model.errors,
+              queryCompatible: model.queryCompatible,
+              service: signingName,
               signal: options.abortSignal,
               handlerOptions: options.handlerOptions,
               // In a function: assign would call it.
@@ -342,14 +364,17 @@ const invalidUrl = or(
   pipe(get("protocol"), not(isIn(["https:", "http:"]))),
 );
 
+// service: the end of the name of the package. signingName: the one of the signature and of
+// the endpoint, logs for cloudwatch-logs.
 const create =
   ({
     service,
+    signingName = service,
     model,
     send = request,
     ec2Query = false,
     isGovFips,
-    endpointForRegion = endpointFor({ service, isGovFips }),
+    endpointForRegion = endpointFor({ service: signingName, isGovFips }),
     check = checkEndpoint,
     signingRegion = identity,
     adapter = noop,
@@ -365,6 +390,11 @@ const create =
     useFipsEndpoint = false,
     useDualstackEndpoint = false,
     useAccelerateEndpoint = false,
+    disableHostPrefix = false,
+    useQueueUrlAsEndpoint = true,
+    // From the environment or from the files, for the v3 clients
+    isEndpointConfigured = false,
+    md5,
   }) =>
     pipe(
       {
@@ -378,6 +408,10 @@ const create =
         useFipsEndpoint,
         useDualstackEndpoint,
         useAccelerateEndpoint,
+        disableHostPrefix,
+        useQueueUrlAsEndpoint,
+        isEndpointConfigured,
+        md5,
       },
       assign({
         problem: check,
@@ -402,7 +436,7 @@ const create =
         ({ problem }) =>
           () =>
             endpointError(problem),
-        invoke({ model, send }),
+        invoke({ model, signingName, send }),
       ),
     );
 

@@ -36,6 +36,9 @@ test("Lambda gives the errors of the AWS SDK", () =>
     },
   }));
 
+test("Lambda gives an empty payload as the AWS SDK does", () =>
+  compareOne({ ...options, action: "Invoke", reply: "" }));
+
 test("Lambda signs an ARN in the path as the AWS SDK does", () =>
   compareSignature({
     Client: sdk.LambdaClient,
@@ -59,6 +62,9 @@ test("Lambda v3 sends and decodes every operation as the AWS SDK does", () =>
 
 test("Lambda v3 sends every operation without its optional fields", () =>
   compareEmpty(v3Options));
+
+test("Lambda v3 gives an empty payload as the AWS SDK does", () =>
+  compareOne({ ...v3Options, action: "Invoke", reply: "" }));
 
 test("Lambda v3 has the exceptions of the AWS SDK", () =>
   compareExceptions(v3Options));

@@ -8,10 +8,12 @@ import {
   filterOut,
   forEach,
   get,
+  isEmpty,
   isIn,
   isPlainObject,
   keys,
   map,
+  not,
   or,
   pick,
   pipe,
@@ -29,13 +31,18 @@ import * as sdkDocument from "@aws-sdk/lib-dynamodb";
 
 const SERVICES = [
   "account",
+  "api-gateway",
+  "cloudwatch-events",
+  "cloudwatch-logs",
   "dynamodb",
   "ec2",
   "ecs",
   "iam",
   "lambda",
+  "route-53",
   "s3",
   "sns",
+  "sqs",
   "sts",
 ];
 
@@ -88,7 +95,7 @@ const compareConstants = ([sdk, own]) =>
   pipe(
     sdk,
     constantNames,
-    tap((names) => assert.ok(names.length > 3)),
+    tap(pipe(not(isEmpty), assert.ok)),
     constantsOf,
     (read) => assert.deepEqual(read(own), read(sdk)),
   );

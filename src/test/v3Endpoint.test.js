@@ -14,11 +14,13 @@ import {
   tryCatch,
 } from "riocuru";
 import * as sdkAccount from "@aws-sdk/client-account";
+import * as sdkCloudwatchLogs from "@aws-sdk/client-cloudwatch-logs";
 import * as sdkDynamodb from "@aws-sdk/client-dynamodb";
 import * as sdkLambda from "@aws-sdk/client-lambda";
 import * as sdkS3 from "@aws-sdk/client-s3";
 import * as sdkSns from "@aws-sdk/client-sns";
 import * as account from "@grucloud/aws-client-account/v3";
+import * as cloudwatchLogs from "@grucloud/aws-client-cloudwatch-logs/v3";
 import * as dynamodb from "@grucloud/aws-client-dynamodb/v3";
 import * as lambda from "@grucloud/aws-client-lambda/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
@@ -29,6 +31,7 @@ import { config, expect } from "../../test/mock.js";
 
 const VARIABLES = [
   "AWS_ENDPOINT_URL",
+  "AWS_ENDPOINT_URL_CLOUDWATCH_LOGS",
   "AWS_IGNORE_CONFIGURED_ENDPOINT_URLS",
   "AWS_PROFILE",
 ];
@@ -167,9 +170,23 @@ const withSettings = pipe(
   tap(
     pipe(get("settings"), (settings) => ({ ...PROFILES, ...settings }), setEnv),
   ),
-  ({ options }) => ({ ...SNS, options }),
+  ({ options, request = SNS }) => ({ ...request, options }),
   same,
 );
+
+const CLOUDWATCH_LOGS = {
+  libraries: [cloudwatchLogs, sdkCloudwatchLogs],
+  name: "CloudWatchLogs",
+  action: "DescribeLogGroups",
+};
+
+const NAMED = [
+  { AWS_ENDPOINT_URL_CLOUDWATCH_LOGS: "https://env.example.com/logs" },
+  { AWS_PROFILE: "services" },
+];
+
+const withNamedSettings = (settings) =>
+  withSettings({ settings, request: CLOUDWATCH_LOGS });
 
 const IGNORE = "AWS_IGNORE_CONFIGURED_ENDPOINT_URLS";
 
@@ -254,6 +271,9 @@ describe("the endpoint, as with the AWS SDK", () => {
       map(signatureOf),
       ([without, with_]) => assert.equal(without, with_),
     ));
+
+  test("has the name of its service, without spaces", () =>
+    pipe(NAMED, map.series(withNamedSettings)));
 
   test("is ignored in the environment and in the files on demand", () =>
     pipe(SETTINGS, map.series(withSettings)));

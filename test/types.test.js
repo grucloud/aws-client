@@ -23,13 +23,18 @@ import {
 
 const SERVICES = [
   "account",
+  "api-gateway",
+  "cloudwatch-events",
+  "cloudwatch-logs",
   "dynamodb",
   "ec2",
   "ecs",
   "iam",
   "lambda",
+  "route-53",
   "s3",
   "sns",
+  "sqs",
   "sts",
 ];
 
@@ -96,7 +101,7 @@ const expect = (expected) => (value) => assert.deepEqual(value, expected);
 const withSdk = pipe(
   callProp(
     "replaceAll",
-    /@grucloud\/aws-client-(\w+)\/v3/g,
+    /@grucloud\/aws-client-([\w-]+)\/v3/g,
     "@aws-sdk/client-$1",
   ),
   callProp(
