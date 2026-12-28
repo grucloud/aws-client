@@ -1,7 +1,7 @@
 import { paginators, waiters } from "./traits.js";
 import { operationsSource } from "./operations.js";
 import { v3Source } from "./v3.js";
-import { linkSource, typesSource } from "./types.js";
+import { enumsSource, linkSource, typesSource } from "./types.js";
 import { compact } from "./compact.js";
 import { writeFile } from "node:fs/promises";
 import { clients, readText, select, validate, run } from "./schema.js";
@@ -367,6 +367,7 @@ const saveCompiled = ({ service, raw, data }) =>
     data,
     all({
       [`${service}/operations.js`]: operationsSource(service),
+      [`${service}/enums.js`]: enumsSource({ service, raw }),
       [`${service}/v3.js`]: v3Source(service),
       [`${service}/v3.d.ts`]: () => linkSource(service),
       [`../types/${service}.d.ts`]: typesSource({ service, raw }),

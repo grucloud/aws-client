@@ -31,6 +31,7 @@ import {
 } from "@grucloud/aws-client-lambda/v3";
 import {
   type _Object,
+  BucketCannedACL,
   type BucketLocationConstraint,
   GetObjectCommand,
   NoSuchKey,
@@ -45,6 +46,8 @@ import {
   SelectObjectContentCommand,
 } from "@grucloud/aws-client-s3/v3";
 import {
+  $Command,
+  __Client,
   ListTopicsCommand,
   type ListTopicsCommandOutput,
   NotFoundException,
@@ -300,3 +303,16 @@ export const documents = async (client: DynamoDBClient) => {
 export const withAgent = new S3Client({
   requestHandler: { connectionTimeout: 0, httpsAgent: { maxSockets: 200 } },
 });
+
+// The constants, and the base classes
+const acl: BucketCannedACL = BucketCannedACL.private;
+export const withAcl = new PutObjectCommand({
+  Bucket: "b",
+  Key: "k",
+  ACL: acl,
+});
+export const isPrivate: Equal<typeof BucketCannedACL.private, "private"> = true;
+// @ts-expect-error: not a constant
+BucketCannedACL.nobody;
+export const isCommand = withAcl instanceof $Command;
+export const isClient = new SNSClient({}) instanceof __Client;

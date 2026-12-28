@@ -10,6 +10,11 @@ import {
 import { NodeHttpHandler } from "@grucloud/node-http-handler";
 import { s3 } from "./s3.js";
 import * as operations from "./operations.js";
+export {
+  Client as __Client,
+  Command as $Command,
+} from "@grucloud/aws-client-core/v3";
+export * from "./enums.js";
 const service = createService({
   serviceId: "S3",
   factory: s3,

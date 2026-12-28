@@ -210,7 +210,9 @@ These options are **ignored, without an error**:
 
 These are missing:
 
-- `middlewareStack`, callbacks, the constants (`BucketCannedACL`) and the schemas (`ListTopics$`)
+- `middlewareStack`, callbacks and the schemas (`ListTopics$`). `$Command` and `__Client` are the classes that the commands and
+  the clients extend, for `instanceof`: `$Command` has no `classBuilder`
+- `getDefaultRoleAssumer`, `getDefaultRoleAssumerWithWebIdentity` and `decorateDefaultCredentialProvider` of STS
 - The paginators and waiters as methods of `SNS` or `S3`: use the functions
 - The strategies of the first version, which only have `retry`: `retryStrategy` refuses them with a `TypeError`
 - `amz-sdk-invocation-id` and `amz-sdk-request` in the requests to SSO, and in `CreateSession` of S3

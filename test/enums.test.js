@@ -1,0 +1,133 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  all,
+  append,
+  callProp,
+  filter,
+  filterOut,
+  forEach,
+  get,
+  isIn,
+  isPlainObject,
+  keys,
+  map,
+  or,
+  pick,
+  pipe,
+  prepend,
+  tap,
+} from "riocuru";
+import * as ownSns from "@grucloud/aws-client-sns/v3";
+import * as sdkSns from "@aws-sdk/client-sns";
+import * as ownDynamodb from "@grucloud/aws-client-dynamodb/v3";
+import * as sdkDynamodb from "@aws-sdk/client-dynamodb";
+import * as ownDocument from "@grucloud/aws-client-dynamodb/document";
+import * as sdkDocument from "@aws-sdk/lib-dynamodb";
+
+// The constants and the base classes of the v3 clients, compared with the ones of the AWS SDK
+
+const SERVICES = [
+  "account",
+  "dynamodb",
+  "ec2",
+  "ecs",
+  "iam",
+  "lambda",
+  "s3",
+  "sns",
+  "sts",
+];
+
+const load = pipe(
+  all([
+    prepend("@aws-sdk/client-"),
+    pipe(prepend("@grucloud/aws-client-"), append("/v3")),
+  ]),
+  map((name) => import(name)),
+);
+
+// The entries of a CommonJS module, and the schemas: ListTopics$
+const isSchema = or(
+  callProp("endsWith", "$"),
+  isIn(["default", "errorTypeRegistries", "module.exports"]),
+);
+
+// The known gaps, which are in the README
+const MISSING = {
+  s3: ["WriteGetObjectResponseCommand"],
+  sts: [
+    "decorateDefaultCredentialProvider",
+    "getDefaultRoleAssumer",
+    "getDefaultRoleAssumerWithWebIdentity",
+  ],
+};
+
+const missingNames = ([sdk, own]) =>
+  pipe(sdk, keys, filterOut(or(isSchema, isIn(keys(own)))));
+
+test("the clients have the names of the AWS SDK, without the schemas", () =>
+  pipe(
+    SERVICES,
+    forEach((service) =>
+      pipe(service, load, missingNames, (names) =>
+        assert.deepEqual(names, MISSING[service] ?? []),
+      ),
+    ),
+  ));
+
+const isConstant = (library) => (name) => isPlainObject(library[name]);
+
+const constantNames = (sdk) =>
+  pipe(sdk, keys, filterOut(isSchema), filter(isConstant(sdk)));
+
+// As a text: the members are in the same order.
+const constantsOf = (names) => pipe(pick(names), map(JSON.stringify));
+
+const compareConstants = ([sdk, own]) =>
+  pipe(
+    sdk,
+    constantNames,
+    tap((names) => assert.ok(names.length > 3)),
+    constantsOf,
+    (read) => assert.deepEqual(read(own), read(sdk)),
+  );
+
+test("the constants have the members of the ones of the AWS SDK", () =>
+  pipe(SERVICES, forEach(pipe(load, compareConstants))));
+
+const isInstance = ([instance, Base]) => assert.ok(instance instanceof Base);
+
+const areInstances = pipe(
+  all([
+    all([get("client"), get("library.__Client")]),
+    all([get("command"), get("library.$Command")]),
+  ]),
+  forEach(isInstance),
+);
+
+const createSns = (library) => ({
+  library,
+  client: new library.SNSClient({ region: "us-east-1" }),
+  command: new library.ListTopicsCommand({}),
+});
+
+const createDocument = ({ dynamodb, library }) => ({
+  library,
+  client: library.DynamoDBDocumentClient.from(
+    new dynamodb.DynamoDBClient({ region: "us-east-1" }),
+  ),
+  command: new library.GetCommand({ TableName: "users", Key: { id: 1 } }),
+});
+
+test("the clients extend __Client, and the commands $Command", () =>
+  pipe([ownSns, sdkSns], forEach(pipe(createSns, areInstances))));
+
+test("the document client extends __Client, and its commands $Command", () =>
+  pipe(
+    [
+      { dynamodb: ownDynamodb, library: ownDocument },
+      { dynamodb: sdkDynamodb, library: sdkDocument },
+    ],
+    forEach(pipe(createDocument, areInstances)),
+  ));

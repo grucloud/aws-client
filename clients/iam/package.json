@@ -25,6 +25,7 @@
     "NOTICE",
     "all.js",
     "operations.js",
+    "enums.js",
     "v3.js",
     "v3.d.ts"
   ],

@@ -32,7 +32,6 @@ points, such as `@grucloud/aws-client-sns`, have none.
 
 ## Differences with the AWS SDK
 
-- An enumeration is a type only: write `"private"`, not `BucketCannedACL.private`.
 - There is no `middlewareStack`, no callback, and no `paginateListTopics` and `waitUntilBucketExists` as methods of
   `SNS` and `S3`: the clients do not have them.
 - The options of a client leave out [the ones that it ignores](../README.md#differences-with-the-aws-sdk).

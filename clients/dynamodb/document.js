@@ -1,5 +1,10 @@
 /* eslint-disable riocuru/no-class, riocuru/no-multiple-params -- The API of the AWS SDK. */
-import { createAggregate, createPaginator } from "@grucloud/aws-client-core/v3";
+import {
+  Client,
+  Command,
+  createAggregate,
+  createPaginator,
+} from "@grucloud/aws-client-core/v3";
 import {
   all,
   and,
@@ -25,6 +30,7 @@ import {
 import * as v3 from "./v3.js";
 import { marshall, unmarshall } from "./util.js";
 
+export { Client as __Client, Command as $Command };
 export { NumberValueImpl as NumberValue } from "./util.js";
 
 // The document client of @aws-sdk/lib-dynamodb: it takes and gives the values of
@@ -100,8 +106,9 @@ const toUnmarshall =
   (value) =>
     unmarshall(value, { convertWithoutMapWrapper: true, ...unmarshallOptions });
 
-export class DynamoDBDocumentClientCommand {
+export class DynamoDBDocumentClientCommand extends Command {
   constructor(input = {}) {
+    super();
     this.input = input;
   }
 
@@ -215,8 +222,9 @@ export const UpdateCommand = /* @__PURE__ */ createCommand(
   v3.UpdateItemCommand,
 );
 
-export class DynamoDBDocumentClient {
+export class DynamoDBDocumentClient extends Client {
   constructor(client, translateConfig) {
+    super();
     this.client = client;
     this.config = { ...client.config, translateConfig };
   }

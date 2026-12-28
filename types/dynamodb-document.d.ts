@@ -6,6 +6,7 @@ import type {
   unmarshallOptions,
 } from "./dynamodb-util.js";
 
+export { Client as __Client, Command as $Command } from "./core.js";
 export { NumberValueImpl as NumberValue } from "./dynamodb-util.js";
 
 // The document client, as in @aws-sdk/lib-dynamodb

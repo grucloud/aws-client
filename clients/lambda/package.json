@@ -26,7 +26,8 @@
     "v3.js",
     "v3.d.ts",
     "all.js",
-    "operations.js"
+    "operations.js",
+    "enums.js"
   ],
   "publishConfig": {
     "access": "public"

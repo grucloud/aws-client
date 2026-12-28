@@ -447,6 +447,6 @@ test("It has the exports of the AWS SDK", () =>
     sdkDocument,
     omit(keys(document)),
     keys,
-    // The classes of its internals, and what Node.js adds to a CommonJS module
-    expect(["$Command", "__Client", "default", "module.exports"]),
+    // What Node.js adds to a CommonJS module
+    expect(["default", "module.exports"]),
   ));

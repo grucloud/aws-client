@@ -435,11 +435,15 @@ const withHandler = ({ createHandler }) =>
     assign({ requestHandler: pipe(get("requestHandler"), createHandler) }),
   );
 
+// What all the clients extend: __Client of a service
+export class Client {}
+
 const createClient = (service) =>
   named({
     name: service.serviceId + "Client",
-    definition: class {
+    definition: class extends Client {
       constructor(options = {}) {
+        super();
         const config = pipe(options, withHandler(service));
         this.connect = connectOnce({
           ...service,
@@ -501,16 +505,20 @@ export const createService = pipe(
   assign({ Client: createClient }),
 );
 
+// What all the commands extend: $Command of a service
+export class Command {}
+
 // The operation ListTopics => the class ListTopicsCommand
 // token: the field that AWS uses to recognize a request which is sent again
 export const createCommand = (operation, token) =>
   named({
     name: operation.action + "Command",
-    definition: class {
+    definition: class extends Command {
       operation = operation;
       token = token;
 
       constructor(input = {}) {
+        super();
         this.input = input;
       }
     },

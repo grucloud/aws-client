@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   all,
+  append,
   callProp,
   get,
   identity,
@@ -78,10 +79,15 @@ const namesIn = (pattern) =>
 // The shapes, the inputs, the outputs and the errors. The classes of the clients and of the commands
 // have no middlewareStack.
 const declaredTypes = namesIn(
-  /^export (?:interface (?!\w+(?:ClientConfig|PaginationConfiguration)\s+extends\s+core)|type |declare class (?=\w+\s+extends\s+\w+ServiceException\s))(\w+)/gm,
+  /^export (?:interface (?!\w+(?:ClientConfig|PaginationConfiguration)\s+extends\s+core)|type |declare class (?=\w+\s+extends\s+\w+ServiceException\s)|declare enum )(\w+)/gm,
 );
 
-const declaredValues = namesIn(/^export declare (?:class|const) (\w+)/gm);
+const declaredValues = namesIn(/^export declare (?:class|const|enum) (\w+)/gm);
+
+const constants = namesIn(/^export declare const (\w+): \{/gm);
+
+// The classes that all the clients and all the commands extend
+const BASES = ["$Command", "__Client"];
 
 const declarationsOf = (service) => readText(`types/${service}.d.ts`);
 
@@ -128,7 +134,10 @@ const exportsOf = pipe(
 );
 
 const sameValues = pipe(
-  all({ declared: pipe(declarationsOf, declaredValues), exported: exportsOf }),
+  all({
+    declared: pipe(declarationsOf, declaredValues, append(BASES)),
+    exported: exportsOf,
+  }),
   map(callProp("toSorted")),
   ({ declared, exported }) => assert.deepEqual(declared, exported),
 );
@@ -170,6 +179,19 @@ const comparisonsOf = (service) =>
     callProp("join", ""),
   );
 
+// The values of an enumeration: BucketCannedACL.private
+const constantComparisonsOf = pipe(
+  declarationsOf,
+  constants,
+  tap((names) => assert.ok(names.length > 2)),
+  map(
+    (name) => `
+export type SdkToOurs_values_${name} = Assign<typeof Ours.${name}, typeof Sdk.${name}>;
+export type OursToSdk_values_${name} = Assign<typeof Sdk.${name}, typeof Ours.${name}>;`,
+  ),
+  callProp("join", ""),
+);
+
 // The names of the types of @aws-sdk/lib-dynamodb and of @aws-sdk/util-dynamodb
 const DOCUMENT = {
   document: { file: "dynamodb-document", sdk: "@aws-sdk/lib-dynamodb" },
@@ -210,14 +232,18 @@ test("the types of the document client can replace the ones of the AWS SDK", () 
   ));
 
 const saveComparisons = pipe(
-  all({ service: identity, comparisons: comparisonsOf }),
-  ({ service, comparisons }) => ({
+  all({
+    service: identity,
+    comparisons: comparisonsOf,
+    constants: constantComparisonsOf,
+  }),
+  ({ service, comparisons, constants }) => ({
     file: `${service}.ts`,
     source: `
 import type * as Ours from "@grucloud/aws-client-${service}/v3";
 import type * as Sdk from "@aws-sdk/client-${service}";
 type Assign<To, From extends To> = From;
-${comparisons}`,
+${comparisons}${constants}`,
   }),
   save,
 );

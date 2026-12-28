@@ -32,7 +32,8 @@
     "util.js",
     "util.d.ts",
     "all.js",
-    "operations.js"
+    "operations.js",
+    "enums.js"
   ],
   "publishConfig": {
     "access": "public"

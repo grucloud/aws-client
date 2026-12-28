@@ -7,6 +7,11 @@ import {
 } from "@grucloud/aws-client-core/v3";
 import { sns } from "./sns.js";
 import * as operations from "./operations.js";
+export {
+  Client as __Client,
+  Command as $Command,
+} from "@grucloud/aws-client-core/v3";
+export * from "./enums.js";
 const service = createService({
   serviceId: "SNS",
   factory: sns,
