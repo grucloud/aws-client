@@ -52,6 +52,7 @@ test("--all selects each supported client once", () =>
       { service: "codedeploy" },
       { service: "codepipeline" },
       { service: "codestar-connections" },
+      { service: "codestar-notifications" },
       { service: "cognito-identity" },
       { service: "cognito-identity-provider" },
       { service: "comprehend" },
@@ -141,7 +142,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(106)));
+  pipe([], select, size, expect(107)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

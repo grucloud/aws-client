@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "codestar-notifications": {
+    name: "CodestarNotifications",
+    action: "ListEventTypes",
+  },
   "codestar-connections": {
     name: "CodeStarConnections",
     action: "ListConnections",

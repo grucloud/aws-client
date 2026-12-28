@@ -319,3 +319,6 @@ Source SHA-256: ca1b23f7d1c70faa6ab5c32eb91c3240bbe1a6680df2c4da96f0142959c1ecfe
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/codestar-connections/service/2019-12-01/codestar-connections-2019-12-01.json
 Source SHA-256: 7a88b767bb489aba8892e784e5658bc37be9cfa8558e15e9727de6922af889a8
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/codestar-notifications/service/2019-10-15/codestar-notifications-2019-10-15.json
+Source SHA-256: 6e510ac68990a7f7b3a3e82c8dd8a61826789d8b5f74e2d7c047c00355bfc629
