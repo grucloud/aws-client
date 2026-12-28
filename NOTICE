@@ -61,3 +61,6 @@ Source SHA-256: 3e9f18b3c806ea87af6d215431753f2db4694d502d3749cd6cc7b9b55a554030
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/organizations/service/2016-11-28/organizations-2016-11-28.json
 Source SHA-256: 768d49ac1267da6a47600a05d297b491e9dbfc9810b293a400deea9bf8117bd4
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/kms/service/2014-11-01/kms-2014-11-01.json
+Source SHA-256: d3903b1a6918d1f78728a3aaa0d0469defb6035454ff9911311205bc82c998b9

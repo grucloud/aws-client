@@ -1,6 +1,6 @@
 # aws-client
 
-AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations, KMS and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
@@ -27,6 +27,7 @@ The workspace root is private.
 | @grucloud/aws-client-elastic-load-balancing-v2 | elasticLoadBalancingV2 |         51 | AWS Query |
 | @grucloud/aws-client-ssm                       | ssm                    |        154 | AWS JSON  |
 | @grucloud/aws-client-organizations             | organizations          |         64 | AWS JSON  |
+| @grucloud/aws-client-kms                       | kms                    |         56 | AWS JSON  |
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.

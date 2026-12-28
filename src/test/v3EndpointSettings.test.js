@@ -75,6 +75,7 @@ const SERVICES = {
     action: "DescribeLoadBalancers",
   },
   iam: { name: "IAM", action: "ListUsers" },
+  kms: { name: "KMS", action: "ListKeys" },
   lambda: { name: "Lambda", action: "ListFunctions" },
   organizations: { name: "Organizations", action: "ListAccounts" },
   "route-53": { name: "Route53", action: "ListHostedZones" },

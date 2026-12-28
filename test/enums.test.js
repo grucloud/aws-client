@@ -40,6 +40,7 @@ const SERVICES = [
   "ecs",
   "elastic-load-balancing-v2",
   "iam",
+  "kms",
   "lambda",
   "organizations",
   "route-53",
