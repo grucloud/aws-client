@@ -349,3 +349,6 @@ Source SHA-256: a23be6475eaf79d790b2fa555b169c74222fd894055e35ed3743f16aac7d7adb
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/elasticache/service/2015-02-02/elasticache-2015-02-02.json
 Source SHA-256: fa04aa55e9a505492396fccbe2aac31abafbe03631a20e5db2260876728e95fb
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/emr/service/2009-03-31/emr-2009-03-31.json
+Source SHA-256: e9d72801c63d87fb1e63be151d5cc8dbfd463322c3e681771ae8fbd741eaa7ae

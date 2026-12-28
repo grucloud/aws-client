@@ -86,6 +86,7 @@ const SERVICES = [
   "elastic-load-balancing-v2",
   "elasticache",
   "emr-containers",
+  "emr",
   "firehose",
   "fms",
   "fsx",

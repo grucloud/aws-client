@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  emr: { name: "EMR", action: "ListClusters" },
   elasticache: {
     name: "ElastiCache",
     action: "ListAllowedNodeTypeModifications",

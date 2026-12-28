@@ -1,4 +1,4 @@
-# Supported services (116)
+# Supported services (117)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -69,6 +69,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-elastic-beanstalk          | elasticBeanstalk         |         47 | AWS Query |
 | @grucloud/aws-client-elastic-load-balancing-v2  | elasticLoadBalancingV2   |         51 | AWS Query |
 | @grucloud/aws-client-elasticache                | elasticache              |         77 | AWS Query |
+| @grucloud/aws-client-emr                        | emr                      |         67 | AWS JSON  |
 | @grucloud/aws-client-emr-containers             | emrContainers            |         25 | REST-JSON |
 | @grucloud/aws-client-firehose                   | firehose                 |         12 | AWS JSON  |
 | @grucloud/aws-client-fms                        | fms                      |         42 | AWS JSON  |
