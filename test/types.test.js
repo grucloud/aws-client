@@ -35,6 +35,7 @@ const SERVICES = [
   "kms",
   "lambda",
   "organizations",
+  "rds",
   "route-53",
   "s3",
   "secrets-manager",

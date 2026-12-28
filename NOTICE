@@ -64,3 +64,6 @@ Source SHA-256: 768d49ac1267da6a47600a05d297b491e9dbfc9810b293a400deea9bf8117bd4
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/kms/service/2014-11-01/kms-2014-11-01.json
 Source SHA-256: d3903b1a6918d1f78728a3aaa0d0469defb6035454ff9911311205bc82c998b9
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/rds/service/2014-10-31/rds-2014-10-31.json
+Source SHA-256: 18a7bf0e78bfad224508600f734c3124f90f07d0e17c58b9aa189095b345a62a

@@ -27,6 +27,7 @@ import * as sdkEcs from "@aws-sdk/client-ecs";
 import * as sdkElb from "@aws-sdk/client-elastic-load-balancing-v2";
 import * as sdkIam from "@aws-sdk/client-iam";
 import * as sdkLambda from "@aws-sdk/client-lambda";
+import * as sdkRds from "@aws-sdk/client-rds";
 import * as sdkRoute53 from "@aws-sdk/client-route-53";
 import * as sdkS3 from "@aws-sdk/client-s3";
 import * as dynamodb from "@grucloud/aws-client-dynamodb/v3";
@@ -38,6 +39,7 @@ import * as elb from "@grucloud/aws-client-elastic-load-balancing-v2/v3";
 import * as iam from "@grucloud/aws-client-iam/v3";
 import * as lambda from "@grucloud/aws-client-lambda/v3";
 import * as route53 from "@grucloud/aws-client-route-53/v3";
+import * as rds from "@grucloud/aws-client-rds/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import { expect } from "../../test/mock.js";
 
@@ -372,6 +374,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       [ecs, sdkEcs],
       [elb, sdkElb],
       [lambda, sdkLambda],
+      [rds, sdkRds],
       [route53, sdkRoute53],
       [ssm, sdkSsm],
     ],

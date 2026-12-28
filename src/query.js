@@ -20,7 +20,8 @@ import {
 } from "riocuru";
 
 // Smithy structures, lists and maps use different AWS Query paths.
-export const isList = and(Array.isArray, eq(size, 1));
+// [type], or [type, "Filter"] with the name of its elements. A map has three items.
+export const isList = and(Array.isArray, not(eq(size, 3)));
 
 export const missing = (value) => value == null;
 
@@ -76,6 +77,10 @@ export const field = ([label, type]) =>
 
 const EC2_SEPARATOR = ".";
 
+// Filters.member.1, or the name of the model: Filters.Filter.1
+const elementsOf = ({ shape: [, name = "member"], path, separator }) =>
+  path + (separator ?? `.${name}.`);
+
 const fields = ({ shape, path = "", separator }) =>
   switchCase(
     missing,
@@ -93,7 +98,7 @@ const fields = ({ shape, path = "", separator }) =>
           fields({
             shape: shape[0],
             separator,
-            path: path + separator + (i + 1),
+            path: elementsOf({ shape, path, separator }) + (i + 1),
           }),
         ),
       ),
@@ -148,7 +153,7 @@ export const encode = ({ action, version, shape, input, ec2Query }) =>
     input,
     fields({
       shape,
-      separator: pipe(ec2Query, switchCase(Boolean, EC2_SEPARATOR, ".member.")),
+      separator: pipe(ec2Query, switchCase(Boolean, EC2_SEPARATOR, undefined)),
     }),
     prepend([
       ["Action", action],

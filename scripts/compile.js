@@ -96,6 +96,17 @@ const isDateTime = eq(
   "date-time",
 );
 
+// Tags.Tag.1: the lists of RDS name their elements, where the other ones have "member".
+const listOf = (config) =>
+  pipe(
+    get("member"),
+    all([
+      shape(config),
+      switchCase(() => config.hasListNames, wire("member"), "member"),
+    ]),
+    when(eq(get(1), "member"), ([type]) => [type]),
+  );
+
 const describe = (config) =>
   switchCase(
     isStructure,
@@ -109,7 +120,7 @@ const describe = (config) =>
       Object.fromEntries,
     ),
     type("list"),
-    ({ member }) => [shape(config)(member)],
+    listOf(config),
     type("map"),
     ({ key, value }) => [
       wire("key")(key),
@@ -158,7 +169,7 @@ const others = switchCase(
 
 const operations =
   ({ inputName, outputName }) =>
-  ({ shapes, restJson, hasPath }) =>
+  ({ shapes, restJson, hasPath, hasListNames }) =>
     pipe(
       shapes,
       Object.entries,
@@ -166,8 +177,12 @@ const operations =
       map(([id, { input, output, traits }]) => [
         id.split("#")[1],
         [
-          shape({ shapes, restJson, direction: inputName })(input),
-          shape({ shapes, restJson, direction: outputName })(output),
+          shape({ shapes, restJson, hasListNames, direction: inputName })(
+            input,
+          ),
+          shape({ shapes, restJson, hasListNames, direction: outputName })(
+            output,
+          ),
           ...others({ shapes, outputName, hasPath, output, traits }),
         ],
       ]),
@@ -257,7 +272,14 @@ const compileOperations = (service) =>
       }),
       operations(jsonNames),
     ),
-    pipe(all({ shapes: identity }), operations(queryNames(service))),
+    pipe(
+      // EC2 has no name for the elements in its requests: Filter.1
+      all({
+        shapes: identity,
+        hasListNames: () => pipe(service, not(eq("ec2"))),
+      }),
+      operations(queryNames(service)),
+    ),
   );
 
 const sdkName = pipe(

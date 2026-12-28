@@ -33,7 +33,7 @@ import * as query from "./query.js";
 import * as jsonRest from "./restJson.js";
 import * as xmlRest from "./restXml.js";
 import * as xml from "./xml.js";
-import { sign, signUrl } from "./sign.js";
+import { sign, signQueryUrl, signUrl } from "./sign.js";
 import { cacheCredentials } from "./credentials.js";
 import {
   checkEndpoint,
@@ -44,7 +44,14 @@ import {
 import { globalRegionOf, partition } from "./partitions.js";
 import { joinPath } from "./url.js";
 
-export { cacheCredentials, endpointFor, globalRegionOf, partition, suffixOf };
+export {
+  cacheCredentials,
+  endpointFor,
+  globalRegionOf,
+  partition,
+  signQueryUrl,
+  suffixOf,
+};
 
 const invalid = (message) => () => reject(new TypeError(message));
 

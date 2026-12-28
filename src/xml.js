@@ -1,4 +1,4 @@
-import { field } from "./query.js";
+import { field, isList } from "./query.js";
 import { metadataOf } from "./metadata.js";
 import { serviceError, unreadable } from "./serviceError.js";
 import { SaxesParser } from "saxes";
@@ -18,7 +18,6 @@ import {
   not,
   objOf,
   pipe,
-  size,
   switchCase,
   tap,
   tryCatch,
@@ -83,7 +82,7 @@ const decode = switchCase(
       ]),
       Object.fromEntries,
     ),
-  and(Array.isArray, eq(size, 1)),
+  isList,
   // AWS names the elements of a list in many ways: item, member, groupId
   ([type]) => pipe(get("children"), map(decode(type))),
   Array.isArray,

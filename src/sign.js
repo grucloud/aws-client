@@ -282,8 +282,29 @@ export const signUrl = pipe(
   assign({
     url: withParameters,
     headers: ({ url }) => ({ host: url.host }),
-    payloadHash: "UNSIGNED-PAYLOAD",
+    payloadHash: get("payloadHash", "UNSIGNED-PAYLOAD"),
   }),
   withSignature,
   ({ url, signed }) => `${url}&X-Amz-Signature=${signed}`,
+);
+
+const withQuery = ({ host, parameters }) =>
+  pipe(
+    parameters,
+    Object.entries,
+    map(([name, value]) => `${name}=${encodeUri(value)}`),
+    callProp("join", "&"),
+    (query) => new URL(`https://${host}/?${query}`),
+  );
+
+// The signed URL of a request of AWS Query, which a service sends to another region:
+// { host, parameters, region, service, credentials, date } => text
+export const signQueryUrl = pipe(
+  assign({
+    method: "GET",
+    expiresIn: 3600,
+    payloadHash: pipe(get("body", ""), hash),
+    url: withQuery,
+  }),
+  signUrl,
 );

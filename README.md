@@ -1,6 +1,6 @@
 # aws-client
 
-AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations, KMS and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations, KMS, RDS and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
@@ -28,6 +28,7 @@ The workspace root is private.
 | @grucloud/aws-client-ssm                       | ssm                    |        154 | AWS JSON  |
 | @grucloud/aws-client-organizations             | organizations          |         64 | AWS JSON  |
 | @grucloud/aws-client-kms                       | kms                    |         56 | AWS JSON  |
+| @grucloud/aws-client-rds                       | rds                    |        193 | AWS Query |
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
@@ -361,7 +362,8 @@ Small values such as `[0]` stay inline.
 
 A field labeled `Key:wireName`
 uses the JS key on the left and the protocol name on the right. Each operation pairs input and output structures. Single-element
-arrays describe lists and triples describe maps by key name, value name and
+arrays describe lists, with the name of their elements as second item when it is not `member`: `[0, "Tag"]` is sent as
+`Tags.Tag.1`. Triples describe maps by key name, value name and
 value shape. Scalars use 0 for strings and enums, 1 for integers, 2 for booleans,
 3 for timestamps and 4 for blobs. An operation of the REST-JSON protocol has its path as
 third element. There, 3 is a number of seconds and 5 an ISO 8601 date.

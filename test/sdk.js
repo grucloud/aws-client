@@ -27,7 +27,7 @@ import {
   objOf,
   or,
 } from "riocuru";
-import { field } from "../src/query.js";
+import { field, isList as list } from "../src/query.js";
 import { eventsReply, readEvents } from "./events.js";
 import { config } from "./mock.js";
 
@@ -35,8 +35,6 @@ import { config } from "./mock.js";
 // same input, and decode the same answer.
 
 const date = new Date("2026-01-02T03:04:05.678Z");
-
-const list = and(Array.isArray, eq(size, 1));
 
 // 7 is the structure which contains the field, a value of DynamoDB.
 const scalars = [
@@ -86,11 +84,11 @@ const join = callProp("join", "");
 const xml = (options) =>
   switchCase(
     list,
-    ([type]) =>
+    ([type, name = options.element]) =>
       pipe(
         type,
         xml({ ...options, element: options.member }),
-        tag(options.element),
+        tag(name),
         callProp("repeat", 2),
       ),
     Array.isArray,
