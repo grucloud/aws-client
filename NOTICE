@@ -379,3 +379,6 @@ Source SHA-256: 7290eac49fbb1bbff6c958df3b369590edc97c50b7f85112a2196a23e29d53e4
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/iot/service/2015-05-28/iot-2015-05-28.json
 Source SHA-256: 3f2ccf37ec937f30f8cc1def1f7c5bcb27497a85cf9ef1c0399ba418861fee38
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/ivschat/service/2020-07-14/ivschat-2020-07-14.json
+Source SHA-256: b805a6b39c6ea4b46b0d3e8301d17706cb01967e55e889681c9f2fdb9524d790

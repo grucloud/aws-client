@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  ivschat: { name: "Ivschat", action: "ListLoggingConfigurations" },
   iot: { name: "IoT", action: "ListActiveViolations" },
   internetmonitor: { name: "InternetMonitor", action: "ListInternetEvents" },
   imagebuilder: { name: "Imagebuilder", action: "ListComponentBuildVersions" },

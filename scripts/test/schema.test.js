@@ -98,6 +98,7 @@ test("--all selects each supported client once", () =>
       { service: "internetmonitor" },
       { service: "iot" },
       { service: "ivs" },
+      { service: "ivschat" },
       { service: "kendra" },
       { service: "kinesis-analytics-v2" },
       { service: "kinesis-video" },
@@ -161,7 +162,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(126)));
+  pipe([], select, size, expect(127)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
