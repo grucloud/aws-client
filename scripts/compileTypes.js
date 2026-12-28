@@ -37,7 +37,14 @@ import { findShape, isJsonString, toClassName, type } from "./shapes.js";
 const localName = pipe(callProp("split", "#"), last);
 
 // The names that TypeScript has too, as in the AWS SDK: _Object
-const GLOBALS = ["Error", "InstanceType", "Object", "Record", "Stream"];
+const GLOBALS = [
+  "Error",
+  "InstanceType",
+  "Object",
+  "Parameters",
+  "Record",
+  "Stream",
+];
 
 const capitalize = (name) => name[0].toUpperCase() + name.slice(1);
 

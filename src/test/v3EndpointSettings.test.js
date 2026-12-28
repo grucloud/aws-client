@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  quicksight: { name: "QuickSight", action: "ListApprovalPolicies" },
   pipes: { name: "Pipes", action: "ListPipes" },
   osis: { name: "OSIS", action: "ListPipelineBlueprints" },
   oam: { name: "OAM", action: "ListLinks" },
