@@ -53,7 +53,10 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-fsx                       | fsx                     |         68 | AWS JSON  |
 | @grucloud/aws-client-global-accelerator        | globalAccelerator       |         56 | AWS JSON  |
 | @grucloud/aws-client-glue                      | glue                    |        318 | AWS JSON  |
+| @grucloud/aws-client-grafana                   | grafana                 |         25 | REST-JSON |
 | @grucloud/aws-client-iam                       | iam                     |        210 | AWS Query |
+| @grucloud/aws-client-inspector2                | inspector2              |         84 | REST-JSON |
+| @grucloud/aws-client-ivs                       | ivs                     |         46 | REST-JSON |
 | @grucloud/aws-client-kendra                    | kendra                  |         66 | AWS JSON  |
 | @grucloud/aws-client-kinesis-analytics-v2      | kinesisAnalyticsV2      |         41 | AWS JSON  |
 | @grucloud/aws-client-kms                       | kms                     |         56 | AWS JSON  |
@@ -62,6 +65,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-lightsail                 | lightsail               |        167 | AWS JSON  |
 | @grucloud/aws-client-mediastore                | mediastore              |         21 | AWS JSON  |
 | @grucloud/aws-client-memorydb                  | memorydb                |         45 | AWS JSON  |
+| @grucloud/aws-client-mq                        | mq                      |         25 | REST-JSON |
 | @grucloud/aws-client-network-firewall          | networkFirewall         |         72 | AWS JSON  |
 | @grucloud/aws-client-opensearchserverless      | opensearchserverless    |         54 | AWS JSON  |
 | @grucloud/aws-client-organizations             | organizations           |         64 | AWS JSON  |
@@ -85,3 +89,4 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-transfer                  | transfer                |         71 | AWS JSON  |
 | @grucloud/aws-client-wafv2                     | wafv2                   |         64 | AWS JSON  |
 | @grucloud/aws-client-workspaces                | workspaces              |        128 | AWS JSON  |
+| @grucloud/aws-client-xray                      | xray                    |         38 | REST-JSON |

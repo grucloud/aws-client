@@ -62,7 +62,10 @@ test("--all selects each supported client once", () =>
       { service: "fsx" },
       { service: "global-accelerator" },
       { service: "glue" },
+      { service: "grafana" },
       { service: "iam" },
+      { service: "inspector2" },
+      { service: "ivs" },
       { service: "kendra" },
       { service: "kinesis-analytics-v2" },
       { service: "kms" },
@@ -71,6 +74,7 @@ test("--all selects each supported client once", () =>
       { service: "lightsail" },
       { service: "mediastore" },
       { service: "memorydb" },
+      { service: "mq" },
       { service: "network-firewall" },
       { service: "opensearchserverless" },
       { service: "organizations" },
@@ -94,6 +98,7 @@ test("--all selects each supported client once", () =>
       { service: "transfer" },
       { service: "wafv2" },
       { service: "workspaces" },
+      { service: "xray" },
     ]),
   ));
 
@@ -114,7 +119,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(79)));
+  pipe([], select, size, expect(84)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

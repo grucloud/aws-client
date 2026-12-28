@@ -69,7 +69,10 @@ const SERVICES = [
   "fsx",
   "global-accelerator",
   "glue",
+  "grafana",
   "iam",
+  "inspector2",
+  "ivs",
   "kendra",
   "kinesis-analytics-v2",
   "kms",
@@ -78,6 +81,7 @@ const SERVICES = [
   "lightsail",
   "mediastore",
   "memorydb",
+  "mq",
   "network-firewall",
   "opensearchserverless",
   "organizations",
@@ -101,6 +105,7 @@ const SERVICES = [
   "transfer",
   "wafv2",
   "workspaces",
+  "xray",
 ];
 
 const root = new URL("../", import.meta.url);

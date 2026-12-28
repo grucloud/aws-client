@@ -1,0 +1,5 @@
+The IVS schema is derived from the Amazon Web Services Smithy model,
+licensed under Apache-2.0 (see LICENSE-AWS).
+Changes: retained operation names, version and compact request/response shapes.
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/ivs/service/2020-07-14/ivs-2020-07-14.json

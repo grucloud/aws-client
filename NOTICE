@@ -238,3 +238,18 @@ Source SHA-256: f37d0fc67143889fb6096bdb8069fcd1b5d048407aa324b4a6bc32207abbb88d
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/emr-containers/service/2020-10-01/emr-containers-2020-10-01.json
 Source SHA-256: 3d67e333baf4e137313e9db29a5623c9014932f637eae834d8ad10cf1bbf7ae7
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/grafana/service/2020-08-18/grafana-2020-08-18.json
+Source SHA-256: b473089ecf32b9b20aefe62c88b9d4667d8364b6d22ecf7a58db83930ed6bbdc
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/inspector2/service/2020-06-08/inspector2-2020-06-08.json
+Source SHA-256: 364464b99f9b0427a5461ee21bb0107147da60effefb8235f48e0b02ae5e945e
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/ivs/service/2020-07-14/ivs-2020-07-14.json
+Source SHA-256: 67ac9b537d1b72e5c0eca8c6c0976b62aefd570759f07f740ed63ad0ec46fbf2
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/mq/service/2017-11-27/mq-2017-11-27.json
+Source SHA-256: 705b4d3b9174ccb6e93ddf0750013631134fb5b6f2fec709ac9f863794cc6ce8
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/xray/service/2016-04-12/xray-2016-04-12.json
+Source SHA-256: f87a6270537693d7b8ac6268c7eb7bf33de23474c5c3a0f6fd47fc8efde0431a

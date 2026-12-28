@@ -1,0 +1,54 @@
+{
+  "name": "@grucloud/aws-client-grafana",
+  "version": "0.1.0",
+  "awsApiVersion": "2020-08-18",
+  "description": "AWS Grafana client for GruCloud",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grucloud/aws-client.git",
+    "directory": "clients/grafana"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "main": "./grafana.js",
+  "exports": {
+    ".": "./grafana.js",
+    "./v3": "./v3.js",
+    "./all": "./all.js"
+  },
+  "files": [
+    "grafana.js",
+    "LICENSE-AWS",
+    "NOTICE",
+    "v3.js",
+    "v3.d.ts",
+    "all.js",
+    "operations.js",
+    "enums.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@grucloud/aws-client-core": "^0.1.5",
+    "riocuru": "0.13.0"
+  },
+  "peerDependencies": {
+    "@grucloud/credential-providers": "^0.2.0",
+    "@grucloud/aws-client-types": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@grucloud/credential-providers": {
+      "optional": true
+    },
+    "@grucloud/aws-client-types": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

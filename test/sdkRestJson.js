@@ -192,6 +192,12 @@ const errorOf = pipe(
 const toPlain = switchCase(
   get("transformToByteArray"),
   pipe(callProp("transformToByteArray"), (bytes) => new Uint8Array(bytes)),
+  get("deserializeJSON"),
+  all({
+    text: callProp("toString"),
+    json: callProp("toJSON"),
+    parsed: callProp("deserializeJSON"),
+  }),
   (value) => value instanceof Uint8Array,
   (bytes) => Uint8Array.from(bytes),
   identity,

@@ -37,6 +37,7 @@ import * as sdkEc2 from "@aws-sdk/client-ec2";
 import * as sdkEcs from "@aws-sdk/client-ecs";
 import * as sdkElb from "@aws-sdk/client-elastic-load-balancing-v2";
 import * as sdkIam from "@aws-sdk/client-iam";
+import * as sdkInspector2 from "@aws-sdk/client-inspector2";
 import * as sdkLambda from "@aws-sdk/client-lambda";
 import * as sdkRds from "@aws-sdk/client-rds";
 import * as sdkRoute53 from "@aws-sdk/client-route-53";
@@ -59,6 +60,7 @@ import * as ec2 from "@grucloud/aws-client-ec2/v3";
 import * as ecs from "@grucloud/aws-client-ecs/v3";
 import * as elb from "@grucloud/aws-client-elastic-load-balancing-v2/v3";
 import * as iam from "@grucloud/aws-client-iam/v3";
+import * as inspector2 from "@grucloud/aws-client-inspector2/v3";
 import * as lambda from "@grucloud/aws-client-lambda/v3";
 import * as route53 from "@grucloud/aws-client-route-53/v3";
 import * as rds from "@grucloud/aws-client-rds/v3";
@@ -395,6 +397,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       [directoryService, sdkDirectoryService],
       [networkFirewall, sdkNetworkFirewall],
       IAM,
+      [inspector2, sdkInspector2],
       [acm, sdkAcm],
       [acmPca, sdkAcmPca],
       [amp, sdkAmp],
