@@ -142,6 +142,7 @@ const SERVICES = [
   "pipes",
   "quicksight",
   "ram",
+  "rbin",
   "rds",
   "redshift-serverless",
   "rekognition",
