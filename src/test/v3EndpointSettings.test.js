@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  controltower: { name: "ControlTower", action: "ListBaselines" },
   "codestar-notifications": {
     name: "CodestarNotifications",
     action: "ListEventTypes",

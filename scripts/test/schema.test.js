@@ -57,6 +57,7 @@ test("--all selects each supported client once", () =>
       { service: "cognito-identity-provider" },
       { service: "comprehend" },
       { service: "config-service" },
+      { service: "controltower" },
       { service: "datasync" },
       { service: "dax" },
       { service: "detective" },
@@ -142,7 +143,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(107)));
+  pipe([], select, size, expect(108)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

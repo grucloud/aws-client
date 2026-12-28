@@ -1,4 +1,4 @@
-# Supported services (107)
+# Supported services (108)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -48,6 +48,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-cognito-identity-provider | cognitoIdentityProvider |        160 | AWS JSON  |
 | @grucloud/aws-client-comprehend                | comprehend              |         85 | AWS JSON  |
 | @grucloud/aws-client-config-service            | configService           |        102 | AWS JSON  |
+| @grucloud/aws-client-controltower              | controltower            |         28 | REST-JSON |
 | @grucloud/aws-client-datasync                  | datasync                |         53 | AWS JSON  |
 | @grucloud/aws-client-dax                       | dax                     |         21 | AWS JSON  |
 | @grucloud/aws-client-detective                 | detective               |         29 | REST-JSON |

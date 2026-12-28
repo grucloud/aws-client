@@ -322,3 +322,6 @@ Source SHA-256: 7a88b767bb489aba8892e784e5658bc37be9cfa8558e15e9727de6922af889a8
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/codestar-notifications/service/2019-10-15/codestar-notifications-2019-10-15.json
 Source SHA-256: 6e510ac68990a7f7b3a3e82c8dd8a61826789d8b5f74e2d7c047c00355bfc629
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/controltower/service/2018-05-10/controltower-2018-05-10.json
+Source SHA-256: 0edd3161f77dfc488508ead339b89031d0d799d81bde5eaf955b1c6639712b3d

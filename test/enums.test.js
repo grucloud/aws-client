@@ -72,6 +72,7 @@ const SERVICES = [
   "cognito-identity",
   "comprehend",
   "config-service",
+  "controltower",
   "datasync",
   "dax",
   "detective",
