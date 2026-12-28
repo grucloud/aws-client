@@ -13,7 +13,6 @@ import {
   identity,
   isEmpty,
   isIn,
-  includes,
   isPlainObject,
   isString,
   last,
@@ -91,14 +90,12 @@ const decoding = {
 // one which contains this structure, and so on.
 export const SELF = 7;
 
-// Its lists and its maps have the same values.
-const isRecursive = memoize()(
-  pipe(values, some(and(Array.isArray, includes(SELF)))),
-);
+// A value of DynamoDB has a map of values, unlike the structures which only have a list of themselves.
+const hasMapOfItself = memoize()(pipe(values, some(eq(get(2), SELF))));
 
 // AWS may add a type to the values of DynamoDB: as in the AWS SDK, it is kept as it is.
 const unknownFields = switchCase(
-  pipe(get("shape"), isRecursive),
+  pipe(get("shape"), hasMapOfItself),
   ({ direction, shape, input }) =>
     pipe(
       input,

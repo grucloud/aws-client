@@ -82,6 +82,7 @@ const SERVICES = {
   sfn: { name: "SFN", action: "ListStateMachines" },
   sns: { name: "SNS", action: "ListTopics" },
   sqs: { name: "SQS", action: "ListQueues" },
+  ssm: { name: "SSM", action: "DescribeParameters" },
   sts: { name: "STS", action: "GetCallerIdentity" },
 };
 

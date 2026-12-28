@@ -55,3 +55,6 @@ Source SHA-256: 423a8e8562ca06a12ee6c90f8d0b39ae05e184354de4d83c74d8118d9179fcc4
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
 Source SHA-256: aa37e2da84683d3638291310b8640e86d4edce8c0ea30e24b79cafb65bfda042
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/ssm/service/2014-11-06/ssm-2014-11-06.json
+Source SHA-256: 3e9f18b3c806ea87af6d215431753f2db4694d502d3749cd6cc7b9b55a554030

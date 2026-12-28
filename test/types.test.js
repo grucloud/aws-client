@@ -39,6 +39,7 @@ const SERVICES = [
   "sfn",
   "sns",
   "sqs",
+  "ssm",
   "sts",
 ];
 
