@@ -138,6 +138,8 @@ const memberType = pipe(
     // The model has a text, and the AWS SDK a date.
     eq(get("target"), "com.amazonaws.s3#Expires"),
     "Date",
+    eq(get("target"), "smithy.api#Unit"),
+    "{}",
     typeOf,
   ),
 );

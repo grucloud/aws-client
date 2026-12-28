@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "workspaces-web": { name: "WorkSpacesWeb", action: "ListBrowserSettings" },
   "vpc-lattice": { name: "VPCLattice", action: "ListDomainVerifications" },
   synthetics: { name: "Synthetics", action: "ListGroups" },
   "storage-gateway": {

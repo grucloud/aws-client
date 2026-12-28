@@ -183,6 +183,7 @@ const SERVICES = [
   "transfer",
   "vpc-lattice",
   "wafv2",
+  "workspaces-web",
   "workspaces",
   "xray",
 ];
