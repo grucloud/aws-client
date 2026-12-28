@@ -78,7 +78,6 @@ const groupOf = ({ state, line }) =>
     when(() => /^\S/.test(line), omit(["group"])),
   );
 
-// eslint-disable-next-line riocuru/no-multiple-params -- The signature of a reducer.
 const readLine = (state, line) =>
   pipe(
     line,

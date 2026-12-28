@@ -58,7 +58,6 @@ const sectionOf = ({ line, section }) =>
     switchCase(Boolean, sectionName, () => section),
   );
 
-// eslint-disable-next-line riocuru/no-multiple-params -- The signature of a reducer.
 const addLine = ({ lines, section }, line) =>
   pipe(
     { line, section },
