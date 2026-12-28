@@ -21,7 +21,6 @@
   },
   "files": [
     "s3.js",
-    "LICENSE-AWS",
     "NOTICE",
     "all.js",
     "operations.js",

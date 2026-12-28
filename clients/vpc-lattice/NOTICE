@@ -1,5 +1,5 @@
 The VPC Lattice schema is derived from the Amazon Web Services Smithy model,
-licensed under Apache-2.0 (see LICENSE-AWS).
+licensed under Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0).
 Changes: retained operation names, version and compact request/response shapes.
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/vpc-lattice/service/2022-11-30/vpc-lattice-2022-11-30.json

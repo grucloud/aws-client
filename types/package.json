@@ -16,7 +16,6 @@
   },
   "files": [
     "*.d.ts",
-    "LICENSE-AWS",
     "NOTICE"
   ],
   "publishConfig": {

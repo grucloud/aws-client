@@ -21,7 +21,6 @@
   },
   "files": [
     "amplify.js",
-    "LICENSE-AWS",
     "NOTICE",
     "v3.js",
     "v3.d.ts",

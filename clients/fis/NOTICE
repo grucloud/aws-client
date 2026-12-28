@@ -1,5 +1,5 @@
 The fis schema is derived from the Amazon Web Services Smithy model,
-licensed under Apache-2.0 (see LICENSE-AWS).
+licensed under Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0).
 Changes: retained operation names, version and compact request/response shapes.
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/fis/service/2020-12-01/fis-2020-12-01.json

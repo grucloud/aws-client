@@ -1,5 +1,5 @@
 The IoT schema is derived from the Amazon Web Services Smithy model,
-licensed under Apache-2.0 (see LICENSE-AWS).
+licensed under Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0).
 Changes: retained operation names, version and compact request/response shapes.
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/iot/service/2015-05-28/iot-2015-05-28.json

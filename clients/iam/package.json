@@ -21,7 +21,6 @@
   },
   "files": [
     "iam.js",
-    "LICENSE-AWS",
     "NOTICE",
     "all.js",
     "operations.js",

@@ -21,7 +21,6 @@
   },
   "files": [
     "lex-models-v2.js",
-    "LICENSE-AWS",
     "NOTICE",
     "v3.js",
     "v3.d.ts",
