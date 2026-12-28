@@ -35,7 +35,7 @@ const LABEL = "arn:aws:lambda:eu-west-1:1:function:a b/é+(1)&'*~.txt";
 
 const labelsOf = pipe(
   get("http.1"),
-  callProp("matchAll", /\{(\w+)\}/g),
+  callProp("matchAll", /\{(\w+)\+?\}/g),
   (matches) => [...matches],
   map(({ 1: name }) => [name, LABEL]),
   Object.fromEntries,

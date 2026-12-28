@@ -111,6 +111,7 @@ const SERVICES = [
   "imagebuilder",
   "inspector2",
   "internetmonitor",
+  "iot",
   "ivs",
   "kendra",
   "kinesis-analytics-v2",

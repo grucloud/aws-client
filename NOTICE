@@ -376,3 +376,6 @@ Source SHA-256: d5f91d253b7b693a2e15cfa317087f7f6dae8b5b017a4de5ee6b58ed08d21aa9
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/internetmonitor/service/2021-06-03/internetmonitor-2021-06-03.json
 Source SHA-256: 7290eac49fbb1bbff6c958df3b369590edc97c50b7f85112a2196a23e29d53e4
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/iot/service/2015-05-28/iot-2015-05-28.json
+Source SHA-256: 3f2ccf37ec937f30f8cc1def1f7c5bcb27497a85cf9ef1c0399ba418861fee38

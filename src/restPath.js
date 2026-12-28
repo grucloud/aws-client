@@ -6,6 +6,7 @@ import {
   or,
   pipe,
   reject,
+  switchCase,
   unless,
   when,
 } from "riocuru";
@@ -23,13 +24,26 @@ const checkLabel = (name) =>
     reject(new TypeError(`Expected a value for ${name}`)),
   );
 
-const labelText = (input) => (name) =>
-  pipe(
-    input,
-    get([name]),
-    unless(missing, String),
-    checkLabel(name),
-    encodeUri,
+const encodeGreedy = pipe(
+  callProp("split", "/"),
+  map(encodeUri),
+  callProp("join", "/"),
+);
+
+const labelText = (input) => (raw) =>
+  pipe(raw, callProp("endsWith", "+"), (isGreedy) =>
+    pipe(
+      raw,
+      when(() => isGreedy, callProp("slice", 0, -1)),
+      (name) =>
+        pipe(
+          input,
+          get([name]),
+          unless(missing, String),
+          checkLabel(name),
+          switchCase(() => isGreedy, encodeGreedy, encodeUri),
+        ),
+    ),
   );
 
 // { operation, input } => the path
