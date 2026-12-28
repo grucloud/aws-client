@@ -27,14 +27,14 @@ const topics: Topic[] = Topics;
 Without this package, TypeScript does not find the declarations of a client. With `skipLibCheck`, it does not
 say why. A library which exports types of a client needs this package in its `dependencies`.
 
-It has the declarations of Account, ACM, API Gateway, API Gateway V2, Athena, CloudFront, CloudTrail, CloudWatch Events, CloudWatch Logs, CodeBuild, CodeCommit, CodeDeploy, CodePipeline, Comprehend, DynamoDB, EC2, ECR, ECS, Elastic Load Balancing V2, Firehose, IAM, KMS, Lambda, Organizations, RDS, Rekognition, Route 53, S3, Secrets Manager, SNS, SQS, SSM, Step Functions and STS. The main entry
+It has the declarations of Account, ACM, API Gateway, API Gateway V2, App Runner, AppStream, Athena, CloudFront, CloudTrail, CloudWatch Events, CloudWatch Logs, CodeBuild, CodeCommit, CodeDeploy, CodePipeline, Comprehend, DataSync, DynamoDB, EC2, ECR, ECS, Elastic Load Balancing V2, Firehose, IAM, KMS, Lambda, Organizations, RDS, Rekognition, Route 53, S3, Secrets Manager, SNS, SQS, SSM, Step Functions, STS, Transfer Family and WorkSpaces. The main entry
 points, such as `@grucloud/aws-client-sns`, have none.
 
 ## Differences with the AWS SDK
 
 - There is no `middlewareStack`, no callback, and no `paginateListTopics` and `waitUntilBucketExists` as methods of
   `SNS` and `S3`: the clients do not have them.
-- The options of a client leave out [the ones that it ignores](../README.md#differences-with-the-aws-sdk).
+- The options of a client leave out [the ones that it ignores](../GAPS.md#ignored-options).
 - The `Body` that S3 answers is a `Readable`, never a `Blob`.
 - The declarations have no documentation.
 

@@ -1,0 +1,47 @@
+# Supported services
+
+The counts describe model coverage: every operation is compared with the AWS SDK,
+without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
+[S3](clients/s3/README.md), [DynamoDB](clients/dynamodb/README.md) and [RDS](clients/rds/README.md) for what their clients do not support.
+
+| Import                                         | Factory                | Operations | Protocol  |
+| ---------------------------------------------- | ---------------------- | ---------: | --------- |
+| @grucloud/aws-client-account                   | account                |         21 | REST-JSON |
+| @grucloud/aws-client-acm                       | acm                    |         55 | AWS JSON  |
+| @grucloud/aws-client-api-gateway               | apiGateway             |        124 | REST-JSON |
+| @grucloud/aws-client-apigatewayv2              | apigatewayv2           |        103 | REST-JSON |
+| @grucloud/aws-client-apprunner                 | apprunner              |         37 | AWS JSON  |
+| @grucloud/aws-client-appstream                 | appstream              |         90 | AWS JSON  |
+| @grucloud/aws-client-athena                    | athena                 |         76 | REST-JSON |
+| @grucloud/aws-client-cloudfront                | cloudfront             |        167 | REST-XML  |
+| @grucloud/aws-client-cloudtrail                | cloudtrail             |         60 | AWS JSON  |
+| @grucloud/aws-client-cloudwatch-events         | cloudwatchEvents       |         51 | AWS JSON  |
+| @grucloud/aws-client-cloudwatch-logs           | cloudwatchLogs         |        118 | AWS JSON  |
+| @grucloud/aws-client-codebuild                 | codebuild              |         59 | AWS JSON  |
+| @grucloud/aws-client-codecommit                | codecommit             |         80 | AWS JSON  |
+| @grucloud/aws-client-codedeploy                | codedeploy             |         47 | AWS JSON  |
+| @grucloud/aws-client-codepipeline              | codepipeline           |         44 | AWS JSON  |
+| @grucloud/aws-client-comprehend                | comprehend             |         85 | AWS JSON  |
+| @grucloud/aws-client-datasync                  | datasync               |         53 | AWS JSON  |
+| @grucloud/aws-client-dynamodb                  | dynamodb               |         62 | AWS JSON  |
+| @grucloud/aws-client-ec2                       | ec2                    |        869 | AWS Query |
+| @grucloud/aws-client-ecr                       | ecr                    |         62 | AWS JSON  |
+| @grucloud/aws-client-ecs                       | ecs                    |         88 | AWS JSON  |
+| @grucloud/aws-client-elastic-load-balancing-v2 | elasticLoadBalancingV2 |         51 | AWS Query |
+| @grucloud/aws-client-firehose                  | firehose               |         12 | AWS JSON  |
+| @grucloud/aws-client-iam                       | iam                    |        210 | AWS Query |
+| @grucloud/aws-client-kms                       | kms                    |         56 | AWS JSON  |
+| @grucloud/aws-client-lambda                    | lambda                 |         99 | REST-JSON |
+| @grucloud/aws-client-organizations             | organizations          |         64 | AWS JSON  |
+| @grucloud/aws-client-rds                       | rds                    |        193 | AWS Query |
+| @grucloud/aws-client-rekognition               | rekognition            |         75 | AWS JSON  |
+| @grucloud/aws-client-route-53                  | route53                |         83 | REST-XML  |
+| @grucloud/aws-client-s3                        | s3                     |        114 | REST-XML  |
+| @grucloud/aws-client-secrets-manager           | secretsManager         |         26 | AWS JSON  |
+| @grucloud/aws-client-sfn                       | sfn                    |         37 | AWS JSON  |
+| @grucloud/aws-client-sns                       | sns                    |         42 | AWS Query |
+| @grucloud/aws-client-sqs                       | sqs                    |         23 | AWS JSON  |
+| @grucloud/aws-client-ssm                       | ssm                    |        154 | AWS JSON  |
+| @grucloud/aws-client-sts                       | sts                    |         15 | AWS Query |
+| @grucloud/aws-client-transfer                  | transfer               |         71 | AWS JSON  |
+| @grucloud/aws-client-workspaces                | workspaces             |        128 | AWS JSON  |

@@ -34,6 +34,8 @@ const SERVICES = [
   "acm",
   "api-gateway",
   "apigatewayv2",
+  "apprunner",
+  "appstream",
   "athena",
   "cloudfront",
   "cloudtrail",
@@ -44,6 +46,7 @@ const SERVICES = [
   "codedeploy",
   "codepipeline",
   "comprehend",
+  "datasync",
   "dynamodb",
   "ec2",
   "ecr",
@@ -64,6 +67,8 @@ const SERVICES = [
   "sqs",
   "ssm",
   "sts",
+  "transfer",
+  "workspaces",
 ];
 
 const load = pipe(

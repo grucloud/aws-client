@@ -103,3 +103,18 @@ Source SHA-256: 467874a2c6ed3341efcecfc3c6057939af28fb19eb129baa03e94787f03a4ce5
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/rekognition/service/2016-06-27/rekognition-2016-06-27.json
 Source SHA-256: ed01faba21bb0b25b29f986152084e36831fe2b4d63a2a4486e8e699632efaaf
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/apprunner/service/2020-05-15/apprunner-2020-05-15.json
+Source SHA-256: 322b9b69806ead20132e77fa5080ec9f0564183a3a42daf9246777a2421488f2
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/appstream/service/2016-12-01/appstream-2016-12-01.json
+Source SHA-256: 8ccea68f334d8ea5d5419b0fce3543aafcd395df28b683a28f285378c4ca83e6
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/datasync/service/2018-11-09/datasync-2018-11-09.json
+Source SHA-256: 6f461392d9af44a10cc9c71669fe081ad2d8fc608636a9a80eeb72f6ccb6f8ba
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/transfer/service/2018-11-05/transfer-2018-11-05.json
+Source SHA-256: 743f9c171cbef6006624f524053800c6738a1e6a7832914566c8ca4c76c5afdb
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/workspaces/service/2015-04-08/workspaces-2015-04-08.json
+Source SHA-256: 492201933822961607634d2d174466631c1ccaa32bdc9351ea73b24da8867577

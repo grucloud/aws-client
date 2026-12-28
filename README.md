@@ -1,52 +1,14 @@
 # aws-client
 
-AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations, KMS, RDS, CloudFront, ACM, Athena, CloudTrail, CodeBuild, CodeCommit, CodeDeploy, CodePipeline, Comprehend, ECR, Firehose, Rekognition and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
 
-| Import                                         | Factory                | Operations | Protocol  |
-| ---------------------------------------------- | ---------------------- | ---------: | --------- |
-| @grucloud/aws-client-s3                        | s3                     |        114 | REST-XML  |
-| @grucloud/aws-client-sns                       | sns                    |         42 | AWS Query |
-| @grucloud/aws-client-ec2                       | ec2                    |        869 | AWS Query |
-| @grucloud/aws-client-iam                       | iam                    |        210 | AWS Query |
-| @grucloud/aws-client-sts                       | sts                    |         15 | AWS Query |
-| @grucloud/aws-client-account                   | account                |         21 | REST-JSON |
-| @grucloud/aws-client-dynamodb                  | dynamodb               |         62 | AWS JSON  |
-| @grucloud/aws-client-ecs                       | ecs                    |         88 | AWS JSON  |
-| @grucloud/aws-client-lambda                    | lambda                 |         99 | REST-JSON |
-| @grucloud/aws-client-sqs                       | sqs                    |         23 | AWS JSON  |
-| @grucloud/aws-client-route-53                  | route53                |         83 | REST-XML  |
-| @grucloud/aws-client-api-gateway               | apiGateway             |        124 | REST-JSON |
-| @grucloud/aws-client-cloudwatch-logs           | cloudwatchLogs         |        118 | AWS JSON  |
-| @grucloud/aws-client-cloudwatch-events         | cloudwatchEvents       |         51 | AWS JSON  |
-| @grucloud/aws-client-sfn                       | sfn                    |         37 | AWS JSON  |
-| @grucloud/aws-client-secrets-manager           | secretsManager         |         26 | AWS JSON  |
-| @grucloud/aws-client-apigatewayv2              | apigatewayv2           |        103 | REST-JSON |
-| @grucloud/aws-client-elastic-load-balancing-v2 | elasticLoadBalancingV2 |         51 | AWS Query |
-| @grucloud/aws-client-ssm                       | ssm                    |        154 | AWS JSON  |
-| @grucloud/aws-client-organizations             | organizations          |         64 | AWS JSON  |
-| @grucloud/aws-client-kms                       | kms                    |         56 | AWS JSON  |
-| @grucloud/aws-client-rds                       | rds                    |        193 | AWS Query |
-| @grucloud/aws-client-cloudfront                | cloudfront             |        167 | REST-XML  |
-| @grucloud/aws-client-acm                       | acm                    |         55 | AWS JSON  |
-| @grucloud/aws-client-athena                    | athena                 |         76 | REST-JSON |
-| @grucloud/aws-client-cloudtrail                | cloudtrail             |         60 | AWS JSON  |
-| @grucloud/aws-client-codebuild                 | codebuild              |         59 | AWS JSON  |
-| @grucloud/aws-client-codecommit                | codecommit             |         80 | AWS JSON  |
-| @grucloud/aws-client-ecr                       | ecr                    |         62 | AWS JSON  |
-| @grucloud/aws-client-codedeploy                | codedeploy             |         47 | AWS JSON  |
-| @grucloud/aws-client-codepipeline              | codepipeline           |         44 | AWS JSON  |
-| @grucloud/aws-client-comprehend                | comprehend             |         85 | AWS JSON  |
-| @grucloud/aws-client-firehose                  | firehose               |         12 | AWS JSON  |
-| @grucloud/aws-client-rekognition               | rekognition            |         75 | AWS JSON  |
+[Supported services](SERVICES.md) lists each package, its factory, operation count and protocol.
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
-The counts describe model coverage: every operation is compared with the AWS SDK,
-without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
-[S3](clients/s3/README.md), [DynamoDB](clients/dynamodb/README.md) and [RDS](clients/rds/README.md) for what their clients do not support.
 
 The name of a package ends as the one of the AWS SDK: `@aws-sdk/client-route-53` is `@grucloud/aws-client-route-53`.
 
@@ -225,67 +187,7 @@ keeps all of them.
 
 ### Differences with the AWS SDK
 
-Compared with version 3.1197.0 of its clients. [S3](clients/s3/README.md#differences-with-the-aws-sdk),
-[DynamoDB](clients/dynamodb/README.md#differences-with-the-aws-sdk),
-[EC2](clients/ec2/README.md#values-the-aws-sdk-fills-in), [SQS](clients/sqs/README.md#differences-with-the-aws-sdk),
-[Route 53](clients/route-53/README.md#differences-with-the-aws-sdk),
-[CloudWatch Logs](clients/cloudwatch-logs/README.md#differences-with-the-aws-sdk), the
-[credentials](credential-providers/README.md#differences-with-the-aws-sdk) and
-[NodeHttpHandler](node-http-handler/README.md) have their own ones.
-
-These options are **ignored, without an error**:
-
-| Option                                                      | What happens                                                       |
-| ----------------------------------------------------------- | ------------------------------------------------------------------ |
-| `logger`                                                    | Nothing is logged                                                  |
-| `headers` of an `endpoint`                                  | They are not sent                                                  |
-| `customUserAgent`                                           | The requests do not have the user agent of the AWS SDK             |
-| The options of a handler in `requestHandler`, except for S3 | `{ requestTimeout: 1000 }` has no effect: pass a `NodeHttpHandler` |
-
-These are missing:
-
-- `middlewareStack`, callbacks and the schemas (`ListTopics$`). `$Command` and `__Client` are the classes that the commands and
-  the clients extend, for `instanceof`: `$Command` has no `classBuilder`
-- `getDefaultRoleAssumer`, `getDefaultRoleAssumerWithWebIdentity` and `decorateDefaultCredentialProvider` of STS
-- The paginators and waiters as methods of `SNS` or `S3`: use the functions
-- The strategies of the first version, which only have `retry`: `retryStrategy` refuses them with a `TypeError`
-- `amz-sdk-invocation-id` and `amz-sdk-request` in the requests to SSO, and in `CreateSession` of S3
-
-These are different on purpose:
-
-- A list with `undefined` or `null` is refused with a `TypeError`, before any request. The AWS SDK leaves them out:
-  `DescribeInstances` with `InstanceIds: [undefined]` would give all the instances. In a map, an entry
-  without a value is left out by both.
-- A date in `Retry-After` is compared with the corrected clock. The AWS SDK uses the one of the computer: when it is
-  late, the wait is too long, and when it is ahead, too short.
-- `content-length` is not signed, since `fetch` writes it, and `x-amz-content-sha256` is only sent to S3 and Route 53. The AWS SDK
-  signs both. The other headers that a proxy may change, such as `cache-control`, are left out of the signature by both.
-- A waiter which is aborted cancels its request. The AWS SDK leaves it, and sends it again if it fails. With a signal which
-  is already aborted, a waiter does not send anything, where the AWS SDK waits for the first answer.
-- A waiter makes its last attempt 500 ms before the end of `maxWaitTime`, where the AWS SDK sends requests without
-  a pause. It does not log a warning when the answers are 403.
-- With any `NodeHttp2Handler`, a stream with a checksum can be sent. The AWS SDK fails with its own one: it adds
-  `transfer-encoding`, which HTTP/2 refuses.
-- An `endpoint` in parts may be `{ protocol: "https", hostname, path: "v1" }`. The AWS SDK needs `https:`, and adds
-  a path without `/` to the hostname: the request goes to another host.
-- The exceptions keep the `cause` of their options, where the AWS SDK drops it. The types refuse it, as the ones of the
-  AWS SDK.
-- `error instanceof NotFoundException` needs an instance of this very class. The AWS SDK also accepts an error with the
-  same `name`, `$fault` and `$metadata`, such as the one of another copy of the client: compare its `name`. The
-  exceptions have no `isInstance` and no `shapeId`.
-- An `EndpointError` is an `Error` with this `name`. The AWS SDK has a class for it, which its clients do not export.
-- With an `endpoint`, the requests of IAM, Account, Organizations, CloudFront and Route 53 are signed for the region which
-  serves them, `us-east-1`. The AWS SDK signs them for the region of the client.
-- The regions `aws-global`, `aws-cn-global` and `aws-us-gov-global` are not supported: use a real one.
-- The errors of EC2, IAM, SNS and STS have the `requestId` of the answer when it is not in its headers, and all the
-  fields of the answer. The AWS SDK leaves out the ones which are not in the model of an exception.
-- An answer 200 which is valid XML, but not the one of the operation, is an error for EC2, IAM, SNS and STS. The AWS SDK gives
-  an empty result. An answer 200 with only `null` is an empty result for the services in JSON, where the AWS SDK has
-  a `TypeError`.
-- The message of an answer which is not XML starts with `XML parse error`, and the rest is not the one of the AWS SDK.
-- A union with a member which is not in the model, in an answer of ECS for example, is `{}`. The AWS SDK, and the types, have
-  `$unknown`. The values of DynamoDB are kept as they are by both.
-- An error of AWS without a message has `HTTP 403` as its message, where the AWS SDK has `UnknownError`.
+See [SDK compatibility gaps](GAPS.md) for ignored options, missing APIs, behavior differences and service-specific notes.
 
 ## Workspaces
 

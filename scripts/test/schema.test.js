@@ -19,6 +19,8 @@ test("--all selects each supported client once", () =>
       { service: "acm" },
       { service: "api-gateway" },
       { service: "apigatewayv2" },
+      { service: "apprunner" },
+      { service: "appstream" },
       { service: "athena" },
       { service: "cloudfront" },
       { service: "cloudtrail" },
@@ -29,6 +31,7 @@ test("--all selects each supported client once", () =>
       { service: "codedeploy" },
       { service: "codepipeline" },
       { service: "comprehend" },
+      { service: "datasync" },
       { service: "dynamodb" },
       { service: "ec2" },
       { service: "ecr" },
@@ -49,6 +52,8 @@ test("--all selects each supported client once", () =>
       { service: "sqs" },
       { service: "ssm" },
       { service: "sts" },
+      { service: "transfer" },
+      { service: "workspaces" },
     ]),
   ));
 
@@ -69,7 +74,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(34)));
+  pipe([], select, size, expect(39)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

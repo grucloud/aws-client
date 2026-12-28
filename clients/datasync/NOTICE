@@ -1,0 +1,5 @@
+The DataSync schema is derived from the Amazon Web Services Smithy model,
+licensed under Apache-2.0 (see LICENSE-AWS).
+Changes: retained operation names, version and compact request/response shapes.
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/datasync/service/2018-11-09/datasync-2018-11-09.json
