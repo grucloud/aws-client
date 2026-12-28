@@ -46,6 +46,7 @@ import { joinPath } from "./url.js";
 
 export {
   cacheCredentials,
+  endpointError,
   endpointFor,
   globalRegionOf,
   partition,

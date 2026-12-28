@@ -31,6 +31,7 @@ import * as sdkDocument from "@aws-sdk/lib-dynamodb";
 
 const SERVICES = [
   "account",
+  "acm",
   "api-gateway",
   "apigatewayv2",
   "cloudfront",

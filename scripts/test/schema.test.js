@@ -16,6 +16,7 @@ test("--all selects each supported client once", () =>
     select,
     expect([
       { service: "account" },
+      { service: "acm" },
       { service: "api-gateway" },
       { service: "apigatewayv2" },
       { service: "cloudfront" },
@@ -58,7 +59,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(23)));
+  pipe([], select, size, expect(24)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

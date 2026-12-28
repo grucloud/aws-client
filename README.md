@@ -1,6 +1,6 @@
 # aws-client
 
-AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations, KMS, RDS, CloudFront and Account Management built with riocuru, native fetch, Web Crypto and saxes.
+AWS clients for S3, SNS, SQS, EC2, IAM, STS, DynamoDB, ECS, Lambda, API Gateway, Route 53, CloudWatch Logs, CloudWatch Events, Step Functions, Secrets Manager, API Gateway V2, Elastic Load Balancing V2, SSM, Organizations, KMS, RDS, CloudFront, ACM and Account Management built with riocuru, native fetch, Web Crypto and saxes.
 Tested on Node.js 26. Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
 The workspace root is private.
@@ -30,6 +30,7 @@ The workspace root is private.
 | @grucloud/aws-client-kms                       | kms                    |         56 | AWS JSON  |
 | @grucloud/aws-client-rds                       | rds                    |        193 | AWS Query |
 | @grucloud/aws-client-cloudfront                | cloudfront             |        167 | REST-XML  |
+| @grucloud/aws-client-acm                       | acm                    |         55 | AWS JSON  |
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
@@ -261,6 +262,7 @@ These are different on purpose:
 - `error instanceof NotFoundException` needs an instance of this very class. The AWS SDK also accepts an error with the
   same `name`, `$fault` and `$metadata`, such as the one of another copy of the client: compare its `name`. The
   exceptions have no `isInstance` and no `shapeId`.
+- An `EndpointError` is an `Error` with this `name`. The AWS SDK has a class for it, which its clients do not export.
 - With an `endpoint`, the requests of IAM, Account, Organizations, CloudFront and Route 53 are signed for the region which
   serves them, `us-east-1`. The AWS SDK signs them for the region of the client.
 - The regions `aws-global`, `aws-cn-global` and `aws-us-gov-global` are not supported: use a real one.

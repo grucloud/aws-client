@@ -23,6 +23,7 @@ import {
 
 const SERVICES = [
   "account",
+  "acm",
   "api-gateway",
   "apigatewayv2",
   "cloudfront",
