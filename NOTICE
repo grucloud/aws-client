@@ -370,3 +370,6 @@ Source SHA-256: 96261c844238814303b18edbe34d307137ccd706fd22ee446218ddb0da44af11
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/identitystore/service/2020-06-15/identitystore-2020-06-15.json
 Source SHA-256: 855cb22403c29b089d72c85074f0a2fc3df1d969ebc2ef09fdee2f415b14dbb7
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/imagebuilder/service/2019-12-02/imagebuilder-2019-12-02.json
+Source SHA-256: d5f91d253b7b693a2e15cfa317087f7f6dae8b5b017a4de5ee6b58ed08d21aa9

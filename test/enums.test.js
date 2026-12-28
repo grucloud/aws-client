@@ -108,6 +108,7 @@ const SERVICES = [
   "guardduty",
   "iam",
   "identitystore",
+  "imagebuilder",
   "inspector2",
   "ivs",
   "kendra",

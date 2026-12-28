@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  imagebuilder: { name: "Imagebuilder", action: "ListComponentBuildVersions" },
   identitystore: { name: "Identitystore", action: "ListIdentityStores" },
   guardduty: {
     name: "GuardDuty",

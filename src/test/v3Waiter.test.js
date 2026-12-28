@@ -56,6 +56,7 @@ import * as sdkElasticBeanstalk from "@aws-sdk/client-elastic-beanstalk";
 import * as sdkElasticache from "@aws-sdk/client-elasticache";
 import * as sdkEmr from "@aws-sdk/client-emr";
 import * as sdkGlacier from "@aws-sdk/client-glacier";
+import * as sdkImagebuilder from "@aws-sdk/client-imagebuilder";
 import * as sdkS3 from "@aws-sdk/client-s3";
 import * as acm from "@grucloud/aws-client-acm/v3";
 import * as acmPca from "@grucloud/aws-client-acm-pca/v3";
@@ -94,6 +95,7 @@ import * as elasticBeanstalk from "@grucloud/aws-client-elastic-beanstalk/v3";
 import * as elasticache from "@grucloud/aws-client-elasticache/v3";
 import * as emr from "@grucloud/aws-client-emr/v3";
 import * as glacier from "@grucloud/aws-client-glacier/v3";
+import * as imagebuilder from "@grucloud/aws-client-imagebuilder/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import { expect } from "../../test/mock.js";
 
@@ -457,6 +459,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       [elasticache, sdkElasticache],
       [emr, sdkEmr],
       [glacier, sdkGlacier],
+      [imagebuilder, sdkImagebuilder],
       [ssm, sdkSsm],
     ],
     flatMap(toCases),
