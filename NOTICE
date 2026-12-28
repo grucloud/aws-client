@@ -424,3 +424,6 @@ Source SHA-256: ab20fa130c71161123e67d02e2dfcb74ec1eba92e241df012f94cc0a81ef8190
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/rbin/service/2021-06-15/rbin-2021-06-15.json
 Source SHA-256: 6f373a5f48c095584d94d1e1d908addea83c068651696d4f1312c174ea8cc417
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/redshift/service/2012-12-01/redshift-2012-12-01.json
+Source SHA-256: 3118ed21920f8a67687b743c2066739d38a7480936a070fbbc8459b1443d260c

@@ -60,6 +60,7 @@ import * as sdkImagebuilder from "@aws-sdk/client-imagebuilder";
 import * as sdkKinesis from "@aws-sdk/client-kinesis";
 import * as sdkLocation from "@aws-sdk/client-location";
 import * as sdkNeptune from "@aws-sdk/client-neptune";
+import * as sdkRedshift from "@aws-sdk/client-redshift";
 import * as sdkS3 from "@aws-sdk/client-s3";
 import * as acm from "@grucloud/aws-client-acm/v3";
 import * as acmPca from "@grucloud/aws-client-acm-pca/v3";
@@ -102,6 +103,7 @@ import * as imagebuilder from "@grucloud/aws-client-imagebuilder/v3";
 import * as kinesis from "@grucloud/aws-client-kinesis/v3";
 import * as location from "@grucloud/aws-client-location/v3";
 import * as neptune from "@grucloud/aws-client-neptune/v3";
+import * as redshift from "@grucloud/aws-client-redshift/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import { expect } from "../../test/mock.js";
 
@@ -469,6 +471,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       [kinesis, sdkKinesis],
       [location, sdkLocation],
       [neptune, sdkNeptune],
+      [redshift, sdkRedshift],
       [ssm, sdkSsm],
     ],
     flatMap(toCases),

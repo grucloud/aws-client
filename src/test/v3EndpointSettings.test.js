@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  redshift: { name: "Redshift", action: "ListRecommendations" },
   rbin: { name: "Rbin", action: "ListRules" },
   ram: { name: "RAM", action: "ListPermissionAssociations" },
   quicksight: { name: "QuickSight", action: "ListApprovalPolicies" },

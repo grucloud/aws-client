@@ -151,6 +151,7 @@ const SERVICES = [
   "rbin",
   "rds",
   "redshift-serverless",
+  "redshift",
   "rekognition",
   "resiliencehub",
   "route-53-domains",
