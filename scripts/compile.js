@@ -1,7 +1,7 @@
 import { paginators, waiters } from "./traits.js";
-import { operationsSource } from "./operations.js";
-import { v3Source } from "./v3.js";
-import { enumsSource, linkSource, typesSource } from "./types.js";
+import { operationsSource } from "./compileOperations.js";
+import { v3Source } from "./compileV3.js";
+import { enumsSource, linkSource, typesSource } from "./compileTypes.js";
 import { compact } from "./compact.js";
 import { writeFile } from "node:fs/promises";
 import { clients, readText, select, validate, run } from "./schema.js";

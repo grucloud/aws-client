@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { pipe, prepend } from "riocuru";
 import { compact } from "../compact.js";
-import { operationsSource } from "../operations.js";
+import { operationsSource } from "../compileOperations.js";
 
 const tags = [{ "Key:key": 0, Value: 0 }];
 const output = { ResourceTags: tags, Enabled: 2 };

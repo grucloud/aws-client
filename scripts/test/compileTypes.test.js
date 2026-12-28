@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { callProp, pipe } from "riocuru";
-import { enumsSource, linkSource, typesSource } from "../types.js";
+import { enumsSource, linkSource, typesSource } from "../compileTypes.js";
 
 const required = { "smithy.api#required": {} };
 
