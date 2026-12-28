@@ -141,6 +141,7 @@ const SERVICES = [
   "osis",
   "pipes",
   "quicksight",
+  "ram",
   "rds",
   "redshift-serverless",
   "rekognition",

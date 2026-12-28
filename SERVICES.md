@@ -1,4 +1,4 @@
-# Supported services (139)
+# Supported services (140)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -123,6 +123,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-osis                       | osis                     |         22 | REST-JSON |
 | @grucloud/aws-client-pipes                      | pipes                    |         10 | REST-JSON |
 | @grucloud/aws-client-quicksight                 | quicksight               |        327 | REST-JSON |
+| @grucloud/aws-client-ram                        | ram                      |         36 | REST-JSON |
 | @grucloud/aws-client-rds                        | rds                      |        193 | AWS Query |
 | @grucloud/aws-client-redshift-serverless        | redshiftServerless       |         70 | AWS JSON  |
 | @grucloud/aws-client-rekognition                | rekognition              |         75 | AWS JSON  |

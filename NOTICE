@@ -418,3 +418,6 @@ Source SHA-256: 9ab8abf2fa45ef8dd89a0ec37aca1b374a889ba472d2f52e88057f66b79e4f05
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
 Source SHA-256: c363c8db81ae6a029f98b2168629e11ad9693fa82b33d64120e02461ecc1ccc3
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/ram/service/2018-01-04/ram-2018-01-04.json
+Source SHA-256: ab20fa130c71161123e67d02e2dfcb74ec1eba92e241df012f94cc0a81ef8190
