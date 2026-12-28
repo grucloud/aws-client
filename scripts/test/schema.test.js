@@ -18,6 +18,7 @@ test("--all selects each supported client once", () =>
       { service: "account" },
       { service: "acm" },
       { service: "acm-pca" },
+      { service: "amp" },
       { service: "amplify" },
       { service: "api-gateway" },
       { service: "apigatewayv2" },
@@ -25,7 +26,9 @@ test("--all selects each supported client once", () =>
       { service: "application-auto-scaling" },
       { service: "apprunner" },
       { service: "appstream" },
+      { service: "appsync" },
       { service: "athena" },
+      { service: "auditmanager" },
       { service: "backup" },
       { service: "cloudfront" },
       { service: "cloudhsm-v2" },
@@ -43,6 +46,7 @@ test("--all selects each supported client once", () =>
       { service: "config-service" },
       { service: "datasync" },
       { service: "dax" },
+      { service: "detective" },
       { service: "device-farm" },
       { service: "direct-connect" },
       { service: "directory-service" },
@@ -52,6 +56,7 @@ test("--all selects each supported client once", () =>
       { service: "ecs" },
       { service: "efs" },
       { service: "elastic-load-balancing-v2" },
+      { service: "emr-containers" },
       { service: "firehose" },
       { service: "fms" },
       { service: "fsx" },
@@ -109,7 +114,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(74)));
+  pipe([], select, size, expect(79)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

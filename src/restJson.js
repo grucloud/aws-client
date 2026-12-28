@@ -62,13 +62,29 @@ const fieldPairs = pipe(
   queryPairs,
 );
 
-// GetExport: { parameters: { extensions: "apigateway" } }, a field with names and values
-const mapPairs = ({ operation, input }) =>
+const queryMapName = pipe(
+  get("operation.input.queryMap"),
+  when(Array.isArray, first),
+);
+
+const expandPair = ([name, value]) =>
   pipe(
-    input,
-    get([operation.input.queryMap]),
+    value,
+    switchCase(
+      Array.isArray,
+      map((item) => [name, item]),
+      () => [[name, value]],
+    ),
+  );
+
+// GetExport: { parameters: { extensions: "apigateway" } }, or ListScrapers: { filters: { alias: ["a", "b"] } }
+const mapPairs = (request) =>
+  pipe(
+    request,
+    get("input"),
+    get([queryMapName(request)]),
     unless(missing, Object.entries),
-    unless(isEmpty, filterOut(pipe(last, missing))),
+    unless(isEmpty, pipe(filterOut(pipe(last, missing)), flatMap(expandPair))),
   );
 
 // As in the AWS SDK, a field of the operation replaces the same name of the map.

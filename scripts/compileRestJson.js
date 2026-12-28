@@ -43,6 +43,31 @@ const bodyOf = (describe) =>
 const nameOfBound = (binding) =>
   pipe(members, find(pipe(last, hasTrait(binding))), first);
 
+const isListMapValue = (shapes) =>
+  pipe(
+    last,
+    targetOf({ shapes }),
+    findShape,
+    get("value"),
+    targetOf({ shapes }),
+    findShape,
+    type("list"),
+  );
+
+const queryMapOf = (shapes) =>
+  pipe(
+    members,
+    find(pipe(last, hasTrait("httpQueryParams"))),
+    unless(
+      isEmpty,
+      switchCase(
+        isListMapValue(shapes),
+        pipe(first, (name) => [name]),
+        first,
+      ),
+    ),
+  );
+
 const payloadOf = ({ shapes, describe }) =>
   pipe(
     members,
@@ -72,7 +97,7 @@ const sections = ({ shapes, describe }) =>
     findShape,
     all({
       query: boundTo({ shapes, binding: "httpQuery", format: "date-time" }),
-      queryMap: nameOfBound("httpQueryParams"),
+      queryMap: queryMapOf(shapes),
       headers: headersOf(shapes),
       status: nameOfBound("httpResponseCode"),
       payload: payloadOf({ shapes, describe }),

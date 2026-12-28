@@ -44,6 +44,8 @@ const payloadSample = switchCase(
 );
 
 const mapSample = switchCase(
+  Array.isArray,
+  ([name]) => ({ [name]: { "a b": ["é", "&"], other: ["1"] } }),
   Boolean,
   (name) => ({ [name]: { "a b": "é&", other: "1" } }),
   () => ({}),
@@ -96,18 +98,22 @@ const scope = pipe(
   get(1),
 );
 
+const UUID = /[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/;
+
 const bodyOf = pipe(
   ({ body }) => Buffer.from(body ?? "").toString("latin1"),
   // The idempotency tokens are random.
-  callProp("replace", /[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/, "UUID"),
+  callProp("replace", UUID, "UUID"),
   when(callProp("startsWith", "{"), JSON.parse),
 );
+
+const queryOf = pipe(get("query"), map(map(callProp("replace", UUID, "UUID"))));
 
 const summary = all({
   host: get("host"),
   method: get("method"),
   path: get("path"),
-  query: get("query"),
+  query: queryOf,
   scope,
   headers: pipe(
     get("headers"),

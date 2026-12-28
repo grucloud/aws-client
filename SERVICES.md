@@ -9,6 +9,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-account                   | account                 |         21 | REST-JSON |
 | @grucloud/aws-client-acm                       | acm                     |         55 | AWS JSON  |
 | @grucloud/aws-client-acm-pca                   | acmPca                  |         29 | AWS JSON  |
+| @grucloud/aws-client-amp                       | amp                     |         44 | REST-JSON |
 | @grucloud/aws-client-amplify                   | amplify                 |         37 | REST-JSON |
 | @grucloud/aws-client-api-gateway               | apiGateway              |        124 | REST-JSON |
 | @grucloud/aws-client-apigatewayv2              | apigatewayv2            |        103 | REST-JSON |
@@ -16,7 +17,9 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-application-auto-scaling  | applicationAutoScaling  |         14 | AWS JSON  |
 | @grucloud/aws-client-apprunner                 | apprunner               |         37 | AWS JSON  |
 | @grucloud/aws-client-appstream                 | appstream               |         90 | AWS JSON  |
+| @grucloud/aws-client-appsync                   | appsync                 |         74 | REST-JSON |
 | @grucloud/aws-client-athena                    | athena                  |         76 | REST-JSON |
+| @grucloud/aws-client-auditmanager              | auditmanager            |         62 | REST-JSON |
 | @grucloud/aws-client-backup                    | backup                  |        116 | REST-JSON |
 | @grucloud/aws-client-cloudfront                | cloudfront              |        167 | REST-XML  |
 | @grucloud/aws-client-cloudhsm-v2               | cloudhsmV2              |         18 | AWS JSON  |
@@ -34,6 +37,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-config-service            | configService           |        102 | AWS JSON  |
 | @grucloud/aws-client-datasync                  | datasync                |         53 | AWS JSON  |
 | @grucloud/aws-client-dax                       | dax                     |         21 | AWS JSON  |
+| @grucloud/aws-client-detective                 | detective               |         29 | REST-JSON |
 | @grucloud/aws-client-device-farm               | deviceFarm              |         77 | AWS JSON  |
 | @grucloud/aws-client-direct-connect            | directConnect           |         73 | AWS JSON  |
 | @grucloud/aws-client-directory-service         | directoryService        |         80 | AWS JSON  |
@@ -43,6 +47,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-ecs                       | ecs                     |         88 | AWS JSON  |
 | @grucloud/aws-client-efs                       | efs                     |         32 | REST-JSON |
 | @grucloud/aws-client-elastic-load-balancing-v2 | elasticLoadBalancingV2  |         51 | AWS Query |
+| @grucloud/aws-client-emr-containers            | emrContainers           |         25 | REST-JSON |
 | @grucloud/aws-client-firehose                  | firehose                |         12 | AWS JSON  |
 | @grucloud/aws-client-fms                       | fms                     |         42 | AWS JSON  |
 | @grucloud/aws-client-fsx                       | fsx                     |         68 | AWS JSON  |

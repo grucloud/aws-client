@@ -223,3 +223,18 @@ Source SHA-256: b64da7480f3e3e9c91892517efdc5a9a14c6f9931d73dcc6a91ec0ede2da3a3a
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/efs/service/2015-02-01/efs-2015-02-01.json
 Source SHA-256: 7bce64e896376053c981e284eee6dc49e5290b65cb01e6d95907d1fff3887fb8
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/amp/service/2020-08-01/amp-2020-08-01.json
+Source SHA-256: af69bd18c1189f3b66fea5233054074002c4ed7f98a8bf21bfe3365ae6c0a807
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/appsync/service/2017-07-25/appsync-2017-07-25.json
+Source SHA-256: 5db1d883689ffe44163ff9a72c4a5df42683a2a5b52d1eebded1e96557324642
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/auditmanager/service/2017-07-25/auditmanager-2017-07-25.json
+Source SHA-256: f6798f7ac89573c663c92ecd3d56f0b0768fa5a75d0836a7a3912e8220219bcc
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/detective/service/2018-10-26/detective-2018-10-26.json
+Source SHA-256: f37d0fc67143889fb6096bdb8069fcd1b5d048407aa324b4a6bc32207abbb88d
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/emr-containers/service/2020-10-01/emr-containers-2020-10-01.json
+Source SHA-256: 3d67e333baf4e137313e9db29a5623c9014932f637eae834d8ad10cf1bbf7ae7
