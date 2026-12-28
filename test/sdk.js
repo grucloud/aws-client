@@ -286,12 +286,26 @@ const theirs = ({
     },
   }).send(new Command(input));
 
+const toPlain = switchCase(
+  get("deserializeJSON"),
+  all({
+    text: callProp("toString"),
+    json: callProp("toJSON"),
+    parsed: callProp("deserializeJSON"),
+  }),
+  Array.isArray,
+  map((item) => toPlain(item)),
+  isPlainObject,
+  map((value) => toPlain(value)),
+  identity,
+);
+
 // Runs an operation, and keeps the request given to the transport.
 const run = ({ send, requests = [], normalize = identity, ...options }) =>
   pipe(
     { ...options, keep: (request) => requests.push(request) },
     send,
-    map(readEvents),
+    map(pipe(readEvents, toPlain)),
     normalize,
     (output) => ({ output, request: requests[0] }),
     summary,

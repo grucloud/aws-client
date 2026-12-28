@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  sagemaker: { name: "SageMaker", action: "ListAIBenchmarkJobs" },
   "s3-control": {
     name: "S3Control",
     action: "ListAccessPoints",

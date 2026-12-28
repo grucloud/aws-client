@@ -159,6 +159,7 @@ const SERVICES = [
   "rum",
   "s3-control",
   "s3",
+  "sagemaker",
   "secrets-manager",
   "service-catalog",
   "service-quotas",

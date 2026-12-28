@@ -448,3 +448,6 @@ Source SHA-256: 4145928ccd5ccd2880a238caca1f7fa74a2dd21b1112d8430c233edfc6b00f26
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json
 Source SHA-256: ee01ab667b2d2ffe44b770cbcebe81ace165b2275aa605ab172aff31583f5066
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+Source SHA-256: 6d4e5da637b20fdfe217ac4b604e539a8a44c6bbb39babf62d0c322f87a37797
