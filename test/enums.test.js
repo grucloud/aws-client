@@ -32,6 +32,7 @@ import * as sdkDocument from "@aws-sdk/lib-dynamodb";
 const SERVICES = [
   "account",
   "api-gateway",
+  "apigatewayv2",
   "cloudwatch-events",
   "cloudwatch-logs",
   "dynamodb",

@@ -64,6 +64,7 @@ const S3_VARIANTS = pipe(
 const SERVICES = {
   account: { name: "Account", action: "ListRegions" },
   "api-gateway": { name: "APIGateway", action: "GetRestApis" },
+  apigatewayv2: { name: "ApiGatewayV2", action: "GetApis" },
   "cloudwatch-events": { name: "CloudWatchEvents", action: "ListRules" },
   "cloudwatch-logs": { name: "CloudWatchLogs", action: "DescribeLogGroups" },
   dynamodb: { name: "DynamoDB", action: "ListTables" },

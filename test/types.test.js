@@ -24,6 +24,7 @@ import {
 const SERVICES = [
   "account",
   "api-gateway",
+  "apigatewayv2",
   "cloudwatch-events",
   "cloudwatch-logs",
   "dynamodb",

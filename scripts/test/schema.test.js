@@ -17,6 +17,7 @@ test("--all selects each supported client once", () =>
     expect([
       { service: "account" },
       { service: "api-gateway" },
+      { service: "apigatewayv2" },
       { service: "cloudwatch-events" },
       { service: "cloudwatch-logs" },
       { service: "dynamodb" },
@@ -51,7 +52,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(16)));
+  pipe([], select, size, expect(17)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
