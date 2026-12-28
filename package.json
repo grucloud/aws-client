@@ -151,6 +151,7 @@
     "@aws-sdk/client-s3-control": "3.1197.0",
     "@aws-sdk/client-sagemaker": "3.1198.0",
     "@aws-sdk/client-scheduler": "3.1197.0",
+    "@aws-sdk/client-schemas": "3.1197.0",
     "@aws-sdk/client-secrets-manager": "3.1197.0",
     "@aws-sdk/client-service-catalog": "3.1197.0",
     "@aws-sdk/client-service-quotas": "3.1197.0",

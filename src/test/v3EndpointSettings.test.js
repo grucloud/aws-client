@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  schemas: { name: "Schemas", action: "ListDiscoverers" },
   scheduler: { name: "Scheduler", action: "ListScheduleGroups" },
   sagemaker: { name: "SageMaker", action: "ListAIBenchmarkJobs" },
   "s3-control": {

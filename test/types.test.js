@@ -161,6 +161,7 @@ const SERVICES = [
   "s3",
   "sagemaker",
   "scheduler",
+  "schemas",
   "secrets-manager",
   "service-catalog",
   "service-quotas",
