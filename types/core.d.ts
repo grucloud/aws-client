@@ -32,6 +32,8 @@ export interface NodeHttpHandlerOptions {
   /** 0 is without a limit */
   connectionTimeout?: number;
   requestTimeout?: number;
+  /** The time without any byte */
+  socketTimeout?: number;
   throwOnRequestTimeout?: boolean;
   httpAgent?: http.Agent | http.AgentOptions;
   httpsAgent?: https.Agent | https.AgentOptions;

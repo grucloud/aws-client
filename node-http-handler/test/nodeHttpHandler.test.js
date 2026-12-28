@@ -8,6 +8,7 @@ import { text } from "node:stream/consumers";
 import {
   pipe,
   all,
+  applyTo,
   assign,
   callProp,
   flatMap,
@@ -24,7 +25,11 @@ import {
 } from "riocuru";
 import { SNSClient, ListTopicsCommand } from "@aws-sdk/client-sns";
 import { NodeHttpHandler as SmithyHandler } from "@smithy/node-http-handler";
-import { NodeHttpHandler } from "@grucloud/node-http-handler";
+import {
+  NodeHttp2Handler,
+  NodeHttpHandler,
+  streamCollector,
+} from "@grucloud/node-http-handler";
 import { agentOptions } from "../request.js";
 import { config, expect } from "../../test/mock.js";
 import {
@@ -667,4 +672,162 @@ test("checks the certificate of the server", (t) =>
       withHandler(),
       rejects({ code: "DEPTH_ZERO_SELF_SIGNED_CERT" }),
     ),
+  ));
+
+const partial = serve((...[, response]) => {
+  response.writeHead(200, { "content-length": "10" });
+  response.write("a");
+});
+
+const INACTIVITY = {
+  "the answer": silent,
+  "the end of the answer": partial,
+};
+
+pipe(
+  INACTIVITY,
+  Object.entries,
+  forEach(([name, createServer]) =>
+    test(
+      `rejects without any byte during socketTimeout, before ${name}, as the AWS SDK`,
+      pipe(start(createServer), (context) =>
+        pipe(
+          [NodeHttpHandler, SmithyHandler],
+          map((Handler) =>
+            pipe(
+              context,
+              withHandler({ Handler, socketTimeout: 50 }),
+              tryCatch(
+                pipe(handle(), readBody),
+                pipe(
+                  pick(["name", "message"]),
+                  assign({
+                    message: pipe(get("message"), callProp("slice", 0, 90)),
+                  }),
+                ),
+              ),
+            ),
+          ),
+          pluck("name"),
+          expect(["TimeoutError", "TimeoutError"]),
+        ),
+      ),
+    ),
+  ),
+);
+
+test(
+  "waits for a slow answer without socketTimeout, also after a request which had one",
+  pipe(
+    start(answer({ wait: 150 })),
+    withHandler({ socketTimeout: 5000, httpAgent: { maxSockets: 1 } }),
+    tap(ping),
+    tap(({ handler }) =>
+      handler.updateHttpClientConfig("socketTimeout", undefined),
+    ),
+    tap(ping),
+    connectionCount,
+    expect(1),
+  ),
+);
+
+const OWN = { handle: noop };
+
+const TIMEOUT = { requestTimeout: 5 };
+
+test("create keeps a handler, and makes one from options", () =>
+  pipe(
+    [NodeHttpHandler, NodeHttp2Handler],
+    tap(forEach((Handler) => assert.equal(Handler.create(OWN), OWN))),
+    tap(forEach((Handler) => assert.ok(Handler.create() instanceof Handler))),
+    map(callProp("create", TIMEOUT)),
+    map(callProp("httpHandlerConfigs")),
+    pluck("requestTimeout"),
+    expect([5, 5]),
+  ));
+
+const LOGGER = { warn: noop };
+
+const CHANGES = [
+  ["requestTimeout", 7],
+  [Symbol.for("logger"), LOGGER],
+  [Symbol.for("@smithy/defaultSocketTimeout"), undefined],
+];
+
+const change = tap(({ handler }) =>
+  CHANGES.forEach(([key, value]) => handler.updateHttpClientConfig(key, value)),
+);
+
+const configOf = pipe(
+  tap(handle()),
+  ({ handler }) => handler.httpHandlerConfigs(),
+  pick(["requestTimeout", "socketTimeout", "logger"]),
+);
+
+const SOCKET = { socketTimeout: 9 };
+
+const CHANGED = { requestTimeout: 7, socketTimeout: 9, logger: LOGGER };
+
+pipe(
+  {
+    "an object": SOCKET,
+    "a function": () => Promise.resolve(SOCKET),
+  },
+  Object.entries,
+  forEach(([name, options]) =>
+    test(
+      `updateHttpClientConfig changes the options of ${name}, as the AWS SDK`,
+      pipe(start(answer()), (context) =>
+        pipe(
+          [NodeHttpHandler, SmithyHandler],
+          map((Handler) =>
+            pipe(
+              context,
+              assign({ handler: () => new Handler(options) }),
+              change,
+              configOf,
+            ),
+          ),
+          forEach(expect(CHANGED)),
+        ),
+      ),
+    ),
+  ),
+);
+
+test("updateHttpClientConfig keeps the agent and the logger of the handler", () =>
+  pipe(
+    LOGGER,
+    (logger) => ({ httpAgent: new http.Agent(), logger }),
+    (options) => ({ options, handler: new NodeHttpHandler(options) }),
+    tap(({ handler }) => {
+      handler.updateHttpClientConfig(Symbol.for("logger"), console);
+      handler.updateHttpClientConfig("httpsAgent", { maxSockets: 3 });
+    }),
+    tap(({ options, handler: { config } }) => {
+      assert.equal(config.httpAgent, options.httpAgent);
+      assert.equal(config.logger, LOGGER);
+    }),
+    get("handler.config.httpsAgent.maxSockets"),
+    expect(3),
+  ));
+
+test("httpHandlerConfigs is empty before the options of a function", () =>
+  pipe(
+    { getOptions: () => Promise.reject(boom) },
+    ({ getOptions }) => new NodeHttpHandler(getOptions),
+    tap(callProp("updateHttpClientConfig", "requestTimeout", 1)),
+    callProp("httpHandlerConfigs"),
+    expect({}),
+  ));
+
+test("streamCollector gives the bytes of a stream", () =>
+  pipe(
+    [
+      () => streamOf([Buffer.from("a"), Buffer.from("b")]),
+      () => new Blob(["ab"]).stream(),
+    ],
+    map(applyTo()),
+    map(streamCollector),
+    forEach(expect(Uint8Array.of(97, 98))),
   ));

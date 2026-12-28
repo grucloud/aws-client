@@ -88,7 +88,7 @@ const client = sns({ region, credentials });
 ```
 
 For the clients of the AWS SDK, [@grucloud/node-http-handler](node-http-handler/README.md)
-has a `NodeHttpHandler` with a connection timeout and a limit of connections. It also gives the error of
+has a `NodeHttp2Handler`, and a `NodeHttpHandler` with a connection timeout and a limit of connections. It also gives the error of
 [a stream which fails](node-http-handler/README.md#a-stream-which-fails), which stops the process with the
 handler of the AWS SDK.
 
@@ -227,7 +227,7 @@ These are different on purpose:
   is already aborted, a waiter does not send anything, where the AWS SDK waits for the first answer.
 - A waiter makes its last attempt 500 ms before the end of `maxWaitTime`, where the AWS SDK sends requests without
   a pause. It does not log a warning when the answers are 403.
-- With an HTTP/2 handler, `NodeHttp2Handler`, a stream with a checksum can be sent. The AWS SDK fails: it adds
+- With any `NodeHttp2Handler`, a stream with a checksum can be sent. The AWS SDK fails with its own one: it adds
   `transfer-encoding`, which HTTP/2 refuses.
 - An `endpoint` in parts may be `{ protocol: "https", hostname, path: "v1" }`. The AWS SDK needs `https:`, and adds
   a path without `/` to the hostname: the request goes to another host.

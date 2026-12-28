@@ -1,24 +1,19 @@
 import http from "node:http";
 import https from "node:https";
-import { pipeline, Readable } from "node:stream";
 import {
-  pipe,
   all,
   assign,
   callProp,
   eq,
-  flatMap,
-  forEach,
+  filterOut,
   get,
   identity,
-  isEmpty,
   isFunction,
   isIn,
   map,
-  noop,
   objOf,
   pick,
-  prepend,
+  pipe,
   reject,
   switchCase,
   tap,
@@ -26,42 +21,10 @@ import {
   unless,
   when,
 } from "riocuru";
+import { toWrite } from "./body.js";
+import { Configurable } from "./configurable.js";
+import { pathOf } from "./query.js";
 import { agentOptions, CONNECTION_TIMEOUT, sendRequest } from "./request.js";
-
-// As curl does, send the body when the server does not say to continue.
-const CONTINUE_TIMEOUT = 1e3;
-
-const ESCAPED = {
-  "!": "%21",
-  "'": "%27",
-  "(": "%28",
-  ")": "%29",
-  "*": "%2A",
-};
-
-const escape = pipe(
-  encodeURIComponent,
-  callProp("replace", /[!'()*]/g, (character) =>
-    pipe(ESCAPED, get([character])),
-  ),
-);
-
-const toParameter = (key) => (value) => escape(key) + "=" + escape(value);
-
-const toParameters = switchCase(
-  pipe(get(1), isIn([null, undefined])),
-  ([key]) => [escape(key)],
-  ([key, value]) => pipe([value], callProp("flat"), map(toParameter(key))),
-);
-
-const queryString = pipe(
-  get("query", {}),
-  Object.entries,
-  callProp("sort"),
-  flatMap(toParameters),
-  callProp("join", "&"),
-  unless(isEmpty, prepend("?")),
-);
 
 const agentFor = ({ request, config }) =>
   pipe(
@@ -78,69 +41,11 @@ const toOptions = pipe(
       get("request.hostname"),
       callProp("replace", /^\[(.*)\]$/, "$1"),
     ),
-    path: ({ request }) => pipe(request, queryString, prepend(request.path)),
+    path: pipe(get("request"), pathOf),
     agent: agentFor,
   }),
   ({ request, ...options }) => ({ ...request, ...options }),
 );
-
-const end = (request) => (bytes) => request.end(bytes);
-
-// The bytes of a view, which may be a part of its buffer
-const toBuffer = switchCase(
-  ArrayBuffer.isView,
-  ({ buffer, byteOffset, byteLength }) =>
-    Buffer.from(buffer, byteOffset, byteLength),
-  (body) => Buffer.from(body),
-);
-
-const writeBody = (body) =>
-  switchCase(
-    () => body instanceof Readable,
-    (request) => pipeline(body, request, noop),
-    () => body,
-    (request) => pipe(body, toBuffer, end(request)),
-    callProp("end"),
-  );
-
-// The server may answer without reading the body, a redirection of S3 for
-// example. The connection cannot be used again: the request is not finished.
-const closeUnfinished = ({ request, response }) =>
-  response.once("end", () =>
-    pipe(request, unless(get("writableEnded"), callProp("destroy"))),
-  );
-
-const startContinueTimer = (request) =>
-  setTimeout(() => request.emit("continue"), CONTINUE_TIMEOUT);
-
-const writeOnContinue = (write) =>
-  pipe(
-    all({ request: identity, timer: startContinueTimer }),
-    ({ request, timer }) =>
-      pipe(
-        ["continue", "response", "close"],
-        forEach((event) => request.once(event, () => clearTimeout(timer))),
-        () => request.once("continue", () => write(request)),
-        () =>
-          request.once("response", (response) =>
-            closeUnfinished({ request, response }),
-          ),
-      ),
-  );
-
-const expectsContinue = pipe(
-  get("headers", {}),
-  ({ Expect, expect = Expect }) => expect,
-  eq("100-continue"),
-);
-
-const toWrite = ({ request }) =>
-  pipe(
-    request,
-    get("body"),
-    writeBody,
-    when(() => expectsContinue(request), writeOnContinue),
-  );
 
 const toResult = pipe(
   all({
@@ -167,8 +72,9 @@ const send = tryCatch(
     assign({
       protocol: get("request.protocol"),
       connectionTimeout: get("config.connectionTimeout"),
+      socketTimeout: get("config.socketTimeout"),
       throwOnRequestTimeout: get("config.throwOnRequestTimeout"),
-      logger: get("config.logger"),
+      logger: get("config.logger", console),
       options: toOptions,
       body: get("request.body"),
       write: toWrite,
@@ -186,59 +92,36 @@ const toAgent = ({ Agent }) =>
     (options) => new Agent({ ...agentOptions, ...options }),
   );
 
+const setAgents = assign({
+  httpAgent: pipe(get("httpAgent"), toAgent(http)),
+  httpsAgent: pipe(get("httpsAgent"), toAgent(https)),
+});
+
+const DEFAULTS = {
+  connectionTimeout: CONNECTION_TIMEOUT,
+  throwOnRequestTimeout: false,
+};
+
 const toConfig = pipe(
-  when(isEmpty, {}),
-  ({
-    connectionTimeout = CONNECTION_TIMEOUT,
-    httpAgent,
-    httpsAgent,
-    requestTimeout,
-    throwOnRequestTimeout = false,
-    logger = console,
-  }) => ({
-    connectionTimeout,
-    httpAgent: toAgent(http)(httpAgent),
-    httpsAgent: toAgent(https)(httpsAgent),
-    requestTimeout,
-    throwOnRequestTimeout,
-    logger,
-  }),
+  Object.entries,
+  filterOut(eq(get(1), undefined)),
+  Object.fromEntries,
+  (options) => ({ ...DEFAULTS, ...options }),
+  setAgents,
 );
 
 // The requestHandler of the AWS SDK clients
 /* eslint-disable riocuru/no-class, riocuru/no-multiple-params -- The API of @smithy/node-http-handler. */
-export class NodeHttpHandler {
+export class NodeHttpHandler extends Configurable {
   metadata = { handlerProtocol: "http/1.1" };
 
-  // options: an object, or a function which gives it or its promise
   constructor(options) {
-    pipe(
-      { options },
-      switchCase(
-        pipe(get("options"), isFunction),
-        () => this.load(options),
-        () => this.configure(options),
-      ),
-    );
-  }
-
-  configure(options) {
-    this.config = toConfig(options);
-    return this.config;
-  }
-
-  // The error of the function is the one of each request.
-  load(getOptions) {
-    this.loading = Promise.try(
-      pipe(getOptions, (options) => this.configure(options)),
-    );
-    this.loading.catch(noop);
+    super({ options, toConfig });
   }
 
   handle(request, { abortSignal, requestTimeout } = {}) {
     return pipe(
-      { handler: this },
-      ({ handler }) => handler.config ?? handler.loading,
+      () => this.getConfig(),
       all({
         request: () => request,
         config: identity,
@@ -246,7 +129,7 @@ export class NodeHttpHandler {
         requestTimeout: (config) => requestTimeout ?? config.requestTimeout,
       }),
       send,
-    );
+    )();
   }
 
   destroy() {
@@ -254,3 +137,11 @@ export class NodeHttpHandler {
     this.config?.httpsAgent.destroy();
   }
 }
+/* eslint-enable riocuru/no-class, riocuru/no-multiple-params */
+
+export { NodeHttp2Handler } from "./nodeHttp2Handler.js";
+
+export { streamCollector } from "./streamCollector.js";
+
+// In milliseconds: none
+export const DEFAULT_REQUEST_TIMEOUT = 0;

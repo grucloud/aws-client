@@ -93,6 +93,38 @@ const limitRequest = pipe(
     ),
 );
 
+const socketTimeoutError = ({ socketTimeout }) =>
+  Object.assign(
+    new Error(
+      `@grucloud/node-http-handler - the request socket timed out after ${socketTimeout} ms of inactivity.`,
+    ),
+    { name: "TimeoutError" },
+  );
+
+// The error is for the reader of the body once there is an answer.
+const onSocketTimeout = (options) =>
+  pipe(
+    options,
+    socketTimeoutError,
+    tap((error) => options.received.response?.destroy(error)),
+    (error) => options.request.destroy(error),
+  );
+
+// The time without any byte, of the request and of the answer. The agent sets its own one
+// again for the next request.
+const limitInactivity = pipe(
+  assign({ received: () => ({}) }),
+  tap(({ request, received }) =>
+    request.once("response", (response) => {
+      received.response = response;
+    }),
+  ),
+  (options) =>
+    options.request.setTimeout(options.socketTimeout, () =>
+      onSocketTimeout(options),
+    ),
+);
+
 const rejectWith = ({ request, reject }) =>
   when(
     Boolean,
@@ -113,7 +145,7 @@ const failureOf = pipe(
   ({ failure: [{ promise }] }) => [promise],
 );
 
-const watchBody = switchCase(
+export const watchBody = switchCase(
   ({ body }) => body instanceof Readable,
   failureOf,
   () => [],
@@ -136,6 +168,7 @@ export const sendRequest = pipe(
   // 0 is without a limit, as in the AWS SDK.
   tap(when(get("connectionTimeout"), limitConnection)),
   tap(when(get("requestTimeout"), limitRequest)),
+  tap(when(get("socketTimeout"), limitInactivity)),
   assign({ failures: watchBody }),
   tap(({ write, request }) => {
     write(request);

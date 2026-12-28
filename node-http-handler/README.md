@@ -1,7 +1,7 @@
 # @grucloud/node-http-handler
 
 `NodeHttpHandler` sends the requests of the AWS SDK clients with `node:http` and
-`node:https`. It replaces the one of `@smithy/node-http-handler`, and of
+`node:https`, and [`NodeHttp2Handler`](#nodehttp2handler) with `node:http2`. It replaces the one of `@smithy/node-http-handler`, and of
 `@aws-sdk/node-http-handler`, which is deprecated. Requires Node.js 26 or later.
 
 ```js
@@ -17,6 +17,7 @@ const client = new SNSClient({ requestHandler });
 | `connectionTimeout`       | 30000                                                                               |
 | `httpAgent`, `httpsAgent` | An `Agent` with `maxSockets: 50`, and `timeout: 4000` to close the idle connections |
 | `requestTimeout`          | None                                                                                |
+| `socketTimeout`           | None                                                                                |
 | `throwOnRequestTimeout`   | `false`: a warning after `requestTimeout`, as `@smithy/node-http-handler`           |
 | `logger`                  | `console`, for this warning                                                         |
 
@@ -48,7 +49,40 @@ to wait for a free connection. A request may have its own: `client.send(command,
 `{ aborted, onabort }`. The request is rejected with an `AbortError`, as `@smithy/node-http-handler` does: the reason of the signal is its
 `cause` when it is an error, or its message.
 
-Other options of the Smithy handler, such as `socketTimeout`, are ignored. HTTP/2 is not supported.
+`socketTimeout`, in milliseconds, is the time without any byte, while waiting for the answer or reading it. The request, or
+its body, then fails with a `TimeoutError`.
+
+`NodeHttpHandler.create(options)` makes a handler, or gives back the one that it gets.
+`updateHttpClientConfig(name, value)` changes an option for the next requests, and `httpHandlerConfigs()` gives the options.
+`streamCollector(stream)` gives the bytes of a stream.
+
+## NodeHttp2Handler
+
+```js
+import { NodeHttp2Handler } from "@grucloud/node-http-handler";
+
+const requestHandler = new NodeHttp2Handler({ requestTimeout: 30e3 });
+```
+
+The requests to an address share a session. The options are the ones of `@smithy/node-http-handler`:
+
+| Option                     | Default                                                                           |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| `requestTimeout`           | None: the time without any byte in a request, in milliseconds                     |
+| `sessionTimeout`           | None: the same for a session, whose requests then fail                            |
+| `maxConcurrentStreams`     | None: the requests of a session, before another one is opened                     |
+| `disableConcurrentStreams` | `false`: each request has its own session, as a stream of events always does      |
+| `nodeHttp2ConnectOptions`  | The [options](https://nodejs.org/api/http2.html) of `http2.connect`: `ca`, `cert` |
+
+## Differences with the Smithy handlers
+
+- `socketAcquisitionWarningTimeout` is ignored: there is no warning when many requests wait for a connection.
+- `NodeHttpHandler` ignores the `username`, the `password` and the `fragment` of a request.
+- `httpHandlerConfigs()` gives the options at once. The Smithy handler gives `{}` before its first request.
+- `updateHttpClientConfig("httpAgent", { maxSockets: 7 })` makes an agent from the options, as the constructor does.
+- `NodeHttp2Handler` does not send `transfer-encoding`, which HTTP/2 forbids: the AWS SDK adds it to the streams of S3, and fails
+  with its own handler.
+- An answer of HTTP/2 which is not finished after `requestTimeout` fails. The Smithy handler ends it without an error, as if it were complete.
 
 ## A stream which fails
 
