@@ -207,6 +207,10 @@ const queryNames = switchCase(
   () => ({ inputName: wire, outputName: wire }),
 );
 
+const ownName = (key) => () => key;
+
+const awsJsonNames = { inputName: ownName, outputName: ownName };
+
 const jsonNames = { inputName: jsonName, outputName: jsonName };
 
 const isAwsJson = or(hasProtocol("awsJson1_0"), hasProtocol("awsJson1_1"));
@@ -253,9 +257,19 @@ const serviceName = pipe(
   nameOf,
 );
 
+const jsonDirection = switchCase(
+  hasProtocol("restJson1"),
+  () => jsonName,
+  () => ownName,
+);
+
 const describeJson = (shapes) => ({
   shapes,
-  describe: describe({ shapes, restJson: true, direction: jsonName }),
+  describe: describe({
+    shapes,
+    restJson: true,
+    direction: jsonDirection(shapes),
+  }),
 });
 
 const hasJson = or(hasProtocol("restJson1"), isAwsJson);
@@ -266,14 +280,22 @@ const compileOperations = (service) =>
     restXmlOperations,
     isBoundJson,
     pipe(describeJson, restJsonOperations),
-    hasJson,
+    hasProtocol("restJson1"),
     pipe(
       all({
         shapes: identity,
         restJson: true,
-        hasPath: hasProtocol("restJson1"),
+        hasPath: () => true,
       }),
       operations(jsonNames),
+    ),
+    isAwsJson,
+    pipe(
+      all({
+        shapes: identity,
+        restJson: true,
+      }),
+      operations(awsJsonNames),
     ),
     pipe(
       // EC2 has no name for the elements in its requests: Filter.1

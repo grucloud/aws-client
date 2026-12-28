@@ -31,6 +31,7 @@ import * as sdkRekognition from "@aws-sdk/client-rekognition";
 import * as sdkCloudfront from "@aws-sdk/client-cloudfront";
 import * as sdkDynamodb from "@aws-sdk/client-dynamodb";
 import * as sdkDirectoryService from "@aws-sdk/client-directory-service";
+import * as sdkNetworkFirewall from "@aws-sdk/client-network-firewall";
 import * as sdkEc2 from "@aws-sdk/client-ec2";
 import * as sdkEcs from "@aws-sdk/client-ecs";
 import * as sdkElb from "@aws-sdk/client-elastic-load-balancing-v2";
@@ -49,6 +50,7 @@ import * as rekognition from "@grucloud/aws-client-rekognition/v3";
 import * as cloudfront from "@grucloud/aws-client-cloudfront/v3";
 import * as dynamodb from "@grucloud/aws-client-dynamodb/v3";
 import * as directoryService from "@grucloud/aws-client-directory-service/v3";
+import * as networkFirewall from "@grucloud/aws-client-network-firewall/v3";
 import * as ssm from "@grucloud/aws-client-ssm/v3";
 import * as sdkSsm from "@aws-sdk/client-ssm";
 import * as ec2 from "@grucloud/aws-client-ec2/v3";
@@ -389,6 +391,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       EC2,
       DYNAMODB,
       [directoryService, sdkDirectoryService],
+      [networkFirewall, sdkNetworkFirewall],
       IAM,
       [acm, sdkAcm],
       [acmPca, sdkAcmPca],

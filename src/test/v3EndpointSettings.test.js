@@ -91,6 +91,23 @@ const SERVICES = {
   },
   "service-catalog": { name: "ServiceCatalog", action: "ListPortfolios" },
   "service-quotas": { name: "ServiceQuotas", action: "ListServices" },
+  "cognito-identity": {
+    name: "CognitoIdentity",
+    action: "ListIdentityPools",
+  },
+  "cognito-identity-provider": {
+    name: "CognitoIdentityProvider",
+    action: "ListUserPools",
+  },
+  glue: { name: "Glue", action: "GetDatabases" },
+  "network-firewall": {
+    name: "NetworkFirewall",
+    action: "ListFirewalls",
+  },
+  servicediscovery: {
+    name: "ServiceDiscovery",
+    action: "ListNamespaces",
+  },
   dax: { name: "DAX", action: "DescribeClusters" },
   fsx: { name: "FSx", action: "DescribeFileSystems" },
   lightsail: { name: "Lightsail", action: "GetInstances" },

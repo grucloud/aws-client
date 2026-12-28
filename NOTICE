@@ -163,3 +163,18 @@ Source SHA-256: a1d987df161a04961cc6c44a5b155d3a06d14ce5eb77137a17878f30f06079ad
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/wafv2/service/2019-07-29/wafv2-2019-07-29.json
 Source SHA-256: 597c265ed3c7ac0c5c51d000d002b4383b3c64e69e11d13b3895276fc847aa72
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cognito-identity/service/2014-06-30/cognito-identity-2014-06-30.json
+Source SHA-256: 039942daf23692bbf805f5d68198955ae03c7c7e0ce4c4387916aa108b04ecee
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json
+Source SHA-256: 5a3a8805a396c41ab45917a7029fb5dca1b3b6f55de1f610e6f1b5b5353bd83f
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/glue/service/2017-03-31/glue-2017-03-31.json
+Source SHA-256: 2e45fb8cce792b3750bae8fe0b01da76759adbd3aaa745152557a8273bf77a5a
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json
+Source SHA-256: fc2a14ed075eb412118095c2600b1de7c718e3b95650d3cafaa067c351b7c1eb
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/servicediscovery/service/2017-03-14/servicediscovery-2017-03-14.json
+Source SHA-256: 861a45dbfa92ac632e3bdbdb7e8393e53f590c3d5d1ea9c567412539335bdf35

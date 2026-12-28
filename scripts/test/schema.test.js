@@ -33,6 +33,8 @@ test("--all selects each supported client once", () =>
       { service: "codecommit" },
       { service: "codedeploy" },
       { service: "codepipeline" },
+      { service: "cognito-identity" },
+      { service: "cognito-identity-provider" },
       { service: "comprehend" },
       { service: "config-service" },
       { service: "datasync" },
@@ -46,11 +48,13 @@ test("--all selects each supported client once", () =>
       { service: "elastic-load-balancing-v2" },
       { service: "firehose" },
       { service: "fsx" },
+      { service: "glue" },
       { service: "iam" },
       { service: "kms" },
       { service: "lambda" },
       { service: "lightsail" },
       { service: "memorydb" },
+      { service: "network-firewall" },
       { service: "organizations" },
       { service: "rds" },
       { service: "rekognition" },
@@ -60,6 +64,7 @@ test("--all selects each supported client once", () =>
       { service: "secrets-manager" },
       { service: "service-catalog" },
       { service: "service-quotas" },
+      { service: "servicediscovery" },
       { service: "sfn" },
       { service: "sns" },
       { service: "sqs" },
@@ -89,7 +94,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(54)));
+  pipe([], select, size, expect(59)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));
@@ -226,6 +231,41 @@ test("compile adds the path and the formats of dates of REST-JSON", () =>
     expect({
       version: "2021-02-01",
       operations: { Get: [{ Token: 0, Date: 3, IsoDate: 5 }, {}, "/get"] },
+    }),
+  ));
+
+const awsJsonWithName = {
+  shapes: {
+    "com.amazonaws.glue#Glue": {
+      type: "service",
+      version: "2017-03-31",
+      traits: { "aws.protocols#awsJson1_1": {} },
+    },
+    "com.amazonaws.glue#Get": {
+      ...operation,
+      output: { target: "com.amazonaws.glue#Output" },
+    },
+    "com.amazonaws.glue#Output": {
+      type: "structure",
+      members: {
+        SparkConnect: {
+          target: "smithy.api#String",
+          traits: { "smithy.api#jsonName": "SPARK_CONNECT" },
+        },
+      },
+    },
+  },
+};
+
+test("compile ignores jsonName for AWS JSON", () =>
+  pipe(
+    awsJsonWithName,
+    compile("glue"),
+    expect({
+      version: "2017-03-31",
+      protocol: "awsJson1_1",
+      target: "Glue",
+      operations: { Get: [{}, { SparkConnect: 0 }] },
     }),
   ));
 
