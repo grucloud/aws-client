@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  synthetics: { name: "Synthetics", action: "ListGroups" },
   "storage-gateway": {
     name: "StorageGateway",
     action: "ListAutomaticTapeCreationPolicies",

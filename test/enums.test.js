@@ -185,6 +185,7 @@ const SERVICES = [
   "sso-admin",
   "storage-gateway",
   "sts",
+  "synthetics",
   "transfer",
   "wafv2",
   "workspaces",
