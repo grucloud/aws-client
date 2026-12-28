@@ -538,15 +538,22 @@ const toClassName = callProp("replace", /(^| )./g, (letter) =>
   capitalize(letter),
 );
 
+const baseExceptionName = ({ className, exceptions }) =>
+  pipe(
+    exceptions,
+    switchCase(
+      get(`${className}ServiceException`),
+      `${className}SyntheticServiceException`,
+      `${className}ServiceException`,
+    ),
+  );
+
 // { serviceId: "SNS", exceptions: { NotFoundException: "client" }, factory, loadDefaults }
 // and what is specific to a service: { retryable, createHandler, maxAttempts, baseDelay }
 // => { Client, Base, exceptions }
 export const createService = pipe(
   assign({ className: pipe(get("serviceId"), toClassName) }),
-  assign({
-    Base: ({ className }) =>
-      createBaseException(className + "ServiceException"),
-  }),
+  assign({ Base: pipe(baseExceptionName, createBaseException) }),
   assign({
     exceptions: ({ exceptions, ...options }) =>
       pipe(

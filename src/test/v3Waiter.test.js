@@ -52,6 +52,7 @@ import * as sdkCloudwatch from "@aws-sdk/client-cloudwatch";
 import * as sdkDatabaseMigrationService from "@aws-sdk/client-database-migration-service";
 import * as sdkDocdb from "@aws-sdk/client-docdb";
 import * as sdkEks from "@aws-sdk/client-eks";
+import * as sdkElasticBeanstalk from "@aws-sdk/client-elastic-beanstalk";
 import * as sdkS3 from "@aws-sdk/client-s3";
 import * as acm from "@grucloud/aws-client-acm/v3";
 import * as acmPca from "@grucloud/aws-client-acm-pca/v3";
@@ -86,6 +87,7 @@ import * as cloudwatch from "@grucloud/aws-client-cloudwatch/v3";
 import * as databaseMigrationService from "@grucloud/aws-client-database-migration-service/v3";
 import * as docdb from "@grucloud/aws-client-docdb/v3";
 import * as eks from "@grucloud/aws-client-eks/v3";
+import * as elasticBeanstalk from "@grucloud/aws-client-elastic-beanstalk/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import { expect } from "../../test/mock.js";
 
@@ -445,6 +447,7 @@ test("all the waiters read the same fields and errors as the AWS SDK", () =>
       [databaseMigrationService, sdkDatabaseMigrationService],
       [docdb, sdkDocdb],
       [eks, sdkEks],
+      [elasticBeanstalk, sdkElasticBeanstalk],
       [ssm, sdkSsm],
     ],
     flatMap(toCases),

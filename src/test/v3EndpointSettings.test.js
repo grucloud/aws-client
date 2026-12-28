@@ -62,6 +62,10 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "elastic-beanstalk": {
+    name: "ElasticBeanstalk",
+    action: "ListAvailableSolutionStacks",
+  },
   eks: { name: "EKS", action: "ListAccessPolicies" },
   "docdb-elastic": { name: "DocDBElastic", action: "ListClusterSnapshots" },
   docdb: { name: "DocDB", action: "DescribeCertificates" },

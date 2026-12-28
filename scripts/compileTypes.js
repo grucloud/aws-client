@@ -389,10 +389,10 @@ const SETTINGS = {
 // The one of S3 accepts more in requestHandler.
 const CONFIGS = { s3: "core.NodeClientConfig" };
 
-const clientSource = ({ service, className }) => `
+const clientSource = ({ service, className, baseException }) => `
 export interface ${className}ClientConfig extends ${CONFIGS[service] ?? "core.ClientConfig"} {${SETTINGS[service] ?? ""}}
 export declare class ${className}Client extends core.Client<"${className}", ${className}ClientConfig> {}
-export declare class ${className}ServiceException extends core.ServiceException {}`;
+export declare class ${baseException} extends core.ServiceException {}`;
 
 const retryableSource = switchCase(
   Boolean,
@@ -403,7 +403,7 @@ const retryableSource = switchCase(
   "",
 );
 
-const exceptionSource = ({ shapes, className, retryable, name, shape }) =>
+const exceptionSource = ({ shapes, baseException, retryable, name, shape }) =>
   pipe(
     { shapes, shape },
     membersOf,
@@ -411,7 +411,7 @@ const exceptionSource = ({ shapes, className, retryable, name, shape }) =>
     map(property),
     lines,
     (properties) => `
-export declare class ${name} extends ${className}ServiceException {
+export declare class ${name} extends ${baseException} {
   readonly name: "${name}";
   readonly $fault: "${traitOf("error")(shape)}";${retryableSource(retryable[name])}
   ${properties}
@@ -485,8 +485,8 @@ const paginatorSource = ({ className, action }) =>
 const paginationSource = ({ className }) =>
   `export interface ${className}PaginationConfiguration extends core.PaginationConfiguration<${className}Client> {}`;
 
-const waiterSource = ({ className, name, action }) => `
-export declare const waitFor${name}: (config: core.WaiterConfiguration<${className}Client>, input: ${action}CommandInput) => Promise<core.WaiterResult<${action}CommandOutput | ${className}ServiceException>>;
+const waiterSource = ({ className, baseException, name, action }) => `
+export declare const waitFor${name}: (config: core.WaiterConfiguration<${className}Client>, input: ${action}CommandInput) => Promise<core.WaiterResult<${action}CommandOutput | ${baseException}>>;
 export declare const waitUntil${name}: (config: core.WaiterConfiguration<${className}Client>, input: ${action}CommandInput) => Promise<core.WaiterResult<${action}CommandOutput>>;`;
 
 const actionsOf = pipe(get("operations"), pluck("action"));
@@ -500,13 +500,15 @@ const paginatorSources = ({ className, paginators, ...context }) =>
     unless(isEmpty, (sources) => [paginationSource({ className }), ...sources]),
   );
 
-const waiterSources = ({ className, waiters, ...context }) =>
+const waiterSources = ({ className, baseException, waiters, ...context }) =>
   pipe(context, actionsOf, (actions) =>
     pipe(
       waiters,
       Object.entries,
       filter(pipe(get("1.action"), isIn(actions))),
-      map(([name, { action }]) => waiterSource({ className, name, action })),
+      map(([name, { action }]) =>
+        waiterSource({ className, baseException, name, action }),
+      ),
     ),
   );
 
@@ -553,6 +555,16 @@ const each =
   ({ [field]: items, ...context }) =>
     items.map((item) => source({ ...context, ...item }));
 
+const baseExceptionOf = ({ className, exceptions }) =>
+  pipe(
+    exceptions,
+    switchCase(
+      some(eq(get("name"), `${className}ServiceException`)),
+      `${className}SyntheticServiceException`,
+      `${className}ServiceException`,
+    ),
+  );
+
 const contextOf = ({ service, raw }) =>
   pipe(
     (data) => ({
@@ -563,6 +575,7 @@ const contextOf = ({ service, raw }) =>
       shapes: JSON.parse(raw).shapes,
     }),
     assign({ operations: operationsOf, exceptions: exceptionsOf }),
+    assign({ baseException: baseExceptionOf }),
   );
 
 const constantSource = ({ typeName, shape }) =>

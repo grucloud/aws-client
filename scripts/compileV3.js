@@ -124,7 +124,14 @@ const header = ({
     ${specific({ service, field: "options" })}
   });`,
   `export const ${className}Client = service.Client;`,
-  `export const ${className}ServiceException = service.Base;`,
+  `export const ${pipe(
+    exceptions,
+    switchCase(
+      get(`${className}ServiceException`),
+      `${className}SyntheticServiceException`,
+      `${className}ServiceException`,
+    ),
+  )} = service.Base;`,
 ];
 
 const aggregate = ({ className, operations }) =>
