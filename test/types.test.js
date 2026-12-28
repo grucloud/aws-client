@@ -108,6 +108,7 @@ const SERVICES = [
   "ivschat",
   "kafka",
   "kendra",
+  "keyspaces",
   "kinesis-analytics-v2",
   "kinesis-video",
   "kms",

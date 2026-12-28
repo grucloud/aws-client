@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  keyspaces: { name: "Keyspaces", action: "ListKeyspaces" },
   kafka: { name: "Kafka", action: "ListClusters" },
   ivschat: { name: "Ivschat", action: "ListLoggingConfigurations" },
   iot: { name: "IoT", action: "ListActiveViolations" },

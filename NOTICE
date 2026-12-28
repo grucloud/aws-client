@@ -385,3 +385,6 @@ Source SHA-256: b805a6b39c6ea4b46b0d3e8301d17706cb01967e55e889681c9f2fdb9524d790
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/kafka/service/2018-11-14/kafka-2018-11-14.json
 Source SHA-256: 0eb66238bd634ee4a11d2d10bb999691733192442ec99f7520626d80256eb8f0
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/keyspaces/service/2022-02-10/keyspaces-2022-02-10.json
+Source SHA-256: de2904448cf475e148bcaac06d9f1d6921d61b4acac48e2416c9e357b785f76b
