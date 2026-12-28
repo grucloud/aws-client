@@ -1,4 +1,4 @@
-# Supported services (160)
+# Supported services (161)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -163,6 +163,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-sts                             | sts                          |         15 | AWS Query |
 | @grucloud/aws-client-synthetics                      | synthetics                   |         22 | REST-JSON |
 | @grucloud/aws-client-transfer                        | transfer                     |         71 | AWS JSON  |
+| @grucloud/aws-client-vpc-lattice                     | vpcLattice                   |         73 | REST-JSON |
 | @grucloud/aws-client-wafv2                           | wafv2                        |         64 | AWS JSON  |
 | @grucloud/aws-client-workspaces                      | workspaces                   |        128 | AWS JSON  |
 | @grucloud/aws-client-xray                            | xray                         |         38 | REST-JSON |

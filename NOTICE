@@ -481,3 +481,6 @@ Source SHA-256: f9c5e3adb1a7fa7626b6a36c0f74223c80f25f3ad480a9400ad644ae6d08ee72
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/synthetics/service/2017-10-11/synthetics-2017-10-11.json
 Source SHA-256: 09aab47f32663e52495eea396cf2321a87640b7becc9e64df027ae5318521d34
+
+https://raw.githubusercontent.com/aws/api-models-aws/main/models/vpc-lattice/service/2022-11-30/vpc-lattice-2022-11-30.json
+Source SHA-256: f52da4779ae847c3f1e4edb857b0a83af797c07ae265a163b462285ec8c51d98

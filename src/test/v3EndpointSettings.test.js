@@ -62,6 +62,7 @@ const S3_VARIANTS = pipe(
 );
 
 const SERVICES = {
+  "vpc-lattice": { name: "VPCLattice", action: "ListDomainVerifications" },
   synthetics: { name: "Synthetics", action: "ListGroups" },
   "storage-gateway": {
     name: "StorageGateway",

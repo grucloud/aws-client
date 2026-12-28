@@ -181,6 +181,7 @@ const SERVICES = [
   "sts",
   "synthetics",
   "transfer",
+  "vpc-lattice",
   "wafv2",
   "workspaces",
   "xray",
