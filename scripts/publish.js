@@ -2,8 +2,10 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import {
+  all,
   callProp,
   eq,
+  filterOut,
   first,
   get,
   gt,
@@ -123,14 +125,27 @@ const toOptions = pipe(
   (options) => ({ ...defaults, ...options }),
 );
 
+const checkStatus = map.pool(
+  16,
+  pipe(
+    all({ npmPackage: identity, published: isPublished }),
+    tap.if(get("published"), pipe(get("npmPackage"), logPublished)),
+  ),
+);
+
 // Skips the versions which npm already has: the same release can run again after a failure.
 export const publishPackages = (options) =>
-  map.pool(
-    1,
-    switchCase(
-      isPublished,
-      logPublished,
-      tap(pipe((npmPackage) => ({ ...toOptions(options), npmPackage }), retry)),
+  pipe(
+    checkStatus,
+    filterOut(get("published")),
+    map.pool(
+      1,
+      pipe(
+        get("npmPackage"),
+        tap(
+          pipe((npmPackage) => ({ ...toOptions(options), npmPackage }), retry),
+        ),
+      ),
     ),
   );
 
