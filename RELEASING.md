@@ -38,19 +38,43 @@ future releases.
 Use an interactive terminal with npm 11.15 or later and two-factor
 authentication enabled on your npm account.
 
+### Configure most or all packages
+
+```sh
+npm run release:trust -- --bulk --dry-run
+npm run release:trust -- --bulk
+```
+
+The preview lists the target workspaces without contacting npm. Bulk mode
+requests publish permission for `grucloud/aws-client` via `publish.yml` directly,
+saving a separate authenticated lookup per package. It skips overlapping
+publisher conflicts and leaves existing permissions intact. A package with
+a different publisher can gain this publisher too.
+
+Approve npm authentication in the browser when prompted. Select the five-minute
+option if offered to reduce repeat approvals. npm controls the duration and
+may require another approval. The script spaces requests two seconds apart.
+To resume after an interruption, start at the last package shown.
+
+```sh
+npm run release:trust -- --bulk --from @grucloud/aws-client-ec2
+```
+
+### Check before configuring
+
 ```sh
 npm run release:trust -- --dry-run
 npm run release:trust
 ```
 
-Both commands check every workspace in order. The dry run only lists what would
-change. The second command grants GitHub Actions permission to publish from
-`grucloud/aws-client` via `publish.yml` only for packages with no trusted publisher.
-Existing configurations are skipped, including those for other workflows.
-Use `npm trust list <package>` to inspect a skipped package.
+Without `--bulk`, the script checks each package first and skips any package
+with an existing publisher. The dry run checks trust without making changes.
+npm can require authentication for each lookup as well as each write.
+Use `npm trust list <package>` to inspect an existing configuration.
 
-Approve npm authentication in the browser when prompted. The optional
-five-minute window reduces repeat prompts. The script reads the result of
-each authenticated lookup directly using the macOS or Linux `script` utility.
-It pauses two seconds between packages and stops on an inconclusive lookup.
-If authentication fails, rerun the command to resume.
+Both modes accept workspace names to limit the run. Interactive approval uses
+the macOS or Linux `script` utility.
+
+```sh
+npm run release:trust -- @grucloud/aws-client-apigatewaymanagementapi @grucloud/aws-client-rds-data
+```
