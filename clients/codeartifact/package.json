@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-codeartifact",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-09-22",
   "description": "AWS CodeArtifact client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-device-farm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2015-06-23",
   "description": "AWS Device Farm client for GruCloud",
   "license": "ISC",

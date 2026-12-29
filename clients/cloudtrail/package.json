@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-cloudtrail",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2013-11-01",
   "description": "AWS CloudTrail client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-ecr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2015-09-21",
   "description": "AWS ECR client for GruCloud",
   "license": "ISC",

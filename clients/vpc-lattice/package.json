@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-vpc-lattice",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2022-11-30",
   "description": "AWS VPCLattice client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-cloudformation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2010-05-15",
   "description": "AWS CloudFormation client for GruCloud",
   "license": "ISC",

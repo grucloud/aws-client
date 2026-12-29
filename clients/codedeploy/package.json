@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-codedeploy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2014-10-06",
   "description": "AWS CodeDeploy client for GruCloud",
   "license": "ISC",

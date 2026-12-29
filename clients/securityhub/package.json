@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-securityhub",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-10-26",
   "description": "AWS SecurityHub client for GruCloud",
   "license": "ISC",

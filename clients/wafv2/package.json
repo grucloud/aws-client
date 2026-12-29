@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-wafv2",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2019-07-29",
   "description": "AWS WAFV2 client for GruCloud",
   "license": "ISC",

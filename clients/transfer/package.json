@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-transfer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-11-05",
   "description": "AWS Transfer client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-fsx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-03-01",
   "description": "AWS FSx client for GruCloud",
   "license": "ISC",

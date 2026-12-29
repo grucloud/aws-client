@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-auditmanager",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2017-07-25",
   "description": "AWS Audit Manager client for GruCloud",
   "license": "ISC",

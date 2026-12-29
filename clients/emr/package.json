@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-emr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2009-03-31",
   "description": "AWS EMR client for GruCloud",
   "license": "ISC",

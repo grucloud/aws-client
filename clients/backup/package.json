@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-backup",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-11-15",
   "description": "AWS Backup client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-quicksight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-04-01",
   "description": "AWS QuickSight client for GruCloud",
   "license": "ISC",

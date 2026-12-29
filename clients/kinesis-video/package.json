@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-kinesis-video",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2017-09-30",
   "description": "AWS Kinesis Video client for GruCloud",
   "license": "ISC",

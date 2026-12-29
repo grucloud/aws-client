@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-service-quotas",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2019-06-24",
   "description": "AWS ServiceQuotas client for GruCloud",
   "license": "ISC",

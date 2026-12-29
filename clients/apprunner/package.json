@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-apprunner",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2020-05-15",
   "description": "AWS AppRunner client for GruCloud",
   "license": "ISC",

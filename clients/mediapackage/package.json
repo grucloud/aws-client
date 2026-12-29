@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-mediapackage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2017-10-12",
   "description": "AWS MediaPackage client for GruCloud",
   "license": "ISC",

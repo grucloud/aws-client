@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-xray",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2016-04-12",
   "description": "AWS X-Ray client for GruCloud",
   "license": "ISC",

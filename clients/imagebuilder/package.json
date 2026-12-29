@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-imagebuilder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2019-12-02",
   "description": "AWS Imagebuilder client for GruCloud",
   "license": "ISC",

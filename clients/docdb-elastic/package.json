@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-docdb-elastic",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2022-11-28",
   "description": "AWS DocDBElastic client for GruCloud",
   "license": "ISC",

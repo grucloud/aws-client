@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-mwaa",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2020-07-01",
   "description": "AWS MWAA client for GruCloud",
   "license": "ISC",

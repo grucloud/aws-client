@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-resource-explorer-2",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2022-07-28",
   "description": "AWS ResourceExplorer2 client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-global-accelerator",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-08-08",
   "description": "AWS Global Accelerator client for GruCloud",
   "license": "ISC",

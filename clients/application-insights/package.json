@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-application-insights",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-11-25",
   "description": "AWS ApplicationInsights client for GruCloud",
   "license": "ISC",

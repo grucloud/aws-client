@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-s3-control",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-08-20",
   "description": "AWS S3Control client for GruCloud",
   "license": "ISC",

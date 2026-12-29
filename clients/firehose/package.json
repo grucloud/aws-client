@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-firehose",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2015-08-04",
   "description": "AWS Firehose client for GruCloud",
   "license": "ISC",

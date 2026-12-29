@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-accessanalyzer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2019-11-01",
   "description": "AWS Access Analyzer client for GruCloud",
   "license": "ISC",

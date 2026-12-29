@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-application-auto-scaling",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2016-02-06",
   "description": "AWS ApplicationAutoScaling client for GruCloud",
   "license": "ISC",

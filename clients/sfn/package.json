@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-sfn",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2016-11-23",
   "description": "AWS Step Functions client for GruCloud",
   "license": "ISC",

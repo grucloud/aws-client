@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-codebuild",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2016-10-06",
   "description": "AWS CodeBuild client for GruCloud",
   "license": "ISC",

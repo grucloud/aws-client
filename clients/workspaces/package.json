@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-workspaces",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2015-04-08",
   "description": "AWS WorkSpaces client for GruCloud",
   "license": "ISC",

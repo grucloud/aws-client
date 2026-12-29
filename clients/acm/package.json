@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-acm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2015-12-08",
   "description": "AWS ACM client for GruCloud",
   "license": "ISC",

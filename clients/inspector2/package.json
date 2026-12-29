@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-inspector2",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2020-06-08",
   "description": "AWS Inspector2 client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-account",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "awsApiVersion": "2021-02-01",
   "description": "AWS Account client for GruCloud",
   "license": "ISC",

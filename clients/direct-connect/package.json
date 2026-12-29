@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-direct-connect",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2012-10-25",
   "description": "AWS DirectConnect client for GruCloud",
   "license": "ISC",

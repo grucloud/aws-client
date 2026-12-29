@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-kendra",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2019-02-03",
   "description": "AWS Kendra client for GruCloud",
   "license": "ISC",

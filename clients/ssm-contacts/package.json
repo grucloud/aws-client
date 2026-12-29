@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-ssm-contacts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2021-05-03",
   "description": "AWS SSMContacts client for GruCloud",
   "license": "ISC",

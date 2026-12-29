@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-sso-admin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2020-07-20",
   "description": "AWS SSOAdmin client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-ram",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-01-04",
   "description": "AWS RAM client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-eks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2017-11-01",
   "description": "AWS EKS client for GruCloud",
   "license": "ISC",

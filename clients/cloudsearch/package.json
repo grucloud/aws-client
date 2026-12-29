@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-cloudsearch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2013-01-01",
   "description": "AWS CloudSearch client for GruCloud",
   "license": "ISC",

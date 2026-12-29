@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-neptune",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2014-10-31",
   "description": "AWS Neptune client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-ssm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2014-11-06",
   "description": "AWS SSM client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-internetmonitor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2021-06-03",
   "description": "AWS InternetMonitor client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/node-config-provider",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "loadConfig: read a setting from the environment or from the AWS files",
   "license": "ISC",
   "repository": {
@@ -25,7 +25,7 @@
     "access": "public"
   },
   "dependencies": {
-    "riocuru": "0.21.0"
+    "riocuru": "^0.21.0"
   },
   "scripts": {
     "test": "node --test"

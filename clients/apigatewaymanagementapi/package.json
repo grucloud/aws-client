@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-apigatewaymanagementapi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-11-29",
   "description": "AWS API Gateway Management API client for GruCloud",
   "license": "ISC",

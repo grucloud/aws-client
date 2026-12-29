@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-keyspaces",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2022-02-10",
   "description": "AWS Keyspaces client for GruCloud",
   "license": "ISC",

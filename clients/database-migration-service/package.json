@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-database-migration-service",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2016-01-01",
   "description": "AWS DatabaseMigrationService client for GruCloud",
   "license": "ISC",

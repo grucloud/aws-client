@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-redshift",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2012-12-01",
   "description": "AWS Redshift client for GruCloud",
   "license": "ISC",

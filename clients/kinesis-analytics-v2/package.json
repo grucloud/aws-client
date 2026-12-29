@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-kinesis-analytics-v2",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2018-05-23",
   "description": "AWS Kinesis Analytics V2 client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-elasticache",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2015-02-02",
   "description": "AWS ElastiCache client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-pipes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2015-10-07",
   "description": "AWS Pipes client for GruCloud",
   "license": "ISC",

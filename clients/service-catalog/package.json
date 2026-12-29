@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-service-catalog",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2015-12-10",
   "description": "AWS ServiceCatalog client for GruCloud",
   "license": "ISC",

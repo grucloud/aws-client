@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-storage-gateway",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2013-06-30",
   "description": "AWS StorageGateway client for GruCloud",
   "license": "ISC",

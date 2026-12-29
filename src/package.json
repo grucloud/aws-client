@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-core",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Shared AWS Query, AWS JSON, REST-JSON, REST-XML and SigV4 runtime for GruCloud AWS clients",
   "license": "ISC",
   "repository": {
@@ -26,7 +26,7 @@
     "access": "public"
   },
   "dependencies": {
-    "riocuru": "0.21.0",
+    "riocuru": "^0.21.0",
     "saxes": "6.0.0"
   }
 }

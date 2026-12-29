@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-dax",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2017-04-19",
   "description": "AWS DAX client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-servicediscovery",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2017-03-14",
   "description": "AWS Service Discovery client for GruCloud",
   "license": "ISC",

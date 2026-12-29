@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-opensearch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2021-01-01",
   "description": "AWS OpenSearch client for GruCloud",
   "license": "ISC",

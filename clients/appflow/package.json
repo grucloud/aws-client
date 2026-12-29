@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-appflow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2020-08-23",
   "description": "AWS AppFlow client for GruCloud",
   "license": "ISC",

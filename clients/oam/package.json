@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-oam",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2022-06-10",
   "description": "AWS OAM client for GruCloud",
   "license": "ISC",

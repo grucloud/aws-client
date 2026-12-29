@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-redshift-serverless",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2021-04-21",
   "description": "AWS Redshift Serverless client for GruCloud",
   "license": "ISC",

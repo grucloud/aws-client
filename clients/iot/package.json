@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-iot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2015-05-28",
   "description": "AWS IoT client for GruCloud",
   "license": "ISC",

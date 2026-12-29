@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-synthetics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2017-10-11",
   "description": "AWS Synthetics client for GruCloud",
   "license": "ISC",

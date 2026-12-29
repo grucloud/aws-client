@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-grafana",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2020-08-18",
   "description": "AWS Grafana client for GruCloud",
   "license": "ISC",

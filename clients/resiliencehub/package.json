@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-resiliencehub",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "awsApiVersion": "2020-04-30",
   "description": "AWS Resilience Hub client for GruCloud",
   "license": "ISC",
