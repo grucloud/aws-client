@@ -7,13 +7,13 @@ import {
   all,
   append,
   callProp,
+  eq,
   get,
   identity,
   isEmpty,
   isIn,
   keys,
   map,
-  not,
   pipe,
   pluck,
   switchCase,
@@ -23,6 +23,8 @@ import {
 
 // The declarations are compared with the ones of the AWS SDK by the compiler of TypeScript.
 
+const isManagementApi = eq("apigatewaymanagementapi");
+
 const SERVICES = [
   "accessanalyzer",
   "account",
@@ -31,6 +33,7 @@ const SERVICES = [
   "amp",
   "amplify",
   "api-gateway",
+  "apigatewaymanagementapi",
   "apigatewayv2",
   "appconfig",
   "appflow",
@@ -144,6 +147,7 @@ const SERVICES = [
   "ram",
   "rbin",
   "rds",
+  "rds-data",
   "redshift-serverless",
   "redshift",
   "rekognition",
@@ -334,23 +338,31 @@ const comparisonsOf = (service) =>
     service,
     declarationsOf,
     declaredTypes,
-    tap((names) => assert.ok(names.length > 50)),
+    tap(
+      switchCase(
+        () => isManagementApi(service),
+        (names) => assert.equal(names.length, 15),
+        (names) => assert.ok(names.length > 50),
+      ),
+    ),
     map((name) => comparisonOf({ service, name })),
     callProp("join", ""),
   );
 
 // The values of an enumeration: BucketCannedACL.private
-const constantComparisonsOf = pipe(
-  declarationsOf,
-  constants,
-  tap(pipe(not(isEmpty), assert.ok)),
-  map(
-    (name) => `
+const constantComparisonsOf = (service) =>
+  pipe(
+    service,
+    declarationsOf,
+    constants,
+    tap(pipe(isEmpty, expect(isManagementApi(service)))),
+    map(
+      (name) => `
 export type SdkToOurs_values_${name} = Assign<typeof Ours.${name}, typeof Sdk.${name}>;
 export type OursToSdk_values_${name} = Assign<typeof Sdk.${name}, typeof Ours.${name}>;`,
-  ),
-  callProp("join", ""),
-);
+    ),
+    callProp("join", ""),
+  );
 
 // The names of the types of @aws-sdk/lib-dynamodb and of @aws-sdk/util-dynamodb
 const DOCUMENT = {

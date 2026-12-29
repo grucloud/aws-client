@@ -8,12 +8,12 @@ import {
   filterOut,
   forEach,
   get,
+  eq,
   isEmpty,
   isIn,
   isPlainObject,
   keys,
   map,
-  not,
   or,
   pick,
   pipe,
@@ -29,6 +29,8 @@ import * as sdkDocument from "@aws-sdk/lib-dynamodb";
 
 // The constants and the base classes of the v3 clients, compared with the ones of the AWS SDK
 
+const isManagementApi = eq("apigatewaymanagementapi");
+
 const SERVICES = [
   "accessanalyzer",
   "account",
@@ -37,6 +39,7 @@ const SERVICES = [
   "amp",
   "amplify",
   "api-gateway",
+  "apigatewaymanagementapi",
   "apigatewayv2",
   "appconfig",
   "appflow",
@@ -150,6 +153,7 @@ const SERVICES = [
   "ram",
   "rbin",
   "rds",
+  "rds-data",
   "redshift-serverless",
   "redshift",
   "rekognition",
@@ -239,17 +243,22 @@ const constantNames = (sdk) =>
 // As a text: the members are in the same order.
 const constantsOf = (names) => pipe(pick(names), map(JSON.stringify));
 
-const compareConstants = ([sdk, own]) =>
-  pipe(
-    sdk,
-    constantNames,
-    tap(pipe(not(isEmpty), assert.ok)),
-    constantsOf,
-    (read) => assert.deepEqual(read(own), read(sdk)),
-  );
+const compareConstants =
+  (service) =>
+  ([sdk, own]) =>
+    pipe(
+      sdk,
+      constantNames,
+      tap((names) => assert.equal(isEmpty(names), isManagementApi(service))),
+      constantsOf,
+      (read) => assert.deepEqual(read(own), read(sdk)),
+    );
 
 test("the constants have the members of the ones of the AWS SDK", () =>
-  pipe(SERVICES, forEach(pipe(load, compareConstants))));
+  pipe(
+    SERVICES,
+    forEach((service) => pipe(service, load, compareConstants(service))),
+  ));
 
 const isInstance = ([instance, Base]) => assert.ok(instance instanceof Base);
 

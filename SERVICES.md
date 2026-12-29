@@ -1,4 +1,4 @@
-# Supported services (162)
+# Supported services (164)
 
 The counts describe model coverage: every operation is compared with the AWS SDK,
 without network, and only representative ones are tested on the AWS Emulator. See the READMEs of
@@ -13,6 +13,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-amp                             | amp                          |         44 | REST-JSON |
 | @grucloud/aws-client-amplify                         | amplify                      |         37 | REST-JSON |
 | @grucloud/aws-client-api-gateway                     | apiGateway                   |        124 | REST-JSON |
+| @grucloud/aws-client-apigatewaymanagementapi         | apigatewaymanagementapi      |          3 | REST-JSON |
 | @grucloud/aws-client-apigatewayv2                    | apigatewayv2                 |        103 | REST-JSON |
 | @grucloud/aws-client-appconfig                       | appconfig                    |         56 | REST-JSON |
 | @grucloud/aws-client-appflow                         | appflow                      |         25 | REST-JSON |
@@ -126,6 +127,7 @@ without network, and only representative ones are tested on the AWS Emulator. Se
 | @grucloud/aws-client-ram                             | ram                          |         36 | REST-JSON |
 | @grucloud/aws-client-rbin                            | rbin                         |         10 | REST-JSON |
 | @grucloud/aws-client-rds                             | rds                          |        193 | AWS Query |
+| @grucloud/aws-client-rds-data                        | rdsData                      |          6 | REST-JSON |
 | @grucloud/aws-client-redshift                        | redshift                     |        146 | AWS Query |
 | @grucloud/aws-client-redshift-serverless             | redshiftServerless           |         70 | AWS JSON  |
 | @grucloud/aws-client-rekognition                     | rekognition                  |         75 | AWS JSON  |

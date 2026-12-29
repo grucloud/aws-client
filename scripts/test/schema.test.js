@@ -22,6 +22,7 @@ test("--all selects each supported client once", () =>
       { service: "amp" },
       { service: "amplify" },
       { service: "api-gateway" },
+      { service: "apigatewaymanagementapi" },
       { service: "apigatewayv2" },
       { service: "appconfig" },
       { service: "appflow" },
@@ -135,6 +136,7 @@ test("--all selects each supported client once", () =>
       { service: "ram" },
       { service: "rbin" },
       { service: "rds" },
+      { service: "rds-data" },
       { service: "redshift" },
       { service: "redshift-serverless" },
       { service: "rekognition" },
@@ -197,7 +199,7 @@ test("explicit local file", () =>
 test("unknown service", () => assert.rejects(select(["unknown"]), /Usage/));
 
 test("no arguments selects every client", () =>
-  pipe([], select, size, expect(162)));
+  pipe([], select, size, expect(164)));
 
 test("--all cannot use a single input file", () =>
   assert.rejects(select(["--all", "model.json"]), /Usage/));

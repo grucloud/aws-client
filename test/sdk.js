@@ -187,7 +187,7 @@ const answer = switchCase(
   get("path.events"),
   pipe(get("path"), objOf("output"), eventsReply(bodyOfEvent)),
   or(get("path"), get("isJson")),
-  pipe(get("output"), json, JSON.stringify),
+  ({ output, encode = json }) => pipe(output, encode, JSON.stringify),
   xmlAnswer,
 );
 
@@ -331,6 +331,8 @@ export const compareOperations = ({
   model,
   ec2Query,
   names = {},
+  encode,
+  sampleInput = sample,
   ...options
 }) =>
   pipe(
@@ -348,8 +350,9 @@ export const compareOperations = ({
         ...options,
         region: config.region,
         action,
-        input: sample(input),
+        input: sampleInput(input),
         reply: answer({
+          encode,
           action,
           output,
           path,
