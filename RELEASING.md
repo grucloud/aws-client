@@ -1,0 +1,56 @@
+# Releasing AWS clients
+
+Run the commands from the workspace root. For a package that has never been
+published, follow [First publication](#first-publication) before enabling
+[trusted publishing](#trusted-publishing).
+
+## Release existing packages
+
+1. Bump each changed package, including `@grucloud/aws-client-types` when its
+   declarations change. Update dependent version ranges as needed. For example,
+   `^0.1.0` excludes `0.2.0`.
+2. Run `npm install` to refresh the lockfile. Preview all pending releases with
+   `npm run release:publish -- --dry-run`.
+3. Commit the changes and push `main`.
+4. Push a new `v*` tag or run the [publish workflow](.github/workflows/publish.yml)
+   manually on `main`. The workflow runs lint and coverage before publishing.
+
+`npm run release:publish` publishes missing workspace versions in dependency
+order. The tag triggers the workflow. Each package gets the version from its
+own `package.json`. If a release fails partway through, rerun the workflow.
+It skips versions already on npm.
+
+## First publication
+
+Sign in with `npm login`. Preview pending versions before publishing because
+the release command covers every workspace.
+
+```sh
+npm run release:publish -- --dry-run
+npm run release:publish
+```
+
+Once the new package exists on npm, configure its trusted publisher for
+future releases.
+
+## Trusted publishing
+
+Use an interactive terminal with npm 11.15 or later and two-factor
+authentication enabled on your npm account.
+
+```sh
+npm run release:trust -- --dry-run
+npm run release:trust
+```
+
+Both commands check every workspace in order. The dry run only lists what would
+change. The second command grants GitHub Actions permission to publish from
+`grucloud/aws-client` via `publish.yml` only for packages with no trusted publisher.
+Existing configurations are skipped, including those for other workflows.
+Use `npm trust list <package>` to inspect a skipped package.
+
+Approve npm authentication in the browser when prompted. The optional
+five-minute window reduces repeat prompts. The script reads the result of
+each authenticated lookup directly using the macOS or Linux `script` utility.
+It pauses two seconds between packages and stops on an inconclusive lookup.
+If authentication fails, rerun the command to resume.

@@ -9,6 +9,7 @@
     "download": "node scripts/download.js",
     "compile": "node scripts/compile.js",
     "release:publish": "node scripts/publish.js",
+    "release:trust": "node scripts/trust.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-include='credential-providers/*.js' --test-coverage-include='node-config-provider/*.js' --test-coverage-include='node-http-handler/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 '**/*.test.js'",
     "test:emulator": "node --test --test-global-setup=./test/setup.js --test-concurrency=1 --test-timeout=60000 './clients/*/integration/*.js'"
   },

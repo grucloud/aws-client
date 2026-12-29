@@ -2,7 +2,7 @@ name: Publish
 
 # Publishes the packages whose version is not on npm yet, using npm trusted publishing (OIDC):
 # GitHub proves to npm that this workflow runs in grucloud/aws-client, without an NPM_TOKEN.
-# See "Release" in README.md for the configuration of each package.
+# See RELEASING.md for the configuration of each package.
 #
 # npm adds the provenance by itself when the repository is public.
 
