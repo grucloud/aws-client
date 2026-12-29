@@ -14,6 +14,7 @@ import {
   pick,
   pipe,
   tap,
+  match,
 } from "riocuru";
 import * as sdkSns from "@aws-sdk/client-sns";
 import * as sdk from "@aws-sdk/credential-providers";
@@ -62,7 +63,7 @@ const summary = all({
   host: get("hostname"),
   key: pipe(
     get("headers.authorization"),
-    callProp("match", /Credential=(\w+)/),
+    match(/Credential=(\w+)/),
     get(1),
   ),
 });

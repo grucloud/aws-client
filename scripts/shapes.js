@@ -1,4 +1,4 @@
-import { all, callProp, eq, get, objOf, pipe, switchCase } from "riocuru";
+import { all, eq, get, objOf, pipe, switchCase, replace, toLowerCase, toUpperCase, trim } from "riocuru";
 
 export const type = (name) => eq(get("type"), name);
 
@@ -27,8 +27,8 @@ export const scalar = {
 
 // smithy.api#String is a string. smithy.api#Unit is a structure without members.
 export const builtIn = pipe(
-  callProp("replace", "smithy.api#", ""),
-  callProp("toLowerCase"),
+  replace("smithy.api#", ""),
+  toLowerCase,
   switchCase(
     eq("unit"),
     () => ({ type: "structure", members: {} }),
@@ -43,10 +43,10 @@ export const targetOf = ({ shapes }) =>
 export const findShape = ({ shapes, target }) =>
   shapes[target] ?? builtIn(target);
 
-const capitalize = pipe(callProp("trim"), callProp("toUpperCase"));
+const capitalize = pipe(trim, toUpperCase);
 
 // "Elastic Load Balancing v2" => ElasticLoadBalancingV2, in the names of the classes
-export const toClassName = callProp("replace", /(^| )./g, (letter) =>
+export const toClassName = replace(/(^| )./g, (letter) =>
   capitalize(letter),
 );
 

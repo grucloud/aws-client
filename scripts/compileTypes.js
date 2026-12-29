@@ -29,12 +29,15 @@ import {
   unless,
   values,
   when,
+  join,
+  split,
+  startsWith,
 } from "riocuru";
 import { findShape, isJsonString, toClassName, type } from "./shapes.js";
 
 // The declarations of the v3 clients, with the names of the AWS SDK
 
-const localName = pipe(callProp("split", "#"), last);
+const localName = pipe(split("#"), last);
 
 // The names that TypeScript has too, as in the AWS SDK: _Object
 const GLOBALS = [
@@ -156,7 +159,7 @@ const isRequired = and(
   not(isS3ControlAccountId),
 );
 
-const lines = callProp("join", "\n");
+const lines = join("\n");
 
 const membersIn = pipe(get("shape.members", {}), Object.entries);
 
@@ -200,7 +203,7 @@ const others = (names) => (name) =>
     names,
     filterOut(eq(name)),
     map(append("?: never;")),
-    callProp("join", ""),
+    join(""),
   );
 
 const unionMember = ({ names, name, text }) =>
@@ -217,7 +220,7 @@ const unionSource = pipe(
       pipe(
         names,
         map((name) => `${typeName}.${name}Member | `),
-        callProp("join", ""),
+        join(""),
       ),
     interfaces: ({ names, members }) =>
       members.map((member) => unionMember({ names, ...member })),
@@ -281,7 +284,7 @@ const enumSource = ({ typeName, shape }) =>
       pipe(
         traitOf("enum"),
         map(({ value }) => JSON.stringify(value)),
-        callProp("join", " | "),
+        join(" | "),
         (union) => `export type ${typeName} = ${union};`,
       ),
       isNumeric,
@@ -440,8 +443,8 @@ export declare class ${name} extends ${baseException} {
 
 const heritage = pipe(
   filterOut(eq(UNIT)),
-  map(unless(callProp("startsWith", "core."), typeName)),
-  switchCase(isEmpty, "", pipe(callProp("join", ", "), prepend("extends "))),
+  map(unless(startsWith("core."), typeName)),
+  switchCase(isEmpty, "", pipe(join(", "), prepend("extends "))),
 );
 
 // The type of a body depends on the direction, in the commands only: a text can be sent, not received.

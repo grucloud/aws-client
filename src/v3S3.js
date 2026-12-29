@@ -18,6 +18,7 @@ import {
   tap,
   unless,
   when,
+  match,
 } from "riocuru";
 import { askChecksum, verifier } from "./v3Checksum.js";
 import { readBody } from "./v3Body.js";
@@ -194,7 +195,7 @@ const toBlobAdapter = (bytes) =>
   });
 
 // "0" is not a date for the AWS SDK, but the year 2000 for JavaScript.
-const isHttpDate = callProp("match", /^[A-Z][a-z]+, .* GMT$/);
+const isHttpDate = match(/^[A-Z][a-z]+, .* GMT$/);
 
 const toValidDate = pipe(
   (text) => new Date(text),

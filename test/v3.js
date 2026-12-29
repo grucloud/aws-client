@@ -2,7 +2,6 @@
 import assert from "node:assert/strict";
 import {
   assign,
-  callProp,
   filter,
   filterOut,
   find,
@@ -18,6 +17,8 @@ import {
   tap,
   tryCatch,
   values,
+  endsWith,
+  startsWith,
 } from "riocuru";
 import { config } from "./mock.js";
 
@@ -45,7 +46,7 @@ const errorOptions = {
 // SNSServiceException, the class that the other ones extend
 const isInstanceOfBase = pipe(
   values,
-  find(pipe(get("name", ""), callProp("endsWith", "ServiceException"))),
+  find(pipe(get("name", ""), endsWith("ServiceException"))),
   (Base) => (error) => error instanceof Base,
 );
 
@@ -69,7 +70,7 @@ export const compareExceptions = ({ v3, sdk }) =>
   );
 
 const parameterNames = switchCase(
-  callProp("startsWith", "{"),
+  startsWith("{"),
   pipe(JSON.parse, keys),
   (body) => [...new URLSearchParams(body).keys()],
 );

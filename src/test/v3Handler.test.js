@@ -16,6 +16,7 @@ import {
   set,
   tap,
   tryCatch,
+  match,
 } from "riocuru";
 import { NodeHttp2Handler, NodeHttpHandler } from "@smithy/node-http-handler";
 import * as sdk from "@aws-sdk/client-s3";
@@ -27,7 +28,7 @@ import { config, expect } from "../../test/mock.js";
 
 const received = { connections: 0, bodies: [] };
 
-const statusOf = pipe(get("url"), callProp("match", /\d{3}/), first, Number);
+const statusOf = pipe(get("url"), match(/\d{3}/), first, Number);
 
 const answer = (...[request, response]) =>
   pipe(

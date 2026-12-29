@@ -6,7 +6,6 @@ import {
   and,
   applyTo,
   assign,
-  callProp,
   eq,
   filter,
   filterOut,
@@ -21,6 +20,7 @@ import {
   switchCase,
   tryCatch,
   when,
+  split,
 } from "riocuru";
 import { endpointSettings } from "./endpointSettings.js";
 import { fail, failLast } from "./fail.js";
@@ -193,7 +193,7 @@ const callSts = (method) =>
       expiration: get("Credentials.Expiration"),
       accountId: pipe(
         get("AssumedRoleUser.Arn", ""),
-        callProp("split", ":"),
+        split(":"),
         get(4),
       ),
     }),

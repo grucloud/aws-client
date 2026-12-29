@@ -26,6 +26,9 @@ import {
   unless,
   values,
   when,
+  replace,
+  toUpperCase,
+  trim,
 } from "riocuru";
 import { createOnce, resolveCredentials, resolveSettings } from "./v3Config.js";
 import { correctedDate, createClock, markSkew, withClock } from "./v3Clock.js";
@@ -531,10 +534,10 @@ const createClient = (service) =>
     },
   });
 
-const capitalize = pipe(callProp("trim"), callProp("toUpperCase"));
+const capitalize = pipe(trim, toUpperCase);
 
 // "Elastic Load Balancing v2" => ElasticLoadBalancingV2Client
-const toClassName = callProp("replace", /(^| )./g, (letter) =>
+const toClassName = replace(/(^| )./g, (letter) =>
   capitalize(letter),
 );
 

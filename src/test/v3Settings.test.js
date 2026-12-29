@@ -4,7 +4,6 @@ import { test } from "node:test";
 import {
   all,
   assign,
-  callProp,
   eq,
   first,
   forEach,
@@ -19,6 +18,7 @@ import {
   tap,
   tryCatch,
   when,
+  match,
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-s3";
 import * as ours from "@grucloud/aws-client-s3/v3";
@@ -59,7 +59,7 @@ const place = pipe(
     mode: get(["headers", "x-amz-checksum-mode"]),
     scope: pipe(
       get("headers.authorization"),
-      callProp("match", /Credential=(\w+)\/\d+\/([^/]+)/),
+      match(/Credential=(\w+)\/\d+\/([^/]+)/),
       pick(["1", "2"]),
     ),
   }),

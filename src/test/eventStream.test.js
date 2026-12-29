@@ -19,6 +19,7 @@ import {
   reduce,
   tap,
   tryCatch,
+  split,
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-lambda";
 import { InvokeWithResponseStream, lambda } from "@grucloud/aws-client-lambda";
@@ -47,7 +48,7 @@ const append = (...[events, event]) =>
 
 const errorOf = all({
   name: get("name"),
-  message: pipe(get("message"), callProp("split", "\n"), first),
+  message: pipe(get("message"), split("\n"), first),
 });
 
 // The events before the error are kept.

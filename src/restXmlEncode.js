@@ -14,6 +14,9 @@ import {
   prepend,
   switchCase,
   when,
+  join,
+  replace,
+  startsWith,
 } from "riocuru";
 import {
   binary,
@@ -64,7 +67,7 @@ const convert =
     toConverter(path)(value);
 
 const listText = (path) =>
-  switchCase(Array.isArray, callProp("join", ", "), expectedList(path));
+  switchCase(Array.isArray, join(", "), expectedList(path));
 
 export const toText = switchCase(
   isListType,
@@ -111,7 +114,7 @@ const entities = {
   "\u2028": "&#x2028;",
 };
 
-const escape = callProp("replace", /[&<>"\r\n\u0085\u2028]/g, (character) =>
+const escape = replace(/[&<>"\r\n\u0085\u2028]/g, (character) =>
   pipe(entities, get([character])),
 );
 
@@ -119,7 +122,7 @@ const toEscapedText = pipe(toText, escape);
 
 const XSI = 'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"';
 
-const isAttribute = pipe(get("name"), callProp("startsWith", "@"));
+const isAttribute = pipe(get("name"), startsWith("@"));
 
 // The only attribute of S3 is xsi:type.
 const toAttribute = pipe(
@@ -127,7 +130,7 @@ const toAttribute = pipe(
   ({ name, text }) => ` ${XSI} ${name.slice(1)}="${text}"`,
 );
 
-const joinText = callProp("join", "");
+const joinText = join("");
 
 const element = ({ name, attributes = "", content }) =>
   `<${name}${attributes}>${content}</${name}>`;

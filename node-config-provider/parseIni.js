@@ -4,7 +4,6 @@ import {
   and,
   eq,
   reduce,
-  callProp,
   switchCase,
   first,
   isIn,
@@ -14,6 +13,9 @@ import {
   assign,
   when,
   prepend,
+  match,
+  split,
+  trim,
 } from "riocuru";
 
 const types = ["profile", "sso-session", "services"];
@@ -29,18 +31,18 @@ const typedSection = switchCase(
 export const sectionName = (header) =>
   pipe(
     header,
-    callProp("match", /^([\w-]+)\s(["'])?([\w\-@+.%:/]+)\2$/),
+    match(/^([\w-]+)\s(["'])?([\w\-@+.%:/]+)\2$/),
     switchCase(Boolean, typedSection, header),
   );
 
 // The header or the setting of a line, both null for the other ones
 export const readText = pipe(
-  callProp("split", /(?:^|\s)[;#]/),
+  split(/(?:^|\s)[;#]/),
   first,
-  callProp("trim"),
+  trim,
   all({
-    header: callProp("match", /^\[(.*)\]$/),
-    setting: callProp("match", /^([^=]+?)\s*=\s*(.*)$/),
+    header: match(/^\[(.*)\]$/),
+    setting: match(/^([^=]+?)\s*=\s*(.*)$/),
   }),
 );
 
@@ -98,7 +100,7 @@ const readLine = (state, line) =>
 
 // The settings of a file: { section, name, value }
 export const parseIni = pipe(
-  callProp("split", /\r?\n/),
+  split(/\r?\n/),
   reduce(readLine, { settings: [] }),
   get("settings"),
 );

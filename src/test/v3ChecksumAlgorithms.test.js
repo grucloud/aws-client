@@ -17,6 +17,7 @@ import {
   pipe,
   tap,
   tryCatch,
+  slice,
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-s3";
 import * as own from "@grucloud/aws-client-s3/v3";
@@ -137,7 +138,7 @@ const HEADER = "x-amz-checksum-";
 const wrongFrom = (index) =>
   pipe(
     PRIORITY,
-    callProp("slice", index),
+    slice(index),
     callProp("reverse"),
     map((name) => [HEADER + name, WRONG]),
     Object.fromEntries,

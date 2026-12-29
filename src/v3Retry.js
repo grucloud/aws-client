@@ -2,7 +2,6 @@ import {
   all,
   and,
   assign,
-  callProp,
   eq,
   get,
   gte,
@@ -16,6 +15,7 @@ import {
   tap,
   tryCatch,
   when,
+  match,
 } from "riocuru";
 import { abortError, raceAbort, sleep } from "./signal.js";
 
@@ -89,7 +89,7 @@ const fromRetryAfter = ({ text, now }) =>
   pipe(
     text,
     switchCase(
-      callProp("match", /^\d+(\.\d+)?$/),
+      match(/^\d+(\.\d+)?$/),
       (seconds) => seconds * 1000,
       (date) => Date.parse(date) - now(),
     ),

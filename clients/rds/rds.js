@@ -3,7 +3,6 @@ import {
   all,
   and,
   assign,
-  callProp,
   eq,
   filter,
   get,
@@ -11,6 +10,7 @@ import {
   not,
   pipe,
   when,
+  match,
 } from "riocuru";
 import { model } from "./operations.js";
 export * from "./operations.js";
@@ -27,7 +27,7 @@ const SOURCES = {
 // arn:aws:rds:us-east-1:123456789012:snapshot:name => us-east-1
 const regionOf = when(
   isString,
-  pipe(callProp("match", /^arn:[^:]+:[^:]+:([^:]+):\d+:./), get(1)),
+  pipe(match(/^arn:[^:]+:[^:]+:([^:]+):\d+:./), get(1)),
 );
 
 const addSource = assign({

@@ -23,6 +23,7 @@ import {
   pick,
   pipe,
   tap,
+  match,
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-s3";
 import * as own from "@grucloud/aws-client-s3/v3";
@@ -166,7 +167,7 @@ describe("a stream is sent", () => {
       },
       requestsOf,
       get("0.body"),
-      callProp("match", /^[0-9a-f]+(?=\r\n\0)/gm),
+      match(/^[0-9a-f]+(?=\r\n\0)/gm),
       // 65600 bytes, then 34400
       expect(["10040", "8660"]),
     ));

@@ -17,6 +17,9 @@ import {
   switchCase,
   tryCatch,
   when,
+  match,
+  replace,
+  startsWith,
 } from "riocuru";
 import { field } from "../src/query.js";
 import { operationOf } from "../src/schema.js";
@@ -110,7 +113,7 @@ const isIgnored = ([name]) =>
 
 const scope = pipe(
   get("headers.authorization", ""),
-  callProp("match", /Credential=TEST\/\d+\/([^,]+)/),
+  match(/Credential=TEST\/\d+\/([^,]+)/),
   get(1),
 );
 
@@ -119,11 +122,11 @@ const UUID = /[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/;
 const bodyOf = pipe(
   ({ body }) => Buffer.from(body ?? "").toString("latin1"),
   // The idempotency tokens are random.
-  callProp("replace", UUID, "UUID"),
-  when(callProp("startsWith", "{"), JSON.parse),
+  replace(UUID, "UUID"),
+  when(startsWith("{"), JSON.parse),
 );
 
-const queryOf = pipe(get("query"), map(map(callProp("replace", UUID, "UUID"))));
+const queryOf = pipe(get("query"), map(map(replace(UUID, "UUID"))));
 
 const summary = all({
   host: get("host"),

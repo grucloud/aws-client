@@ -2,7 +2,6 @@ import {
   all,
   applyTo,
   assign,
-  callProp,
   eq,
   get,
   identity,
@@ -19,6 +18,12 @@ import {
   tryCatch,
   unless,
   when,
+  endsWith,
+  replace,
+  replaceAll,
+  startsWith,
+  toLowerCase,
+  toUpperCase,
 } from "riocuru";
 
 // The configuration of a client of the AWS SDK: a value or a function for each field.
@@ -157,8 +162,8 @@ const useDualstackEndpoint = booleanSetting({
 });
 
 const isFipsRegion = or(
-  callProp("startsWith", "fips-"),
-  callProp("endsWith", "-fips"),
+  startsWith("fips-"),
+  endsWith("-fips"),
 );
 
 // An old name, fips-us-east-1 or us-east-1-fips, is the region and useFipsEndpoint.
@@ -167,7 +172,7 @@ const resolveFipsRegion = when(
   assign({
     region: pipe(
       get("region"),
-      callProp("replace", /fips-(dkr-|prod-)?|-fips/, ""),
+      replace(/fips-(dkr-|prod-)?|-fips/, ""),
     ),
     useFipsEndpoint: () => true,
   }),
@@ -196,7 +201,7 @@ const checksumSetting = ({ field, name }) =>
         default: "WHEN_SUPPORTED",
       },
     }),
-    callProp("toUpperCase"),
+    toUpperCase,
   );
 
 // WHEN_SUPPORTED or WHEN_REQUIRED: only when the input asks for it
@@ -222,14 +227,14 @@ const fromParts = pipe(
   all({
     protocol: pipe(
       get("protocol", "https:"),
-      callProp("replace", /:?\/*$/, ":"),
+      replace(/:?\/*$/, ":"),
     ),
     hostname: get("hostname"),
     port: pipe(get("port"), switchCase(Boolean, prepend(":"), "")),
     path: pipe(
       get("path"),
       switchCase(Boolean, identity, ""),
-      callProp("replace", /^\/?/, "/"),
+      replace(/^\/?/, "/"),
     ),
   }),
   ({ protocol, hostname, port, path }) =>
@@ -246,14 +251,14 @@ const toEndpoint = pipe(
     pipe(get("url"), String),
     fromParts,
   ),
-  callProp("replace", /[?#].*$/, ""),
+  replace(/[?#].*$/, ""),
 );
 
 // "CloudWatch Logs" => cloudwatch_logs
 const settingName = pipe(
   get("serviceId"),
-  callProp("toLowerCase"),
-  callProp("replaceAll", " ", "_"),
+  toLowerCase,
+  replaceAll(" ", "_"),
 );
 
 // AWS_ENDPOINT_URL_SNS, AWS_ENDPOINT_URL, or endpoint_url in the files

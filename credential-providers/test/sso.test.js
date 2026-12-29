@@ -25,6 +25,7 @@ import {
   tryCatch,
   when,
   reject,
+  startsWith,
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
 import { fromIni } from "@grucloud/credential-providers";
@@ -104,7 +105,7 @@ const answers = {
 };
 
 const answerName = switchCase(
-  pipe(get("host"), callProp("startsWith", "oidc")),
+  pipe(get("host"), startsWith("oidc")),
   "token",
   "credentials",
 );

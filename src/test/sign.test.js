@@ -12,6 +12,7 @@ import {
   pipe,
   switchCase,
   tap,
+  match,
 } from "riocuru";
 import { ALWAYS_UNSIGNABLE_HEADERS, SignatureV4 } from "@smithy/signature-v4";
 import { expect } from "../../test/mock.js";
@@ -94,7 +95,7 @@ test("the headers that a proxy may change are sent without a signature, as with 
     assign({
       names: pipe(
         get("ours.authorization"),
-        callProp("match", /SignedHeaders=([^,]+)/),
+        match(/SignedHeaders=([^,]+)/),
         get("1"),
       ),
     }),

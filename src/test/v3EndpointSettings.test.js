@@ -21,6 +21,8 @@ import {
   switchCase,
   tap,
   tryCatch,
+  match,
+  replace,
 } from "riocuru";
 import { regions } from "../../test/sdk.js";
 import { config, expect } from "../../test/mock.js";
@@ -335,7 +337,7 @@ const load = (service) =>
 
 const scopeOf = pipe(
   get("headers.authorization"),
-  callProp("match", /Credential=\w+\/\d+\/([^/]+\/[^/]+)/),
+  match(/Credential=\w+\/\d+\/([^/]+\/[^/]+)/),
   get(1),
 );
 
@@ -534,7 +536,7 @@ const hostOf = pipe(
   listTopics,
   compare,
   get("requests.0"),
-  callProp("replace", /^https:\/\/([^/]+).*/, "$1"),
+  replace(/^https:\/\/([^/]+).*/, "$1"),
 );
 
 const USUAL = "sns.us-west-2.amazonaws.com";

@@ -6,7 +6,6 @@ import { setTimeout as delay } from "node:timers/promises";
 import {
   all,
   applyTo,
-  callProp,
   filter,
   first,
   flatMap,
@@ -20,6 +19,7 @@ import {
   reject,
   tap,
   tryCatch,
+  startsWith,
 } from "riocuru";
 import * as sdkAcm from "@aws-sdk/client-acm";
 import * as sdkAcmPca from "@aws-sdk/client-acm-pca";
@@ -400,7 +400,7 @@ const anything = new Proxy(ANYTHING, {
 
 ANYTHING.push(anything);
 
-const namesOf = pipe(keys, filter(callProp("startsWith", "waitFor")));
+const namesOf = pipe(keys, filter(startsWith("waitFor")));
 
 const once = { minDelay: 0.001, maxDelay: 0.001, maxWaitTime: 0.0011 };
 

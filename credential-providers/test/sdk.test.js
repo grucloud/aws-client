@@ -5,7 +5,6 @@ import {
   pipe,
   assign,
   all,
-  callProp,
   eq,
   filterOut,
   first,
@@ -19,6 +18,8 @@ import {
   tap,
   tryCatch,
   when,
+  match,
+  slice,
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
 import { fromIni } from "@grucloud/credential-providers";
@@ -45,8 +46,8 @@ const reply = `<AssumeRoleResponse><AssumeRoleResult><Credentials><AccessKeyId>R
 
 const scope = pipe(
   get("headers.authorization"),
-  callProp("match", /Credential=(\w+)\/\d+\/([^,]+)/),
-  callProp("slice", 1),
+  match(/Credential=(\w+)\/\d+\/([^,]+)/),
+  slice(1),
 );
 
 const summary = all({

@@ -1,12 +1,12 @@
 import {
   all,
   and,
-  callProp,
   get,
   not,
   pipe,
   reject,
   switchCase,
+  startsWith,
 } from "riocuru";
 import { partition } from "./partitions.js";
 
@@ -28,7 +28,7 @@ export const suffixOf = pipe(
   ),
 );
 
-const isGov = pipe(get("region"), callProp("startsWith", "us-gov-"));
+const isGov = pipe(get("region"), startsWith("us-gov-"));
 
 // { service: "sns", isGovFips } => the settings => https://sns-fips.us-east-1.amazonaws.com
 // isGovFips: in GovCloud, the usual endpoint of the service is already the FIPS one.

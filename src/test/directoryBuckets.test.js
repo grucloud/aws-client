@@ -5,7 +5,6 @@ import { describe, test } from "node:test";
 import {
   all,
   assign,
-  callProp,
   filter,
   first,
   forEach,
@@ -18,6 +17,8 @@ import {
   switchCase,
   tap,
   tryCatch,
+  match,
+  startsWith,
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-s3";
 import {
@@ -72,7 +73,7 @@ const signedHeader = /^x-amz-(s3session|security|checksum|create)/;
 
 const scopeOf = pipe(
   get("headers.authorization"),
-  callProp("match", /Credential=(\w+)\/\d+\/([^,]+)/),
+  match(/Credential=(\w+)\/\d+\/([^,]+)/),
   ([, key, scope]) => `${key}/${scope}`,
 );
 
@@ -86,7 +87,7 @@ const summary = all({
   headers: pipe(
     get("headers"),
     Object.entries,
-    filter(pipe(first, callProp("match", signedHeader))),
+    filter(pipe(first, match(signedHeader))),
     Object.fromEntries,
   ),
 });
@@ -306,7 +307,7 @@ test("The URL of an object is signed with a session", () =>
       hasOther: ({ searchParams }) => searchParams.has("X-Amz-Security-Token"),
       isSigned: pipe(
         ({ searchParams }) => searchParams.get("X-Amz-Credential"),
-        callProp("startsWith", "SESSION/"),
+        startsWith("SESSION/"),
       ),
     }),
     expect({

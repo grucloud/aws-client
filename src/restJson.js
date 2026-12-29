@@ -19,6 +19,7 @@ import {
   switchCase,
   unless,
   when,
+  join,
 } from "riocuru";
 import * as json from "./json.js";
 import { readEventStream } from "./eventStream.js";
@@ -104,7 +105,7 @@ const allPairs = switchCase(
 const toQuery = pipe(
   allPairs,
   map(([name, value]) => `${name}=${encodeUri(value)}`),
-  callProp("join", "&"),
+  join("&"),
 );
 
 const isBlob = eq(get("operation.input.payload.1"), BLOB);

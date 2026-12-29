@@ -3,7 +3,6 @@ import {
   and,
   append,
   assign,
-  callProp,
   eq,
   find,
   get,
@@ -17,6 +16,8 @@ import {
   tap,
   unless,
   when,
+  match,
+  slice,
 } from "riocuru";
 
 // The JMESPath expressions of the waiters => the source of a JavaScript function:
@@ -63,7 +64,7 @@ const isToken = (token) => eq(get("token"), token);
 
 const read = assign({
   token: nextToken,
-  tokens: pipe(get("tokens"), callProp("slice", 1)),
+  tokens: pipe(get("tokens"), slice(1)),
 });
 
 const readAny = pipe(
@@ -174,9 +175,9 @@ const readGroup = pipe((state) => readOr(state), readOnly(")"));
 
 const isQuotedBy = (quote) => eq(get("token.0"), quote);
 
-const isName = pipe(get("token"), callProp("match", /^[A-Za-z_]/));
+const isName = pipe(get("token"), match(/^[A-Za-z_]/));
 
-const unquote = callProp("slice", 1, -1);
+const unquote = slice(1, -1);
 
 const readOperand = pipe(
   readAny,

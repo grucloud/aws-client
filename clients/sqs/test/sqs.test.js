@@ -5,7 +5,6 @@ import { describe, test } from "node:test";
 import {
   all,
   assign,
-  callProp,
   forEach,
   get,
   keys,
@@ -14,6 +13,7 @@ import {
   omit,
   pipe,
   tap,
+  replace,
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-sqs";
 import { Md5 } from "@smithy/core/checksum";
@@ -28,7 +28,7 @@ const md5 = (text) => hash("md5", text);
 
 const scopeOf = pipe(
   get("headers.authorization"),
-  callProp("replace", /.*Credential=\w+\/\d+\/([^,]+),.*/, "$1"),
+  replace(/.*Credential=\w+\/\d+\/([^,]+),.*/, "$1"),
 );
 
 const describeRequest = all({

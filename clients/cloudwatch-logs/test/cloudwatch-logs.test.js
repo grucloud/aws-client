@@ -16,6 +16,7 @@ import {
   tap,
   tryCatch,
   when,
+  split,
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-cloudwatch-logs";
 import {
@@ -54,7 +55,7 @@ const append = (...[events, event]) =>
 const errorOf = all({
   name: get("name"),
   type: get("constructor.name"),
-  message: pipe(get("message"), callProp("split", "\n"), first),
+  message: pipe(get("message"), split("\n"), first),
   $fault: get("$fault"),
   detail: get("detail"),
 });

@@ -23,6 +23,7 @@ import {
   switchCase,
   tap,
   tryCatch,
+  replace,
 } from "riocuru";
 import { S3 } from "@grucloud/aws-client-s3/v3";
 import { DynamoDB } from "@grucloud/aws-client-dynamodb/v3";
@@ -220,7 +221,7 @@ const now = () => new Date().toUTCString();
 
 // "20261227T030405Z"
 const toTime = pipe(
-  callProp("replace", /^(....)(..)(..)T(..)(..)(..)Z$/, "$1-$2-$3T$4:$5:$6Z"),
+  replace(/^(....)(..)(..)T(..)(..)(..)Z$/, "$1-$2-$3T$4:$5:$6Z"),
   Date.parse,
 );
 

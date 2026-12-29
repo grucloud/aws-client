@@ -2,7 +2,6 @@ import {
   all,
   and,
   assign,
-  callProp,
   eq,
   get,
   not,
@@ -14,6 +13,8 @@ import {
   tap,
   unless,
   when,
+  match,
+  startsWith,
 } from "riocuru";
 import { cacheCredentials } from "./credentials.js";
 import { endpointError } from "./endpoint.js";
@@ -36,7 +37,7 @@ const isControl = eq(get("operation.directory"), "control");
 // ListDirectoryBuckets
 const isList = and(
   isControl,
-  not(pipe(get("operation.http.1"), callProp("startsWith", "/{Bucket}"))),
+  not(pipe(get("operation.http.1"), startsWith("/{Bucket}"))),
 );
 
 // The error of the AWS SDK
@@ -45,7 +46,7 @@ const invalidName = () =>
 
 const zoneOf = pipe(
   get("input.Bucket"),
-  callProp("match", NAME),
+  match(NAME),
   get("groups.zone"),
   unless(Boolean, invalidName),
 );

@@ -3,7 +3,6 @@ import {
   all,
   and,
   assign,
-  callProp,
   eq,
   get,
   isIn,
@@ -13,6 +12,7 @@ import {
   pipe,
   switchCase,
   when,
+  replace,
 } from "riocuru";
 import { model } from "./operations.js";
 export * from "./operations.js";
@@ -49,7 +49,7 @@ const endpointForRegion = pipe(
 // "/hostedzone/Z1" => "Z1": Route 53 answers with a prefix that its paths do not have.
 const withoutPrefix = when(
   isString,
-  callProp("replace", /^\/(hostedzone|change|delegationset)\//, ""),
+  replace(/^\/(hostedzone|change|delegationset)\//, ""),
 );
 
 const normalizeIds = (names) => (value) => ({

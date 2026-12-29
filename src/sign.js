@@ -18,6 +18,14 @@ import {
   keys,
   map,
   callProp,
+  join,
+  match,
+  replace,
+  replaceAll,
+  slice,
+  split,
+  toLowerCase,
+  toUpperCase,
 } from "riocuru";
 
 const encoder = new TextEncoder();
@@ -72,7 +80,7 @@ const signature =
 // A session of S3 Express has another name for its token.
 const TOKEN = "X-Amz-Security-Token";
 
-const tokenHeader = pipe(get("tokenName", TOKEN), callProp("toLowerCase"));
+const tokenHeader = pipe(get("tokenName", TOKEN), toLowerCase);
 
 const requestHeaders = ({ url, headers, time, credentials }) =>
   pipe(
@@ -92,12 +100,12 @@ const requestHeaders = ({ url, headers, time, credentials }) =>
 
 const toHexCode = (character) => character.charCodeAt(0).toString(16);
 
-const percentEncode = pipe(toHexCode, callProp("toUpperCase"), prepend("%"));
+const percentEncode = pipe(toHexCode, toUpperCase, prepend("%"));
 
 // Everything but the letters, the digits and -._~
 export const encodeUri = pipe(
   encodeURIComponent,
-  callProp("replace", /[!'()*]/g, (character) => percentEncode(character)),
+  replace(/[!'()*]/g, (character) => percentEncode(character)),
 );
 
 // The same encoding for a text which has it already, or not
@@ -106,26 +114,26 @@ const encodeAgain = pipe(decodeURIComponent, encodeUri);
 // ?acl&prefix=a => acl=&prefix=a, sorted by name, then by value. A tab comes before all
 // the encoded characters: "a" is before "a%20".
 const canonicalQuery = pipe(
-  callProp("slice", 1),
-  callProp("split", "&"),
+  slice(1),
+  split("&"),
   filterOut(isEmpty),
   map(
     pipe(
-      callProp("split", /=(.*)/s),
+      split(/=(.*)/s),
       ([name, value = ""]) => [name, value],
       map(encodeAgain),
-      callProp("join", "\t"),
+      join("\t"),
     ),
   ),
   callProp("sort"),
-  map(callProp("replace", "\t", "=")),
-  callProp("join", "&"),
+  map(replace("\t", "=")),
+  join("&"),
 );
 
 const canonicalValue = pipe(
   String,
-  callProp("replace", /[ \t\r\n]+/g, " "),
-  callProp("replace", /^ | $/g, ""),
+  replace(/[ \t\r\n]+/g, " "),
+  replace(/^ | $/g, ""),
 );
 
 // The path is already encoded, and all the services but S3 encode it again, without the
@@ -135,9 +143,9 @@ const canonicalPath = switchCase(
   get("url.pathname"),
   pipe(
     get("url.pathname"),
-    callProp("replace", /\/{2,}/g, "/"),
+    replace(/\/{2,}/g, "/"),
     encodeUri,
-    callProp("replaceAll", "%2F", "/"),
+    replaceAll("%2F", "/"),
   ),
 );
 
@@ -157,7 +165,7 @@ const signRequest = ({
   pipe(
     names,
     map((name) => name + ":" + canonicalValue(headers[name]) + "\n"),
-    callProp("join", ""),
+    join(""),
     (lines) => [
       method,
       canonicalPath({ service, url }),
@@ -166,10 +174,10 @@ const signRequest = ({
       signedHeaders,
       payloadHash,
     ],
-    callProp("join", "\n"),
+    join("\n"),
     hash,
     (digest) => [algorithm, time, scope, digest],
-    callProp("join", "\n"),
+    join("\n"),
     signDigest,
   );
 
@@ -198,13 +206,13 @@ const withScope = pipe(
     time: pipe(
       get("date"),
       callProp("toISOString"),
-      callProp("replace", /[:-]|\.\d{3}/g, ""),
+      replace(/[:-]|\.\d{3}/g, ""),
     ),
   }),
   assign({ day: ({ time }) => time.slice(0, 8) }),
   assign({
     scope: ({ day, region, service }) =>
-      pipe([day, region, service, "aws4_request"], callProp("join", "/")),
+      pipe([day, region, service, "aws4_request"], join("/")),
     signDigest: signature,
   }),
 );
@@ -229,13 +237,13 @@ const UNSIGNED = [
   "x-amzn-trace-id",
 ];
 
-const isUnsigned = or(isIn(UNSIGNED), callProp("match", /^(proxy|sec)-/));
+const isUnsigned = or(isIn(UNSIGNED), match(/^(proxy|sec)-/));
 
 const withSignature = pipe(
   assign({
     names: pipe(get("headers"), keys, filterOut(isUnsigned), callProp("sort")),
   }),
-  assign({ signedHeaders: pipe(get("names"), callProp("join", ";")) }),
+  assign({ signedHeaders: pipe(get("names"), join(";")) }),
   assign({ signed: signRequest }),
 );
 
@@ -272,7 +280,7 @@ const withParameters = ({ url, ...request }) =>
     Object.entries,
     filter(last),
     map(([name, value]) => `${name}=${encodeURIComponent(value)}`),
-    callProp("join", "&"),
+    join("&"),
     (query) => new URL(`${url}${separatorOf(url)}${query}`),
   );
 
@@ -293,7 +301,7 @@ const withQuery = ({ host, parameters }) =>
     parameters,
     Object.entries,
     map(([name, value]) => `${name}=${encodeUri(value)}`),
-    callProp("join", "&"),
+    join("&"),
     (query) => new URL(`https://${host}/?${query}`),
   );
 

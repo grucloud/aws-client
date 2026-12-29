@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { callProp, pipe } from "riocuru";
+import { pipe, at, split } from "riocuru";
 import { enumsSource, linkSource, typesSource } from "../compileTypes.js";
 
 const required = { "smithy.api#required": {} };
@@ -273,7 +273,7 @@ test("the entry point of a client", () =>
   pipe(
     "sns",
     linkSource,
-    callProp("split", "\n"),
-    callProp("at", 2),
+    split("\n"),
+    at(2),
     expect('export * from "@grucloud/aws-client-types/sns";'),
   ));

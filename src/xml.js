@@ -22,6 +22,7 @@ import {
   tap,
   tryCatch,
   unless,
+  trim,
 } from "riocuru";
 
 const element = ({ name, attributes }) => ({
@@ -122,7 +123,7 @@ export const detailsOf = pipe(
 // Without a message, the text of the document: a proxy may answer with <html>down</html>.
 // The blanks between the elements are not a message.
 export const messageOf = ({ node, root }) =>
-  text("Message")(node) ?? pipe(root, get("text", ""), callProp("trim"));
+  text("Message")(node) ?? pipe(root, get("text", ""), trim);
 
 // As in the AWS SDK, these fields are also in Error.
 export const repeated = switchCase(

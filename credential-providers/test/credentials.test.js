@@ -19,6 +19,8 @@ import {
   pick,
   pluck,
   tap,
+  match,
+  replace,
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
 import { fromIni } from "@grucloud/credential-providers";
@@ -90,7 +92,7 @@ test("a role without role_session_name gets a session name", () =>
     fromIni,
     applyTo(),
     get("accessKeyId"),
-    callProp("replace", /\d+$/, "TIME"),
+    replace(/\d+$/, "TIME"),
     expect("grucloud-TIME"),
   ));
 
@@ -102,7 +104,7 @@ const region = "eu-west-1";
 const signedBy = (accessKeyId) =>
   pipe(
     get(["headers", "authorization"]),
-    callProp("match", /Credential=(\w+)/),
+    match(/Credential=(\w+)/),
     get(1),
     expect(accessKeyId),
   );

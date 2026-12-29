@@ -9,6 +9,7 @@ import {
   applyTo,
   assign,
   callProp,
+  join as joinWith,
   filter,
   get,
   gt,
@@ -90,7 +91,7 @@ const incomplete = fail(
   pipe(
     get("profile"),
     keys,
-    callProp("join", ", "),
+    joinWith(", "),
     (names) =>
       `Profile is configured with invalid SSO credentials. Required parameters "sso_account_id", "sso_region", "sso_role_name", "sso_start_url". Got ${names}\nReference: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html`,
   ),
@@ -125,7 +126,7 @@ const failure = pipe(
     ({ body }) => body.message ?? body.error_description,
   ]),
   filter(Boolean),
-  callProp("join", " "),
+  joinWith(" "),
 );
 
 // The body of an error may not be JSON.

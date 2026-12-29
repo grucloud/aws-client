@@ -17,6 +17,7 @@ import {
   prepend,
   map,
   callProp,
+  split,
 } from "riocuru";
 
 // Smithy structures, lists and maps use different AWS Query paths.
@@ -69,7 +70,7 @@ export const toBytes = (path) =>
 export const binary = (path) => pipe(toBytes(path), callProp("toBase64"));
 
 export const field = ([label, type]) =>
-  pipe(label, callProp("split", /:(.*)/), ([key, name = key]) => ({
+  pipe(label, split(/:(.*)/), ([key, name = key]) => ({
     key,
     name,
     type,

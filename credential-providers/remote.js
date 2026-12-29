@@ -25,6 +25,8 @@ import {
   tryCatch,
   unless,
   when,
+  match,
+  trim,
 } from "riocuru";
 import { loadConfig } from "@grucloud/node-config-provider";
 import { fail, failWith } from "./fail.js";
@@ -117,7 +119,7 @@ const tokenFile = firstOf([
   env("AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE"),
 ]);
 
-const isToken = callProp("match", /^[ -~]*$/);
+const isToken = match(/^[ -~]*$/);
 
 const containerToken = pipe(
   switchCase(
@@ -128,7 +130,7 @@ const containerToken = pipe(
       env("AWS_CONTAINER_AUTHORIZATION_TOKEN"),
     ]),
   ),
-  when(Boolean, callProp("trim")),
+  when(Boolean, trim),
   // fetch would show it in its error.
   unless(
     or(isEmpty, isToken),
@@ -346,7 +348,7 @@ export const fromInstance = switchCase(
       path: () => ROLE,
     }),
     assign({ headers: metadataHeaders }),
-    assign({ path: pipe(readMetadata, callProp("trim"), prepend(ROLE)) }),
+    assign({ path: pipe(readMetadata, trim, prepend(ROLE)) }),
     withRetries(pipe(requestMetadata, toCredentials)),
     unless(get("accountId"), omit(["accountId"])),
   ),

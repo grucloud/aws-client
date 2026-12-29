@@ -1,12 +1,12 @@
 import {
   append,
-  callProp,
   eq,
   get,
   identity,
   pipe,
   switchCase,
   unless,
+  endsWith,
 } from "riocuru";
 
 // The path of an endpoint, before the one of the request: https://proxy.example.com/aws
@@ -15,7 +15,7 @@ export const prefixOf = pipe(
   switchCase(eq("/"), "", identity),
 );
 
-const addSlash = unless(callProp("endsWith", "/"), append("/"));
+const addSlash = unless(endsWith("/"), append("/"));
 
 // As in the AWS SDK, a prefix which ends with / gives // before the path of an operation.
 export const joinPath = ({ url, path }) =>

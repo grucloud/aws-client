@@ -12,18 +12,18 @@ import {
   flatMap,
   find,
   groupBy,
-  callProp,
   switchCase,
   tryCatch,
   when,
   or,
   eq,
+  startsWith,
 } from "riocuru";
 import { parseIni } from "./parseIni.js";
 
 const readText = (encoding) => (file) => readFile(file, encoding);
 
-const absolute = when(callProp("startsWith", "~/"), (path) =>
+const absolute = when(startsWith("~/"), (path) =>
   join(homedir(), path.slice(2)),
 );
 

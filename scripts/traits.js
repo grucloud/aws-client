@@ -17,6 +17,7 @@ import {
   reject,
   switchCase,
   values,
+  split,
 } from "riocuru";
 import { toSource } from "./jmespath.js";
 import { type } from "./shapes.js";
@@ -27,7 +28,7 @@ const PAGINATED = "smithy.api#paginated";
 
 const WAITABLE = "smithy.waiters#waitable";
 
-const nameOf = pipe(callProp("split", "#"), last);
+const nameOf = pipe(split("#"), last);
 
 const errorNames = pipe(
   Object.entries,

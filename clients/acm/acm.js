@@ -1,7 +1,6 @@
 import { client, endpointError, endpointFor } from "@grucloud/aws-client-core";
 import {
   assign,
-  callProp,
   get,
   identity,
   noop,
@@ -9,11 +8,12 @@ import {
   set,
   switchCase,
   unless,
+  match,
 } from "riocuru";
 import { model } from "./operations.js";
 export * from "./operations.js";
 
-const isAbout = (words) => pipe(get("action"), callProp("match", words));
+const isAbout = (words) => pipe(get("action"), match(words));
 
 const noFips = () =>
   endpointError("FIPS endpoints are not available for ACME operations");

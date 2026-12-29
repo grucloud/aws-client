@@ -1,11 +1,11 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { readFile } from "node:fs/promises";
-import { pipe, all, get, callProp } from "riocuru";
+import { pipe, all, get, match } from "riocuru";
 
 const credential = (key) =>
   pipe(
-    callProp("match", new RegExp("^" + key + "[ \\t]*=[ \\t]*(\\S+)", "m")),
+    match(new RegExp("^" + key + "[ \\t]*=[ \\t]*(\\S+)", "m")),
     get(1),
   );
 

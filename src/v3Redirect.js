@@ -1,7 +1,6 @@
 import {
   and,
   assign,
-  callProp,
   eq,
   get,
   not,
@@ -10,6 +9,7 @@ import {
   reject,
   switchCase,
   tryCatch,
+  match,
 } from "riocuru";
 import { hasStream } from "./v3Transport.js";
 
@@ -41,7 +41,7 @@ const canFollow = and(
   get("connection.followRegionRedirects"),
   not(hasStream),
   isElsewhere,
-  pipe(get(REGION, ""), callProp("match", /^[a-z0-9-]+$/)),
+  pipe(get(REGION, ""), match(/^[a-z0-9-]+$/)),
 );
 
 // { run, connection, … } => run in the region of the client, then once in the one of the

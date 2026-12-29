@@ -10,6 +10,8 @@ import {
   forEach,
   last,
   pick,
+  replace,
+  split,
 } from "riocuru";
 import { operations, s3, s3Presigner } from "@grucloud/aws-client-s3/all";
 import { sign, signUrl } from "../../../src/sign.js";
@@ -136,7 +138,7 @@ const testSignatures = forEach(([search, signature, headers]) =>
       { search, headers },
       signed,
       get("authorization"),
-      callProp("split", "Signature="),
+      split("Signature="),
       last,
       expect(signature),
     ),
@@ -159,7 +161,7 @@ const urlOf = ({ bucket = Bucket, key = Key, ...options }) =>
     requestOf,
     get("url"),
     String,
-    callProp("replace", "?x-id=GetObject", ""),
+    replace("?x-id=GetObject", ""),
   );
 
 const urls = [

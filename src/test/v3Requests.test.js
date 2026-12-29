@@ -17,6 +17,7 @@ import {
   pipe,
   pluck,
   tryCatch,
+  match,
 } from "riocuru";
 import * as sdkEc2 from "@aws-sdk/client-ec2";
 import * as sdkLambda from "@aws-sdk/client-lambda";
@@ -94,9 +95,7 @@ const OBJECT = { Bucket: "b", Key: "k" };
 
 const isChecksum = pipe(
   first,
-  callProp(
-    "match",
-    /^(content-md5|x-amz-sdk-checksum-algorithm|x-amz-checksum-(?!mode))/,
+  match(/^(content-md5|x-amz-sdk-checksum-algorithm|x-amz-checksum-(?!mode))/,
   ),
 );
 

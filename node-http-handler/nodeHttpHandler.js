@@ -3,7 +3,6 @@ import https from "node:https";
 import {
   all,
   assign,
-  callProp,
   eq,
   filterOut,
   get,
@@ -20,6 +19,7 @@ import {
   tryCatch,
   unless,
   when,
+  replace,
 } from "riocuru";
 import { toWrite } from "./body.js";
 import { Configurable } from "./configurable.js";
@@ -39,7 +39,7 @@ const toOptions = pipe(
     // An IPv6 address comes with its brackets
     host: pipe(
       get("request.hostname"),
-      callProp("replace", /^\[(.*)\]$/, "$1"),
+      replace(/^\[(.*)\]$/, "$1"),
     ),
     path: pipe(get("request"), pathOf),
     agent: agentFor,

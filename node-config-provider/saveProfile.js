@@ -26,6 +26,10 @@ import {
   tap,
   tryCatch,
   unless,
+  endsWith,
+  join,
+  match,
+  split,
 } from "riocuru";
 import { readText, sectionName } from "./parseIni.js";
 import { configPath, credentialsPath, profileName } from "./profiles.js";
@@ -45,7 +49,7 @@ const read = tryCatch(
 // Each line with its section, and the name of its setting. The indented
 // settings belong to a group, such as s3.
 const nameOf = switchCase(
-  callProp("match", /^\S/),
+  match(/^\S/),
   pipe(readText, get("setting.1")),
   undefined,
 );
@@ -66,7 +70,7 @@ const addLine = ({ lines, section }, line) =>
   );
 
 const parseLines = pipe(
-  callProp("split", "\n"),
+  split("\n"),
   reduce(addLine, { lines: [] }),
   get("lines"),
 );
@@ -79,7 +83,7 @@ const lastIndex = (test) => (lines) => lines.findLastIndex(test);
 const newSection = ({ text, header, setting }) =>
   pipe(
     text,
-    unless(or(isEmpty, callProp("endsWith", "\n")), append("\n")),
+    unless(or(isEmpty, endsWith("\n")), append("\n")),
     append(`[${header}]\n${setting}\n`),
   );
 
@@ -88,7 +92,7 @@ const splice = ({ lines, index, count, setting }) =>
     lines,
     pluck("line"),
     callProp("toSpliced", index, count, setting),
-    callProp("join", "\n"),
+    join("\n"),
   );
 
 const inSection = ({ sections }) => pipe(get("section"), isIn(sections));
@@ -154,10 +158,10 @@ const targets = {
 };
 
 const isInvalid = or(
-  pipe(get("name"), not(callProp("match", /^[\w\-@+.%:/]+$/))),
+  pipe(get("name"), not(match(/^[\w\-@+.%:/]+$/))),
   pipe(
     get("settings"),
-    some(pipe(get(1), String, callProp("match", /[\r\n]/))),
+    some(pipe(get(1), String, match(/[\r\n]/))),
   ),
 );
 

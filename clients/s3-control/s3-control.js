@@ -2,7 +2,6 @@ import {
   all,
   and,
   assign,
-  callProp,
   eq,
   get,
   not,
@@ -10,6 +9,7 @@ import {
   set,
   switchCase,
   when,
+  startsWith,
 } from "riocuru";
 import { client, partition } from "@grucloud/aws-client-core";
 import { model } from "./operations.js";
@@ -36,7 +36,7 @@ const endpointForRegion = pipe(
     `https://s3-control${fips}${dualstack}.${region}.${suffix}`,
 );
 
-const isChina = pipe(get("region"), callProp("startsWith", "cn-"));
+const isChina = pipe(get("region"), startsWith("cn-"));
 
 const check = switchCase(
   and(get("endpoint"), get("useDualstackEndpoint")),

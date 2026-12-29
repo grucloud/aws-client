@@ -19,6 +19,8 @@ import {
   switchCase,
   tryCatch,
   unless,
+  endsWith,
+  startsWith,
 } from "riocuru";
 import { readEventStream } from "./eventStream.js";
 import { metadataOf } from "./metadata.js";
@@ -66,7 +68,7 @@ const fromList = ({ type, ...rest }) =>
     map((item) => fromNode(type[0])(item)),
   );
 
-const isAttribute = pipe(get("name"), callProp("startsWith", "@"));
+const isAttribute = pipe(get("name"), startsWith("@"));
 
 const valueOf = switchCase(
   isAttribute,
@@ -117,7 +119,7 @@ const withPrefix = ({ output, headers }) =>
         key,
         pipe(
           [...headers],
-          filter(pipe(first, callProp("startsWith", prefix))),
+          filter(pipe(first, startsWith(prefix))),
           map(([name, value]) => [name.slice(prefix.length), value]),
           Object.fromEntries,
         ),
@@ -209,7 +211,7 @@ const withRoot = assign({ root: parseBody });
 const isLateError = pipe(
   get("source"),
   callProp("trimEnd"),
-  callProp("endsWith", "</Error>"),
+  endsWith("</Error>"),
 );
 
 const asUnavailable = assign({

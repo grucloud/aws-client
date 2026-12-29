@@ -22,6 +22,7 @@ import {
   pluck,
   tap,
   tryCatch,
+  slice,
 } from "riocuru";
 import { SNSClient, ListTopicsCommand } from "@aws-sdk/client-sns";
 import { NodeHttpHandler as SmithyHandler } from "@smithy/node-http-handler";
@@ -706,7 +707,7 @@ pipe(
                 pipe(
                   pick(["name", "message"]),
                   assign({
-                    message: pipe(get("message"), callProp("slice", 0, 90)),
+                    message: pipe(get("message"), slice(0, 90)),
                   }),
                 ),
               ),

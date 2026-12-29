@@ -1,13 +1,13 @@
 import { client, endpointFor } from "@grucloud/aws-client-core";
 import {
   and,
-  callProp,
   eq,
   get,
   identity,
   pipe,
   set,
   switchCase,
+  startsWith,
 } from "riocuru";
 import { model } from "./operations.js";
 export * from "./operations.js";
@@ -17,7 +17,7 @@ export * from "./operations.js";
 const setFips = switchCase(
   and(
     get("useDualstackEndpoint"),
-    pipe(get("region"), callProp("startsWith", "us-gov-")),
+    pipe(get("region"), startsWith("us-gov-")),
   ),
   set("useFipsEndpoint", true),
   eq(get("region"), "us-gov-west-1"),

@@ -3,7 +3,6 @@ import { test } from "node:test";
 import {
   all,
   append,
-  callProp,
   filter,
   filterOut,
   forEach,
@@ -19,6 +18,7 @@ import {
   pipe,
   prepend,
   tap,
+  endsWith,
 } from "riocuru";
 import * as ownSns from "@grucloud/aws-client-sns/v3";
 import * as sdkSns from "@aws-sdk/client-sns";
@@ -208,7 +208,7 @@ const load = pipe(
 
 // The entries of a CommonJS module, and the schemas: ListTopics$
 const isSchema = or(
-  callProp("endsWith", "$"),
+  endsWith("$"),
   isIn(["default", "errorTypeRegistries", "module.exports"]),
 );
 

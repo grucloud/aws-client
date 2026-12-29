@@ -2,13 +2,13 @@ import {
   all,
   and,
   assign,
-  callProp,
   get,
   not,
   or,
   pipe,
   switchCase,
   when,
+  startsWith,
 } from "riocuru";
 import { endpointError } from "./endpoint.js";
 import { partition } from "./partitions.js";
@@ -32,7 +32,7 @@ export const endpointForRegion = pipe(
     `https://s3${fips}${dualstack}.${region}.${suffix}`,
 );
 
-const isChina = pipe(get("region"), callProp("startsWith", "cn-"));
+const isChina = pipe(get("region"), startsWith("cn-"));
 
 // The message of the error of the AWS SDK, or undefined
 export const checkEndpoint = switchCase(

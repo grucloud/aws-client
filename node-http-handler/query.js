@@ -9,6 +9,8 @@ import {
   prepend,
   switchCase,
   unless,
+  join,
+  replace,
 } from "riocuru";
 
 const ESCAPED = {
@@ -21,7 +23,7 @@ const ESCAPED = {
 
 const escape = pipe(
   encodeURIComponent,
-  callProp("replace", /[!'()*]/g, (character) =>
+  replace(/[!'()*]/g, (character) =>
     pipe(ESCAPED, get([character])),
   ),
 );
@@ -40,7 +42,7 @@ const queryString = pipe(
   Object.entries,
   callProp("sort"),
   flatMap(toParameters),
-  callProp("join", "&"),
+  join("&"),
   unless(isEmpty, prepend("?")),
 );
 

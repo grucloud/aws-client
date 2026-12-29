@@ -19,6 +19,7 @@ import {
   applyTo,
   assign,
   callProp,
+  join as joinWith,
   eq,
   filter,
   first,
@@ -40,6 +41,9 @@ import {
   tryCatch,
   unless,
   values,
+  endsWith,
+  toUpperCase,
+  trim,
 } from "riocuru";
 
 const require = createRequire(import.meta.url);
@@ -86,7 +90,7 @@ const pack = (archives) =>
     }),
     npm,
     get("stdout"),
-    callProp("trim"),
+    trim,
     within(archives),
   );
 
@@ -120,7 +124,7 @@ const install = pipe(
   npm,
 );
 
-const joinNames = callProp("join", ", ");
+const joinNames = joinWith(", ");
 
 const operationNames = pipe(
   get("service"),
@@ -164,7 +168,7 @@ const describeOperations = pipe(
 const isCommand = (service) =>
   and(
     pipe(first, callProp("includes", `/client-${service}/dist-es/commands/`)),
-    pipe(first, callProp("endsWith", "Command.js")),
+    pipe(first, endsWith("Command.js")),
     pipe(get("1.bytesInOutput"), lt(0)),
   );
 
@@ -335,7 +339,7 @@ const comparison = (field) =>
 
 const describeSavings = pipe(
   all({
-    service: pipe(get("0.service"), callProp("toUpperCase")),
+    service: pipe(get("0.service"), toUpperCase),
     disk: comparison("disk"),
     on: comparison("on"),
     gzip: comparison("gzip"),
@@ -351,7 +355,7 @@ const report = (results) =>
       ...results.map(describeSavings),
       "Sizes in bytes. Off and on refer to tree shaking.",
     ],
-    callProp("join", "\n"),
+    joinWith("\n"),
     tap(console.log),
     () => results.flat(),
     tap(console.table),

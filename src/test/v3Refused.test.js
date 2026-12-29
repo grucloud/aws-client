@@ -4,7 +4,6 @@ import { test } from "node:test";
 import { Readable } from "node:stream";
 import {
   assign,
-  callProp,
   get,
   isIn,
   map,
@@ -15,6 +14,7 @@ import {
   switchCase,
   tap,
   tryCatch,
+  match,
 } from "riocuru";
 import * as sdkProviders from "@aws-sdk/credential-providers";
 import * as sdkSns from "@aws-sdk/client-sns";
@@ -143,7 +143,7 @@ const CASES = [
 
 const keyOf = pipe(
   get("headers.authorization"),
-  callProp("match", /Credential=(\w+)/),
+  match(/Credential=(\w+)/),
   get(1),
 );
 

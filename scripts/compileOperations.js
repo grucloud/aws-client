@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { format } from "prettier";
 import {
-  callProp,
   map,
   pipe,
   switchCase,
@@ -9,6 +8,7 @@ import {
   gt,
   isObject,
   tap,
+  join,
 } from "riocuru";
 
 // Render references as bindings. Only shapes referenced by a retained operation
@@ -20,12 +20,12 @@ const render = (value) =>
       and(Number.isInteger, gt(0)),
       (ref) => "shape" + -ref,
       Array.isArray,
-      pipe(map(render), callProp("join", ","), (items) => "[" + items + "]"),
+      pipe(map(render), join(","), (items) => "[" + items + "]"),
       isObject,
       pipe(
         Object.entries,
         map(([key, child]) => JSON.stringify(key) + ":" + render(child)),
-        callProp("join", ","),
+        join(","),
         (fields) => "{" + fields + "}",
       ),
       JSON.stringify,
@@ -55,6 +55,6 @@ export const operationsSource =
         ...pipe(shapes, Object.entries, map(shapeBinding)),
         ...pipe(operations, Object.entries, map(operationBinding(service))),
       ],
-      callProp("join", "\n"),
+      join("\n"),
       (source) => format(source, { parser: "babel" }),
     );

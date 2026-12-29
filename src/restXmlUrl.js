@@ -3,7 +3,6 @@ import {
   and,
   append,
   assign,
-  callProp,
   get,
   includes,
   isEmpty,
@@ -18,6 +17,8 @@ import {
   switchCase,
   unless,
   when,
+  join,
+  split,
 } from "riocuru";
 import { encodeUri } from "./sign.js";
 import { isDots, toPath } from "./restPath.js";
@@ -28,9 +29,9 @@ import { joinPath, prefixOf } from "./url.js";
 const fail = (message) => () => reject(new TypeError(message));
 
 const encodePath = pipe(
-  callProp("split", "/"),
+  split("/"),
   map((segment) => encodeUri(segment)),
-  callProp("join", "/"),
+  join("/"),
   prepend("/"),
 );
 
@@ -57,7 +58,7 @@ const checkBucket = pipe(
 const checkKey = pipe(
   checkText("Key"),
   when(
-    pipe(callProp("split", "/"), some(isDots)),
+    pipe(split("/"), some(isDots)),
     fail('Expected a Key without the segments "." and ".."'),
   ),
 );

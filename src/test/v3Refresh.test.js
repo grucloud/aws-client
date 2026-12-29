@@ -5,7 +5,6 @@ import {
   all,
   applyTo,
   assign,
-  callProp,
   first,
   get,
   identity,
@@ -18,6 +17,7 @@ import {
   reject,
   tap,
   tryCatch,
+  match,
 } from "riocuru";
 import * as sdkProviders from "@aws-sdk/credential-providers";
 import * as sdk from "@aws-sdk/client-sns";
@@ -40,7 +40,7 @@ const createProvider = ({ calls, expiration }) =>
 const keyOf = pipe(
   get("headers"),
   JSON.stringify,
-  callProp("match", /Credential=(\w+)/),
+  match(/Credential=(\w+)/),
   get(1),
 );
 

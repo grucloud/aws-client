@@ -2,7 +2,6 @@ import {
   all,
   and,
   assign,
-  callProp,
   eq,
   filter,
   filterOut,
@@ -24,6 +23,7 @@ import {
   switchCase,
   unless,
   when,
+  split,
 } from "riocuru";
 import {
   DATE_TIME,
@@ -133,7 +133,7 @@ const prefixOf = pipe(
   ),
 );
 
-export const nameOf = pipe(callProp("split", "#"), last);
+export const nameOf = pipe(split("#"), last);
 
 const rootName = ({ shape, member }) =>
   pipe(

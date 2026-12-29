@@ -3,7 +3,6 @@ import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import {
   all,
-  callProp,
   eq,
   filterOut,
   first,
@@ -20,6 +19,7 @@ import {
   tap,
   tryCatch,
   values,
+  join,
 } from "riocuru";
 import { run } from "./schema.js";
 
@@ -63,7 +63,7 @@ export const listPackages = pipe(
   start,
   get("stdout"),
   Array.fromAsync,
-  callProp("join", ""),
+  join(""),
   JSON.parse,
   values,
 );

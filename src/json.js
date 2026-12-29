@@ -31,6 +31,8 @@ import {
   unless,
   values,
   when,
+  split,
+  toLowerCase,
 } from "riocuru";
 import {
   binary,
@@ -232,13 +234,13 @@ export const encode = ({ shape, input }) =>
 // com.amazonaws.account#AccessDeniedException:http://... => AccessDeniedException
 const toCode = pipe(
   String,
-  callProp("split", /[,:]/),
+  split(/[,:]/),
   first,
-  callProp("split", "#"),
+  split("#"),
   last,
 );
 
-const isCode = pipe(first, callProp("toLowerCase"), eq("code"));
+const isCode = pipe(first, toLowerCase, eq("code"));
 
 const inHeader = ({ response }) => response.headers.get("x-amzn-errortype");
 
@@ -280,7 +282,7 @@ const queryError = pipe(
   ({ response }) => response.headers.get("x-amzn-query-error"),
   unless(
     isEmpty,
-    pipe(callProp("split", ";"), ([Code, Type]) => ({ Code, Type })),
+    pipe(split(";"), ([Code, Type]) => ({ Code, Type })),
   ),
 );
 

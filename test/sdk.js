@@ -19,6 +19,7 @@ import {
   size,
   omit,
   callProp,
+  join as joinWith,
   filter,
   flatMap,
   tryCatch,
@@ -27,6 +28,7 @@ import {
   not,
   objOf,
   or,
+  match,
 } from "riocuru";
 import { field, isList as list } from "../src/query.js";
 import { eventsReply, readEvents } from "./events.js";
@@ -87,7 +89,7 @@ const texts = [
 
 const tag = (name) => (content) => `<${name}>${content}</${name}>`;
 
-const join = callProp("join", "");
+const join = joinWith("");
 
 // The XML of a shape, with all its fields. The elements of a list are called
 // item in EC2 and member elsewhere, except the ones in names, by parent and field.
@@ -194,7 +196,7 @@ const answer = switchCase(
 // The region and the service of the signature, undefined without signature
 const scope = pipe(
   get("headers.authorization", ""),
-  callProp("match", /Credential=TEST\/\d+\/([^,]+)/),
+  match(/Credential=TEST\/\d+\/([^,]+)/),
   get(1),
 );
 

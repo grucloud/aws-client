@@ -8,9 +8,9 @@ import {
   first,
   eq,
   get,
-  callProp,
   switchCase,
   reject,
+  match,
 } from "riocuru";
 import { sts } from "@grucloud/aws-client-sts/all";
 import { config, expect } from "../../../test/mock.js";
@@ -35,7 +35,7 @@ const setup = ({ provide, state = { now: 0, calls: 0, keys: [] } }) => ({
       pipe(
         headers,
         get("authorization"),
-        callProp("match", /KEY\d+/),
+        match(/KEY\d+/),
         first,
         tap((key) => state.keys.push(key)),
         () => new Response(xml),

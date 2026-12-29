@@ -10,7 +10,6 @@ import {
   all,
   applyTo,
   assign,
-  callProp,
   eq,
   filterOut,
   forEach,
@@ -30,6 +29,9 @@ import {
   tryCatch,
   unless,
   when,
+  replace,
+  replaceAll,
+  startsWith,
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
 import * as own from "@grucloud/credential-providers";
@@ -113,11 +115,11 @@ const scopeOf = pipe(
   get("headers.authorization"),
   when(
     Boolean,
-    callProp("replace", /^.*Credential=(\w+)\/\d+\/([^,]+).*$/, "$1 $2"),
+    replace(/^.*Credential=(\w+)\/\d+\/([^,]+).*$/, "$1 $2"),
   ),
 );
 
-const isJson = callProp("startsWith", "{");
+const isJson = startsWith("{");
 
 const summary = all({
   host: get("hostname"),
@@ -210,7 +212,7 @@ const load = tryCatch(
 // The time of the names of session is not compared.
 const withoutTime = pipe(
   JSON.stringify,
-  callProp("replaceAll", /(aws-sdk-js(-session)?|grucloud)-\d{13}/g, "TIME"),
+  replaceAll(/(aws-sdk-js(-session)?|grucloud)-\d{13}/g, "TIME"),
   JSON.parse,
 );
 

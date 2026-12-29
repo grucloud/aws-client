@@ -30,6 +30,7 @@ import {
   switchCase,
   tap,
   tryCatch,
+  match,
 } from "riocuru";
 import {
   SNS,
@@ -487,7 +488,7 @@ const locationOf = pipe(
   set("method", "createBucket"),
   callS3,
   sentText,
-  callProp("match", /<LocationConstraint>(.*)<\/LocationConstraint>/),
+  match(/<LocationConstraint>(.*)<\/LocationConstraint>/),
   get("1"),
 );
 

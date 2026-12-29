@@ -4,7 +4,6 @@ import {
   all,
   and,
   assign,
-  callProp,
   eq,
   filter,
   find,
@@ -21,6 +20,7 @@ import {
   tap,
   unless,
   when,
+  join,
 } from "riocuru";
 import { model } from "./operations.js";
 export * from "./operations.js";
@@ -107,7 +107,7 @@ const messageOf = switchCase(
   pipe(
     get("changed"),
     pluck("id"),
-    callProp("join", ", "),
+    join(", "),
     prepend("Invalid MD5 checksum on messages: "),
   ),
 );

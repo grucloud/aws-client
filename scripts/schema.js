@@ -18,6 +18,10 @@ import {
   find,
   unless,
   first,
+  endsWith,
+  replace,
+  slice,
+  startsWith,
 } from "riocuru";
 
 export const clients = new URL("../clients/", import.meta.url);
@@ -50,7 +54,7 @@ const choose = (services) =>
       () => pipe(services, map(objOf("service"))),
       pipe(get("name"), isIn(services)),
       ({ name, path }) => [{ service: name, path }],
-      and(not(get("path")), pipe(get("name"), callProp("endsWith", ".json"))),
+      and(not(get("path")), pipe(get("name"), endsWith(".json"))),
       ({ original }) => [{ service: "sns", path: original }],
       invalid,
     ),
@@ -60,7 +64,7 @@ export const select = (args) =>
   pipe(args, discover, (services) => choose(services)(args));
 
 // "cloudwatch-logs" => cloudwatchLogs, the name of the function
-export const toIdentifier = callProp("replace", /-(\w)/g, (...[, letter]) =>
+export const toIdentifier = replace(/-(\w)/g, (...[, letter]) =>
   letter.toUpperCase(),
 );
 
@@ -68,9 +72,7 @@ export const toIdentifier = callProp("replace", /-(\w)/g, (...[, letter]) =>
 const toNamespace = (service) =>
   `com.amazonaws.${service.replaceAll("-", "")}#`;
 
-const isInNamespace = pipe(toNamespace, (namespace) =>
-  callProp("startsWith", namespace),
-);
+const isInNamespace = pipe(toNamespace, startsWith);
 
 const matches = (service) =>
   pipe(
@@ -96,6 +98,6 @@ const fail = pipe(
 export const run = ({ main, command }) =>
   pipe(
     process.argv,
-    callProp("slice", 2),
+    slice(2),
     when(() => main, tryCatch(command, fail)),
   );

@@ -19,6 +19,8 @@ import {
   switchCase,
   tap,
   uniq,
+  join,
+  replaceAll,
 } from "riocuru";
 
 // The declarations are compared with the ones of the AWS SDK by the compiler of TypeScript.
@@ -214,7 +216,7 @@ const OPTIONS = [
   "esnext",
 ];
 
-const readAll = pipe(Array.fromAsync, callProp("join", ""));
+const readAll = pipe(Array.fromAsync, join(""));
 
 const runCompiler = (files) =>
   spawn(process.execPath, [tsc, ...OPTIONS, ...files], {
@@ -253,19 +255,13 @@ const declarationsOf = (service) => readText(`types/${service}.d.ts`);
 const expect = (expected) => (value) => assert.deepEqual(value, expected);
 
 const withSdk = pipe(
-  callProp(
-    "replaceAll",
-    /@grucloud\/aws-client-([\w-]+)\/v3/g,
+  replaceAll(/@grucloud\/aws-client-([\w-]+)\/v3/g,
     "@aws-sdk/client-$1",
   ),
-  callProp(
-    "replaceAll",
-    "@grucloud/aws-client-dynamodb/document",
+  replaceAll("@grucloud/aws-client-dynamodb/document",
     "@aws-sdk/lib-dynamodb",
   ),
-  callProp(
-    "replaceAll",
-    "@grucloud/aws-client-dynamodb/util",
+  replaceAll("@grucloud/aws-client-dynamodb/util",
     "@aws-sdk/util-dynamodb",
   ),
 );
@@ -346,7 +342,7 @@ const comparisonsOf = (service) =>
       ),
     ),
     map((name) => comparisonOf({ service, name })),
-    callProp("join", ""),
+    join(""),
   );
 
 // The values of an enumeration: BucketCannedACL.private
@@ -361,7 +357,7 @@ const constantComparisonsOf = (service) =>
 export type SdkToOurs_values_${name} = Assign<typeof Ours.${name}, typeof Sdk.${name}>;
 export type OursToSdk_values_${name} = Assign<typeof Sdk.${name}, typeof Ours.${name}>;`,
     ),
-    callProp("join", ""),
+    join(""),
   );
 
 // The names of the types of @aws-sdk/lib-dynamodb and of @aws-sdk/util-dynamodb
@@ -381,7 +377,7 @@ const saveDocumentComparisons = ([entry, { file, sdk }]) =>
     documentNames,
     tap((names) => assert.ok(names.length > 5)),
     map((name) => comparisonOf({ service: entry, name })),
-    callProp("join", ""),
+    join(""),
     (comparisons) => ({
       file: file + ".ts",
       source: `

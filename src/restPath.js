@@ -1,5 +1,4 @@
 import {
-  callProp,
   get,
   isEmpty,
   map,
@@ -9,6 +8,10 @@ import {
   switchCase,
   unless,
   when,
+  endsWith,
+  join,
+  slice,
+  split,
 } from "riocuru";
 import { missing } from "./query.js";
 import { encodeUri } from "./sign.js";
@@ -25,16 +28,16 @@ const checkLabel = (name) =>
   );
 
 const encodeGreedy = pipe(
-  callProp("split", "/"),
+  split("/"),
   map(encodeUri),
-  callProp("join", "/"),
+  join("/"),
 );
 
 const labelText = (input) => (raw) =>
-  pipe(raw, callProp("endsWith", "+"), (isGreedy) =>
+  pipe(raw, endsWith("+"), (isGreedy) =>
     pipe(
       raw,
-      when(() => isGreedy, callProp("slice", 0, -1)),
+      when(() => isGreedy, slice(0, -1)),
       (name) =>
         pipe(
           input,
@@ -52,12 +55,12 @@ export const toPath = ({ operation, input }) =>
     operation,
     get("http.1"),
     // "/functions/{FunctionName}" => ["/functions/", "FunctionName", ""]
-    callProp("split", /[{}]/),
+    split(/[{}]/),
     map((...[text, index]) =>
       pipe(
         text,
         when(() => index % 2, labelText(input)),
       ),
     ),
-    callProp("join", ""),
+    join(""),
   );

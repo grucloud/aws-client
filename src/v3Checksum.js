@@ -19,6 +19,8 @@ import {
   tap,
   unless,
   when,
+  match,
+  toLowerCase,
 } from "riocuru";
 import { crc32, crc32c, crc64nvme } from "./crc.js";
 import { xxhash128, xxhash3, xxhash64 } from "./xxhash.js";
@@ -66,7 +68,7 @@ export const toAlgorithms = pipe(map(fromClass), (own) => ({
 export const checksumHeader = switchCase(
   eq("MD5"),
   "content-md5",
-  pipe(callProp("toLowerCase"), prepend("x-amz-checksum-")),
+  pipe(toLowerCase, prepend("x-amz-checksum-")),
 );
 
 const unsupported = ({ algorithms, algorithm }) =>
@@ -115,7 +117,7 @@ export const askChecksum = when(
 );
 
 // "Q2hlY2tzdW0=-3" is a checksum of the checksums of 3 parts, not of the bytes.
-const isComposite = callProp("match", /-[1-9]\d*$/);
+const isComposite = match(/-[1-9]\d*$/);
 
 const isUsable = (output) =>
   pipe((name) => output["Checksum" + name], and(Boolean, not(isComposite)));
@@ -128,7 +130,7 @@ const isDecoded = and(
   not(get("isRaw")),
   pipe(
     get("output.ContentEncoding", ""),
-    callProp("match", /gzip|deflate|compress|br|zstd/i),
+    match(/gzip|deflate|compress|br|zstd/i),
   ),
 );
 

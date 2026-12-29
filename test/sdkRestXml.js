@@ -29,6 +29,11 @@ import {
   switchCase,
   unless,
   when,
+  join,
+  match,
+  replaceAll,
+  startsWith,
+  toLowerCase,
 } from "riocuru";
 import { field } from "../src/query.js";
 import { parse } from "../src/xml.js";
@@ -146,11 +151,11 @@ const tag =
     `<${name}${attributes}>${content}</${name}>`;
 
 const escape = pipe(
-  callProp("replaceAll", "&", "&amp;"),
-  callProp("replaceAll", "<", "&lt;"),
+  replaceAll("&", "&amp;"),
+  replaceAll("<", "&lt;"),
 );
 
-const isAttribute = pipe(get("name"), callProp("startsWith", "@"));
+const isAttribute = pipe(get("name"), startsWith("@"));
 
 const XSI =
   ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="Group"';
@@ -166,7 +171,7 @@ const xmlStructure = ({ name, type }) =>
       content: pipe(
         filterOut(isAttribute),
         map((item) => xml(item)),
-        callProp("join", ""),
+        join(""),
       ),
     }),
     ({ attributes, content }) => tag(name, attributes)(content),
@@ -229,7 +234,7 @@ const replyHeaders = pipe(
     pipe(
       get("headers", {}),
       fields,
-      map(all([pipe(get("name"), callProp("toLowerCase")), headerText])),
+      map(all([pipe(get("name"), toLowerCase), headerText])),
     ),
     pipe(get("prefix"), prefixHeaders),
   ]),
@@ -279,7 +284,7 @@ const headersOf = ({ headers, body }) =>
 
 const scope = pipe(
   get("headers.authorization", ""),
-  callProp("match", /Credential=TEST\/\d+\/([^,]+)/),
+  match(/Credential=TEST\/\d+\/([^,]+)/),
   get(1),
 );
 
@@ -299,7 +304,7 @@ const sorted = ({ name, attributes, text, children }) => ({
 
 const bodyOf = pipe(
   ({ body }) => Buffer.from(body ?? "").toString("latin1"),
-  when(callProp("startsWith", "<"), pipe(parse(), sorted)),
+  when(startsWith("<"), pipe(parse(), sorted)),
 );
 
 const summary = ({ request, output }) =>

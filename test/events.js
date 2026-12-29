@@ -12,6 +12,7 @@ import {
   pipe,
   switchCase,
   when,
+  endsWith,
 } from "riocuru";
 
 // Messages of application/vnd.amazon.eventstream
@@ -86,7 +87,7 @@ export const eventsReply = (toBody) =>
     filterOut(
       pipe(
         first,
-        or(callProp("endsWith", "Exception"), eq("KMSOptInRequired")),
+        or(endsWith("Exception"), eq("KMSOptInRequired")),
       ),
     ),
     map(all({ name: first, body: pipe(get("1"), toBody) })),

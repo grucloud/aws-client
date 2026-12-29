@@ -4,7 +4,6 @@ import { toClassName } from "./shapes.js";
 import {
   all,
   append,
-  callProp,
   filter,
   first,
   flatten,
@@ -17,6 +16,7 @@ import {
   prepend,
   switchCase,
   unless,
+  join,
 } from "riocuru";
 
 const exceptionBinding = (name) =>
@@ -139,7 +139,7 @@ const aggregate = ({ className, operations }) =>
     operations,
     keys,
     map(append("Command")),
-    callProp("join", ","),
+    join(","),
     (commands) =>
       `export const ${className} = /* @__PURE__ */ createAggregate(service, [${commands}]);`,
   );
@@ -164,6 +164,6 @@ export const v3Source = (service) =>
       waiterBindings,
     ]),
     flatten,
-    callProp("join", "\n"),
+    join("\n"),
     (source) => format(source, { parser: "babel" }),
   );

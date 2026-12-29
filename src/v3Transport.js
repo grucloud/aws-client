@@ -28,6 +28,7 @@ import {
   unless,
   values,
   when,
+  startsWith,
 } from "riocuru";
 
 // The names and the codes that Node.js gives to the errors of undici
@@ -94,7 +95,7 @@ const drain = tap.if(
 );
 
 // HTTP/2 has its status in the headers too, as ":status".
-const isPseudoHeader = pipe(first, callProp("startsWith", ":"));
+const isPseudoHeader = pipe(first, startsWith(":"));
 
 const toResponse = pipe(
   get("response"),

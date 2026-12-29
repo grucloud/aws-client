@@ -6,7 +6,6 @@ import { parseArgs, promisify, stripVTControlCharacters } from "node:util";
 import {
   all,
   and,
-  callProp,
   eq,
   first,
   forEach,
@@ -27,6 +26,9 @@ import {
   tryCatch,
   unless,
   when,
+  replaceAll,
+  split,
+  trim,
 } from "riocuru";
 import { listPackages } from "./publish.js";
 import { run } from "./schema.js";
@@ -152,16 +154,16 @@ const readTrust = (options) =>
     unless(succeeded, failed(options.name)),
     get("stdout", ""),
     // Preserve npm's cursor reset and erase as a boundary before stripping ANSI.
-    callProp("replaceAll", "\x1b[1G\x1b[0K", "\n"),
+    replaceAll("\x1b[1G\x1b[0K", "\n"),
     stripVTControlCharacters,
-    callProp("trim"),
+    trim,
     switchCase(
       (output) => /^\s*type:\s*\S+/m.test(output),
       true,
       pipe(
-        callProp("split", /\r?\n/),
+        split(/\r?\n/),
         last,
-        callProp("trim"),
+        trim,
         eq(`No trust configurations found for package (${options.name})`),
       ),
       false,

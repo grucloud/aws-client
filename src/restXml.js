@@ -21,6 +21,8 @@ import {
   switchCase,
   unless,
   when,
+  join,
+  startsWith,
 } from "riocuru";
 import { encodeCustomerKeys } from "./customerKey.js";
 import { missing, toBytes } from "./query.js";
@@ -48,11 +50,11 @@ const toQuery = pipe(
       all({ shape: get("operation.input.query"), input: get("input") }),
       toQueryPairs,
       map(([name, value]) => `${name}=${encodeUri(value)}`),
-      callProp("join", "&"),
+      join("&"),
     ),
   ]),
   filterOut(isEmpty),
-  callProp("join", "&"),
+  join("&"),
 );
 
 const metadataPairs = ({ operation, input }) =>
@@ -152,7 +154,7 @@ const toHeaders = pipe(
 const hasChecksum = pipe(
   get("headers"),
   keys,
-  some(or(eq("content-md5"), callProp("startsWith", "x-amz-checksum-"))),
+  some(or(eq("content-md5"), startsWith("x-amz-checksum-"))),
 );
 
 const ALGORITHM = "x-amz-sdk-checksum-algorithm";
@@ -165,7 +167,7 @@ const takesChecksum = eq(
 const hasOwnChecksum = pipe(
   get("headers"),
   keys,
-  some(callProp("startsWith", "x-amz-checksum-")),
+  some(startsWith("x-amz-checksum-")),
 );
 
 // ContentMD5 is enough for an operation which needs a checksum, but not when the input also

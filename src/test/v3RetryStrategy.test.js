@@ -32,6 +32,8 @@ import {
   tryCatch,
   uniq,
   when,
+  match,
+  startsWith,
 } from "riocuru";
 import {
   ConfiguredRetryStrategy,
@@ -77,7 +79,7 @@ const DOWN = { statusCode: 503, headers: { "retry-after": "0" } };
 
 const signedNames = pipe(
   get("headers.authorization"),
-  callProp("match", /SignedHeaders=([^,]+)/),
+  match(/SignedHeaders=([^,]+)/),
   get(1),
 );
 
@@ -86,7 +88,7 @@ const describeRequest = all({
   attempt: get(["headers", "amz-sdk-request"]),
   isSigned: pipe(
     signedNames,
-    callProp("startsWith", "amz-sdk-invocation-id;amz-sdk-request;"),
+    startsWith("amz-sdk-invocation-id;amz-sdk-request;"),
   ),
 });
 
