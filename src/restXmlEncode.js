@@ -16,6 +16,7 @@ import {
   when,
 } from "riocuru";
 import {
+  binary,
   expectedDate,
   expectedList,
   expectedValue,
@@ -68,6 +69,8 @@ const listText = (path) =>
 export const toText = switchCase(
   isListType,
   convert(listText),
+  isType(4),
+  convert(binary),
   isType(5),
   convert(timestamp),
   isType(6),
