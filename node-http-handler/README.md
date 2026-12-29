@@ -17,6 +17,7 @@ const client = new SNSClient({ requestHandler });
 | `connectionTimeout`       | 30000                                                                               |
 | `httpAgent`, `httpsAgent` | An `Agent` with `maxSockets: 50`, and `timeout: 4000` to close the idle connections |
 | `requestTimeout`          | None                                                                                |
+| `defaultSocketTimeout`    | None. A positive value sets the fallback inactivity limit in milliseconds.         |
 | `socketTimeout`           | None                                                                                |
 | `throwOnRequestTimeout`   | `false`: a warning after `requestTimeout`, as `@smithy/node-http-handler`           |
 | `logger`                  | `console`, for this warning                                                         |
@@ -50,7 +51,9 @@ to wait for a free connection. A request may have its own: `client.send(command,
 `cause` when it is an error, or its message.
 
 `socketTimeout`, in milliseconds, is the time without any byte, while waiting for the answer or reading it. The request, or
-its body, then fails with a `TimeoutError`.
+its body, then fails with a `TimeoutError`. An explicit `socketTimeout` overrides
+`defaultSocketTimeout`, including when set to zero to disable the limit. A handler's
+configured default takes precedence over a service default supplied by the SDK.
 
 `NodeHttpHandler.create(options)` makes a handler, or gives back the one that it gets.
 `updateHttpClientConfig(name, value)` changes an option for the next requests, and `httpHandlerConfigs()` gives the options.
@@ -63,6 +66,8 @@ import { NodeHttp2Handler } from "@grucloud/node-http-handler";
 
 const requestHandler = new NodeHttp2Handler({ requestTimeout: 30e3 });
 ```
+
+HTTP/2 uses `defaultSocketTimeout` for stream inactivity when both `requestTimeout` and `sessionTimeout` are unset.
 
 The requests to an address share a session. The options are the ones of `@smithy/node-http-handler`:
 

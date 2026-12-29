@@ -21,11 +21,11 @@ import {
   tap,
   when,
 } from "riocuru";
-import { refuseAborted, watchSignal } from "./abort.js";
+import { refuseAborted } from "./abort.js";
 import { toWrite } from "./body.js";
-import { Configurable } from "./configurable.js";
+import { Configurable, defaultSocketTimeout } from "./configurable.js";
 import { pathOf } from "./query.js";
-import { watchBody } from "./request.js";
+import { listenForResponse, writeAndWait } from "./request.js";
 
 // The requests to an address share a session: { session, authority, isIsolated, count }
 
@@ -175,17 +175,6 @@ const noAnswer = pipe(
   get("error"),
 );
 
-// In an array: a pipeline would wait for the promise.
-const headersOfAnswer = pipe(
-  assign({ answer: () => [Promise.withResolvers()] }),
-  tap(({ request, entry, answer: [{ resolve, reject: fail }] }) => {
-    request.once("response", resolve);
-    request.on("error", fail);
-    request.once("close", () => pipe({ entry }, noAnswer, fail));
-  }),
-  ({ answer: [{ promise }] }) => [promise],
-);
-
 // The status is a number, as in the AWS SDK.
 const toResult = ({ headers, request }) => ({
   response: {
@@ -197,15 +186,6 @@ const toResult = ({ headers, request }) => ({
     body: request,
   },
 });
-
-const race = (promises) => Promise.race(promises);
-
-const waitForAnswer = pipe(
-  assign({
-    headers: pipe(({ answers, failures }) => [...answers, ...failures], race),
-  }),
-  toResult,
-);
 
 const send = pipe(
   refuseAborted,
@@ -220,13 +200,19 @@ const send = pipe(
   assign({ request: openStream }),
   tap(countStream),
   tap(when(get("requestTimeout"), limitStream)),
-  assign({ answers: headersOfAnswer }),
-  watchSignal,
-  assign({ failures: watchBody }),
-  tap(({ write, request }) => {
-    write(request);
+  listenForResponse,
+  tap(({ request, entry, answer }) => {
+    request.once("close", () => pipe({ entry }, noAnswer, answer.reject));
   }),
-  waitForAnswer,
+  assign({ headers: writeAndWait }),
+  toResult,
+);
+
+// An explicit session limit, including zero, overrides the service default.
+const sessionDefault = switchCase(
+  eq(get("sessionTimeout"), undefined),
+  defaultSocketTimeout,
+  undefined,
 );
 
 /* eslint-disable riocuru/no-class, riocuru/no-multiple-params -- The API of @smithy/node-http-handler. */
@@ -246,7 +232,8 @@ export class NodeHttp2Handler extends Configurable {
         request: () => request,
         config: identity,
         signal: () => abortSignal,
-        requestTimeout: (config) => requestTimeout ?? config.requestTimeout,
+        requestTimeout: (config) =>
+          requestTimeout ?? config.requestTimeout ?? sessionDefault(config),
         isIsolated: or(() => isEventStream, get("disableConcurrentStreams")),
       }),
       send,

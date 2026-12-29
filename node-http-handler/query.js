@@ -1,5 +1,7 @@
 import {
   callProp,
+  first,
+  sortBy,
   flatMap,
   get,
   isEmpty,
@@ -23,9 +25,7 @@ const ESCAPED = {
 
 const escape = pipe(
   encodeURIComponent,
-  replace(/[!'()*]/g, (character) =>
-    pipe(ESCAPED, get([character])),
-  ),
+  replace(/[!'()*]/g, (character) => pipe(ESCAPED, get([character]))),
 );
 
 const toParameter = (key) => (value) => escape(key) + "=" + escape(value);
@@ -40,7 +40,7 @@ const toParameters = switchCase(
 const queryString = pipe(
   get("query", {}),
   Object.entries,
-  callProp("sort"),
+  sortBy(first),
   flatMap(toParameters),
   join("&"),
   unless(isEmpty, prepend("?")),

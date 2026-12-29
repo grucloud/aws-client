@@ -22,7 +22,7 @@ import {
   replace,
 } from "riocuru";
 import { toWrite } from "./body.js";
-import { Configurable } from "./configurable.js";
+import { Configurable, defaultSocketTimeout } from "./configurable.js";
 import { pathOf } from "./query.js";
 import { agentOptions, CONNECTION_TIMEOUT, sendRequest } from "./request.js";
 
@@ -37,10 +37,7 @@ const toOptions = pipe(
   all({
     request: pipe(get("request"), pick(["method", "headers", "port"])),
     // An IPv6 address comes with its brackets
-    host: pipe(
-      get("request.hostname"),
-      replace(/^\[(.*)\]$/, "$1"),
-    ),
+    host: pipe(get("request.hostname"), replace(/^\[(.*)\]$/, "$1")),
     path: pipe(get("request"), pathOf),
     agent: agentFor,
   }),
@@ -72,7 +69,8 @@ const send = tryCatch(
     assign({
       protocol: get("request.protocol"),
       connectionTimeout: get("config.connectionTimeout"),
-      socketTimeout: get("config.socketTimeout"),
+      socketTimeout: ({ config }) =>
+        config.socketTimeout ?? defaultSocketTimeout(config),
       throwOnRequestTimeout: get("config.throwOnRequestTimeout"),
       logger: get("config.logger", console),
       options: toOptions,

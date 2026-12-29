@@ -99,6 +99,10 @@ const echo = serve((request, response) =>
 
 const requests = {
   "a GET": {},
+  // Sorting [key, value] pairs as strings puts "a!" before "a,".
+  "a query with a key that prefixes another key": {
+    query: { "a!": "two", a: "one" },
+  },
   "a path with a query": {
     path: "/bucket/a%20b",
     query: {
@@ -251,6 +255,124 @@ test(
     assign({ bodies: handleEach(["a", "b", "c"]) }),
     all({ bodies: get("bodies"), connections: connectionCount }),
     expect({ bodies: ["ok", "ok", "ok"], connections: 1 }),
+  ),
+);
+
+// The first response holds the only socket. Check event order instead of
+// measuring elapsed time: the queued request must reject before that body ends.
+const holdSocket = serve((request, response) => {
+  response.write("start");
+  setTimeout(() => response.end("end"), 300);
+});
+
+const checkBoth = (check) => (context) =>
+  pipe(
+    [SmithyHandler, NodeHttpHandler],
+    map.series((Handler) => pipe(context, check(Handler))),
+  );
+
+const queuedRejection = ({ error, createOptions }) =>
+  pipe(
+    start(holdSocket),
+    checkBoth((Handler) =>
+      pipe(
+        withHandler({
+          Handler,
+          httpAgent: { maxSockets: 1 },
+          throwOnRequestTimeout: true,
+        }),
+        assign({ active: handle() }),
+        all({
+          body: pipe(get("active"), readBody),
+          released: pipe(
+            tap(rejects(error, createOptions)),
+            get("active.response.body.complete"),
+          ),
+        }),
+        expect({ body: "startend", released: false }),
+      ),
+    ),
+  );
+
+test(
+  "aborts a queued request before a socket is available",
+  queuedRejection({
+    error: { name: "AbortError" },
+    createOptions: () => ({ abortSignal: AbortSignal.timeout(30) }),
+  }),
+);
+
+test(
+  "enforces requestTimeout while waiting for a socket",
+  queuedRejection({
+    error: { name: "TimeoutError", code: "ETIMEDOUT" },
+    createOptions: () => ({ requestTimeout: 30 }),
+  }),
+);
+
+test(
+  "applies defaultSocketTimeout when socketTimeout is unset",
+  pipe(
+    start(answer({ wait: 300 })),
+    checkBoth((Handler) =>
+      pipe(
+        withHandler({ Handler, defaultSocketTimeout: 30 }),
+        rejects({ name: "TimeoutError" }),
+      ),
+    ),
+  ),
+);
+
+const DEFAULT_TIMEOUT = Symbol.for("@smithy/defaultSocketTimeout");
+
+const setServiceTimeout = callProp(
+  "updateHttpClientConfig",
+  DEFAULT_TIMEOUT,
+  30,
+);
+
+test(
+  "uses the service socket timeout from updateHttpClientConfig",
+  pipe(
+    start(answer({ wait: 200 })),
+    checkBoth((Handler) =>
+      pipe(
+        withHandler({ Handler }),
+        tap(pipe(get("handler"), setServiceTimeout)),
+        rejects({ name: "TimeoutError" }),
+      ),
+    ),
+  ),
+);
+
+test(
+  "an explicit zero socketTimeout disables the default",
+  pipe(
+    start(answer({ wait: 150 })),
+    checkBoth((Handler) =>
+      pipe(
+        withHandler({ Handler, socketTimeout: 0, defaultSocketTimeout: 30 }),
+        handle(),
+        readBody,
+        expect("ok"),
+      ),
+    ),
+  ),
+);
+
+test(
+  "keeps a configured defaultSocketTimeout when the SDK supplies one",
+  pipe(
+    start(answer({ wait: 150 })),
+    checkBoth((Handler) =>
+      pipe(
+        withHandler({ Handler, defaultSocketTimeout: 5000 }),
+        tap(pipe(get("handler"), setServiceTimeout)),
+        handle(),
+        readBody,
+        expect("ok"),
+      ),
+    ),
   ),
 );
 
@@ -756,7 +878,7 @@ const LOGGER = { warn: noop };
 const CHANGES = [
   ["requestTimeout", 7],
   [Symbol.for("logger"), LOGGER],
-  [Symbol.for("@smithy/defaultSocketTimeout"), undefined],
+  [DEFAULT_TIMEOUT, undefined],
 ];
 
 const change = tap(({ handler }) =>

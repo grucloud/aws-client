@@ -1,9 +1,12 @@
 /* eslint-disable riocuru/no-class, riocuru/no-multiple-params -- The API of @smithy/node-http-handler. */
 import {
+  and,
   eq,
   get,
+  identity,
   isEmpty,
   isFunction,
+  lt,
   noop,
   pipe,
   switchCase,
@@ -16,12 +19,19 @@ const LOGGER = Symbol.for("logger");
 // @smithy/defaultSocketTimeout: a client only has a value for its own handler.
 const DEFAULT_TIMEOUT = Symbol.for("@smithy/defaultSocketTimeout");
 
+export const defaultSocketTimeout = pipe(
+  get("defaultSocketTimeout"),
+  switchCase(and(Number.isFinite, lt(0)), identity, undefined),
+);
+
 // { config, key, value } => what changes
 const toChange = switchCase(
   eq(get("key"), LOGGER),
   ({ config, value }) => ({ logger: config.logger ?? value }),
   eq(get("key"), DEFAULT_TIMEOUT),
-  {},
+  ({ config, value }) => ({
+    defaultSocketTimeout: defaultSocketTimeout(config) ?? value,
+  }),
   ({ key, value }) => ({ [key]: value }),
 );
 

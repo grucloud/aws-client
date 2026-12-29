@@ -255,6 +255,27 @@ test(
 );
 
 test(
+  "HTTP/2 uses defaultSocketTimeout without a stream or session limit",
+  pipe(
+    start(slow),
+    withHandler({ defaultSocketTimeout: 30 }),
+    tryCatch(handle(), get("name")),
+    expect("TimeoutError"),
+  ),
+);
+
+test(
+  "HTTP/2 keeps an explicit zero sessionTimeout ahead of the default",
+  pipe(
+    start(slow),
+    withHandler({ defaultSocketTimeout: 30, sessionTimeout: 0 }),
+    handle(),
+    readBody,
+    expect("ok"),
+  ),
+);
+
+test(
   "HTTP/2 prefers the requestTimeout of the request",
   pipe(
     start(slow),

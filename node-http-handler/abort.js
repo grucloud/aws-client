@@ -27,7 +27,13 @@ export const refuseAborted = when(
   pipe(get("signal"), toError, reject),
 );
 
-const destroy = (request) => (error) => request.destroy(error);
+// Node delays the error event of a queued HTTP/1 request until a socket is free.
+export const failRequest =
+  ({ request, answer }) =>
+  (error) => {
+    answer.reject(error);
+    request.destroy(error);
+  };
 
 const listen = ({ request, signal, onAbort }) => {
   signal.addEventListener("abort", onAbort, { once: true });
@@ -39,10 +45,10 @@ export const watchSignal = tap(
   when(
     get("signal"),
     pipe(
-      ({ request, signal }) => ({
+      ({ request, signal, answer }) => ({
         request,
         signal,
-        onAbort: () => pipe(signal, toError, destroy(request)),
+        onAbort: () => pipe(signal, toError, failRequest({ request, answer })),
       }),
       switchCase(
         pipe(get("signal.addEventListener"), isFunction),

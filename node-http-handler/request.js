@@ -1,20 +1,8 @@
 import http from "node:http";
 import https from "node:https";
-import { once } from "node:events";
 import { finished, Readable } from "node:stream";
-import {
-  pipe,
-  all,
-  assign,
-  callProp,
-  first,
-  get,
-  noop,
-  switchCase,
-  tap,
-  when,
-} from "riocuru";
-import { refuseAborted, watchSignal } from "./abort.js";
+import { pipe, assign, get, tryCatch, switchCase, tap, when } from "riocuru";
+import { failRequest, refuseAborted, watchSignal } from "./abort.js";
 
 export const CONNECTION_TIMEOUT = 30e3;
 
@@ -74,7 +62,7 @@ const requestTimeoutError = (options) =>
 // As in the AWS SDK, a warning unless throwOnRequestTimeout is true
 const onRequestTimeout = switchCase(
   get("throwOnRequestTimeout"),
-  (options) => options.request.destroy(requestTimeoutError(options)),
+  (options) => pipe(options, requestTimeoutError, failRequest(options)),
   (options) =>
     options.logger.warn?.(
       `${requestTimeoutMessage("WARN")(options)} Init client requestHandler with throwOnRequestTimeout=true to turn this into an error.`,
@@ -85,12 +73,10 @@ const startRequestTimer = (options) =>
   setTimeout(() => onRequestTimeout(options), options.requestTimeout);
 
 // The time until the answer, without its body. The time to wait for a free connection counts.
-const limitRequest = pipe(
-  all({ request: get("request"), timer: startRequestTimer }),
-  ({ request, timer }) =>
-    ["response", "close"].forEach((event) =>
-      request.once(event, () => clearTimeout(timer)),
-    ),
+const requestTimer = switchCase(
+  get("requestTimeout"),
+  startRequestTimer,
+  undefined,
 );
 
 const socketTimeoutError = ({ socketTimeout }) =>
@@ -125,34 +111,41 @@ const limitInactivity = pipe(
     ),
 );
 
-const rejectWith = ({ request, reject }) =>
-  when(
-    Boolean,
-    tap((error) => {
-      reject(error);
-      request.destroy(error);
-    }),
-  );
-
-// Rejects with the error of the body. The request alone would not give it: it may wait for a
-// free connection, and pipeline destroys it without the error.
-// In an array: a pipeline would wait for the promise.
-const failureOf = pipe(
-  assign({ failure: () => [Promise.withResolvers()] }),
-  tap(({ body, request, failure: [{ reject }] }) => {
-    finished(body, { writable: false }, rejectWith({ request, reject }));
+// Resolve on headers. Abort, deadline and upload errors reject the same
+// promise immediately, even before the agent assigns a socket.
+export const listenForResponse = pipe(
+  assign({ answer: () => Promise.withResolvers() }),
+  tap(({ request, answer }) => {
+    request.once("response", answer.resolve);
+    request.on("error", answer.reject);
   }),
-  ({ failure: [{ promise }] }) => [promise],
+  watchSignal,
+  tap(
+    when(
+      ({ body }) => body instanceof Readable,
+      (context) => {
+        finished(
+          context.body,
+          { writable: false },
+          when(Boolean, failRequest(context)),
+        );
+      },
+    ),
+  ),
 );
 
-export const watchBody = switchCase(
-  ({ body }) => body instanceof Readable,
-  failureOf,
-  () => [],
+export const writeAndWait = pipe(
+  tap(({ request, write }) => {
+    write(request);
+  }),
+  get("answer.promise"),
 );
 
-const waitForResponse = ({ request, failures }) =>
-  Promise.race([once(request, "response"), ...failures]);
+const waitForResponse = tryCatch(
+  writeAndWait,
+  undefined,
+  pipe(get("timer"), clearTimeout),
+);
 
 const createRequest = ({ protocol, options }) =>
   modules[protocol].request(options);
@@ -163,16 +156,10 @@ const createRequest = ({ protocol, options }) =>
 export const sendRequest = pipe(
   refuseAborted,
   assign({ request: createRequest }),
-  tap(pipe(get("request"), callProp("on", "error", noop))),
-  watchSignal,
+  listenForResponse,
   // 0 is without a limit, as in the AWS SDK.
   tap(when(get("connectionTimeout"), limitConnection)),
-  tap(when(get("requestTimeout"), limitRequest)),
   tap(when(get("socketTimeout"), limitInactivity)),
-  assign({ failures: watchBody }),
-  tap(({ write, request }) => {
-    write(request);
-  }),
+  assign({ timer: requestTimer }),
   waitForResponse,
-  first,
 );
