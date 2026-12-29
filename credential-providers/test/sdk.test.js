@@ -12,6 +12,7 @@ import {
   get,
   isPlainObject,
   map,
+  objOf,
   omit,
   pick,
   pluck,
@@ -132,7 +133,7 @@ const profiles = [
 test("fromIni gives the credentials and the errors of the AWS SDK", () =>
   pipe(
     profiles,
-    forEach((profile) => compareIni({ profile })),
+    forEach(pipe(objOf("profile"), compareIni)),
   ));
 
 const requestsOf = pipe(compareIni, get("requests"));

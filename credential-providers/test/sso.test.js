@@ -336,7 +336,7 @@ const fails = ({ message, ...options }) =>
     ({ message: actual }) => assert.match(actual, message),
   );
 
-const answerCredentials = (credentials) => answerWith({ credentials });
+const answerCredentials = pipe(objOf("credentials"), answerWith);
 
 const failures = [
   { profile: "never", message: /is invalid\. To refresh .* 'aws sso login'/ },
