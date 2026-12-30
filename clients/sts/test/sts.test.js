@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pipe, tap, get, all, callProp, reject } from "riocuru";
-import { sts } from "@grucloud/aws-client-sts/all";
+import * as bindings from "@grucloud/aws-client-sts";
 import { config, expect, mock } from "../../../test/mock.js";
+import { byName } from "../../../test/model.js";
+
+const sts = byName(bindings)(bindings.sts);
 
 const identity = sts({
   ...config,

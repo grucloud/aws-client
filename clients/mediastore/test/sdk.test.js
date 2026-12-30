@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-mediastore";
-import { mediastore } from "@grucloud/aws-client-mediastore/all";
+import { mediastore } from "@grucloud/aws-client-mediastore";
 import * as v3 from "@grucloud/aws-client-mediastore/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: mediastore, sdk, name: "MediaStoreClient" };
+const options = {
+  client: byName(bindings)(mediastore),
+  sdk,
+  name: "MediaStoreClient",
+};
 
 test("MediaStore sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

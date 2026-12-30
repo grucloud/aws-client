@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-organizations";
-import { organizations } from "@grucloud/aws-client-organizations/all";
+import { organizations } from "@grucloud/aws-client-organizations";
 import * as v3 from "@grucloud/aws-client-organizations/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: organizations,
+  client: byName(bindings)(organizations),
   sdk,
   name: "OrganizationsClient",
 };

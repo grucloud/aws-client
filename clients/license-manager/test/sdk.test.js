@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-license-manager";
-import { licenseManager } from "@grucloud/aws-client-license-manager/all";
+import { licenseManager } from "@grucloud/aws-client-license-manager";
 import * as v3 from "@grucloud/aws-client-license-manager/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: licenseManager, sdk, name: "LicenseManagerClient" };
+const options = {
+  client: byName(bindings)(licenseManager),
+  sdk,
+  name: "LicenseManagerClient",
+};
 
 test("LicenseManager sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

@@ -1,10 +1,10 @@
 import test from "node:test";
 import { omit, pipe } from "riocuru";
 import * as sdk from "@aws-sdk/client-eventbridge";
-import { eventbridge } from "@grucloud/aws-client-eventbridge/all";
+import { eventbridge } from "@grucloud/aws-client-eventbridge";
 import * as v3 from "@grucloud/aws-client-eventbridge/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -29,7 +29,11 @@ const model = {
   },
 };
 
-const options = { client: eventbridge, sdk, name: "EventBridgeClient" };
+const options = {
+  client: byName(bindings)(eventbridge),
+  sdk,
+  name: "EventBridgeClient",
+};
 
 test("EventBridge sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

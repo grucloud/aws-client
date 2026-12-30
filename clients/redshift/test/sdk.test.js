@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-redshift";
-import { redshift } from "@grucloud/aws-client-redshift/all";
+import { redshift } from "@grucloud/aws-client-redshift";
 import * as v3 from "@grucloud/aws-client-redshift/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: redshift, sdk, name: "RedshiftClient" };
+const options = {
+  client: byName(bindings)(redshift),
+  sdk,
+  name: "RedshiftClient",
+};
 
 test("Redshift sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

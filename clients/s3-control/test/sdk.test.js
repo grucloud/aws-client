@@ -1,10 +1,10 @@
 import test from "node:test";
 import { get, pipe, set, when } from "riocuru";
 import * as sdk from "@aws-sdk/client-s3-control";
-import { s3Control } from "@grucloud/aws-client-s3-control/all";
+import { s3Control } from "@grucloud/aws-client-s3-control";
 import * as v3 from "@grucloud/aws-client-s3-control/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import { compareErrors } from "../../../test/sdk.js";
 import { compareOperations, compareRegions } from "../../../test/sdkRestXml.js";
 import { asClient, compareExceptions } from "../../../test/v3.js";
@@ -17,7 +17,7 @@ const fixInput = pipe(
 );
 
 const options = {
-  client: s3Control,
+  client: byName(bindings)(s3Control),
   sdk,
   name: "S3ControlClient",
   model,

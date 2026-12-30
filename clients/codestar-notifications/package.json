@@ -16,15 +16,13 @@
   "main": "./codestar-notifications.js",
   "exports": {
     ".": "./codestar-notifications.js",
-    "./v3": "./v3.js",
-    "./all": "./all.js"
+    "./v3": "./v3.js"
   },
   "files": [
     "codestar-notifications.js",
     "NOTICE",
     "v3.js",
     "v3.d.ts",
-    "all.js",
     "operations.js",
     "enums.js"
   ],

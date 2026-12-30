@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-acm-pca";
-import { acmPca } from "@grucloud/aws-client-acm-pca/all";
+import { acmPca } from "@grucloud/aws-client-acm-pca";
 import * as v3 from "@grucloud/aws-client-acm-pca/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: acmPca, sdk, name: "ACMPCAClient" };
+const options = { client: byName(bindings)(acmPca), sdk, name: "ACMPCAClient" };
 
 test("ACMPCA sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

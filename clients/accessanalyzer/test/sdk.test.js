@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-accessanalyzer";
-import { accessanalyzer } from "@grucloud/aws-client-accessanalyzer/all";
+import { accessanalyzer } from "@grucloud/aws-client-accessanalyzer";
 import * as v3 from "@grucloud/aws-client-accessanalyzer/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: accessanalyzer,
+  client: byName(bindings)(accessanalyzer),
   sdk,
   name: "AccessAnalyzerClient",
   model,

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-docdb";
-import { docdb } from "@grucloud/aws-client-docdb/all";
+import { docdb } from "@grucloud/aws-client-docdb";
 import * as v3 from "@grucloud/aws-client-docdb/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: docdb, sdk, name: "DocDBClient" };
+const options = { client: byName(bindings)(docdb), sdk, name: "DocDBClient" };
 
 test("DocDB sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-ssm-contacts";
-import { ssmContacts } from "@grucloud/aws-client-ssm-contacts/all";
+import { ssmContacts } from "@grucloud/aws-client-ssm-contacts";
 import * as v3 from "@grucloud/aws-client-ssm-contacts/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: ssmContacts, sdk, name: "SSMContactsClient" };
+const options = {
+  client: byName(bindings)(ssmContacts),
+  sdk,
+  name: "SSMContactsClient",
+};
 
 test("SSMContacts sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

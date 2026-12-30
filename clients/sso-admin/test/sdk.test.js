@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-sso-admin";
-import { ssoAdmin } from "@grucloud/aws-client-sso-admin/all";
+import { ssoAdmin } from "@grucloud/aws-client-sso-admin";
 import * as v3 from "@grucloud/aws-client-sso-admin/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: ssoAdmin, sdk, name: "SSOAdminClient" };
+const options = {
+  client: byName(bindings)(ssoAdmin),
+  sdk,
+  name: "SSOAdminClient",
+};
 
 test("SSO Admin sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

@@ -1,10 +1,10 @@
 import test from "node:test";
 import { assign, get, omit, pipe } from "riocuru";
 import * as sdk from "@aws-sdk/client-sesv2";
-import { sesv2 } from "@grucloud/aws-client-sesv2/all";
+import { sesv2 } from "@grucloud/aws-client-sesv2";
 import * as v3 from "@grucloud/aws-client-sesv2/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import { compareErrors } from "../../../test/sdk.js";
 import {
   compareOperations,
@@ -31,7 +31,12 @@ const model = {
   },
 };
 
-const options = { client: sesv2, sdk, name: "SESv2Client", model };
+const options = {
+  client: byName(bindings)(sesv2),
+  sdk,
+  name: "SESv2Client",
+  model,
+};
 
 test("SESv2 sends and decodes every operation as the AWS SDK does", () =>
   compareOperations(options));

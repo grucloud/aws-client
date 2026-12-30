@@ -16,15 +16,13 @@
   "main": "./batch.js",
   "exports": {
     ".": "./batch.js",
-    "./v3": "./v3.js",
-    "./all": "./all.js"
+    "./v3": "./v3.js"
   },
   "files": [
     "batch.js",
     "NOTICE",
     "v3.js",
     "v3.d.ts",
-    "all.js",
     "operations.js",
     "enums.js"
   ],

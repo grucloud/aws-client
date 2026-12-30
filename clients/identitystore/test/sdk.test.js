@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-identitystore";
-import { identitystore } from "@grucloud/aws-client-identitystore/all";
+import { identitystore } from "@grucloud/aws-client-identitystore";
 import * as v3 from "@grucloud/aws-client-identitystore/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: identitystore, sdk, name: "IdentitystoreClient" };
+const options = {
+  client: byName(bindings)(identitystore),
+  sdk,
+  name: "IdentitystoreClient",
+};
 
 test("identitystore sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

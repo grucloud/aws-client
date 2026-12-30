@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-amp";
-import { amp } from "@grucloud/aws-client-amp/all";
+import { amp } from "@grucloud/aws-client-amp";
 import * as v3 from "@grucloud/aws-client-amp/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: amp,
+  client: byName(bindings)(amp),
   sdk,
   name: "AmpClient",
   model,

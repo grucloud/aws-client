@@ -18,8 +18,7 @@
     ".": "./dynamodb.js",
     "./v3": "./v3.js",
     "./document": "./document.js",
-    "./util": "./util.js",
-    "./all": "./all.js"
+    "./util": "./util.js"
   },
   "files": [
     "dynamodb.js",
@@ -30,7 +29,6 @@
     "document.d.ts",
     "util.js",
     "util.d.ts",
-    "all.js",
     "operations.js",
     "enums.js"
   ],

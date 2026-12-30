@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-sqs";
-import { sqs } from "@grucloud/aws-client-sqs/all";
+import { sqs } from "@grucloud/aws-client-sqs";
 import * as v3 from "@grucloud/aws-client-sqs/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -21,7 +21,12 @@ const model = toModel(bindings);
 // sqs.test.js.
 const settings = { md5: false, logger: { warn: () => undefined } };
 
-const options = { client: sqs, sdk, name: "SQSClient", settings };
+const options = {
+  client: byName(bindings)(sqs),
+  sdk,
+  name: "SQSClient",
+  settings,
+};
 
 test("SQS sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-shield";
-import { shield } from "@grucloud/aws-client-shield/all";
+import { shield } from "@grucloud/aws-client-shield";
 import * as v3 from "@grucloud/aws-client-shield/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: shield, sdk, name: "ShieldClient" };
+const options = { client: byName(bindings)(shield), sdk, name: "ShieldClient" };
 
 test("Shield sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

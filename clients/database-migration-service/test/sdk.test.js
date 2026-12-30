@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-database-migration-service";
-import { databaseMigrationService } from "@grucloud/aws-client-database-migration-service/all";
+import { databaseMigrationService } from "@grucloud/aws-client-database-migration-service";
 import * as v3 from "@grucloud/aws-client-database-migration-service/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: databaseMigrationService,
+  client: byName(bindings)(databaseMigrationService),
   sdk,
   name: "DatabaseMigrationServiceClient",
 };

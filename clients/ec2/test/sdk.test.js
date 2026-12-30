@@ -1,8 +1,8 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-ec2";
-import { ec2 } from "@grucloud/aws-client-ec2/all";
+import { ec2 } from "@grucloud/aws-client-ec2";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,12 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: ec2, sdk, name: "EC2Client", ec2Query: true };
+const options = {
+  client: byName(bindings)(ec2),
+  sdk,
+  name: "EC2Client",
+  ec2Query: true,
+};
 
 const groupId = { "NetworkInterfaces.Groups": "groupId" };
 

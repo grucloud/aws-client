@@ -1,8 +1,8 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-account";
-import { account } from "@grucloud/aws-client-account/all";
+import { account } from "@grucloud/aws-client-account";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: account, sdk, name: "AccountClient" };
+const options = {
+  client: byName(bindings)(account),
+  sdk,
+  name: "AccountClient",
+};
 
 test("Account sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

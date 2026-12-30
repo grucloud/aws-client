@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-iot";
-import { iot } from "@grucloud/aws-client-iot/all";
+import { iot } from "@grucloud/aws-client-iot";
 import * as v3 from "@grucloud/aws-client-iot/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: iot,
+  client: byName(bindings)(iot),
   sdk,
   name: "IoTClient",
   model,

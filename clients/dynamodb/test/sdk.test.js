@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-dynamodb";
-import { dynamodb } from "@grucloud/aws-client-dynamodb/all";
+import { dynamodb } from "@grucloud/aws-client-dynamodb";
 import * as v3 from "@grucloud/aws-client-dynamodb/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: dynamodb, sdk, name: "DynamoDBClient" };
+const options = {
+  client: byName(bindings)(dynamodb),
+  sdk,
+  name: "DynamoDBClient",
+};
 
 test("DynamoDB sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

@@ -16,15 +16,13 @@
   "main": "./codestar-connections.js",
   "exports": {
     ".": "./codestar-connections.js",
-    "./v3": "./v3.js",
-    "./all": "./all.js"
+    "./v3": "./v3.js"
   },
   "files": [
     "codestar-connections.js",
     "NOTICE",
     "v3.js",
     "v3.d.ts",
-    "all.js",
     "operations.js",
     "enums.js"
   ],

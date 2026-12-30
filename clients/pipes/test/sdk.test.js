@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-pipes";
-import { pipes } from "@grucloud/aws-client-pipes/all";
+import { pipes } from "@grucloud/aws-client-pipes";
 import * as v3 from "@grucloud/aws-client-pipes/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: pipes,
+  client: byName(bindings)(pipes),
   sdk,
   name: "PipesClient",
   model,

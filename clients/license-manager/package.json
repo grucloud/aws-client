@@ -16,15 +16,13 @@
   "main": "./license-manager.js",
   "exports": {
     ".": "./license-manager.js",
-    "./v3": "./v3.js",
-    "./all": "./all.js"
+    "./v3": "./v3.js"
   },
   "files": [
     "license-manager.js",
     "NOTICE",
     "v3.js",
     "v3.d.ts",
-    "all.js",
     "operations.js",
     "enums.js"
   ],

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-codedeploy";
-import { codedeploy } from "@grucloud/aws-client-codedeploy/all";
+import { codedeploy } from "@grucloud/aws-client-codedeploy";
 import * as v3 from "@grucloud/aws-client-codedeploy/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: codedeploy, sdk, name: "CodeDeployClient" };
+const options = {
+  client: byName(bindings)(codedeploy),
+  sdk,
+  name: "CodeDeployClient",
+};
 
 test("CodeDeploy sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

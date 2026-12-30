@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-transfer";
-import { transfer } from "@grucloud/aws-client-transfer/all";
+import { transfer } from "@grucloud/aws-client-transfer";
 import * as v3 from "@grucloud/aws-client-transfer/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: transfer, sdk, name: "TransferClient" };
+const options = {
+  client: byName(bindings)(transfer),
+  sdk,
+  name: "TransferClient",
+};
 
 test("Transfer sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

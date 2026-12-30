@@ -1,8 +1,8 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-iam";
-import { iam } from "@grucloud/aws-client-iam/all";
+import { iam } from "@grucloud/aws-client-iam";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: iam, sdk, name: "IAMClient" };
+const options = { client: byName(bindings)(iam), sdk, name: "IAMClient" };
 
 test("IAM sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

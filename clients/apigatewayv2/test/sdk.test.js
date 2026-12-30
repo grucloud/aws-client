@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-apigatewayv2";
-import { apigatewayv2 } from "@grucloud/aws-client-apigatewayv2/all";
+import { apigatewayv2 } from "@grucloud/aws-client-apigatewayv2";
 import * as v3 from "@grucloud/aws-client-apigatewayv2/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOne,
@@ -16,7 +16,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: apigatewayv2,
+  client: byName(bindings)(apigatewayv2),
   sdk,
   name: "ApiGatewayV2Client",
   model,

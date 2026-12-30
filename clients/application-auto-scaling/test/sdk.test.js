@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-application-auto-scaling";
-import { applicationAutoScaling } from "@grucloud/aws-client-application-auto-scaling/all";
+import { applicationAutoScaling } from "@grucloud/aws-client-application-auto-scaling";
 import * as v3 from "@grucloud/aws-client-application-auto-scaling/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: applicationAutoScaling,
+  client: byName(bindings)(applicationAutoScaling),
   sdk,
   name: "ApplicationAutoScalingClient",
 };

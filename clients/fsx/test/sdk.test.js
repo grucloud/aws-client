@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-fsx";
-import { fsx } from "@grucloud/aws-client-fsx/all";
+import { fsx } from "@grucloud/aws-client-fsx";
 import * as v3 from "@grucloud/aws-client-fsx/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: fsx, sdk, name: "FSxClient" };
+const options = { client: byName(bindings)(fsx), sdk, name: "FSxClient" };
 
 test("FSx sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

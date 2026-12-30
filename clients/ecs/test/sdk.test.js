@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-ecs";
-import { ecs } from "@grucloud/aws-client-ecs/all";
+import { ecs } from "@grucloud/aws-client-ecs";
 import * as v3 from "@grucloud/aws-client-ecs/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: ecs, sdk, name: "ECSClient" };
+const options = { client: byName(bindings)(ecs), sdk, name: "ECSClient" };
 
 test("ECS sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

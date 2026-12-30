@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-global-accelerator";
-import { globalAccelerator } from "@grucloud/aws-client-global-accelerator/all";
+import { globalAccelerator } from "@grucloud/aws-client-global-accelerator";
 import * as v3 from "@grucloud/aws-client-global-accelerator/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: globalAccelerator,
+  client: byName(bindings)(globalAccelerator),
   sdk,
   name: "GlobalAcceleratorClient",
 };

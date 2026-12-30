@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-sagemaker";
-import { sagemaker } from "@grucloud/aws-client-sagemaker/all";
+import { sagemaker } from "@grucloud/aws-client-sagemaker";
 import * as v3 from "@grucloud/aws-client-sagemaker/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: sagemaker, sdk, name: "SageMakerClient" };
+const options = {
+  client: byName(bindings)(sagemaker),
+  sdk,
+  name: "SageMakerClient",
+};
 
 test("SageMaker sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

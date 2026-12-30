@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-api-gateway";
-import { apiGateway } from "@grucloud/aws-client-api-gateway/all";
+import { apiGateway } from "@grucloud/aws-client-api-gateway";
 import * as v3 from "@grucloud/aws-client-api-gateway/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOne,
@@ -15,7 +15,12 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 
 const model = toModel(bindings);
 
-const options = { client: apiGateway, sdk, name: "APIGatewayClient", model };
+const options = {
+  client: byName(bindings)(apiGateway),
+  sdk,
+  name: "APIGatewayClient",
+  model,
+};
 
 test("API Gateway sends and decodes every operation as the AWS SDK does", () =>
   compareOperations(options));

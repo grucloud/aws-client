@@ -1,16 +1,21 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-cloudfront";
-import { cloudfront } from "@grucloud/aws-client-cloudfront/all";
+import { cloudfront } from "@grucloud/aws-client-cloudfront";
 import * as v3 from "@grucloud/aws-client-cloudfront/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import { compareErrors } from "../../../test/sdk.js";
 import { compareOperations, compareRegions } from "../../../test/sdkRestXml.js";
 import { asClient, compareExceptions } from "../../../test/v3.js";
 
 const model = toModel(bindings);
 
-const options = { client: cloudfront, sdk, name: "CloudFrontClient", model };
+const options = {
+  client: byName(bindings)(cloudfront),
+  sdk,
+  name: "CloudFrontClient",
+  model,
+};
 
 test("CloudFront sends and decodes every operation as the AWS SDK does", () =>
   compareOperations(options));

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-neptune";
-import { neptune } from "@grucloud/aws-client-neptune/all";
+import { neptune } from "@grucloud/aws-client-neptune";
 import * as v3 from "@grucloud/aws-client-neptune/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: neptune, sdk, name: "NeptuneClient" };
+const options = {
+  client: byName(bindings)(neptune),
+  sdk,
+  name: "NeptuneClient",
+};
 
 test("Neptune sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

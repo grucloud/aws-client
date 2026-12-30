@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-opensearch";
-import { opensearch } from "@grucloud/aws-client-opensearch/all";
+import { opensearch } from "@grucloud/aws-client-opensearch";
 import * as v3 from "@grucloud/aws-client-opensearch/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: opensearch,
+  client: byName(bindings)(opensearch),
   sdk,
   name: "OpenSearchClient",
   model,

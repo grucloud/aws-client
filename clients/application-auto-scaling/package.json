@@ -16,15 +16,13 @@
   "main": "./application-auto-scaling.js",
   "exports": {
     ".": "./application-auto-scaling.js",
-    "./v3": "./v3.js",
-    "./all": "./all.js"
+    "./v3": "./v3.js"
   },
   "files": [
     "application-auto-scaling.js",
     "NOTICE",
     "v3.js",
     "v3.d.ts",
-    "all.js",
     "operations.js",
     "enums.js"
   ],

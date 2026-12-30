@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-comprehend";
-import { comprehend } from "@grucloud/aws-client-comprehend/all";
+import { comprehend } from "@grucloud/aws-client-comprehend";
 import * as v3 from "@grucloud/aws-client-comprehend/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: comprehend, sdk, name: "ComprehendClient" };
+const options = {
+  client: byName(bindings)(comprehend),
+  sdk,
+  name: "ComprehendClient",
+};
 
 test("Comprehend sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

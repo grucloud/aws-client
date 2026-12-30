@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-wafv2";
-import { wafv2 } from "@grucloud/aws-client-wafv2/all";
+import { wafv2 } from "@grucloud/aws-client-wafv2";
 import * as v3 from "@grucloud/aws-client-wafv2/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: wafv2, sdk, name: "WAFV2Client" };
+const options = { client: byName(bindings)(wafv2), sdk, name: "WAFV2Client" };
 
 test("WAFV2 sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

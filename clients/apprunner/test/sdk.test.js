@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-apprunner";
-import { apprunner } from "@grucloud/aws-client-apprunner/all";
+import { apprunner } from "@grucloud/aws-client-apprunner";
 import * as v3 from "@grucloud/aws-client-apprunner/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: apprunner, sdk, name: "AppRunnerClient" };
+const options = {
+  client: byName(bindings)(apprunner),
+  sdk,
+  name: "AppRunnerClient",
+};
 
 test("AppRunner sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

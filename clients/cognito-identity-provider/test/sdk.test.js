@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-cognito-identity-provider";
-import { cognitoIdentityProvider } from "@grucloud/aws-client-cognito-identity-provider/all";
+import { cognitoIdentityProvider } from "@grucloud/aws-client-cognito-identity-provider";
 import * as v3 from "@grucloud/aws-client-cognito-identity-provider/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: cognitoIdentityProvider,
+  client: byName(bindings)(cognitoIdentityProvider),
   sdk,
   name: "CognitoIdentityProviderClient",
 };

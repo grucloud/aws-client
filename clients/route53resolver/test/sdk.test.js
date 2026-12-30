@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-route53resolver";
-import { route53resolver } from "@grucloud/aws-client-route53resolver/all";
+import { route53resolver } from "@grucloud/aws-client-route53resolver";
 import * as v3 from "@grucloud/aws-client-route53resolver/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: route53resolver, sdk, name: "Route53ResolverClient" };
+const options = {
+  client: byName(bindings)(route53resolver),
+  sdk,
+  name: "Route53ResolverClient",
+};
 
 test("Route53Resolver sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

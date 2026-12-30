@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-sfn";
-import { sfn } from "@grucloud/aws-client-sfn/all";
+import { sfn } from "@grucloud/aws-client-sfn";
 import * as v3 from "@grucloud/aws-client-sfn/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: sfn,
+  client: byName(bindings)(sfn),
   sdk,
   name: "SFNClient",
 };

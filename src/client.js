@@ -300,10 +300,10 @@ const resolveOperation = switchCase(
   () => identity,
 );
 
-// A name only works with the /all entry point.
+// The operations are imported, not named.
 const unknownAction = ({ operation, service }) =>
   `Unknown ${service} action: ${operation?.action ?? operation}. ` +
-  `Import the operation from @grucloud/aws-client-${service}, or use its name with @grucloud/aws-client-${service}/all.`;
+  `Import the operation from @grucloud/aws-client-${service}.`;
 
 const invoke =
   ({ model, signingName, send, resolve = resolveOperation(model) }) =>
@@ -349,22 +349,6 @@ const invoke =
         invalid(unknownAction({ operation, ...config })),
       ),
     );
-
-// Only the /all entry point imports the complete operation registry.
-export const byName = ({ factory, actions }) =>
-  pipe(
-    factory,
-    (invoke) =>
-      (...[action, ...args]) =>
-        pipe(
-          action,
-          when(
-            (name) => Object.hasOwn(actions, name),
-            () => actions[action],
-          ),
-          (operation) => invoke(operation, ...args),
-        ),
-  );
 
 const noRegion = invalid("Missing AWS region");
 

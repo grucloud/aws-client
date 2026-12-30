@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-service-catalog";
-import { serviceCatalog } from "@grucloud/aws-client-service-catalog/all";
+import { serviceCatalog } from "@grucloud/aws-client-service-catalog";
 import * as v3 from "@grucloud/aws-client-service-catalog/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: serviceCatalog, sdk, name: "ServiceCatalogClient" };
+const options = {
+  client: byName(bindings)(serviceCatalog),
+  sdk,
+  name: "ServiceCatalogClient",
+};
 
 test("ServiceCatalog sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

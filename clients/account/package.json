@@ -16,13 +16,11 @@
   "main": "./account.js",
   "exports": {
     ".": "./account.js",
-    "./all": "./all.js",
     "./v3": "./v3.js"
   },
   "files": [
     "account.js",
     "NOTICE",
-    "all.js",
     "operations.js",
     "enums.js",
     "v3.js",

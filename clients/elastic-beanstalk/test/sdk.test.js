@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-elastic-beanstalk";
-import { elasticBeanstalk } from "@grucloud/aws-client-elastic-beanstalk/all";
+import { elasticBeanstalk } from "@grucloud/aws-client-elastic-beanstalk";
 import * as v3 from "@grucloud/aws-client-elastic-beanstalk/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: elasticBeanstalk,
+  client: byName(bindings)(elasticBeanstalk),
   sdk,
   name: "ElasticBeanstalkClient",
 };

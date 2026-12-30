@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-direct-connect";
-import { directConnect } from "@grucloud/aws-client-direct-connect/all";
+import { directConnect } from "@grucloud/aws-client-direct-connect";
 import * as v3 from "@grucloud/aws-client-direct-connect/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: directConnect, sdk, name: "DirectConnectClient" };
+const options = {
+  client: byName(bindings)(directConnect),
+  sdk,
+  name: "DirectConnectClient",
+};
 
 test("DirectConnect sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

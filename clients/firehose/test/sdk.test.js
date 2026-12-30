@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-firehose";
-import { firehose } from "@grucloud/aws-client-firehose/all";
+import { firehose } from "@grucloud/aws-client-firehose";
 import * as v3 from "@grucloud/aws-client-firehose/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: firehose, sdk, name: "FirehoseClient" };
+const options = {
+  client: byName(bindings)(firehose),
+  sdk,
+  name: "FirehoseClient",
+};
 
 test("Firehose sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

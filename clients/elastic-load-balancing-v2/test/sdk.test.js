@@ -1,8 +1,8 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-elastic-load-balancing-v2";
-import { elasticLoadBalancingV2 } from "@grucloud/aws-client-elastic-load-balancing-v2/all";
+import { elasticLoadBalancingV2 } from "@grucloud/aws-client-elastic-load-balancing-v2";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: elasticLoadBalancingV2,
+  client: byName(bindings)(elasticLoadBalancingV2),
   sdk,
   name: "ElasticLoadBalancingV2Client",
 };

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-keyspaces";
-import { keyspaces } from "@grucloud/aws-client-keyspaces/all";
+import { keyspaces } from "@grucloud/aws-client-keyspaces";
 import * as v3 from "@grucloud/aws-client-keyspaces/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: keyspaces, sdk, name: "KeyspacesClient" };
+const options = {
+  client: byName(bindings)(keyspaces),
+  sdk,
+  name: "KeyspacesClient",
+};
 
 test("Keyspaces sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

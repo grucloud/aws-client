@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-cloudwatch-events";
-import { cloudwatchEvents } from "@grucloud/aws-client-cloudwatch-events/all";
+import { cloudwatchEvents } from "@grucloud/aws-client-cloudwatch-events";
 import * as v3 from "@grucloud/aws-client-cloudwatch-events/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: cloudwatchEvents,
+  client: byName(bindings)(cloudwatchEvents),
   sdk,
   name: "CloudWatchEventsClient",
 };

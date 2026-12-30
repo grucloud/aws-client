@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-secrets-manager";
-import { secretsManager } from "@grucloud/aws-client-secrets-manager/all";
+import { secretsManager } from "@grucloud/aws-client-secrets-manager";
 import * as v3 from "@grucloud/aws-client-secrets-manager/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: secretsManager,
+  client: byName(bindings)(secretsManager),
   sdk,
   name: "SecretsManagerClient",
 };

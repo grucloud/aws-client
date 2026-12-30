@@ -12,7 +12,7 @@ import {
   reject,
   match,
 } from "riocuru";
-import { sts } from "@grucloud/aws-client-sts/all";
+import { sts, GetCallerIdentity } from "@grucloud/aws-client-sts";
 import { config, expect } from "../../../test/mock.js";
 
 const start = Date.parse("2026-01-01T00:00:00Z");
@@ -48,7 +48,7 @@ const key = (call) => ({ accessKeyId: "KEY" + call, secretAccessKey: "s" });
 const sendAt = ({ state, send }) =>
   pipe(
     tap((now) => (state.now = now)),
-    () => "GetCallerIdentity",
+    () => GetCallerIdentity,
     send,
   );
 

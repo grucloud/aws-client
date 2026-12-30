@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-network-firewall";
-import { networkFirewall } from "@grucloud/aws-client-network-firewall/all";
+import { networkFirewall } from "@grucloud/aws-client-network-firewall";
 import * as v3 from "@grucloud/aws-client-network-firewall/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: networkFirewall, sdk, name: "NetworkFirewallClient" };
+const options = {
+  client: byName(bindings)(networkFirewall),
+  sdk,
+  name: "NetworkFirewallClient",
+};
 
 test("NetworkFirewall sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-storage-gateway";
-import { storageGateway } from "@grucloud/aws-client-storage-gateway/all";
+import { storageGateway } from "@grucloud/aws-client-storage-gateway";
 import * as v3 from "@grucloud/aws-client-storage-gateway/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: storageGateway, sdk, name: "StorageGatewayClient" };
+const options = {
+  client: byName(bindings)(storageGateway),
+  sdk,
+  name: "StorageGatewayClient",
+};
 
 test("Storage Gateway sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

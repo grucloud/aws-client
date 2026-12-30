@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-codebuild";
-import { codebuild } from "@grucloud/aws-client-codebuild/all";
+import { codebuild } from "@grucloud/aws-client-codebuild";
 import * as v3 from "@grucloud/aws-client-codebuild/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: codebuild, sdk, name: "CodeBuildClient" };
+const options = {
+  client: byName(bindings)(codebuild),
+  sdk,
+  name: "CodeBuildClient",
+};
 
 test("CodeBuild sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

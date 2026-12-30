@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-glacier";
-import { glacier } from "@grucloud/aws-client-glacier/all";
+import { glacier } from "@grucloud/aws-client-glacier";
 import * as v3 from "@grucloud/aws-client-glacier/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: glacier,
+  client: byName(bindings)(glacier),
   sdk,
   name: "GlacierClient",
   model,

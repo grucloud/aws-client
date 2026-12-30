@@ -1,9 +1,9 @@
 import test from "node:test";
 import { flatMap, forEach, pipe } from "riocuru";
 import * as sdk from "@aws-sdk/client-s3";
-import { s3 } from "@grucloud/aws-client-s3/all";
+import { s3 } from "@grucloud/aws-client-s3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import { compareOperations, compareRegions } from "../../../test/sdkRestXml.js";
 import { compareErrors } from "../../../test/sdk.js";
 import * as v3 from "@grucloud/aws-client-s3/v3";
@@ -11,7 +11,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 
 const model = toModel(bindings);
 
-const options = { client: s3, sdk, name: "S3Client", model };
+const options = { client: byName(bindings)(s3), sdk, name: "S3Client", model };
 
 test("S3 sends and decodes every operation as the AWS SDK does", () =>
   compareOperations(options));

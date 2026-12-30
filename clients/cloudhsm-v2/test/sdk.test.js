@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-cloudhsm-v2";
-import { cloudhsmV2 } from "@grucloud/aws-client-cloudhsm-v2/all";
+import { cloudhsmV2 } from "@grucloud/aws-client-cloudhsm-v2";
 import * as v3 from "@grucloud/aws-client-cloudhsm-v2/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: cloudhsmV2, sdk, name: "CloudHSMV2Client" };
+const options = {
+  client: byName(bindings)(cloudhsmV2),
+  sdk,
+  name: "CloudHSMV2Client",
+};
 
 test("CloudHSMV2 sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

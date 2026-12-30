@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-elasticache";
-import { elasticache } from "@grucloud/aws-client-elasticache/all";
+import { elasticache } from "@grucloud/aws-client-elasticache";
 import * as v3 from "@grucloud/aws-client-elasticache/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: elasticache, sdk, name: "ElastiCacheClient" };
+const options = {
+  client: byName(bindings)(elasticache),
+  sdk,
+  name: "ElastiCacheClient",
+};
 
 test("ElastiCache sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

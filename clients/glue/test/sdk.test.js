@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-glue";
-import { glue } from "@grucloud/aws-client-glue/all";
+import { glue } from "@grucloud/aws-client-glue";
 import * as v3 from "@grucloud/aws-client-glue/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: glue, sdk, name: "GlueClient" };
+const options = { client: byName(bindings)(glue), sdk, name: "GlueClient" };
 
 test("Glue sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

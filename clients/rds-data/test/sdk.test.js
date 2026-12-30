@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-rds-data";
-import { rdsData } from "@grucloud/aws-client-rds-data/all";
+import { rdsData } from "@grucloud/aws-client-rds-data";
 import * as v3 from "@grucloud/aws-client-rds-data/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   jsonOf,
   sampleOf,
@@ -21,7 +21,7 @@ const model = toModel(bindings);
 
 // Recursive arrays end in an empty structure instead of a DynamoDB attribute.
 const options = {
-  client: rdsData,
+  client: byName(bindings)(rdsData),
   sdk,
   name: "RDSDataClient",
   encode: jsonOf({}),

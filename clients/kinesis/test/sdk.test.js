@@ -1,10 +1,10 @@
 import test from "node:test";
 import { get, map, omit, pipe } from "riocuru";
 import * as sdk from "@aws-sdk/client-kinesis";
-import { kinesis } from "@grucloud/aws-client-kinesis/all";
+import { kinesis } from "@grucloud/aws-client-kinesis";
 import * as v3 from "@grucloud/aws-client-kinesis/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -39,7 +39,11 @@ const model = {
   operations: pipe(baseModel, get("operations"), map(withoutArns)),
 };
 
-const options = { client: kinesis, sdk, name: "KinesisClient" };
+const options = {
+  client: byName(bindings)(kinesis),
+  sdk,
+  name: "KinesisClient",
+};
 
 test("Kinesis sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-cloudsearch";
-import { cloudsearch } from "@grucloud/aws-client-cloudsearch/all";
+import { cloudsearch } from "@grucloud/aws-client-cloudsearch";
 import * as v3 from "@grucloud/aws-client-cloudsearch/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: cloudsearch, sdk, name: "CloudSearchClient" };
+const options = {
+  client: byName(bindings)(cloudsearch),
+  sdk,
+  name: "CloudSearchClient",
+};
 
 test("CloudSearch sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

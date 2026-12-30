@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-dax";
-import { dax } from "@grucloud/aws-client-dax/all";
+import { dax } from "@grucloud/aws-client-dax";
 import * as v3 from "@grucloud/aws-client-dax/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: dax, sdk, name: "DAXClient" };
+const options = { client: byName(bindings)(dax), sdk, name: "DAXClient" };
 
 test("DAX sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

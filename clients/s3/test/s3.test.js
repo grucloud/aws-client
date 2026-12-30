@@ -13,9 +13,14 @@ import {
   replace,
   split,
 } from "riocuru";
-import { operations, s3, s3Presigner } from "@grucloud/aws-client-s3/all";
+import * as bindings from "@grucloud/aws-client-s3";
 import { sign, signUrl } from "../../../src/sign.js";
 import { config, expect } from "../../../test/mock.js";
+import { byName } from "../../../test/model.js";
+
+const s3 = byName(bindings)(bindings.s3);
+
+const s3Presigner = byName(bindings)(bindings.s3Presigner);
 
 const send = ({ reply, ...options }) =>
   s3({
@@ -47,11 +52,6 @@ const requestOf = ({ options = {}, action, input, requests = [] }) =>
       })(action, input),
     () => requests[0],
   );
-
-test("S3 lists its operations", () => {
-  assert.equal(operations.length, 114);
-  assert.ok(Object.isFrozen(operations));
-});
 
 test("PutObject sends the bytes with their digest", () =>
   pipe(

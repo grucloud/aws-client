@@ -16,15 +16,13 @@
   "main": "./ssm-incidents.js",
   "exports": {
     ".": "./ssm-incidents.js",
-    "./v3": "./v3.js",
-    "./all": "./all.js"
+    "./v3": "./v3.js"
   },
   "files": [
     "ssm-incidents.js",
     "NOTICE",
     "v3.js",
     "v3.d.ts",
-    "all.js",
     "operations.js",
     "enums.js"
   ],

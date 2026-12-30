@@ -16,9 +16,12 @@ import {
   tryCatch,
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-s3";
-import { s3 } from "@grucloud/aws-client-s3/all";
+import * as bindings from "@grucloud/aws-client-s3";
 import * as v3 from "@grucloud/aws-client-s3/v3";
 import { config } from "../../../test/mock.js";
+import { byName } from "../../../test/model.js";
+
+const s3 = byName(bindings)(bindings.s3);
 
 // S3 needs the key of a customer in base64 with its MD5. As with the AWS SDK, the key is a text
 // or bytes, and the client does the rest.

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-codestar-connections";
-import { codestarConnections } from "@grucloud/aws-client-codestar-connections/all";
+import { codestarConnections } from "@grucloud/aws-client-codestar-connections";
 import * as v3 from "@grucloud/aws-client-codestar-connections/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -18,7 +18,7 @@ import {
 const model = toModel(bindings);
 
 const options = {
-  client: codestarConnections,
+  client: byName(bindings)(codestarConnections),
   sdk,
   name: "CodeStarConnectionsClient",
 };

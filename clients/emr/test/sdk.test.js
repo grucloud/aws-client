@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-emr";
-import { emr } from "@grucloud/aws-client-emr/all";
+import { emr } from "@grucloud/aws-client-emr";
 import * as v3 from "@grucloud/aws-client-emr/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: emr, sdk, name: "EMRClient" };
+const options = { client: byName(bindings)(emr), sdk, name: "EMRClient" };
 
 test("EMR sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

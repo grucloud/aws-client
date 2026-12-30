@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-resource-explorer-2";
-import { resourceExplorer2 } from "@grucloud/aws-client-resource-explorer-2/all";
+import { resourceExplorer2 } from "@grucloud/aws-client-resource-explorer-2";
 import * as v3 from "@grucloud/aws-client-resource-explorer-2/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: resourceExplorer2,
+  client: byName(bindings)(resourceExplorer2),
   sdk,
   name: "ResourceExplorer2Client",
   model,

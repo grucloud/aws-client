@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-device-farm";
-import { deviceFarm } from "@grucloud/aws-client-device-farm/all";
+import { deviceFarm } from "@grucloud/aws-client-device-farm";
 import * as v3 from "@grucloud/aws-client-device-farm/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: deviceFarm, sdk, name: "DeviceFarmClient" };
+const options = {
+  client: byName(bindings)(deviceFarm),
+  sdk,
+  name: "DeviceFarmClient",
+};
 
 test("DeviceFarm sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

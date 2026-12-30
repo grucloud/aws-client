@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-memorydb";
-import { memorydb } from "@grucloud/aws-client-memorydb/all";
+import { memorydb } from "@grucloud/aws-client-memorydb";
 import * as v3 from "@grucloud/aws-client-memorydb/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: memorydb, sdk, name: "MemoryDBClient" };
+const options = {
+  client: byName(bindings)(memorydb),
+  sdk,
+  name: "MemoryDBClient",
+};
 
 test("MemoryDB sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

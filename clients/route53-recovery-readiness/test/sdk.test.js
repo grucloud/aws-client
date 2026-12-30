@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-route53-recovery-readiness";
-import { route53RecoveryReadiness } from "@grucloud/aws-client-route53-recovery-readiness/all";
+import { route53RecoveryReadiness } from "@grucloud/aws-client-route53-recovery-readiness";
 import * as v3 from "@grucloud/aws-client-route53-recovery-readiness/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: route53RecoveryReadiness,
+  client: byName(bindings)(route53RecoveryReadiness),
   sdk,
   name: "Route53RecoveryReadinessClient",
   model,

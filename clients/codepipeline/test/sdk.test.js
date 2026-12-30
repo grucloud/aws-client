@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-codepipeline";
-import { codepipeline } from "@grucloud/aws-client-codepipeline/all";
+import { codepipeline } from "@grucloud/aws-client-codepipeline";
 import * as v3 from "@grucloud/aws-client-codepipeline/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: codepipeline, sdk, name: "CodePipelineClient" };
+const options = {
+  client: byName(bindings)(codepipeline),
+  sdk,
+  name: "CodePipelineClient",
+};
 
 test("CodePipeline sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

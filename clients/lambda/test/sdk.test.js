@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-lambda";
-import { lambda } from "@grucloud/aws-client-lambda/all";
+import { lambda } from "@grucloud/aws-client-lambda";
 import * as v3 from "@grucloud/aws-client-lambda/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOne,
@@ -16,7 +16,12 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 
 const model = toModel(bindings);
 
-const options = { client: lambda, sdk, name: "LambdaClient", model };
+const options = {
+  client: byName(bindings)(lambda),
+  sdk,
+  name: "LambdaClient",
+  model,
+};
 
 test("Lambda sends and decodes every operation as the AWS SDK does", () =>
   compareOperations(options));

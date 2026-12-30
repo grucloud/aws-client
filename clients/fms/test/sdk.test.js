@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-fms";
-import { fms } from "@grucloud/aws-client-fms/all";
+import { fms } from "@grucloud/aws-client-fms";
 import * as v3 from "@grucloud/aws-client-fms/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: fms, sdk, name: "FMSClient" };
+const options = { client: byName(bindings)(fms), sdk, name: "FMSClient" };
 
 test("FMS sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-cloudwatch-logs";
-import { cloudwatchLogs } from "@grucloud/aws-client-cloudwatch-logs/all";
+import { cloudwatchLogs } from "@grucloud/aws-client-cloudwatch-logs";
 import * as v3 from "@grucloud/aws-client-cloudwatch-logs/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: cloudwatchLogs, sdk, name: "CloudWatchLogsClient" };
+const options = {
+  client: byName(bindings)(cloudwatchLogs),
+  sdk,
+  name: "CloudWatchLogsClient",
+};
 
 test("CloudWatch Logs sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

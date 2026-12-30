@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-apigatewaymanagementapi";
-import { apigatewaymanagementapi } from "@grucloud/aws-client-apigatewaymanagementapi/all";
+import { apigatewaymanagementapi } from "@grucloud/aws-client-apigatewaymanagementapi";
 import * as v3 from "@grucloud/aws-client-apigatewaymanagementapi/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: apigatewaymanagementapi,
+  client: byName(bindings)(apigatewaymanagementapi),
   sdk,
   name: "ApiGatewayManagementApiClient",
   model,

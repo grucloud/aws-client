@@ -16,15 +16,13 @@
   "main": "./storage-gateway.js",
   "exports": {
     ".": "./storage-gateway.js",
-    "./v3": "./v3.js",
-    "./all": "./all.js"
+    "./v3": "./v3.js"
   },
   "files": [
     "storage-gateway.js",
     "NOTICE",
     "v3.js",
     "v3.d.ts",
-    "all.js",
     "operations.js",
     "enums.js"
   ],

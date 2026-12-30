@@ -1,8 +1,8 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-sns";
-import { sns } from "@grucloud/aws-client-sns/all";
+import { sns } from "@grucloud/aws-client-sns";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: sns, sdk, name: "SNSClient" };
+const options = { client: byName(bindings)(sns), sdk, name: "SNSClient" };
 
 test("SNS sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

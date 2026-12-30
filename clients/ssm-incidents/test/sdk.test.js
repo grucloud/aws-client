@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-ssm-incidents";
-import { ssmIncidents } from "@grucloud/aws-client-ssm-incidents/all";
+import { ssmIncidents } from "@grucloud/aws-client-ssm-incidents";
 import * as v3 from "@grucloud/aws-client-ssm-incidents/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: ssmIncidents,
+  client: byName(bindings)(ssmIncidents),
   sdk,
   name: "SSMIncidentsClient",
   model,

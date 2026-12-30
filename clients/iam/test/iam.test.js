@@ -1,6 +1,11 @@
 import test from "node:test";
 import { pipe, all, applyTo, get, forEach } from "riocuru";
-import { iam } from "@grucloud/aws-client-iam/all";
+import {
+  iam,
+  GetAccountSummary,
+  GetCredentialReport,
+  ListUsers,
+} from "@grucloud/aws-client-iam";
 import { config, expect, mock } from "../../../test/mock.js";
 
 const report = iam({
@@ -15,7 +20,7 @@ const report = iam({
 
 test("IAM global endpoint, signing region and binary data", () =>
   pipe(
-    "GetCredentialReport",
+    GetCredentialReport,
     report,
     get("Content"),
     expect(new Uint8Array([97])),
@@ -38,7 +43,7 @@ const listUsers = iam({
 
 test("IAM ListUsers preserves pagination tokens and decodes users", () =>
   pipe(
-    "ListUsers",
+    ListUsers,
     (action) => listUsers(action, { MaxItems: 1, Marker: "a+b" }),
     expect({
       Users: [{ UserName: "alice" }],
@@ -50,7 +55,7 @@ test("IAM ListUsers preserves pagination tokens and decodes users", () =>
 
 test("IAM GetAccountSummary decodes the numbers of a map", () =>
   pipe(
-    "GetAccountSummary",
+    GetAccountSummary,
     iam({
       ...config,
       fetch: () =>
@@ -74,7 +79,7 @@ const listsIn = pipe(
   all({ region: get("region"), fetch: mockListUsers }),
   (options) => ({ ...config, ...options }),
   iam,
-  applyTo("ListUsers"),
+  applyTo(ListUsers),
 );
 
 // From the endpoint tests of the Smithy model

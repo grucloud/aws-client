@@ -16,13 +16,11 @@
   "main": "./ec2.js",
   "exports": {
     ".": "./ec2.js",
-    "./all": "./all.js",
     "./v3": "./v3.js"
   },
   "files": [
     "ec2.js",
     "NOTICE",
-    "all.js",
     "operations.js",
     "enums.js",
     "v3.js",

@@ -16,15 +16,13 @@
   "main": "./database-migration-service.js",
   "exports": {
     ".": "./database-migration-service.js",
-    "./v3": "./v3.js",
-    "./all": "./all.js"
+    "./v3": "./v3.js"
   },
   "files": [
     "database-migration-service.js",
     "NOTICE",
     "v3.js",
     "v3.d.ts",
-    "all.js",
     "operations.js",
     "enums.js"
   ],

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-codecommit";
-import { codecommit } from "@grucloud/aws-client-codecommit/all";
+import { codecommit } from "@grucloud/aws-client-codecommit";
 import * as v3 from "@grucloud/aws-client-codecommit/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,11 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: codecommit, sdk, name: "CodeCommitClient" };
+const options = {
+  client: byName(bindings)(codecommit),
+  sdk,
+  name: "CodeCommitClient",
+};
 
 test("CodeCommit sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

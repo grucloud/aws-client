@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-xray";
-import { xray } from "@grucloud/aws-client-xray/all";
+import { xray } from "@grucloud/aws-client-xray";
 import * as v3 from "@grucloud/aws-client-xray/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareErrors,
   compareOperations,
@@ -17,7 +17,7 @@ import {
 
 const model = toModel(bindings);
 
-const options = { client: xray, sdk, name: "XRayClient" };
+const options = { client: byName(bindings)(xray), sdk, name: "XRayClient" };
 
 test("X-Ray sends and decodes every operation as the AWS SDK does", () =>
   compareOperations({ ...options, model }));

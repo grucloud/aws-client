@@ -1,9 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pipe, tap, applyTo, get, map, callProp, reject } from "riocuru";
-import { sns, operations } from "@grucloud/aws-client-sns/all";
-import { sns as namedSns } from "@grucloud/aws-client-sns";
+import { pipe, tap, applyTo, get, keys, map, callProp, reject } from "riocuru";
+import * as bindings from "@grucloud/aws-client-sns";
+import * as operations from "../operations.js";
 import { SNS, SNSClient, ListTopicsCommand } from "@grucloud/aws-client-sns/v3";
+import { byName, toModel } from "../../../test/model.js";
+
+const sns = byName(bindings)(bindings.sns);
 
 const credentials = { accessKeyId: "TEST", secretAccessKey: "secret" };
 
@@ -40,7 +43,9 @@ const run = (action) => (content) =>
 
 test("all 42 operations accept an AWS Query envelope", () =>
   pipe(
-    operations,
+    toModel(operations),
+    get("operations"),
+    keys,
     tap((list) => assert.equal(list.length, 42)),
     map((action) => pipe("", run(action), expect({ $metadata: metadata }))),
   ));
@@ -350,9 +355,9 @@ test("the missing values of a map are not sent", () =>
     },
   }));
 
-test("a name without the /all entry point tells what to do", () =>
-  assert.rejects(pipe("ListTopics", namedSns(base)), {
+test("a name instead of an operation tells what to do", () =>
+  assert.rejects(pipe("ListTopics", bindings.sns(base)), {
     name: "TypeError",
     message:
-      "Unknown sns action: ListTopics. Import the operation from @grucloud/aws-client-sns, or use its name with @grucloud/aws-client-sns/all.",
+      "Unknown sns action: ListTopics. Import the operation from @grucloud/aws-client-sns.",
   }));

@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-detective";
-import { detective } from "@grucloud/aws-client-detective/all";
+import { detective } from "@grucloud/aws-client-detective";
 import * as v3 from "@grucloud/aws-client-detective/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: detective,
+  client: byName(bindings)(detective),
   sdk,
   name: "DetectiveClient",
   model,

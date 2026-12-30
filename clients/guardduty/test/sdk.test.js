@@ -1,9 +1,9 @@
 import test from "node:test";
 import * as sdk from "@aws-sdk/client-guardduty";
-import { guardduty } from "@grucloud/aws-client-guardduty/all";
+import { guardduty } from "@grucloud/aws-client-guardduty";
 import * as v3 from "@grucloud/aws-client-guardduty/v3";
 import * as bindings from "../operations.js";
-import { toModel } from "../../../test/model.js";
+import { byName, toModel } from "../../../test/model.js";
 import {
   compareEmpty,
   compareOperations,
@@ -15,7 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const model = toModel(bindings);
 
 const options = {
-  client: guardduty,
+  client: byName(bindings)(guardduty),
   sdk,
   name: "GuardDutyClient",
   model,

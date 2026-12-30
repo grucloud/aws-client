@@ -18,8 +18,4 @@ export default [
       EXPRESSIONS.map((name) => ["riocuru/" + name, "off"]),
     ),
   },
-  {
-    files: ["clients/*/all.js"],
-    rules: { "riocuru/prefer-keys-values": "off" },
-  },
 ];
