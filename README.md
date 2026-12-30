@@ -106,6 +106,14 @@ await new SNS({}).listTopics({});
 await new SNSClient({}).send(new ListTopicsCommand({}));
 ```
 
+With a bundler, an alias avoids changing the imports. For example, with esbuild:
+
+```sh
+esbuild app.js --bundle --platform=node --alias:@aws-sdk/client-sns=@grucloud/aws-client-sns/v3
+```
+
+An alias of npm, `npm:@grucloud/aws-client-sns`, does not work: it gives the function API, not `/v3`.
+
 See [the v3 entry point](V3.md) for the configuration, credentials, retries, HTTP handlers, S3, pages, waiters and middleware.
 
 The types of TypeScript are in another package, for the `v3` entry points, and `document` and `util` of DynamoDB. See
