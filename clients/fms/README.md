@@ -20,8 +20,5 @@ const { PolicyList } = await client(ListPolicies);
 Pass an input object as the second argument. You can also supply an async
 credentials provider. Pagination and retries are managed by the caller.
 
-For string action names and the full `operations` list, import from
-`@grucloud/aws-client-fms/all`. This includes the full schema.
-
 To replace `@aws-sdk/client-fms`, import `FMS`, `FMSClient` and the commands from
 `@grucloud/aws-client-fms/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

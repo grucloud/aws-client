@@ -27,6 +27,5 @@ await send(PostToConnection, {
 ```
 
 Use `GetConnection` to inspect a connection or `DeleteConnection` to close it.
-Import from `@grucloud/aws-client-apigatewaymanagementapi/all` for string action
-names, or from `@grucloud/aws-client-apigatewaymanagementapi/v3` for
+Import from `@grucloud/aws-client-apigatewaymanagementapi/v3` for
 `ApiGatewayManagementApiClient` and the SDK-style commands.

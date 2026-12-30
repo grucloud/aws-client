@@ -42,8 +42,5 @@ Differences with the AWS SDK:
 
 As in the AWS SDK, the URL ends with `amazonaws.com` in all the partitions: in China, pass your own `PreSignedUrl`.
 
-For string action names and the full `operations` list, import from
-`@grucloud/aws-client-rds/all`. This includes the full schema.
-
 To replace `@aws-sdk/client-rds`, import `RDS`, `RDSClient` and the commands from
 `@grucloud/aws-client-rds/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

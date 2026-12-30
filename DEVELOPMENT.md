@@ -1,5 +1,8 @@
 # Development
 
+Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
+Shared signing, serialization, XML and JSON handling live in `src/`.
+
 Run `npm run compileBenchmark` to regenerate the [EC2 and S3 size benchmark](benchmark/README.md) for isolated install sizes,
 bundled examples and tree shaking results.
 

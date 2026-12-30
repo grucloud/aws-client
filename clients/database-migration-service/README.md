@@ -23,8 +23,5 @@ const { AccountQuotas } = await client(DescribeAccountAttributes);
 Pass an input object as the second argument. You can also supply an async
 credentials provider. Pagination and retries are managed by the caller.
 
-For string action names and the full `operations` list, import from
-`@grucloud/aws-client-database-migration-service/all`. This includes the full schema.
-
 To replace `@aws-sdk/client-database-migration-service`, import `DatabaseMigrationService`, `DatabaseMigrationServiceClient` and the commands from
 `@grucloud/aws-client-database-migration-service/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

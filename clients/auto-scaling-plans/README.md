@@ -23,8 +23,5 @@ const { ScalingPlans } = await client(DescribeScalingPlans);
 Pass an input object as the second argument. You can also supply an async
 credentials provider. Pagination and retries are managed by the caller.
 
-For string action names and the full `operations` list, import from
-`@grucloud/aws-client-auto-scaling-plans/all`. This includes the full schema.
-
 To replace `@aws-sdk/client-auto-scaling-plans`, import `AutoScalingPlans`, `AutoScalingPlansClient` and the commands from
 `@grucloud/aws-client-auto-scaling-plans/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

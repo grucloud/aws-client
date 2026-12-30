@@ -32,8 +32,5 @@ This client only sends what it is given:
 - `PresignedUrl` is needed by `CopySnapshot` to copy an encrypted snapshot.
   The AWS SDK generates it. Here, the caller must sign and pass it.
 
-For string action names and the full `operations` list, import from
-`@grucloud/aws-client-ec2/all`. This includes the full schema.
-
 To replace `@aws-sdk/client-ec2`, import `EC2`, `EC2Client` and the commands from
 `@grucloud/aws-client-ec2/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

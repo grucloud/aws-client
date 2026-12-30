@@ -137,8 +137,5 @@ These ones may be a surprise, and are the same as in the AWS SDK:
 
 Access points and S3 Object Lambda (`WriteGetObjectResponse`) are not supported.
 
-For string action names and the full `operations` list, import from
-`@grucloud/aws-client-s3/all`. This includes the full schema.
-
 To replace `@aws-sdk/client-s3`, import `S3`, `S3Client` and the commands from
 `@grucloud/aws-client-s3/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

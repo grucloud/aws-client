@@ -41,8 +41,5 @@ To change a distribution, `UpdateDistribution` needs the whole `DistributionConf
   the region of the client.
 - An error does not have the attribute `xmlns` of the answer.
 
-For string action names and the full `operations` list, import from
-`@grucloud/aws-client-cloudfront/all`. This includes the full schema.
-
 To replace `@aws-sdk/client-cloudfront`, import `CloudFront`, `CloudFrontClient` and the commands from
 `@grucloud/aws-client-cloudfront/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

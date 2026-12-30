@@ -36,8 +36,5 @@ await client(CreateSecret, {
 });
 ```
 
-For string action names and the full `operations` list, import from
-`@grucloud/aws-client-secrets-manager/all`. This includes the full schema.
-
 To replace `@aws-sdk/client-secrets-manager`, import `SecretsManager`, `SecretsManagerClient` and the commands from
 `@grucloud/aws-client-secrets-manager/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

@@ -61,8 +61,5 @@ const result = await client(GetCallerIdentity);
 The client keeps the credentials until 5 minutes before their `expiration`, so
 it does not call STS for each request.
 
-For string action names and the full `operations` list, import from
-`@grucloud/aws-client-sts/all`. This includes the full schema.
-
 To replace `@aws-sdk/client-sts`, import `STS`, `STSClient` and the commands from
 `@grucloud/aws-client-sts/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

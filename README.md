@@ -1,19 +1,30 @@
 # aws-client
 
 AWS clients built with riocuru, native fetch, Web Crypto and saxes.
-Tested on Node.js 26. Each service is an independent npm workspace package.
+Each service is an independent npm workspace package.
 Installing one client includes its schema and the shared `@grucloud/aws-client-core` runtime.
-The workspace root is private.
 
 [Supported services](SERVICES.md) lists each package, its factory, operation count and protocol.
 
-Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
-Shared signing, serialization, XML and JSON handling live in `src/`.
-
 The name of a package ends as the one of the AWS SDK: `@aws-sdk/client-route-53` is `@grucloud/aws-client-route-53`.
 
+Each client has two entry points:
+
+| Import                        | Call                                   | Use it to                                                                               |
+| ----------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------- |
+| `@grucloud/aws-client-sns`    | `client(ListTopics)`                   | [Import only the operations you use](#function-api). Bundlers can discard the others.   |
+| `@grucloud/aws-client-sns/v3` | `client.send(new ListTopicsCommand())` | [Replace the AWS SDK v3](#replace-the-aws-sdk) in existing code, with the same classes. |
+
+## Function API
+
+```sh
+npm install @grucloud/aws-client-sns
+```
+
+Requires Node.js 26 or later.
+
 ```js
-import { sns, ListTopics } from "@grucloud/aws-client-sns";
+import { sns, ListTopics, GetTopicAttributes } from "@grucloud/aws-client-sns";
 
 const config = {
   region: "us-east-1",
@@ -24,37 +35,32 @@ const config = {
   },
 };
 const client = sns(config);
-const { Topics, NextToken } = await client(ListTopics);
+const { Topics } = await client(ListTopics);
+const { Attributes } = await client(
+  GetTopicAttributes,
+  { TopicArn: Topics[0].TopicArn },
+  { abortSignal: AbortSignal.timeout(5000) },
+);
 ```
 
-### Named operations
+The arguments are the operation, its input and the options. The last two are optional.
+Bundlers can discard the operations you do not import. `s3Presigner` is called the same way.
 
-Import each operation you use and pass it as the first argument.
-The same convention applies to `s3Presigner`. Bundlers can discard unused
-operation descriptors and the shared shapes they alone reference.
-
-To call an operation by its name, add `/all` to the service import.
-This entry point includes all operations and exports their names as a frozen array.
-
-```js
-import { sns, operations } from "@grucloud/aws-client-sns/all";
-
-const client = sns(config);
-await client("ListTopics");
-```
-
-The errors have the names of the AWS SDK. `error.Code` is the code that AWS answers, which may differ:
-`NoSuchEntity` for a `NoSuchEntityException` of IAM.
+### Input values
 
 A field of type timestamp takes a `Date`. A binary field takes bytes or text,
 not base64: the client encodes it. Invalid input is refused before any request.
 
+### Errors
+
+The errors have the names of the AWS SDK. `error.Code` is the code that AWS answers, which may differ:
+`NoSuchEntity` for a `NoSuchEntityException` of IAM.
+
+### Region and credentials
+
 Use a credentials object or an async provider. When the provider returns an
 `expiration`, a `Date` or an ISO string, the client keeps the credentials until 5
-minutes before. Otherwise, it calls the provider for each request. Pass an optional
-third argument `{ abortSignal }`. For local testing, supply a trusted endpoint
-origin or a custom fetch implementation. Each request sends credentials-related
-headers to that endpoint. Use HTTPS outside local tests.
+minutes before. Otherwise, it calls the provider for each request.
 
 To use the profiles of `~/.aws`, see [@grucloud/credential-providers](credential-providers/README.md)
 and [@grucloud/node-config-provider](node-config-provider/README.md):
@@ -74,6 +80,13 @@ const credentials = fromIni(options);
 
 const client = sns({ region, credentials });
 ```
+
+### Local testing
+
+Supply a trusted `endpoint` origin or a custom `fetch` implementation. Each request sends
+credentials-related headers to that endpoint. Use HTTPS outside local tests.
+
+## HTTP handlers for the AWS SDK
 
 For the clients of the AWS SDK, [@grucloud/node-http-handler](node-http-handler/README.md)
 has a `NodeHttp2Handler`, and a `NodeHttpHandler` with a connection timeout and a limit of connections. It also gives the error of

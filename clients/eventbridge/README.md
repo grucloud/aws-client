@@ -23,8 +23,5 @@ const { ApiDestinations } = await client(ListApiDestinations);
 Pass an input object as the second argument. You can also supply an async
 credentials provider. Pagination and retries are managed by the caller.
 
-For string action names and the full `operations` list, import from
-`@grucloud/aws-client-eventbridge/all`. This includes the full schema.
-
 To replace `@aws-sdk/client-eventbridge`, import `EventBridge`, `EventBridgeClient` and the commands from
 `@grucloud/aws-client-eventbridge/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).

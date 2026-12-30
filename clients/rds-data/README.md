@@ -26,5 +26,4 @@ const { records } = await send(ExecuteStatement, {
 
 For a transaction, pass the `transactionId` returned by `BeginTransaction` to
 each statement and then to `CommitTransaction` or `RollbackTransaction`.
-Import from `@grucloud/aws-client-rds-data/all` for string action names, or
-from `@grucloud/aws-client-rds-data/v3` for `RDSDataClient` and SDK-style commands.
+Import from `@grucloud/aws-client-rds-data/v3` for `RDSDataClient` and SDK-style commands.
