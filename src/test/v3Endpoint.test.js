@@ -25,7 +25,7 @@ import * as dynamodb from "@grucloud/aws-client-dynamodb/v3";
 import * as lambda from "@grucloud/aws-client-lambda/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import * as sns from "@grucloud/aws-client-sns/v3";
-import { config, expect } from "../../test/mock.js";
+import { config, expect, withLibrary } from "../../test/mock.js";
 
 // The endpoints of our clients are the ones of the AWS SDK.
 
@@ -78,7 +78,7 @@ const urlOf = pipe(requestOf, toText);
 const same = ({ libraries, ...context }) =>
   pipe(
     libraries,
-    map((library) => urlOf({ ...context, library })),
+    map(pipe(withLibrary(context), urlOf)),
     ([ours, theirs]) => assert.equal(ours, theirs),
   );
 
@@ -229,7 +229,6 @@ const sameEach = (endpoint) =>
       options: { ...style, endpoint },
     })),
     map(same),
-    (checks) => Promise.all(checks),
   );
 
 const WITH_AND_WITHOUT_SLASH = [

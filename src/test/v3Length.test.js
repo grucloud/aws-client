@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { assign, forEach, get, map, noop, pipe, tap, tryCatch } from "riocuru";
 import * as ours from "@grucloud/aws-client-s3/v3";
 import { addTo, createHandler } from "../../test/answer.js";
-import { config, expect } from "../../test/mock.js";
+import { config, expect, withLibrary } from "../../test/mock.js";
 
 // A requestHandler gets the header content-length, as with the AWS SDK.
 
@@ -67,7 +67,7 @@ const compare = (context) =>
   pipe(
     context,
     load,
-    map((library) => observe({ ...context, library })),
+    map(pipe(withLibrary(context), observe)),
     ([actual, expected]) =>
       assert.equal(actual, expected, JSON.stringify(context)),
   );

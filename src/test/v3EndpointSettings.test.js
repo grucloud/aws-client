@@ -25,7 +25,7 @@ import {
   replace,
 } from "riocuru";
 import { regions } from "../../test/sdk.js";
-import { config, expect } from "../../test/mock.js";
+import { config, expect, withLibrary } from "../../test/mock.js";
 
 // useFipsEndpoint, useDualstackEndpoint and useAccelerateEndpoint, compared with the AWS SDK
 
@@ -397,7 +397,7 @@ const compare = ({ service, ...context }) =>
   pipe(
     service,
     load,
-    map((library) => observe({ ...context, library })),
+    map(pipe(withLibrary(context), observe)),
     tap(([ours, theirs]) =>
       assert.deepEqual(ours, theirs, JSON.stringify(context)),
     ),

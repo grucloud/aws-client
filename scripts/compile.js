@@ -443,7 +443,6 @@ const saveCompiled = ({ service, raw, data }) =>
     }),
     Object.entries,
     map(([file, source]) => writeFile(new URL(file, clients), source)),
-    (files) => Promise.all(files),
   );
 
 const compileModels = pipe(select, map(build), map(saveCompiled));

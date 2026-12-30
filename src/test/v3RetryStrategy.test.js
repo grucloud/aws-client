@@ -46,7 +46,7 @@ import * as sdkSns from "@aws-sdk/client-sns";
 import * as dynamodb from "@grucloud/aws-client-dynamodb/v3";
 import * as s3 from "@grucloud/aws-client-s3/v3";
 import * as sns from "@grucloud/aws-client-sns/v3";
-import { config, expect } from "../../test/mock.js";
+import { config, expect, withLibrary } from "../../test/mock.js";
 import { createRateLimiter } from "../v3RateLimiter.js";
 
 const VARIABLES = ["AWS_RETRY_MODE", "AWS_PROFILE"];
@@ -122,10 +122,7 @@ const observe = pipe(
 );
 
 const observeBoth = ({ libraries, ...context }) =>
-  pipe(
-    libraries,
-    map((library) => observe({ ...context, library })),
-  );
+  pipe(libraries, map(pipe(withLibrary(context), observe)));
 
 const alwaysDown = () => DOWN;
 

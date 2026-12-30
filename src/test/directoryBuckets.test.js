@@ -28,7 +28,7 @@ import {
   s3Presigner,
 } from "@grucloud/aws-client-s3";
 import * as v3 from "@grucloud/aws-client-s3/v3";
-import { config, expect } from "../../test/mock.js";
+import { config, expect, withLibrary } from "../../test/mock.js";
 
 // The requests for the directory buckets, compared with the ones of the AWS SDK
 
@@ -153,7 +153,7 @@ const run = ({ commands, ...options }) =>
 const compare = (options) =>
   pipe(
     [v3, sdk],
-    map((library) => run({ ...options, library })),
+    map(pipe(withLibrary(options), run)),
     ([ours, theirs]) => assert.deepEqual(ours, theirs),
   );
 

@@ -23,7 +23,7 @@ import {
 import * as sdk from "@aws-sdk/client-s3";
 import * as ours from "@grucloud/aws-client-s3/v3";
 import { createHandler, send } from "../../test/answer.js";
-import { config, expect } from "../../test/mock.js";
+import { config, expect, withLibrary } from "../../test/mock.js";
 
 // A function of the configuration may give another value to the next request.
 
@@ -104,7 +104,7 @@ const observe = pipe(
 const compare = (context) =>
   pipe(
     [ours, sdk],
-    map((library) => observe({ ...context, library })),
+    map(pipe(withLibrary(context), observe)),
     tap(([actual, expected]) =>
       assert.deepEqual(actual, expected, JSON.stringify(context)),
     ),

@@ -27,7 +27,7 @@ import {
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-s3";
 import * as own from "@grucloud/aws-client-s3/v3";
-import { config, expect } from "../../test/mock.js";
+import { config, expect, withLibrary } from "../../test/mock.js";
 import { withServer } from "../../test/server.js";
 
 const OBJECT = { Bucket: "b", Key: "k" };
@@ -79,7 +79,7 @@ const toComparable = pipe(
 const isSame = ({ expected, ...context }) =>
   pipe(
     LIBRARIES,
-    map((library) => requestsOf({ ...context, library })),
+    map(pipe(withLibrary(context), requestsOf)),
     map(toComparable),
     ([request, sdkRequest]) => {
       assert.deepEqual(request, sdkRequest);

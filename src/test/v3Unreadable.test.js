@@ -15,7 +15,7 @@ import {
   tryCatch,
 } from "riocuru";
 import { createHandler } from "../../test/answer.js";
-import { config } from "../../test/mock.js";
+import { config, withLibrary } from "../../test/mock.js";
 
 // A proxy or a load balancer may answer something else than AWS: the error is the one of the
 // parser, and not an exception of the service.
@@ -89,7 +89,7 @@ const compare = (context) =>
   pipe(
     context,
     load,
-    map((library) => observe({ ...context, library })),
+    map(pipe(withLibrary(context), observe)),
     ([actual, expected]) =>
       assert.deepEqual(actual, expected, JSON.stringify(context)),
   );
@@ -110,21 +110,22 @@ describe("an answer which cannot be read has the error of the AWS SDK", () =>
     ),
   ));
 
-const fail = pipe(
-  assign({ library: pipe(load, first), requests: () => [] }),
-  tryCatch(
-    ({ library, name, action, input = {}, requests, body }) =>
-      new library[name + "Client"]({
-        ...config,
-        requestHandler: createHandler({ requests, body }),
-      }).send(new library[action + "Command"](input)),
-    get("$response.body"),
-  ),
-);
+const fail = (body) =>
+  pipe(
+    assign({ body, library: pipe(load, first), requests: () => [] }),
+    tryCatch(
+      ({ library, name, action, input = {}, requests, body }) =>
+        new library[name + "Client"]({
+          ...config,
+          requestHandler: createHandler({ requests, body }),
+        }).send(new library[action + "Command"](input)),
+      get("$response.body"),
+    ),
+  );
 
 test("the text of the answer is in $response", () =>
   pipe(
     SERVICES,
-    map((service) => fail({ ...service, body: "<a" })),
+    map(fail("<a")),
     forEach((text) => assert.equal(text, "<a")),
   ));

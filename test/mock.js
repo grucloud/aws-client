@@ -6,6 +6,8 @@ export const config = {
   credentials: { accessKeyId: "TEST", secretAccessKey: "secret" },
 };
 
+export const withLibrary = (context) => (library) => ({ ...context, library });
+
 export const expect = (expected) => (value) =>
   assert.deepEqual(value, expected);
 
