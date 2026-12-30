@@ -1148,7 +1148,7 @@ export const InvokeAsync = {
   action: "InvokeAsync",
   schema: {
     http: ["POST", "/2014-11-13/functions/{FunctionName}/invoke-async"],
-    input: { payload: ["InvokeArgs", 4] },
+    input: { payload: ["InvokeArgs", 4, "stream"] },
     output: { status: "Status" },
   },
 };
