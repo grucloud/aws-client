@@ -4,7 +4,34 @@ Run the commands from the workspace root. For a package that has never been
 published, follow [First publication](#first-publication) before enabling
 [trusted publishing](#trusted-publishing).
 
-## Release existing packages
+## Release changed packages
+
+Preview a release from the workspace root.
+
+```sh
+npm run release:patch -- --dry-run
+npm run release:minor -- --dry-run
+npm run release:major -- --dry-run
+```
+
+The preview compares committed files at HEAD with the nearest reachable
+`v*` release tag. It checks each workspace's published files and package
+manifest. Root tooling and test-only edits do not trigger releases. The preview
+does not run checks, write files, contact npm or push to GitHub.
+
+The requested bump applies independently to the tag and each changed
+package. If a dependency range excludes a new workspace version, the script
+updates it and gives otherwise unchanged dependents a patch bump. Peer ranges
+retain earlier compatible versions. A minor bump to the shared types package
+can therefore trigger patches across all clients.
+
+To release, start on a clean, up-to-date `main` with tags fetched and omit
+`-- --dry-run`. For example, `npm run release:minor` runs lint and coverage,
+updates manifests and the lockfile, commits, tags and pushes the branch and
+tag atomically to origin. GitHub Actions then publishes pending packages.
+If the push fails, the commit and tag remain local.
+
+## Release existing packages manually
 
 1. Bump each changed package, including `@grucloud/aws-client-types` when its
    declarations change. Update dependent version ranges as needed. For example,

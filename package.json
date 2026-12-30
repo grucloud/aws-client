@@ -13,6 +13,9 @@
     "download": "node scripts/download.js",
     "compile": "node scripts/compile.js",
     "update:aws-sdk": "npm install -D -E $(node -p 'Object.keys(require(\"./package.json\").devDependencies).filter(name => name.startsWith(\"@aws-sdk/\")).map(name => name + \"@latest\").join(\" \")')",
+    "release:patch": "node scripts/release.js patch",
+    "release:minor": "node scripts/release.js minor",
+    "release:major": "node scripts/release.js major",
     "release:publish": "node scripts/publish.js",
     "release:trust": "node scripts/trust.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-include='credential-providers/*.js' --test-coverage-include='node-config-provider/*.js' --test-coverage-include='node-http-handler/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 '**/*.test.js'",
@@ -196,6 +199,7 @@
     "eslint-plugin-riocuru": "0.69.0",
     "prettier": "^3.3.3",
     "riocuru": "0.21.0",
+    "semver": "7.8.6",
     "typescript": "7.1.2"
   },
   "workspaces": [
