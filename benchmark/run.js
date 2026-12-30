@@ -13,6 +13,8 @@ import { basename, join, resolve } from "node:path";
 import { promisify, styleText } from "node:util";
 import { gzip } from "node:zlib";
 import { build } from "esbuild";
+import { run } from "../scripts/schema.js";
+export { version as esbuildVersion } from "esbuild";
 import {
   all,
   and,
@@ -161,8 +163,8 @@ const describeOperations = pipe(
     expected: ({ service }) => pipe(EXPECTED, get([service])),
   }),
   checkRetained,
-  ({ retained, names, bytes }) =>
-    `${retained.length}/${names.length} operations (${bytes} B)`,
+  ({ found, retained, names, bytes }) =>
+    `${found} (${retained.length}/${names.length} operations, ${bytes} B)`,
 );
 
 const isCommand = (service) =>
@@ -325,7 +327,7 @@ const emphasize = switchCase(
   (label) => `**${label}**`,
 );
 
-const comparison = (field) =>
+export const comparison = (highlight) => (field) =>
   pipe(
     ([local, aws]) => (local[field] / aws[field] - 1) * 100,
     switchCase(
@@ -333,16 +335,16 @@ const comparison = (field) =>
       "about equal",
       lt(0),
       (percent) => `${percent.toFixed(1)}% larger`,
-      pipe((percent) => `${(-percent).toFixed(1)}% smaller`, emphasize),
+      pipe((percent) => `${(-percent).toFixed(1)}% smaller`, highlight),
     ),
   );
 
 const describeSavings = pipe(
   all({
     service: pipe(get("0.service"), toUpperCase),
-    disk: comparison("disk"),
-    on: comparison("on"),
-    gzip: comparison("gzip"),
+    disk: comparison(emphasize)("disk"),
+    on: comparison(emphasize)("on"),
+    gzip: comparison(emphasize)("gzip"),
   }),
   ({ service, disk, on, gzip }) =>
     `${service}  Installed ${disk}  Bundle ${on}  Gzip ${gzip}`,
@@ -361,9 +363,12 @@ const report = (results) =>
     tap(console.table),
   );
 
-pipe(
-  SERVICES,
-  // One at a time: a failure would stop the other ones before they remove their directory.
-  map.series(measureBoth),
-  report,
-);
+export const benchmark = () =>
+  pipe(
+    SERVICES,
+    // One at a time: a failure would stop the other ones before they remove their directory.
+    map.series(measureBoth),
+    tap(report),
+  );
+
+run({ main: import.meta.main, command: benchmark });

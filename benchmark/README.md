@@ -1,28 +1,50 @@
 # EC2 and S3 client sizes
 
-| Service | Size in bytes |  GruCloud | AWS SDK v3 |   GruCloud vs AWS |
-| ------- | ------------- | --------: | ---------: | ----------------: |
-| EC2     | Installed     | 1,346,020 | 24,517,198 | **94.5% smaller** |
-| EC2     | Bundled       |    76,502 |    902,105 | **91.5% smaller** |
-| EC2     | Gzipped       |    25,299 |    242,829 | **89.6% smaller** |
-| S3      | Installed     |   644,245 |  8,574,674 | **92.5% smaller** |
-| S3      | Bundled       |    73,943 |    432,912 | **82.9% smaller** |
-| S3      | Gzipped       |    24,777 |    133,060 | **81.4% smaller** |
+| Service | Size in bytes | GruCloud | AWS SDK v3 | GruCloud vs AWS |
+| --- | --- | ---: | ---: | ---: |
+| EC2 | Installed | 1,385,627 | 24,885,682 | **94.4% smaller** |
+| EC2 | Bundled | 81,472 | 917,789 | **91.1% smaller** |
+| EC2 | Gzipped | 26,956 | 248,157 | **89.1% smaller** |
+| S3 | Installed | 684,140 | 8,858,998 | **92.3% smaller** |
+| S3 | Bundled | 78,882 | 448,090 | **82.4% smaller** |
+| S3 | Gzipped | 26,444 | 138,678 | **80.9% smaller** |
 
-Tree shaking keeps the GruCloud operations of each example. The EC2 bundle retains
-`DescribeInstances` (1 of 869), S3 retains `ListObjectsV2` and `CreateSession` (2 of 114), which its
-client needs for the directory buckets, as the one of the AWS SDK.
-The benchmark fails if another operation survives.
+## Tree shaking
+
+Each row compares the same minified example with esbuild tree shaking
+disabled and enabled. The percentage is relative to the disabled bundle.
+
+| Service | Client | Disabled | Enabled | Reduction |
+| --- | --- | ---: | ---: | ---: |
+| EC2 | GruCloud 0.2.2 | 411,743 B | 81,472 B | **80.2% smaller** |
+| EC2 | AWS SDK v3 3.1199.0 | 1,036,020 B | 917,789 B | **11.4% smaller** |
+| S3 | GruCloud 0.2.2 | 136,741 B | 78,882 B | **42.3% smaller** |
+| S3 | AWS SDK v3 3.1199.0 | 485,637 B | 448,090 B | **7.7% smaller** |
+
+### Retained operations
+
+| Service | GruCloud | AWS SDK v3 |
+| --- | --- | --- |
+| EC2 | DescribeInstances (1/869 operations, 7578 B) | DescribeInstances |
+| S3 | CreateSession, ListObjectsV2 (2/114 operations, 1787 B) | CreateSession, ListObjectsV2 |
+
+With tree shaking enabled, the runner checks GruCloud action names in the
+bundle and lists AWS SDK command modules that contribute bytes. The GruCloud
+byte count covers only operations.js. S3 needs `CreateSession` for directory
+buckets. The benchmark fails if the retained GruCloud operations change.
+
+Measured with Node 26.15.1, esbuild 0.28.2 and GruCloud core 0.1.7.
 
 ## Run the benchmark
 
-Run from the repository root with Node 26 and npm.
+From the repository root with Node 26 and npm, run:
 
 ```sh
-cd benchmark
-npm ci
-npm run bench
+npm run compileBenchmark
 ```
+
+This installs the benchmark tools, runs the examples and regenerates this file.
+For console output only, run `npm --prefix benchmark run bench` after setup.
 
 The benchmark packs the local core and clients, so changes to the compiled
 schemas are included without publishing. It installs each service and provider
@@ -34,5 +56,3 @@ Installed size counts regular files in `node_modules`, including dependencies.
 Bundle and gzip sizes use minified Node 26 CommonJS output with tree shaking
 enabled and ESM entries preferred. The runner also reports sizes with tree
 shaking disabled.
-
-Node 26.15.1, esbuild 0.28.2, GruCloud clients 0.2.1, core 0.1.5 and AWS SDK v3 3.1197.0.

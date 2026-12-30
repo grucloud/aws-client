@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "download": "node scripts/download.js",
     "compile": "node scripts/compile.js",
+    "compileBenchmark": "npm --prefix benchmark ci --no-audit --no-fund && node scripts/compileBenchmark.js",
     "update:aws-sdk": "npm install -D -E $(node -p 'Object.keys(require(\"./package.json\").devDependencies).filter(name => name.startsWith(\"@aws-sdk/\")).map(name => name + \"@latest\").join(\" \")')",
     "release:patch": "node scripts/release.js patch",
     "release:minor": "node scripts/release.js minor",

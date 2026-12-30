@@ -1,6 +1,6 @@
 # Development
 
-See the [EC2 and S3 size benchmark](benchmark/README.md) for isolated install sizes,
+Run `npm run compileBenchmark` to regenerate the [EC2 and S3 size benchmark](benchmark/README.md) for isolated install sizes,
 bundled examples and tree shaking results.
 
 Each client has its own `test/` directory. Run one suite with, for example,
