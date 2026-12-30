@@ -6,6 +6,11 @@ import {
   get,
   switchCase,
   map,
+  filter,
+  and,
+  not,
+  pluck,
+  isEmpty,
   reject,
   callProp,
   tap,
@@ -50,22 +55,46 @@ const saveSource = ({ service, raw }) =>
 
 const saveText = (file) => (text) => writeFile(file, text);
 
+const entry = ({ url, raw }) =>
+  url + "\nSource SHA-256: " + hash("sha256", raw);
+
+const pattern = ({ url }) =>
+  new RegExp(url.replaceAll(".", "\\.") + "\nSource SHA-256: [a-f0-9]{64}");
+
+const changed = (text) =>
+  and(
+    ({ match }) => match.test(text),
+    not(({ record }) => text.includes(record)),
+  );
+
+export const noticeChanges = (results) => (text) =>
+  pipe(
+    results,
+    map(assign({ record: entry, match: pattern })),
+    filter(changed(text)),
+    (updates) => ({
+      contents: updates.reduce(
+        (contents, { match, record }) => contents.replace(match, record),
+        text,
+      ),
+      services: pipe(updates, pluck("service")),
+    }),
+  );
+
+const report = switchCase(
+  isEmpty,
+  () => console.log("No schemas updated."),
+  (services) => console.log("Updated schemas: " + services.join(", ")),
+);
+
 const updateNotice = (results) =>
   pipe(
     notice,
     readText("utf8"),
-    (text) =>
-      results.reduce(
-        (contents, { url, raw }) =>
-          contents.replace(
-            new RegExp(
-              url.replaceAll(".", "\\.") + "\\nSource SHA-256: [a-f0-9]{64}",
-            ),
-            url + "\nSource SHA-256: " + hash("sha256", raw),
-          ),
-        text,
-      ),
-    saveText(notice),
+    noticeChanges(results),
+    tap(pipe(get("contents"), saveText(notice))),
+    get("services"),
+    report,
   );
 
 export const downloadModels = pipe(

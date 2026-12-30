@@ -36,6 +36,9 @@ npm run download  # Download all original Smithy models
 npm run compile   # Compile all local models offline
 ```
 
+Download lists services whose schema SHA-256 changed since the previous
+`NOTICE` snapshot, or prints `No schemas updated.`
+
 To update a single service, use `npm run download -- sns` followed by
 `npm run compile -- sns`.
 

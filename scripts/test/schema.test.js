@@ -1,9 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pipe, get, tap, size, unless, includes, prepend } from "riocuru";
+import {
+  callProp,
+  pipe,
+  get,
+  tap,
+  size,
+  unless,
+  includes,
+  prepend,
+} from "riocuru";
 import { select } from "../schema.js";
 import { build, compile } from "../compile.js";
-import { fetchModel, downloadModels } from "../download.js";
+import { fetchModel, downloadModels, noticeChanges } from "../download.js";
 
 const expect = (expected) => (value) => assert.deepEqual(value, expected);
 
@@ -589,4 +598,30 @@ test("compile tells where REST-XML puts each field", () =>
         },
       },
     }),
+  ));
+
+const models = [
+  { service: "sns", url: "https://example.org/sns.json", raw: "abc" },
+  { service: "ec2", url: "https://example.org/ec2.json", raw: "abc" },
+];
+const digest =
+  "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+const noticeText = (snsHash) =>
+  `https://example.org/sns.json\nSource SHA-256: ${snsHash}\nhttps://example.org/ec2.json\nSource SHA-256: ${digest}\n`;
+
+test("download reports only services with changed hashes", () =>
+  pipe(
+    "0",
+    callProp("repeat", 64),
+    noticeText,
+    noticeChanges(models),
+    expect({ contents: noticeText(digest), services: ["sns"] }),
+  ));
+
+test("repeat download reports no changes", () =>
+  pipe(
+    digest,
+    noticeText,
+    noticeChanges(models),
+    expect({ contents: noticeText(digest), services: [] }),
   ));
