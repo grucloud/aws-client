@@ -25,3 +25,8 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-quicksight`, import `QuickSight`, `QuickSightClient` and the commands from
 `@grucloud/aws-client-quicksight/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-quicksight @grucloud/credential-providers
+```

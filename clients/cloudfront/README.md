@@ -43,3 +43,8 @@ To change a distribution, `UpdateDistribution` needs the whole `DistributionConf
 
 To replace `@aws-sdk/client-cloudfront`, import `CloudFront`, `CloudFrontClient` and the commands from
 `@grucloud/aws-client-cloudfront/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-cloudfront @grucloud/credential-providers
+```

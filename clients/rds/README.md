@@ -44,3 +44,8 @@ As in the AWS SDK, the URL ends with `amazonaws.com` in all the partitions: in C
 
 To replace `@aws-sdk/client-rds`, import `RDS`, `RDSClient` and the commands from
 `@grucloud/aws-client-rds/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-rds @grucloud/credential-providers
+```

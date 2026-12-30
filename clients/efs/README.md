@@ -22,3 +22,8 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-efs`, import `EFS`, `EFSClient` and the commands from
 `@grucloud/aws-client-efs/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-efs @grucloud/credential-providers
+```

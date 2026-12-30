@@ -22,3 +22,8 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-codepipeline`, import `CodePipeline`, `CodePipelineClient` and the commands from
 `@grucloud/aws-client-codepipeline/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-codepipeline @grucloud/credential-providers
+```

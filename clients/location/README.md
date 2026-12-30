@@ -25,3 +25,8 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-location`, import `Location`, `LocationClient` and the commands from
 `@grucloud/aws-client-location/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-location @grucloud/credential-providers
+```

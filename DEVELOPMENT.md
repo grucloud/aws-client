@@ -3,8 +3,14 @@
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
 Shared signing, serialization, XML and JSON handling live in `src/`.
 
-Run `npm run compileBenchmark` to regenerate the [EC2 and S3 size benchmark](benchmark/README.md) for isolated install sizes,
-bundled examples and tree shaking results.
+Run `npm ci` at the repository root to link the workspaces. To test or pack one client:
+
+```sh
+npm test --workspace @grucloud/aws-client-ec2
+npm pack --workspace @grucloud/aws-client-ec2 --dry-run
+```
+
+Run `npm run compileBenchmark` to regenerate the [size benchmark](benchmark/README.md) with the installed and bundled sizes.
 
 Each client has its own `test/` directory. Run one suite with, for example,
 `node --test clients/ec2/test/*.test.js`. Shared mock helpers live in `test/`.

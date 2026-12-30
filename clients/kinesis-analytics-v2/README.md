@@ -25,3 +25,8 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-kinesis-analytics-v2`, import `KinesisAnalyticsV2`, `KinesisAnalyticsV2Client` and the commands from
 `@grucloud/aws-client-kinesis-analytics-v2/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-kinesis-analytics-v2 @grucloud/credential-providers
+```

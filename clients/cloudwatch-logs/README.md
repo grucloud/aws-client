@@ -25,6 +25,11 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-cloudwatch-logs`, import `CloudWatchLogs`, `CloudWatchLogsClient` and the commands from
 `@grucloud/aws-client-cloudwatch-logs/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-cloudwatch-logs @grucloud/credential-providers
+```
 
 ## Read the events as they come
 

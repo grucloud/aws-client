@@ -22,3 +22,8 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-synthetics`, import `Synthetics`, `SyntheticsClient` and the commands from
 `@grucloud/aws-client-synthetics/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-synthetics @grucloud/credential-providers
+```

@@ -34,3 +34,8 @@ This client only sends what it is given:
 
 To replace `@aws-sdk/client-ec2`, import `EC2`, `EC2Client` and the commands from
 `@grucloud/aws-client-ec2/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-ec2 @grucloud/credential-providers
+```

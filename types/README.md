@@ -32,7 +32,7 @@ points, such as `@grucloud/aws-client-sns`, have none.
 
 ## Differences with the AWS SDK
 
-- [All v3 clients](../README.md#experimental-v3-middleware) declare an experimental subset of `middlewareStack`.
+- [All v3 clients](../V3.md#experimental-middleware) declare an experimental subset of `middlewareStack`.
 - There is no callback, and no `paginateListTopics` and `waitUntilBucketExists` as methods of
   `SNS` and `S3`: the clients do not have them.
 - The options of a client leave out [the ones that it ignores](../GAPS.md#ignored-options).

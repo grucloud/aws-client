@@ -25,3 +25,8 @@ As in the AWS SDK, the operations of ACME, such as `ListAcmeEndpoints`, and the 
 
 To replace `@aws-sdk/client-acm`, import `ACM`, `ACMClient` and the commands from
 `@grucloud/aws-client-acm/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-acm @grucloud/credential-providers
+```

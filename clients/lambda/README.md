@@ -22,6 +22,11 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-lambda`, import `Lambda`, `LambdaClient` and the commands from
 `@grucloud/aws-client-lambda/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-lambda @grucloud/credential-providers
+```
 
 ## Invoke a function
 

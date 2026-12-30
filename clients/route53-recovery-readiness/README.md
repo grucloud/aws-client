@@ -25,3 +25,8 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-route53-recovery-readiness`, import `Route53RecoveryReadiness`, `Route53RecoveryReadinessClient` and the commands from
 `@grucloud/aws-client-route53-recovery-readiness/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-route53-recovery-readiness @grucloud/credential-providers
+```

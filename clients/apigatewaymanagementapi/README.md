@@ -29,3 +29,8 @@ await send(PostToConnection, {
 Use `GetConnection` to inspect a connection or `DeleteConnection` to close it.
 Import from `@grucloud/aws-client-apigatewaymanagementapi/v3` for
 `ApiGatewayManagementApiClient` and the SDK-style commands.
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-apigatewaymanagementapi @grucloud/credential-providers
+```

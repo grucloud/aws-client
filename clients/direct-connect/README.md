@@ -22,3 +22,8 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-direct-connect`, import `DirectConnect`, `DirectConnectClient` and the commands from
 `@grucloud/aws-client-direct-connect/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-direct-connect @grucloud/credential-providers
+```

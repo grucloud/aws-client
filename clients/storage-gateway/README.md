@@ -27,3 +27,8 @@ credentials provider. Pagination and retries are managed by the caller.
 
 To replace `@aws-sdk/client-storage-gateway`, import `StorageGateway`, `StorageGatewayClient` and the commands from
 `@grucloud/aws-client-storage-gateway/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-storage-gateway @grucloud/credential-providers
+```

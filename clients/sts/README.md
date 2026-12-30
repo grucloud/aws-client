@@ -63,3 +63,8 @@ it does not call STS for each request.
 
 To replace `@aws-sdk/client-sts`, import `STS`, `STSClient` and the commands from
 `@grucloud/aws-client-sts/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-sts @grucloud/credential-providers
+```

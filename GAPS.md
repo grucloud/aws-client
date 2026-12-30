@@ -15,16 +15,16 @@ The clients accept these options **without reporting an error**.
 
 ## Missing APIs and features
 
-| Feature                | Availability                                                                                                                                                         |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Callbacks              | Use promises.                                                                                                                                                        |
-| Command builders       | `$Command` and `__Client` support `instanceof`. `$Command` lacks `classBuilder`.                                                                                     |
-| Middleware             | [All v3 clients](README.md#experimental-v3-middleware) support a subset of `middlewareStack`. Relative placement, tags, aliases and stack introspection are missing. |
-| Paginators and waiters | Use standalone functions. Aggregate clients such as `SNS` and `S3` lack these methods.                                                                               |
-| Request tracking       | SSO requests and S3 `CreateSession` omit `amz-sdk-invocation-id` and `amz-sdk-request`.                                                                              |
-| Retry strategies       | `retryStrategy` rejects legacy strategies that only implement `retry` with a `TypeError`.                                                                            |
-| Schemas                | SDK schema exports such as `ListTopics$` are unavailable.                                                                                                            |
-| STS helpers            | STS lacks `decorateDefaultCredentialProvider`, `getDefaultRoleAssumer` and `getDefaultRoleAssumerWithWebIdentity`.                                                   |
+| Feature                | Availability                                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Callbacks              | Use promises.                                                                                                                                                 |
+| Command builders       | `$Command` and `__Client` support `instanceof`. `$Command` lacks `classBuilder`.                                                                              |
+| Middleware             | [All v3 clients](V3.md#experimental-middleware) support a subset of `middlewareStack`. Relative placement, tags, aliases and stack introspection are missing. |
+| Paginators and waiters | Use standalone functions. Aggregate clients such as `SNS` and `S3` lack these methods.                                                                        |
+| Request tracking       | SSO requests and S3 `CreateSession` omit `amz-sdk-invocation-id` and `amz-sdk-request`.                                                                       |
+| Retry strategies       | `retryStrategy` rejects legacy strategies that only implement `retry` with a `TypeError`.                                                                     |
+| Schemas                | SDK schema exports such as `ListTopics$` are unavailable.                                                                                                     |
+| STS helpers            | STS lacks `decorateDefaultCredentialProvider`, `getDefaultRoleAssumer` and `getDefaultRoleAssumerWithWebIdentity`.                                            |
 
 ## Behavior differences
 
