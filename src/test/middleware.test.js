@@ -249,3 +249,59 @@ test("S3 middleware preserves streaming GetObject responses", () =>
     callProp("transformToString"),
     expect("contents"),
   ));
+
+const changeRequest = (fields) => (next) =>
+  pipe(assign({ request: ({ request }) => ({ ...request, ...fields }) }), next);
+
+const noFetch = () => assert.fail("The request must not be sent");
+
+const sendDescribe = (client) =>
+  pipe({}, (input) => new ours.DescribeRegionsCommand(input), send(client));
+
+const sendChanged = ({ fields, step = "build", fetch = noFetch }) =>
+  pipe(
+    { ...config, endpoint: "http://localhost:4566/base", fetch },
+    (options) => new ours.EC2Client(options),
+    tap((client) =>
+      client.middlewareStack.add(changeRequest(fields), { step }),
+    ),
+    sendDescribe,
+  );
+
+const urlChanges = [
+  [{ hostname: "proxy.example" }, "hostname"],
+  [{ protocol: "https:", path: "/other" }, "protocol, path"],
+  [{ port: 8080 }, "port"],
+  [{ query: { a: "1" } }, "query"],
+];
+
+test("a middleware which changes the URL is an error, before any request", () =>
+  pipe(
+    ["build", "finalizeRequest", "deserialize"],
+    forEach((step) =>
+      pipe(
+        urlChanges,
+        forEach(([fields, names]) =>
+          assert.rejects(() => sendChanged({ fields, step }), {
+            message: `A middleware cannot change the URL of a request: ${names}. Use the endpoint or the requestHandler of the client.`,
+          }),
+        ),
+      ),
+    ),
+  ));
+
+test("a middleware may give a new request with the same URL, or without it", () =>
+  pipe(
+    [
+      { hostname: "localhost", port: 4566, path: "/base/", query: {} },
+      { protocol: undefined, hostname: undefined, path: undefined },
+    ],
+    forEach((fields) =>
+      pipe(
+        { fields, fetch: () => new Response(xml) },
+        sendChanged,
+        get("$metadata.requestId"),
+        expect("123"),
+      ),
+    ),
+  ));

@@ -16,6 +16,7 @@ import {
   pipe,
   switchCase,
   tap,
+  unless,
 } from "riocuru";
 
 const order = {
@@ -103,9 +104,53 @@ const httpResponse = (response) => ({
   body: response.body,
 });
 
-const requestWith =
-  (url) =>
-  ({ request: { method, headers, body } }) => ({ url, method, headers, body });
+const URL_FIELDS = ["protocol", "hostname", "port", "path", "query"];
+
+const toFields = all({
+  protocol: get("protocol"),
+  hostname: get("hostname"),
+  port: get("port"),
+  path: get("pathname"),
+  query: () => "",
+});
+
+// A field may be missing from a new request.
+const changedFields = ({ request, current }) =>
+  pipe(
+    URL_FIELDS,
+    filter(
+      pipe(
+        all({
+          before: (field) => pipe(current, get([field])),
+          after: (field) => pipe(request, get([field])),
+        }),
+        and(
+          pipe(get("after"), not(isEmpty)),
+          not(eq(get("before"), pipe(get("after"), String))),
+        ),
+      ),
+    ),
+  );
+
+const checkUrl = (url) =>
+  pipe(
+    all({ request: get("request"), current: () => toFields(url) }),
+    changedFields,
+    unless(isEmpty, (fields) =>
+      invalid(
+        `A middleware cannot change the URL of a request: ${fields.join(", ")}. ` +
+          "Use the endpoint or the requestHandler of the client.",
+      ),
+    ),
+  );
+
+const requestWith = (url) =>
+  pipe(tap(checkUrl(url)), ({ request: { method, headers, body } }) => ({
+    url,
+    method,
+    headers,
+    body,
+  }));
 
 const nativeResponse = ({ statusCode, headers, body }) =>
   new Response(body, { status: statusCode, headers });
