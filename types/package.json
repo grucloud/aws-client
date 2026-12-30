@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-types",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "TypeScript declarations of the v3 clients of GruCloud for AWS",
   "license": "ISC",
   "repository": {

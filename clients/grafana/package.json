@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-grafana",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "awsApiVersion": "2020-08-18",
   "description": "AWS Grafana client for GruCloud",
   "license": "ISC",
@@ -30,11 +30,11 @@
     "access": "public"
   },
   "dependencies": {
-    "@grucloud/aws-client-core": "^0.1.5"
+    "@grucloud/aws-client-core": "^0.2.0"
   },
   "peerDependencies": {
     "@grucloud/credential-providers": "^0.2.0",
-    "@grucloud/aws-client-types": "^0.1.0"
+    "@grucloud/aws-client-types": "^0.1.0 || ^0.2.0"
   },
   "peerDependenciesMeta": {
     "@grucloud/credential-providers": {

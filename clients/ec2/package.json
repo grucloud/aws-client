@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-ec2",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "awsApiVersion": "2016-11-15",
   "description": "AWS EC2 client for GruCloud",
   "license": "ISC",
@@ -30,11 +30,11 @@
     "access": "public"
   },
   "dependencies": {
-    "@grucloud/aws-client-core": "^0.1.5"
+    "@grucloud/aws-client-core": "^0.2.0"
   },
   "peerDependencies": {
     "@grucloud/credential-providers": "^0.2.0",
-    "@grucloud/aws-client-types": "^0.1.0"
+    "@grucloud/aws-client-types": "^0.1.0 || ^0.2.0"
   },
   "peerDependenciesMeta": {
     "@grucloud/credential-providers": {

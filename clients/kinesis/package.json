@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-kinesis",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "awsApiVersion": "2013-12-02",
   "description": "AWS Kinesis client for GruCloud",
   "license": "ISC",
@@ -30,12 +30,12 @@
     "access": "public"
   },
   "dependencies": {
-    "@grucloud/aws-client-core": "^0.1.5",
+    "@grucloud/aws-client-core": "^0.2.0",
     "riocuru": "^0.21.0"
   },
   "peerDependencies": {
     "@grucloud/credential-providers": "^0.2.0",
-    "@grucloud/aws-client-types": "^0.1.0"
+    "@grucloud/aws-client-types": "^0.1.0 || ^0.2.0"
   },
   "peerDependenciesMeta": {
     "@grucloud/credential-providers": {

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/credential-providers",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "The credentials of AWS, with the API of @aws-sdk/credential-providers",
   "license": "ISC",
   "repository": {
@@ -23,8 +23,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@grucloud/aws-client-core": "^0.1.5",
-    "@grucloud/aws-client-sts": "^0.2.1",
+    "@grucloud/aws-client-core": "^0.2.0",
+    "@grucloud/aws-client-sts": "^0.3.0",
     "@grucloud/node-config-provider": "^0.1.0",
     "riocuru": "^0.21.0"
   },
