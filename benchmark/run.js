@@ -11,13 +11,13 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { promisify, styleText } from "node:util";
-import { gzip } from "node:zlib";
 import { build } from "esbuild";
 import { run } from "../scripts/schema.js";
 export { version as esbuildVersion } from "esbuild";
 import {
   all,
   and,
+  append,
   applyTo,
   assign,
   callProp,
@@ -44,7 +44,6 @@ import {
   unless,
   values,
   endsWith,
-  toUpperCase,
   trim,
 } from "riocuru";
 
@@ -52,12 +51,22 @@ const require = createRequire(import.meta.url);
 
 const root = resolve(import.meta.dirname, "..");
 
-const SERVICES = ["ec2", "s3"];
-
+// The name of each service, and the operations which its bundle keeps.
 // As in the AWS SDK, the client of S3 needs CreateSession for the directory buckets.
-const EXPECTED = {
-  ec2: "DescribeInstances",
-  s3: "CreateSession, ListObjectsV2",
+const SERVICES = {
+  ec2: { label: "EC2", expected: "DescribeInstances" },
+  s3: { label: "S3", expected: "CreateSession, ListObjectsV2" },
+  rds: { label: "RDS", expected: "DescribeDBInstances" },
+  lambda: { label: "Lambda", expected: "ListFunctions" },
+  dynamodb: { label: "DynamoDB", expected: "ListTables" },
+  iam: { label: "IAM", expected: "ListRoles" },
+  sqs: { label: "SQS", expected: "ListQueues" },
+  sns: { label: "SNS", expected: "ListTopics" },
+  ecs: { label: "ECS", expected: "ListClusters" },
+  "cloudwatch-logs": {
+    label: "CloudWatch Logs",
+    expected: "DescribeLogGroups",
+  },
 };
 
 const readText = (path) => readFile(path, "utf8");
@@ -160,11 +169,11 @@ const describeOperations = pipe(
   }),
   assign({
     found: pipe(get("retained"), callProp("toSorted"), joinNames),
-    expected: ({ service }) => pipe(EXPECTED, get([service])),
+    expected: ({ service }) => pipe(SERVICES, get([service, "expected"])),
   }),
   checkRetained,
   ({ found, retained, names, bytes }) =>
-    `${found} (${retained.length}/${names.length} operations, ${bytes} B)`,
+    `${found} (${retained.length}/${names.length} operations, ${(bytes / 1000).toFixed(1)} kB)`,
 );
 
 const isCommand = (service) =>
@@ -223,7 +232,6 @@ const measureBundle = pipe(
   tap(checkExample),
   all({
     bytes: get("contents.length"),
-    gzip: pipe(get("contents"), promisify(gzip), get("byteLength")),
     retained: switchCase(isAws, describeCommands, describeOperations),
   }),
 );
@@ -263,12 +271,12 @@ const measure = pipe(
   }),
   all({
     service: get("service"),
+    label: ({ service }) => pipe(SERVICES, get([service, "label"])),
     provider: get("provider"),
     version: get("version"),
     disk: get("disk"),
     off: get("off.bytes"),
     on: get("on.bytes"),
-    gzip: get("on.gzip"),
     shaken: reduction,
     retained: get("on.retained"),
   }),
@@ -327,27 +335,31 @@ const emphasize = switchCase(
   (label) => `**${label}**`,
 );
 
+// 17.97 => 18x, 5.68 => 5.7x
+const times = pipe(
+  switchCase(lt(9.95), Math.round, callProp("toFixed", 1)),
+  append("x"),
+);
+
 export const comparison = (highlight) => (field) =>
   pipe(
-    ([local, aws]) => (local[field] / aws[field] - 1) * 100,
+    ([local, aws]) => aws[field] / local[field],
     switchCase(
-      pipe(Math.abs, gt(0.05)),
+      and(lt(0.95), gt(1.05)),
       "about equal",
-      lt(0),
-      (percent) => `${percent.toFixed(1)}% larger`,
-      pipe((percent) => `${(-percent).toFixed(1)}% smaller`, highlight),
+      lt(1),
+      pipe(times, append(" smaller"), highlight),
+      (ratio) => `${times(1 / ratio)} larger`,
     ),
   );
 
 const describeSavings = pipe(
   all({
-    service: pipe(get("0.service"), toUpperCase),
+    label: get("0.label"),
     disk: comparison(emphasize)("disk"),
     on: comparison(emphasize)("on"),
-    gzip: comparison(emphasize)("gzip"),
   }),
-  ({ service, disk, on, gzip }) =>
-    `${service}  Installed ${disk}  Bundle ${on}  Gzip ${gzip}`,
+  ({ label, disk, on }) => `${label}  Installed ${disk}  Bundle ${on}`,
 );
 
 const report = (results) =>
@@ -365,7 +377,7 @@ const report = (results) =>
 
 export const benchmark = () =>
   pipe(
-    SERVICES,
+    keys(SERVICES),
     // One at a time: a failure would stop the other ones before they remove their directory.
     map.series(measureBoth),
     tap(report),

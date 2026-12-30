@@ -1,88 +1,69 @@
 import { writeFile } from "node:fs/promises";
 import {
+  append,
   callProp,
   flatMap,
   join,
   map,
   pipe,
+  pluck,
   tap,
-  switchCase,
-  lt,
-  gt,
 } from "riocuru";
 import { benchmark, comparison, esbuildVersion } from "../benchmark/run.js";
 import core from "../src/package.json" with { type: "json" };
 import { run } from "./schema.js";
 
 const output = new URL("../benchmark/README.md", import.meta.url);
-const metrics = [
-  ["Installed", "disk"],
-  ["Bundled", "on"],
-  ["Gzipped", "gzip"],
-];
+// The fields of the installed and of the bundled size
+const FIELDS = ["disk", "on"];
+
 const bold = (value) => `**${value}**`;
-const bytes = callProp("toLocaleString", "en-US");
-
-const rows = ([local, sdk]) =>
-  pipe(
-    metrics,
-    map(
-      ([label, field]) =>
-        `| ${local.service.toUpperCase()} | ${label} | ${bytes(local[field])} | ${bytes(sdk[field])} | ${comparison(bold)(field)([local, sdk])} |`,
-    ),
-  );
-
-const reduction = pipe(
-  Number.parseFloat,
-  switchCase(
-    lt(0),
-    (percent) => `**${percent.toFixed(1)}% smaller**`,
-    gt(0),
-    (percent) => `${(-percent).toFixed(1)}% larger`,
-    "No change",
-  ),
+// 81416 => 81 kB
+const kilobytes = pipe(
+  (bytes) => Math.round(bytes / 1000),
+  callProp("toLocaleString", "en-US"),
+  append(" kB"),
 );
 
-const bundleRow =
-  (client) =>
-  ({ service, version, off, on, shaken }) =>
-    `| ${service.toUpperCase()} | ${client} ${version} | ${bytes(off)} B | ${bytes(on)} B | ${reduction(shaken)} |`;
+const cells = ([local, sdk]) =>
+  flatMap((field) => [
+    kilobytes(local[field]),
+    kilobytes(sdk[field]),
+    comparison(bold)(field)([local, sdk]),
+  ]);
 
-const bundles = ([local, sdk]) => [
-  bundleRow("GruCloud")(local),
-  bundleRow("AWS SDK v3")(sdk),
-];
+// "| EC2 | 1,385 kB | 24,886 kB | **18x smaller** | 81 kB | 918 kB | **11x smaller** |"
+const row = (results) =>
+  pipe(
+    FIELDS,
+    cells(results),
+    (sizes) => [results[0].label, ...sizes],
+    join(" | "),
+    (line) => `| ${line} |`,
+  );
 
-const operations = ([local, sdk]) =>
-  `| ${local.service.toUpperCase()} | ${local.retained} | ${sdk.retained} |`;
+const clientVersion = ([{ label, version }]) => `${label} ${version}`;
 
-export const markdown = (results) => `# EC2 and S3 client sizes
+const sdkVersions = pipe(
+  pluck("1.version"),
+  (versions) => [...new Set(versions)],
+  join(", "),
+);
 
-| Service | Size in bytes | GruCloud | AWS SDK v3 | GruCloud vs AWS |
-| --- | --- | ---: | ---: | ---: |
-${pipe(results, flatMap(rows), join("\n"))}
+export const markdown = (results) => `# Client sizes
 
-## Tree shaking
+| Service | GruCloud installed | AWS SDK v3 installed | Installed | GruCloud bundled | AWS SDK v3 bundled | Bundled |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+${pipe(results, map(row), join("\n"))}
 
-Each row compares the same minified example with esbuild tree shaking
-disabled and enabled. The percentage is relative to the disabled bundle.
+- **Installed**: all the files in \`node_modules\` after installing the client, with its dependencies.
+  - GruCloud includes the \`/v3\` entry point, which replaces the AWS SDK. These examples do not use it, so it is not in their bundles.
+  - The AWS SDK includes its credential providers. The ones of GruCloud are in another package, \`@grucloud/credential-providers\`, which is not counted: \`/v3\` needs it, and the function API does not.
+- **Bundled**: the minified file that esbuild makes of an example which calls one operation, without the unused code.
+  The GruCloud bundles keep only this operation, and \`CreateSession\` for S3.
 
-| Service | Client | Disabled | Enabled | Reduction |
-| --- | --- | ---: | ---: | ---: |
-${pipe(results, flatMap(bundles), join("\n"))}
-
-### Retained operations
-
-| Service | GruCloud | AWS SDK v3 |
-| --- | --- | --- |
-${pipe(results, map(operations), join("\n"))}
-
-With tree shaking enabled, the runner checks GruCloud action names in the
-bundle and lists AWS SDK command modules that contribute bytes. The GruCloud
-byte count covers only operations.js. S3 needs \`CreateSession\` for directory
-buckets. The benchmark fails if the retained GruCloud operations change.
-
-Measured with Node ${process.versions.node}, esbuild ${esbuildVersion} and GruCloud core ${core.version}.
+Measured with Node ${process.versions.node}, esbuild ${esbuildVersion}, GruCloud core ${core.version} and AWS SDK v3 ${sdkVersions(results)}.
+GruCloud clients: ${pipe(results, map(clientVersion), join(", "))}.
 
 ## Run the benchmark
 
@@ -101,10 +82,7 @@ in a separate temporary directory. AWS SDK versions come from the root
 package.json. Transitive dependencies resolve at install time and can change.
 The benchmark loads the bundled exports without sending requests to AWS.
 
-Installed size counts regular files in \`node_modules\`, including dependencies.
-Bundle and gzip sizes use minified Node 26 CommonJS output with tree shaking
-enabled and ESM entries preferred. The runner also reports sizes with tree
-shaking disabled.
+The bundles are CommonJS for Node 26, and prefer the ESM entries of the packages.
 `;
 
 const compileBenchmark = pipe(

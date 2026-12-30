@@ -1,39 +1,26 @@
-# EC2 and S3 client sizes
+# Client sizes
 
-| Service | Size in bytes | GruCloud | AWS SDK v3 | GruCloud vs AWS |
-| --- | --- | ---: | ---: | ---: |
-| EC2 | Installed | 1,385,627 | 24,885,682 | **94.4% smaller** |
-| EC2 | Bundled | 81,472 | 917,789 | **91.1% smaller** |
-| EC2 | Gzipped | 26,956 | 248,157 | **89.1% smaller** |
-| S3 | Installed | 684,140 | 8,858,998 | **92.3% smaller** |
-| S3 | Bundled | 78,882 | 448,090 | **82.4% smaller** |
-| S3 | Gzipped | 26,444 | 138,678 | **80.9% smaller** |
+| Service | GruCloud installed | AWS SDK v3 installed | Installed | GruCloud bundled | AWS SDK v3 bundled | Bundled |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| EC2 | 1,385 kB | 24,886 kB | **18x smaller** | 81 kB | 918 kB | **11x smaller** |
+| S3 | 683 kB | 8,859 kB | **13x smaller** | 79 kB | 448 kB | **5.7x smaller** |
+| RDS | 719 kB | 10,453 kB | **15x smaller** | 84 kB | 430 kB | **5.1x smaller** |
+| Lambda | 616 kB | 7,553 kB | **12x smaller** | 76 kB | 395 kB | **5.2x smaller** |
+| DynamoDB | 606 kB | 7,671 kB | **13x smaller** | 75 kB | 360 kB | **4.8x smaller** |
+| IAM | 629 kB | 8,718 kB | **14x smaller** | 77 kB | 346 kB | **4.5x smaller** |
+| SQS | 543 kB | 5,940 kB | **11x smaller** | 76 kB | 348 kB | **4.5x smaller** |
+| SNS | 546 kB | 6,101 kB | **11x smaller** | 75 kB | 340 kB | **4.5x smaller** |
+| ECS | 617 kB | 8,211 kB | **13x smaller** | 74 kB | 342 kB | **4.6x smaller** |
+| CloudWatch Logs | 595 kB | 7,393 kB | **12x smaller** | 74 kB | 340 kB | **4.6x smaller** |
 
-## Tree shaking
+- **Installed**: all the files in `node_modules` after installing the client, with its dependencies.
+  - GruCloud includes the `/v3` entry point, which replaces the AWS SDK. These examples do not use it, so it is not in their bundles.
+  - The AWS SDK includes its credential providers. The ones of GruCloud are in another package, `@grucloud/credential-providers`, which is not counted: `/v3` needs it, and the function API does not.
+- **Bundled**: the minified file that esbuild makes of an example which calls one operation, without the unused code.
+  The GruCloud bundles keep only this operation, and `CreateSession` for S3.
 
-Each row compares the same minified example with esbuild tree shaking
-disabled and enabled. The percentage is relative to the disabled bundle.
-
-| Service | Client | Disabled | Enabled | Reduction |
-| --- | --- | ---: | ---: | ---: |
-| EC2 | GruCloud 0.2.2 | 411,743 B | 81,472 B | **80.2% smaller** |
-| EC2 | AWS SDK v3 3.1199.0 | 1,036,020 B | 917,789 B | **11.4% smaller** |
-| S3 | GruCloud 0.2.2 | 136,741 B | 78,882 B | **42.3% smaller** |
-| S3 | AWS SDK v3 3.1199.0 | 485,637 B | 448,090 B | **7.7% smaller** |
-
-### Retained operations
-
-| Service | GruCloud | AWS SDK v3 |
-| --- | --- | --- |
-| EC2 | DescribeInstances (1/869 operations, 7578 B) | DescribeInstances |
-| S3 | CreateSession, ListObjectsV2 (2/114 operations, 1787 B) | CreateSession, ListObjectsV2 |
-
-With tree shaking enabled, the runner checks GruCloud action names in the
-bundle and lists AWS SDK command modules that contribute bytes. The GruCloud
-byte count covers only operations.js. S3 needs `CreateSession` for directory
-buckets. The benchmark fails if the retained GruCloud operations change.
-
-Measured with Node 26.15.1, esbuild 0.28.2 and GruCloud core 0.1.7.
+Measured with Node 26.15.1, esbuild 0.28.2, GruCloud core 0.1.7 and AWS SDK v3 3.1199.0.
+GruCloud clients: EC2 0.2.2, S3 0.2.2, RDS 0.1.1, Lambda 0.1.1, DynamoDB 0.1.1, IAM 0.2.2, SQS 0.1.1, SNS 0.2.2, ECS 0.1.1, CloudWatch Logs 0.1.1.
 
 ## Run the benchmark
 
@@ -52,7 +39,4 @@ in a separate temporary directory. AWS SDK versions come from the root
 package.json. Transitive dependencies resolve at install time and can change.
 The benchmark loads the bundled exports without sending requests to AWS.
 
-Installed size counts regular files in `node_modules`, including dependencies.
-Bundle and gzip sizes use minified Node 26 CommonJS output with tree shaking
-enabled and ESM entries preferred. The runner also reports sizes with tree
-shaking disabled.
+The bundles are CommonJS for Node 26, and prefer the ESM entries of the packages.
