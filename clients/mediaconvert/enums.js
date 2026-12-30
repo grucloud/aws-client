@@ -552,6 +552,7 @@ export const MxfAfdSignaling = {
   NO_COPY: "NO_COPY",
 };
 export const MxfProfile = {
+  AS10: "AS10",
   D_10: "D_10",
   OP1A: "OP1A",
   XAVC: "XAVC",
@@ -740,6 +741,7 @@ export const OutputSdt = {
   SDT_MANUAL: "SDT_MANUAL",
   SDT_NONE: "SDT_NONE",
 };
+export const MxfAs10ShimName = { HIGH_HD_2014: "HIGH_HD_2014" };
 export const MxfXavcDurationMode = {
   ALLOW_ANY_DURATION: "ALLOW_ANY_DURATION",
   DROP_FRAMES_FOR_COMPLIANCE: "DROP_FRAMES_FOR_COMPLIANCE",
@@ -1420,6 +1422,11 @@ export const DashManifestStyle = {
   DISTINCT: "DISTINCT",
   FULL: "FULL",
 };
+export const CmafFinalSegmentFill = {
+  BLACK: "BLACK",
+  DISABLED: "DISABLED",
+  LAST_FRAME: "LAST_FRAME",
+};
 export const CmafImageBasedTrickPlay = {
   ADVANCED: "ADVANCED",
   NONE: "NONE",
@@ -1478,6 +1485,11 @@ export const DashIsoGroupAudioChannelConfigSchemeIdUri = {
   DOLBY_CHANNEL_CONFIGURATION: "DOLBY_CHANNEL_CONFIGURATION",
   MPEG_CHANNEL_CONFIGURATION: "MPEG_CHANNEL_CONFIGURATION",
 };
+export const DashIsoFinalSegmentFill = {
+  BLACK: "BLACK",
+  DISABLED: "DISABLED",
+  LAST_FRAME: "LAST_FRAME",
+};
 export const DashIsoHbbtvCompliance = { HBBTV_1_5: "HBBTV_1_5", NONE: "NONE" };
 export const DashIsoImageBasedTrickPlay = {
   ADVANCED: "ADVANCED",
@@ -1533,6 +1545,11 @@ export const HlsCodecSpecification = {
 export const HlsDirectoryStructure = {
   SINGLE_DIRECTORY: "SINGLE_DIRECTORY",
   SUBDIRECTORY_PER_STREAM: "SUBDIRECTORY_PER_STREAM",
+};
+export const HlsFinalSegmentFill = {
+  BLACK: "BLACK",
+  DISABLED: "DISABLED",
+  LAST_FRAME: "LAST_FRAME",
 };
 export const HlsImageBasedTrickPlay = {
   ADVANCED: "ADVANCED",

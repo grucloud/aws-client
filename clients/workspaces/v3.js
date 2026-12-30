@@ -389,6 +389,8 @@ export const ModifyWorkspaceAccessPropertiesCommand =
   /* @__PURE__ */ createCommand(operations.ModifyWorkspaceAccessProperties);
 export const ModifyWorkspaceCreationPropertiesCommand =
   /* @__PURE__ */ createCommand(operations.ModifyWorkspaceCreationProperties);
+export const ModifyWorkspaceIamPropertiesCommand =
+  /* @__PURE__ */ createCommand(operations.ModifyWorkspaceIamProperties);
 export const ModifyWorkspacePropertiesCommand = /* @__PURE__ */ createCommand(
   operations.ModifyWorkspaceProperties,
 );
@@ -563,6 +565,7 @@ export const WorkSpaces = /* @__PURE__ */ createAggregate(service, [
   ModifyStreamingPropertiesCommand,
   ModifyWorkspaceAccessPropertiesCommand,
   ModifyWorkspaceCreationPropertiesCommand,
+  ModifyWorkspaceIamPropertiesCommand,
   ModifyWorkspacePropertiesCommand,
   ModifyWorkspaceStateCommand,
   RebootWorkspacesCommand,

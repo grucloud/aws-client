@@ -4,7 +4,9 @@ const shape1 = { body: { id: 0, virtualClusterId: 0 } };
 const shape2 = ["key", "value", 0];
 const shape3 = [{ classification: 0, properties: shape2, configurations: [7] }];
 const shape4 = { logGroupName: 0, logStreamNamePrefix: 0 };
-const shape5 = {
+const shape5 = { logUri: 0, encryptionKeyArn: 0 };
+const shape6 = { allowAWSToRetainLogs: 0, encryptionKeyArn: 0 };
+const shape7 = {
   sparkSubmitJobDriver: {
     entryPoint: 0,
     entryPointArguments: [0],
@@ -12,7 +14,7 @@ const shape5 = {
   },
   sparkSqlJobDriver: { entryPoint: 0, sparkSqlParameters: 0 },
 };
-const shape6 = {
+const shape8 = {
   executionRoleArn: 0,
   releaseLabel: 0,
   configurationOverrides: {
@@ -20,30 +22,31 @@ const shape6 = {
     monitoringConfiguration: {
       persistentAppUI: 0,
       cloudWatchMonitoringConfiguration: shape4,
-      s3MonitoringConfiguration: { logUri: 0 },
+      s3MonitoringConfiguration: shape5,
+      managedLogs: shape6,
     },
   },
-  jobDriver: shape5,
+  jobDriver: shape7,
   parameterConfiguration: ["key", "value", { type: 0, defaultValue: 0 }],
   jobTags: shape2,
 };
-const shape7 = {
+const shape9 = {
   applicationConfiguration: shape3,
   monitoringConfiguration: {
-    managedLogs: { allowAWSToRetainLogs: 0, encryptionKeyArn: 0 },
+    managedLogs: shape6,
     persistentAppUI: 0,
     cloudWatchMonitoringConfiguration: shape4,
-    s3MonitoringConfiguration: { logUri: 0, encryptionKeyArn: 0 },
+    s3MonitoringConfiguration: shape5,
     containerLogRotationConfiguration: { rotationSize: 0, maxFilesToKeep: 1 },
   },
 };
-const shape8 = { body: { id: 0, name: 0, arn: 0, virtualClusterId: 0 } };
-const shape9 = {
+const shape10 = { body: { id: 0, name: 0, arn: 0, virtualClusterId: 0 } };
+const shape11 = {
   type: 0,
   id: 0,
   info: { eksInfo: { namespace: 0, nodeLabel: 0 } },
 };
-const shape10 = {
+const shape12 = {
   authorizationConfiguration: {
     lakeFormationConfiguration: {
       authorizedSessionTagValue: 0,
@@ -70,11 +73,11 @@ const shape10 = {
     iamConfiguration: { systemRole: 0 },
   },
 };
-const shape11 = { body: { id: 0, name: 0, arn: 0 } };
-const shape12 = { maxInQueueJobRuns: 1, maxConcurrentJobRuns: 1 };
-const shape13 = { body: { id: 0 } };
-const shape14 = { maxAttempts: 1 };
-const shape15 = {
+const shape13 = { body: { id: 0, name: 0, arn: 0 } };
+const shape14 = { maxInQueueJobRuns: 1, maxConcurrentJobRuns: 1 };
+const shape15 = { body: { id: 0 } };
+const shape16 = { maxAttempts: 1 };
+const shape17 = {
   id: 0,
   name: 0,
   virtualClusterId: 0,
@@ -83,29 +86,29 @@ const shape15 = {
   clientToken: 0,
   executionRoleArn: 0,
   releaseLabel: 0,
-  configurationOverrides: shape7,
-  jobDriver: shape5,
+  configurationOverrides: shape9,
+  jobDriver: shape7,
   createdAt: 5,
   createdBy: 0,
   finishedAt: 5,
   stateDetails: 0,
   failureReason: 0,
   tags: shape2,
-  retryPolicyConfiguration: shape14,
+  retryPolicyConfiguration: shape16,
   retryPolicyExecution: { currentAttemptCount: 1 },
 };
-const shape16 = {
+const shape18 = {
   name: 0,
   id: 0,
   arn: 0,
   createdAt: 5,
   createdBy: 0,
   tags: shape2,
-  jobTemplateData: shape6,
+  jobTemplateData: shape8,
   kmsKeyArn: 0,
   decryptionError: 0,
 };
-const shape17 = {
+const shape19 = {
   id: 0,
   name: 0,
   arn: 0,
@@ -116,7 +119,7 @@ const shape17 = {
   executionRoleArn: 0,
   certificateArn: 0,
   certificateAuthority: { certificateArn: 0, certificateData: 0 },
-  configurationOverrides: shape7,
+  configurationOverrides: shape9,
   serverUrl: 0,
   authProxyUrl: 0,
   createdAt: 5,
@@ -126,35 +129,35 @@ const shape17 = {
   failureReason: 0,
   tags: shape2,
 };
-const shape18 = {
+const shape20 = {
   id: 0,
   name: 0,
   arn: 0,
   createdAt: 5,
   createdBy: 0,
-  securityConfigurationData: shape10,
+  securityConfigurationData: shape12,
   tags: shape2,
 };
-const shape19 = {
+const shape21 = {
   id: 0,
   name: 0,
   arn: 0,
   state: 0,
-  containerProvider: shape9,
+  containerProvider: shape11,
   createdAt: 5,
   tags: shape2,
   securityConfigurationId: 0,
   sessionEnabled: 2,
-  schedulerConfiguration: shape12,
+  schedulerConfiguration: shape14,
   schedulerStatus: { currentInQueueJobRuns: 1, currentConcurrentJobRuns: 1 },
   stateDetails: 0,
   failureReason: 0,
 };
-const shape20 = { body: { virtualCluster: shape19 } };
-const shape21 = {
+const shape22 = { body: { virtualCluster: shape21 } };
+const shape23 = {
   query: { createdAfter: 5, createdBefore: 5, maxResults: 1, nextToken: 0 },
 };
-const shape22 = { body: { tags: shape2 } };
+const shape24 = { body: { tags: shape2 } };
 export const CancelJobRun = {
   service: "emr-containers",
   action: "CancelJobRun",
@@ -173,7 +176,7 @@ export const CreateJobTemplate = {
       body: {
         name: 0,
         clientToken: 0,
-        jobTemplateData: shape6,
+        jobTemplateData: shape8,
         tags: shape2,
         kmsKeyArn: 0,
       },
@@ -193,13 +196,13 @@ export const CreateManagedEndpoint = {
         releaseLabel: 0,
         executionRoleArn: 0,
         certificateArn: 0,
-        configurationOverrides: shape7,
+        configurationOverrides: shape9,
         clientToken: 0,
         tags: shape2,
         sessionIdleTimeoutInMinutes: 1,
       },
     },
-    output: shape8,
+    output: shape10,
   },
 };
 export const CreateSecurityConfiguration = {
@@ -211,12 +214,12 @@ export const CreateSecurityConfiguration = {
       body: {
         clientToken: 0,
         name: 0,
-        containerProvider: shape9,
-        securityConfigurationData: shape10,
+        containerProvider: shape11,
+        securityConfigurationData: shape12,
         tags: shape2,
       },
     },
-    output: shape11,
+    output: shape13,
   },
 };
 export const CreateVirtualCluster = {
@@ -227,15 +230,15 @@ export const CreateVirtualCluster = {
     input: {
       body: {
         name: 0,
-        containerProvider: shape9,
+        containerProvider: shape11,
         clientToken: 0,
         tags: shape2,
         securityConfigurationId: 0,
         sessionEnabled: 2,
-        schedulerConfiguration: shape12,
+        schedulerConfiguration: shape14,
       },
     },
-    output: shape11,
+    output: shape13,
   },
 };
 export const DeleteJobTemplate = {
@@ -244,7 +247,7 @@ export const DeleteJobTemplate = {
   schema: {
     http: ["DELETE", "/jobtemplates/{id}"],
     input: {},
-    output: shape13,
+    output: shape15,
   },
 };
 export const DeleteManagedEndpoint = {
@@ -262,7 +265,7 @@ export const DeleteSecurityConfiguration = {
   schema: {
     http: ["DELETE", "/securityconfigurations/{id}"],
     input: {},
-    output: shape13,
+    output: shape15,
   },
 };
 export const DeleteVirtualCluster = {
@@ -271,7 +274,7 @@ export const DeleteVirtualCluster = {
   schema: {
     http: ["DELETE", "/virtualclusters/{id}"],
     input: {},
-    output: shape13,
+    output: shape15,
   },
 };
 export const DescribeJobRun = {
@@ -280,7 +283,7 @@ export const DescribeJobRun = {
   schema: {
     http: ["GET", "/virtualclusters/{virtualClusterId}/jobruns/{id}"],
     input: {},
-    output: { body: { jobRun: shape15 } },
+    output: { body: { jobRun: shape17 } },
   },
 };
 export const DescribeJobTemplate = {
@@ -289,7 +292,7 @@ export const DescribeJobTemplate = {
   schema: {
     http: ["GET", "/jobtemplates/{id}"],
     input: {},
-    output: { body: { jobTemplate: shape16 } },
+    output: { body: { jobTemplate: shape18 } },
   },
 };
 export const DescribeManagedEndpoint = {
@@ -298,7 +301,7 @@ export const DescribeManagedEndpoint = {
   schema: {
     http: ["GET", "/virtualclusters/{virtualClusterId}/endpoints/{id}"],
     input: {},
-    output: { body: { endpoint: shape17 } },
+    output: { body: { endpoint: shape19 } },
   },
 };
 export const DescribeSecurityConfiguration = {
@@ -307,7 +310,7 @@ export const DescribeSecurityConfiguration = {
   schema: {
     http: ["GET", "/securityconfigurations/{id}"],
     input: {},
-    output: { body: { securityConfiguration: shape18 } },
+    output: { body: { securityConfiguration: shape20 } },
   },
 };
 export const DescribeVirtualCluster = {
@@ -316,7 +319,7 @@ export const DescribeVirtualCluster = {
   schema: {
     http: ["GET", "/virtualclusters/{id}"],
     input: {},
-    output: shape20,
+    output: shape22,
   },
 };
 export const GetManagedEndpointSessionCredentials = {
@@ -361,7 +364,7 @@ export const ListJobRuns = {
         nextToken: 0,
       },
     },
-    output: { body: { jobRuns: [shape15], nextToken: 0 } },
+    output: { body: { jobRuns: [shape17], nextToken: 0 } },
   },
 };
 export const ListJobTemplates = {
@@ -369,8 +372,8 @@ export const ListJobTemplates = {
   action: "ListJobTemplates",
   schema: {
     http: ["GET", "/jobtemplates"],
-    input: shape21,
-    output: { body: { templates: [shape16], nextToken: 0 } },
+    input: shape23,
+    output: { body: { templates: [shape18], nextToken: 0 } },
   },
 };
 export const ListManagedEndpoints = {
@@ -388,7 +391,7 @@ export const ListManagedEndpoints = {
         nextToken: 0,
       },
     },
-    output: { body: { endpoints: [shape17], nextToken: 0 } },
+    output: { body: { endpoints: [shape19], nextToken: 0 } },
   },
 };
 export const ListSecurityConfigurations = {
@@ -396,14 +399,14 @@ export const ListSecurityConfigurations = {
   action: "ListSecurityConfigurations",
   schema: {
     http: ["GET", "/securityconfigurations"],
-    input: shape21,
-    output: { body: { securityConfigurations: [shape18], nextToken: 0 } },
+    input: shape23,
+    output: { body: { securityConfigurations: [shape20], nextToken: 0 } },
   },
 };
 export const ListTagsForResource = {
   service: "emr-containers",
   action: "ListTagsForResource",
-  schema: { http: ["GET", "/tags/{resourceArn}"], input: {}, output: shape22 },
+  schema: { http: ["GET", "/tags/{resourceArn}"], input: {}, output: shape24 },
 };
 export const ListVirtualClusters = {
   service: "emr-containers",
@@ -422,7 +425,7 @@ export const ListVirtualClusters = {
         eksAccessEntryIntegrated: 2,
       },
     },
-    output: { body: { virtualClusters: [shape19], nextToken: 0 } },
+    output: { body: { virtualClusters: [shape21], nextToken: 0 } },
   },
 };
 export const StartJobRun = {
@@ -436,21 +439,21 @@ export const StartJobRun = {
         clientToken: 0,
         executionRoleArn: 0,
         releaseLabel: 0,
-        jobDriver: shape5,
-        configurationOverrides: shape7,
+        jobDriver: shape7,
+        configurationOverrides: shape9,
         tags: shape2,
         jobTemplateId: 0,
         jobTemplateParameters: shape2,
-        retryPolicyConfiguration: shape14,
+        retryPolicyConfiguration: shape16,
       },
     },
-    output: shape8,
+    output: shape10,
   },
 };
 export const TagResource = {
   service: "emr-containers",
   action: "TagResource",
-  schema: { http: ["POST", "/tags/{resourceArn}"], input: shape22, output: {} },
+  schema: { http: ["POST", "/tags/{resourceArn}"], input: shape24, output: {} },
 };
 export const UntagResource = {
   service: "emr-containers",
@@ -466,7 +469,7 @@ export const UpdateVirtualCluster = {
   action: "UpdateVirtualCluster",
   schema: {
     http: ["PATCH", "/virtualclusters/{id}"],
-    input: { body: { schedulerConfiguration: shape12, clientToken: 0 } },
-    output: shape20,
+    input: { body: { schedulerConfiguration: shape14, clientToken: 0 } },
+    output: shape22,
   },
 };

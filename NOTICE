@@ -117,7 +117,7 @@ https://raw.githubusercontent.com/aws/api-models-aws/main/models/transfer/servic
 Source SHA-256: 743f9c171cbef6006624f524053800c6738a1e6a7832914566c8ca4c76c5afdb
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/workspaces/service/2015-04-08/workspaces-2015-04-08.json
-Source SHA-256: 492201933822961607634d2d174466631c1ccaa32bdc9351ea73b24da8867577
+Source SHA-256: ecf39da5fce159e24b22392e725c0fd9a2474c99681ddef329783903df162de1
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/dax/service/2017-04-19/dax-2017-04-19.json
 Source SHA-256: 1d51e87a2c322e5d54b7f496472355269cabc3c92f0da41b51f0345633f064f9
@@ -237,7 +237,7 @@ https://raw.githubusercontent.com/aws/api-models-aws/main/models/detective/servi
 Source SHA-256: f37d0fc67143889fb6096bdb8069fcd1b5d048407aa324b4a6bc32207abbb88d
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/emr-containers/service/2020-10-01/emr-containers-2020-10-01.json
-Source SHA-256: 3d67e333baf4e137313e9db29a5623c9014932f637eae834d8ad10cf1bbf7ae7
+Source SHA-256: 3c1801d39cf3cd7779193bf08d18c88416c2a72f3f8d2c7642213f8a49ab2410
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/grafana/service/2020-08-18/grafana-2020-08-18.json
 Source SHA-256: b473089ecf32b9b20aefe62c88b9d4667d8364b6d22ecf7a58db83930ed6bbdc
@@ -270,7 +270,7 @@ https://raw.githubusercontent.com/aws/api-models-aws/main/models/mediaconnect/se
 Source SHA-256: 11c5c8002a9204d8b799cda9d1f320fcc70a608d61a928d966547a375fdeccc8
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/medialive/service/2017-10-14/medialive-2017-10-14.json
-Source SHA-256: b649dd24615029a75eb99efb86f66fcb8773ca25248c3df6a09c30a15cd946d6
+Source SHA-256: 6ab84ffc8f077bc6d97bdbad2246c3303ad74436895d57b97f26fd9fb3302fa5
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/mediapackage/service/2017-10-12/mediapackage-2017-10-12.json
 Source SHA-256: 4d43c7b611ea16967351b4627ff0d028751174cac77d09b2c9813ca3b4aad09e
@@ -396,7 +396,7 @@ https://raw.githubusercontent.com/aws/api-models-aws/main/models/location/servic
 Source SHA-256: bbc44224cd9e22739f65f6499c6294f94f00941fa87b4bdae30feadaca05b0c8
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/mediaconvert/service/2017-08-29/mediaconvert-2017-08-29.json
-Source SHA-256: 29a45fded2d3401d752846f6c5e22bc258cf47513d3e2da694dffeb1a13567f7
+Source SHA-256: 444c9dbdae189721ae18991670d164fb5e4099f987ca8db70d9c5ddcb817565a
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/mwaa/service/2020-07-01/mwaa-2020-07-01.json
 Source SHA-256: 9203d3a2c6e31da63bc5639cb36fb50d6ec1ae8e3513140b41170de954328ab7
@@ -450,7 +450,7 @@ https://raw.githubusercontent.com/aws/api-models-aws/main/models/s3-control/serv
 Source SHA-256: ee01ab667b2d2ffe44b770cbcebe81ace165b2275aa605ab172aff31583f5066
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
-Source SHA-256: 6d4e5da637b20fdfe217ac4b604e539a8a44c6bbb39babf62d0c322f87a37797
+Source SHA-256: 6ff86dd1b0939e4978a713b087b4fc7cc35e3f062ae8c42209aee2e9657968b1
 
 https://raw.githubusercontent.com/aws/api-models-aws/main/models/scheduler/service/2021-06-30/scheduler-2021-06-30.json
 Source SHA-256: 275f9e955563b99984d052e384b27b65b48a2f3a3a1d3a1c9b82c95e6f5d9dd1

@@ -545,6 +545,8 @@ export interface KantarWatermarkSettings {
   Metadata8?: string | undefined;
 }
 export interface MotionImageInserter {
+  Duration?: number | undefined;
+  EndTime?: string | undefined;
   Framerate?: MotionImageInsertionFramerate | undefined;
   Input?: string | undefined;
   InsertionMode?: MotionImageInsertionMode | undefined;
@@ -995,6 +997,7 @@ export interface MpdSettings {
 }
 export interface MxfSettings {
   AfdSignaling?: MxfAfdSignaling | undefined;
+  As10ProfileSettings?: MxfAs10ProfileSettings | undefined;
   Profile?: MxfProfile | undefined;
   UncompressedAudioWrapping?: MxfUncompressedAudioWrapping | undefined;
   XavcProfileSettings?: MxfXavcProfileSettings | undefined;
@@ -1052,6 +1055,7 @@ export declare const DropFrameTimecode: {
 export type DropFrameTimecode =
   (typeof DropFrameTimecode)[keyof typeof DropFrameTimecode];
 export interface DynamicMultiviewSettings {
+  BorderWidth?: number | undefined;
   Enabled?: DynamicMultiviewSettingsEnabled | undefined;
   Regions?: Rectangle[] | undefined;
 }
@@ -1861,7 +1865,11 @@ export declare const MxfAfdSignaling: {
 };
 export type MxfAfdSignaling =
   (typeof MxfAfdSignaling)[keyof typeof MxfAfdSignaling];
+export interface MxfAs10ProfileSettings {
+  ShimName?: MxfAs10ShimName | undefined;
+}
 export declare const MxfProfile: {
+  readonly AS10: "AS10";
   readonly D_10: "D_10";
   readonly OP1A: "OP1A";
   readonly XAVC: "XAVC";
@@ -2417,6 +2425,7 @@ export interface CmafGroupSettings {
   Destination?: string | undefined;
   DestinationSettings?: DestinationSettings | undefined;
   Encryption?: CmafEncryptionSettings | undefined;
+  FinalSegmentFill?: CmafFinalSegmentFill | undefined;
   FragmentLength?: number | undefined;
   ImageBasedTrickPlay?: CmafImageBasedTrickPlay | undefined;
   ImageBasedTrickPlaySettings?: CmafImageBasedTrickPlaySettings | undefined;
@@ -2454,6 +2463,7 @@ export interface DashIsoGroupSettings {
   Destination?: string | undefined;
   DestinationSettings?: DestinationSettings | undefined;
   Encryption?: DashIsoEncryptionSettings | undefined;
+  FinalSegmentFill?: DashIsoFinalSegmentFill | undefined;
   FragmentLength?: number | undefined;
   HbbtvCompliance?: DashIsoHbbtvCompliance | undefined;
   ImageBasedTrickPlay?: DashIsoImageBasedTrickPlay | undefined;
@@ -2490,6 +2500,7 @@ export interface HlsGroupSettings {
   DestinationSettings?: DestinationSettings | undefined;
   DirectoryStructure?: HlsDirectoryStructure | undefined;
   Encryption?: HlsEncryptionSettings | undefined;
+  FinalSegmentFill?: HlsFinalSegmentFill | undefined;
   ImageBasedTrickPlay?: HlsImageBasedTrickPlay | undefined;
   ImageBasedTrickPlaySettings?: HlsImageBasedTrickPlaySettings | undefined;
   ImageBasedTrickPlayVariants?: HlsImageBasedTrickPlayVariant[] | undefined;
@@ -2902,6 +2913,9 @@ export declare const OutputSdt: {
   readonly SDT_NONE: "SDT_NONE";
 };
 export type OutputSdt = (typeof OutputSdt)[keyof typeof OutputSdt];
+export declare const MxfAs10ShimName: { readonly HIGH_HD_2014: "HIGH_HD_2014" };
+export type MxfAs10ShimName =
+  (typeof MxfAs10ShimName)[keyof typeof MxfAs10ShimName];
 export declare const MxfXavcDurationMode: {
   readonly ALLOW_ANY_DURATION: "ALLOW_ANY_DURATION";
   readonly DROP_FRAMES_FOR_COMPLIANCE: "DROP_FRAMES_FOR_COMPLIANCE";
@@ -4184,6 +4198,13 @@ export interface CmafEncryptionSettings {
   StaticKeyProvider?: StaticKeyProvider | undefined;
   Type?: CmafKeyProviderType | undefined;
 }
+export declare const CmafFinalSegmentFill: {
+  readonly BLACK: "BLACK";
+  readonly DISABLED: "DISABLED";
+  readonly LAST_FRAME: "LAST_FRAME";
+};
+export type CmafFinalSegmentFill =
+  (typeof CmafFinalSegmentFill)[keyof typeof CmafFinalSegmentFill];
 export declare const CmafImageBasedTrickPlay: {
   readonly ADVANCED: "ADVANCED";
   readonly NONE: "NONE";
@@ -4290,6 +4311,13 @@ export interface DashIsoEncryptionSettings {
   PlaybackDeviceCompatibility?: DashIsoPlaybackDeviceCompatibility | undefined;
   SpekeKeyProvider?: SpekeKeyProvider | undefined;
 }
+export declare const DashIsoFinalSegmentFill: {
+  readonly BLACK: "BLACK";
+  readonly DISABLED: "DISABLED";
+  readonly LAST_FRAME: "LAST_FRAME";
+};
+export type DashIsoFinalSegmentFill =
+  (typeof DashIsoFinalSegmentFill)[keyof typeof DashIsoFinalSegmentFill];
 export declare const DashIsoHbbtvCompliance: {
   readonly HBBTV_1_5: "HBBTV_1_5";
   readonly NONE: "NONE";
@@ -4404,6 +4432,13 @@ export interface HlsEncryptionSettings {
   StaticKeyProvider?: StaticKeyProvider | undefined;
   Type?: HlsKeyProviderType | undefined;
 }
+export declare const HlsFinalSegmentFill: {
+  readonly BLACK: "BLACK";
+  readonly DISABLED: "DISABLED";
+  readonly LAST_FRAME: "LAST_FRAME";
+};
+export type HlsFinalSegmentFill =
+  (typeof HlsFinalSegmentFill)[keyof typeof HlsFinalSegmentFill];
 export declare const HlsImageBasedTrickPlay: {
   readonly ADVANCED: "ADVANCED";
   readonly NONE: "NONE";

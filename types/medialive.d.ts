@@ -3317,6 +3317,7 @@ export interface AudioCodecSettings {
   Mp2Settings?: Mp2Settings | undefined;
   PassThroughSettings?: PassThroughSettings | undefined;
   WavSettings?: WavSettings | undefined;
+  Ac4Settings?: Ac4Settings | undefined;
 }
 export declare const AudioDescriptionLanguageCodeControl: {
   readonly FOLLOW_INPUT: "FOLLOW_INPUT";
@@ -3757,6 +3758,22 @@ export interface WavSettings {
   BitDepth?: number | undefined;
   CodingMode?: WavCodingMode | undefined;
   SampleRate?: number | undefined;
+}
+export interface Ac4Settings {
+  Bitrate?: number | undefined;
+  DialogueEnhancementMaxGain?: number | undefined;
+  DynamicRangeCompressionFlatPanelTv?: Ac4DrcProfile | undefined;
+  DynamicRangeCompressionHomeTheater?: Ac4DrcProfile | undefined;
+  DynamicRangeCompressionPortableHeadphones?: Ac4DrcProfile | undefined;
+  DynamicRangeCompressionPortableSpeakers?: Ac4DrcProfile | undefined;
+  HeightDownmixGain?: Ac4HeightDownmixGain | undefined;
+  HeightDownmixTarget?: Ac4HeightDownmixTarget | undefined;
+  LoRoCenterMixLevel?: Ac4CenterMixLevel | undefined;
+  LoRoSurroundMixLevel?: Ac4SurroundMixLevel | undefined;
+  LtRtCenterMixLevel?: Ac4CenterMixLevel | undefined;
+  LtRtSurroundMixLevel?: Ac4SurroundMixLevel | undefined;
+  Presentations?: Ac4Presentation[] | undefined;
+  StereoDownmix?: Ac4StereoDownmix | undefined;
 }
 export declare const DashRoleAudio: {
   readonly ALTERNATE: "ALTERNATE";
@@ -4479,6 +4496,67 @@ export declare const WavCodingMode: {
   readonly CODING_MODE_8_0: "CODING_MODE_8_0";
 };
 export type WavCodingMode = (typeof WavCodingMode)[keyof typeof WavCodingMode];
+export declare const Ac4DrcProfile: {
+  readonly AUTO: "AUTO";
+  readonly FILM_LIGHT: "FILM_LIGHT";
+  readonly FILM_STANDARD: "FILM_STANDARD";
+  readonly MUSIC_LIGHT: "MUSIC_LIGHT";
+  readonly MUSIC_STANDARD: "MUSIC_STANDARD";
+  readonly NONE: "NONE";
+  readonly SPEECH: "SPEECH";
+};
+export type Ac4DrcProfile = (typeof Ac4DrcProfile)[keyof typeof Ac4DrcProfile];
+export declare const Ac4HeightDownmixGain: {
+  readonly AUTO: "AUTO";
+  readonly GAIN_0_0: "GAIN_0_0";
+  readonly GAIN_MINUS_12_0: "GAIN_MINUS_12_0";
+  readonly GAIN_MINUS_1_5: "GAIN_MINUS_1_5";
+  readonly GAIN_MINUS_3_0: "GAIN_MINUS_3_0";
+  readonly GAIN_MINUS_4_5: "GAIN_MINUS_4_5";
+  readonly GAIN_MINUS_6_0: "GAIN_MINUS_6_0";
+  readonly GAIN_MINUS_9_0: "GAIN_MINUS_9_0";
+  readonly GAIN_MINUS_INF: "GAIN_MINUS_INF";
+};
+export type Ac4HeightDownmixGain =
+  (typeof Ac4HeightDownmixGain)[keyof typeof Ac4HeightDownmixGain];
+export declare const Ac4HeightDownmixTarget: {
+  readonly AUTO: "AUTO";
+  readonly FRONT: "FRONT";
+  readonly FRONT_AND_SURROUND: "FRONT_AND_SURROUND";
+  readonly SURROUND: "SURROUND";
+};
+export type Ac4HeightDownmixTarget =
+  (typeof Ac4HeightDownmixTarget)[keyof typeof Ac4HeightDownmixTarget];
+export declare const Ac4CenterMixLevel: {
+  readonly AUTO: "AUTO";
+  readonly LEVEL_0_0: "LEVEL_0_0";
+  readonly LEVEL_MINUS_1_5: "LEVEL_MINUS_1_5";
+  readonly LEVEL_MINUS_3_0: "LEVEL_MINUS_3_0";
+  readonly LEVEL_MINUS_4_5: "LEVEL_MINUS_4_5";
+  readonly LEVEL_MINUS_6_0: "LEVEL_MINUS_6_0";
+  readonly LEVEL_PLUS_1_5: "LEVEL_PLUS_1_5";
+  readonly LEVEL_PLUS_3_0: "LEVEL_PLUS_3_0";
+};
+export type Ac4CenterMixLevel =
+  (typeof Ac4CenterMixLevel)[keyof typeof Ac4CenterMixLevel];
+export declare const Ac4SurroundMixLevel: {
+  readonly AUTO: "AUTO";
+  readonly LEVEL_0_0: "LEVEL_0_0";
+  readonly LEVEL_MINUS_1_5: "LEVEL_MINUS_1_5";
+  readonly LEVEL_MINUS_3_0: "LEVEL_MINUS_3_0";
+  readonly LEVEL_MINUS_4_5: "LEVEL_MINUS_4_5";
+  readonly LEVEL_MINUS_6_0: "LEVEL_MINUS_6_0";
+  readonly LEVEL_MINUS_INF: "LEVEL_MINUS_INF";
+};
+export type Ac4SurroundMixLevel =
+  (typeof Ac4SurroundMixLevel)[keyof typeof Ac4SurroundMixLevel];
+export declare const Ac4StereoDownmix: {
+  readonly AUTO: "AUTO";
+  readonly LO_RO: "LO_RO";
+  readonly LT_RT: "LT_RT";
+};
+export type Ac4StereoDownmix =
+  (typeof Ac4StereoDownmix)[keyof typeof Ac4StereoDownmix];
 export interface AudioChannelMapping {
   InputChannelLevels: InputChannelLevel[] | undefined;
   OutputChannel: number | undefined;
@@ -5529,6 +5607,10 @@ export declare const NielsenWatermarkTimezones: {
 };
 export type NielsenWatermarkTimezones =
   (typeof NielsenWatermarkTimezones)[keyof typeof NielsenWatermarkTimezones];
+export interface Ac4Presentation {
+  Bed?: Ac4Bed | undefined;
+  Name?: string | undefined;
+}
 export interface ArchiveS3Settings {
   CannedAcl?: S3CannedAcl | undefined;
 }
@@ -5656,6 +5738,7 @@ export interface UdpOutputSettings {
 }
 export interface CmafIngestOutputSettings {
   NameModifier?: string | undefined;
+  SwitchingSetId?: string | undefined;
 }
 export interface SrtOutputSettings {
   BufferMsec?: number | undefined;
@@ -5785,6 +5868,10 @@ export interface Scte35DescriptorSettings {
   SegmentationDescriptorScte35DescriptorSettings:
     | Scte35SegmentationDescriptor
     | undefined;
+}
+export interface Ac4Bed {
+  BitstreamMode?: Ac4BitstreamMode | undefined;
+  CodingMode?: Ac4CodingMode | undefined;
 }
 export interface InputChannelLevel {
   Gain: number | undefined;
@@ -6045,6 +6132,18 @@ export interface Scte35SegmentationDescriptor {
   SubSegmentNum?: number | undefined;
   SubSegmentsExpected?: number | undefined;
 }
+export declare const Ac4BitstreamMode: {
+  readonly COMPLETE_MAIN: "COMPLETE_MAIN";
+  readonly EMERGENCY: "EMERGENCY";
+};
+export type Ac4BitstreamMode =
+  (typeof Ac4BitstreamMode)[keyof typeof Ac4BitstreamMode];
+export declare const Ac4CodingMode: {
+  readonly CODING_MODE_2_0: "CODING_MODE_2_0";
+  readonly CODING_MODE_5_1: "CODING_MODE_5_1";
+  readonly CODING_MODE_5_1_4: "CODING_MODE_5_1_4";
+};
+export type Ac4CodingMode = (typeof Ac4CodingMode)[keyof typeof Ac4CodingMode];
 export declare const AbWatermarkingFrequencyMode: {
   readonly FRAMES: "FRAMES";
   readonly MILLISECONDS: "MILLISECONDS";

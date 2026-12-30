@@ -342,29 +342,28 @@ const shape20 = {
   "VideoPid:videoPid": 0,
   "Scte35PrerollPullupMilliseconds:scte35PrerollPullupMilliseconds": 1,
 };
-const shape21 = { "NameModifier:nameModifier": 0 };
-const shape22 = { "M2tsSettings:m2tsSettings": shape20 };
-const shape23 = {
+const shape21 = { "M2tsSettings:m2tsSettings": shape20 };
+const shape22 = {
   "FontSize:fontSize": 0,
   "Position:position": 0,
   "Prefix:prefix": 0,
 };
-const shape24 = {
+const shape23 = {
   "PostFilterSharpening:postFilterSharpening": 0,
   "Strength:strength": 0,
 };
-const shape25 = { "Strength:strength": 0 };
-const shape26 = {
-  "TemporalFilterSettings:temporalFilterSettings": shape24,
-  "BandwidthReductionFilterSettings:bandwidthReductionFilterSettings": shape24,
+const shape24 = { "Strength:strength": 0 };
+const shape25 = {
+  "TemporalFilterSettings:temporalFilterSettings": shape23,
+  "BandwidthReductionFilterSettings:bandwidthReductionFilterSettings": shape23,
   "AutoFilterSettings:autoFilterSettings": {},
   "NoneFilterSettings:noneFilterSettings": {},
-  "PerceptualFilterSettings:perceptualFilterSettings": shape25,
+  "PerceptualFilterSettings:perceptualFilterSettings": shape24,
 };
-const shape27 = { "MaxCll:maxCll": 1, "MaxFall:maxFall": 1 };
-const shape28 = { "Height:height": 1, "Width:width": 1, "X:x": 1, "Y:y": 1 };
-const shape29 = { "State:state": 0 };
-const shape30 = {
+const shape26 = { "MaxCll:maxCll": 1, "MaxFall:maxFall": 1 };
+const shape27 = { "Height:height": 1, "Width:width": 1, "X:x": 1, "Y:y": 1 };
+const shape28 = { "State:state": 0 };
+const shape29 = {
   "AudioDescriptions:audioDescriptions": [
     {
       "AudioNormalizationSettings:audioNormalizationSettings": shape9,
@@ -446,6 +445,30 @@ const shape30 = {
           "BitDepth:bitDepth": 1,
           "CodingMode:codingMode": 0,
           "SampleRate:sampleRate": 1,
+        },
+        "Ac4Settings:ac4Settings": {
+          "Bitrate:bitrate": 1,
+          "DialogueEnhancementMaxGain:dialogueEnhancementMaxGain": 1,
+          "DynamicRangeCompressionFlatPanelTv:dynamicRangeCompressionFlatPanelTv": 0,
+          "DynamicRangeCompressionHomeTheater:dynamicRangeCompressionHomeTheater": 0,
+          "DynamicRangeCompressionPortableHeadphones:dynamicRangeCompressionPortableHeadphones": 0,
+          "DynamicRangeCompressionPortableSpeakers:dynamicRangeCompressionPortableSpeakers": 0,
+          "HeightDownmixGain:heightDownmixGain": 0,
+          "HeightDownmixTarget:heightDownmixTarget": 0,
+          "LoRoCenterMixLevel:loRoCenterMixLevel": 0,
+          "LoRoSurroundMixLevel:loRoSurroundMixLevel": 0,
+          "LtRtCenterMixLevel:ltRtCenterMixLevel": 0,
+          "LtRtSurroundMixLevel:ltRtSurroundMixLevel": 0,
+          "Presentations:presentations": [
+            {
+              "Bed:bed": {
+                "BitstreamMode:bitstreamMode": 0,
+                "CodingMode:codingMode": 0,
+              },
+              "Name:name": 0,
+            },
+          ],
+          "StereoDownmix:stereoDownmix": 0,
         },
       },
       "LanguageCode:languageCode": 0,
@@ -774,7 +797,9 @@ const shape30 = {
               "Extension:extension": 0,
               "NameModifier:nameModifier": 0,
             },
-            "FrameCaptureOutputSettings:frameCaptureOutputSettings": shape21,
+            "FrameCaptureOutputSettings:frameCaptureOutputSettings": {
+              "NameModifier:nameModifier": 0,
+            },
             "HlsOutputSettings:hlsOutputSettings": {
               "H265PackagingType:h265PackagingType": 0,
               "HlsSettings:hlsSettings": {
@@ -861,7 +886,7 @@ const shape30 = {
             },
             "UdpOutputSettings:udpOutputSettings": {
               "BufferMsec:bufferMsec": 1,
-              "ContainerSettings:containerSettings": shape22,
+              "ContainerSettings:containerSettings": shape21,
               "Destination:destination": shape16,
               "FecOutputSettings:fecOutputSettings": {
                 "ColumnDepth:columnDepth": 1,
@@ -869,10 +894,13 @@ const shape30 = {
                 "RowLength:rowLength": 1,
               },
             },
-            "CmafIngestOutputSettings:cmafIngestOutputSettings": shape21,
+            "CmafIngestOutputSettings:cmafIngestOutputSettings": {
+              "NameModifier:nameModifier": 0,
+              "SwitchingSetId:switchingSetId": 0,
+            },
             "SrtOutputSettings:srtOutputSettings": {
               "BufferMsec:bufferMsec": 1,
-              "ContainerSettings:containerSettings": shape22,
+              "ContainerSettings:containerSettings": shape21,
               "Destination:destination": shape16,
               "EncryptionType:encryptionType": 0,
               "Latency:latency": 1,
@@ -883,7 +911,7 @@ const shape30 = {
                   "Pipeline0:pipeline0": 0,
                   "Pipeline1:pipeline1": 0,
                 },
-                "ContainerSettings:containerSettings": shape22,
+                "ContainerSettings:containerSettings": shape21,
                 "Destination:destination": shape16,
               },
           },
@@ -902,7 +930,7 @@ const shape30 = {
         "FrameCaptureSettings:frameCaptureSettings": {
           "CaptureInterval:captureInterval": 1,
           "CaptureIntervalUnits:captureIntervalUnits": 0,
-          "TimecodeBurninSettings:timecodeBurninSettings": shape23,
+          "TimecodeBurninSettings:timecodeBurninSettings": shape22,
         },
         "H264Settings:h264Settings": {
           "AdaptiveQuantization:adaptiveQuantization": 0,
@@ -917,7 +945,7 @@ const shape30 = {
             "Rec709Settings:rec709Settings": {},
           },
           "EntropyEncoding:entropyEncoding": 0,
-          "FilterSettings:filterSettings": shape26,
+          "FilterSettings:filterSettings": shape25,
           "FixedAfd:fixedAfd": 0,
           "FlickerAq:flickerAq": 0,
           "ForceFieldPictures:forceFieldPictures": 0,
@@ -950,7 +978,7 @@ const shape30 = {
           "Syntax:syntax": 0,
           "TemporalAq:temporalAq": 0,
           "TimecodeInsertion:timecodeInsertion": 0,
-          "TimecodeBurninSettings:timecodeBurninSettings": shape23,
+          "TimecodeBurninSettings:timecodeBurninSettings": shape22,
           "MinQp:minQp": 1,
           "MinBitrate:minBitrate": 1,
           "AllowExplicitWeightedPrediction:allowExplicitWeightedPrediction": 0,
@@ -965,13 +993,13 @@ const shape30 = {
           "ColorSpaceSettings:colorSpaceSettings": {
             "ColorSpacePassthroughSettings:colorSpacePassthroughSettings": {},
             "DolbyVision81Settings:dolbyVision81Settings": {},
-            "Hdr10Settings:hdr10Settings": shape27,
+            "Hdr10Settings:hdr10Settings": shape26,
             "Rec601Settings:rec601Settings": {},
             "Rec709Settings:rec709Settings": {},
             "Hlg2020Settings:hlg2020Settings": {},
             "DolbyVision84Settings:dolbyVision84Settings": {},
           },
-          "FilterSettings:filterSettings": shape26,
+          "FilterSettings:filterSettings": shape25,
           "FixedAfd:fixedAfd": 0,
           "FlickerAq:flickerAq": 0,
           "FramerateDenominator:framerateDenominator": 1,
@@ -993,7 +1021,7 @@ const shape30 = {
           "Slices:slices": 1,
           "Tier:tier": 0,
           "TimecodeInsertion:timecodeInsertion": 0,
-          "TimecodeBurninSettings:timecodeBurninSettings": shape23,
+          "TimecodeBurninSettings:timecodeBurninSettings": shape22,
           "MvOverPictureBoundaries:mvOverPictureBoundaries": 0,
           "MvTemporalPredictor:mvTemporalPredictor": 0,
           "TileHeight:tileHeight": 1,
@@ -1014,7 +1042,7 @@ const shape30 = {
           "ColorSpace:colorSpace": 0,
           "DisplayAspectRatio:displayAspectRatio": 0,
           "FilterSettings:filterSettings": {
-            "TemporalFilterSettings:temporalFilterSettings": shape24,
+            "TemporalFilterSettings:temporalFilterSettings": shape23,
           },
           "FixedAfd:fixedAfd": 0,
           "FramerateDenominator:framerateDenominator": 1,
@@ -1026,14 +1054,14 @@ const shape30 = {
           "ScanType:scanType": 0,
           "SubgopLength:subgopLength": 0,
           "TimecodeInsertion:timecodeInsertion": 0,
-          "TimecodeBurninSettings:timecodeBurninSettings": shape23,
+          "TimecodeBurninSettings:timecodeBurninSettings": shape22,
         },
         "Av1Settings:av1Settings": {
           "AfdSignaling:afdSignaling": 0,
           "BufSize:bufSize": 1,
           "ColorSpaceSettings:colorSpaceSettings": {
             "ColorSpacePassthroughSettings:colorSpacePassthroughSettings": {},
-            "Hdr10Settings:hdr10Settings": shape27,
+            "Hdr10Settings:hdr10Settings": shape26,
             "Rec601Settings:rec601Settings": {},
             "Rec709Settings:rec709Settings": {},
             "Hlg2020Settings:hlg2020Settings": {},
@@ -1051,7 +1079,7 @@ const shape30 = {
           "ParNumerator:parNumerator": 1,
           "QvbrQualityLevel:qvbrQualityLevel": 1,
           "SceneChangeDetect:sceneChangeDetect": 0,
-          "TimecodeBurninSettings:timecodeBurninSettings": shape23,
+          "TimecodeBurninSettings:timecodeBurninSettings": shape22,
           "Bitrate:bitrate": 1,
           "RateControlMode:rateControlMode": 0,
           "MinBitrate:minBitrate": 1,
@@ -1062,7 +1090,7 @@ const shape30 = {
           "FilterSettings:filterSettings": {
             "AutoFilterSettings:autoFilterSettings": {},
             "NoneFilterSettings:noneFilterSettings": {},
-            "PerceptualFilterSettings:perceptualFilterSettings": shape25,
+            "PerceptualFilterSettings:perceptualFilterSettings": shape24,
           },
         },
       },
@@ -1072,12 +1100,12 @@ const shape30 = {
       "ScalingBehavior:scalingBehavior": 0,
       "Sharpness:sharpness": 1,
       "Width:width": 1,
-      "CropRectangle:cropRectangle": shape28,
-      "OutputPositionRectangle:outputPositionRectangle": shape28,
+      "CropRectangle:cropRectangle": shape27,
+      "OutputPositionRectangle:outputPositionRectangle": shape27,
       "Border:border": 1,
     },
   ],
-  "ThumbnailConfiguration:thumbnailConfiguration": shape29,
+  "ThumbnailConfiguration:thumbnailConfiguration": shape28,
   "ColorCorrectionSettings:colorCorrectionSettings": {
     "GlobalColorCorrections:globalColorCorrections": [
       {
@@ -1088,16 +1116,16 @@ const shape30 = {
     ],
   },
 };
-const shape31 = { "GroupId:groupId": 0, "Name:name": 0 };
-const shape32 = { "ProgramSelection:programSelection": 0 };
-const shape33 = {
+const shape30 = { "GroupId:groupId": 0, "Name:name": 0 };
+const shape31 = { "ProgramSelection:programSelection": 0 };
+const shape32 = {
   "AudioNormalizationSettings:audioNormalizationSettings": shape9,
   "Channels:channels": 1,
   "GainDb:gainDb": 1,
   "RemixSettings:remixSettings": shape11,
 };
-const shape34 = { "OcrLanguage:ocrLanguage": 0, "Pid:pid": 1 };
-const shape35 = [
+const shape33 = { "OcrLanguage:ocrLanguage": 0, "Pid:pid": 1 };
+const shape34 = [
   {
     "AutomaticInputFailoverSettings:automaticInputFailoverSettings": {
       "ErrorClearTimeMsec:errorClearTimeMsec": 1,
@@ -1128,7 +1156,7 @@ const shape35 = [
         {
           "Name:name": 0,
           "SelectorSettings:selectorSettings": {
-            "AudioHlsRenditionSelection:audioHlsRenditionSelection": shape31,
+            "AudioHlsRenditionSelection:audioHlsRenditionSelection": shape30,
             "AudioLanguageSelection:audioLanguageSelection": {
               "LanguageCode:languageCode": 0,
               "LanguageSelectionPolicy:languageSelectionPolicy": 0,
@@ -1137,17 +1165,17 @@ const shape35 = [
               "Pid:pid": 1,
               "Pids:pids": [
                 {
-                  "DolbyEDecode:dolbyEDecode": shape32,
+                  "DolbyEDecode:dolbyEDecode": shape31,
                   "Pid:pid": 1,
-                  "PremixSettings:premixSettings": shape33,
+                  "PremixSettings:premixSettings": shape32,
                 },
               ],
             },
             "AudioTrackSelection:audioTrackSelection": {
               "Tracks:tracks": [
-                { "Track:track": 1, "PremixSettings:premixSettings": shape33 },
+                { "Track:track": 1, "PremixSettings:premixSettings": shape32 },
               ],
-              "DolbyEDecode:dolbyEDecode": shape32,
+              "DolbyEDecode:dolbyEDecode": shape31,
             },
           },
         },
@@ -1161,7 +1189,7 @@ const shape35 = [
               "SourceAncillaryChannelNumber:sourceAncillaryChannelNumber": 1,
             },
             "AribSourceSettings:aribSourceSettings": {},
-            "DvbSubSourceSettings:dvbSubSourceSettings": shape34,
+            "DvbSubSourceSettings:dvbSubSourceSettings": shape33,
             "EmbeddedSourceSettings:embeddedSourceSettings": {
               "Convert608To708:convert608To708": 0,
               "Scte20Detection:scte20Detection": 0,
@@ -1172,7 +1200,7 @@ const shape35 = [
               "Convert608To708:convert608To708": 0,
               "Source608ChannelNumber:source608ChannelNumber": 1,
             },
-            "Scte27SourceSettings:scte27SourceSettings": shape34,
+            "Scte27SourceSettings:scte27SourceSettings": shape33,
             "TeletextSourceSettings:teletextSourceSettings": {
               "OutputRectangle:outputRectangle": {
                 "Height:height": 1,
@@ -1186,7 +1214,7 @@ const shape35 = [
               "CaptionSynchronizationMode:captionSynchronizationMode": 0,
               "InferenceFeedOutput:inferenceFeedOutput": 0,
             },
-            "WebvttSourceSettings:webvttSourceSettings": shape31,
+            "WebvttSourceSettings:webvttSourceSettings": shape30,
           },
         },
       ],
@@ -1213,7 +1241,7 @@ const shape35 = [
       "VideoSelector:videoSelector": {
         "ColorSpace:colorSpace": 0,
         "ColorSpaceSettings:colorSpaceSettings": {
-          "Hdr10Settings:hdr10Settings": shape27,
+          "Hdr10Settings:hdr10Settings": shape26,
         },
         "ColorSpaceUsage:colorSpaceUsage": 0,
         "SelectorSettings:selectorSettings": {
@@ -1227,95 +1255,95 @@ const shape35 = [
     "LogicalInterfaceNames:logicalInterfaceNames": [0],
   },
 ];
-const shape36 = {
+const shape35 = {
   "Codec:codec": 0,
   "MaximumBitrate:maximumBitrate": 0,
   "Resolution:resolution": 0,
 };
-const shape37 = ["key", "value", 0];
-const shape38 = {
+const shape36 = ["key", "value", 0];
+const shape37 = {
   "ChannelPlacementGroupId:channelPlacementGroupId": 0,
   "ClusterId:clusterId": 0,
 };
-const shape39 = { "Version:version": 0 };
-const shape40 = {
+const shape38 = { "Version:version": 0 };
+const shape39 = {
   "LinkedChannelType:linkedChannelType": 0,
   "PrimaryChannelArn:primaryChannelArn": 0,
 };
-const shape41 = {
-  "FollowerChannelSettings:followerChannelSettings": shape40,
+const shape40 = {
+  "FollowerChannelSettings:followerChannelSettings": shape39,
   "PrimaryChannelSettings:primaryChannelSettings": {
     "LinkedChannelType:linkedChannelType": 0,
   },
 };
-const shape42 = {
+const shape41 = {
   "FeedArn:feedArn": 0,
   "AudioFeedInputs:audioFeedInputs": [
     { "AudioSelectorName:audioSelectorName": 0, "FeedInput:feedInput": 0 },
   ],
   "EnrichmentMethods:enrichmentMethods": [0],
 };
-const shape43 = [{ "SourceIp:sourceIp": 0 }];
-const shape44 = {
+const shape42 = [{ "SourceIp:sourceIp": 0 }];
+const shape43 = {
   "MaintenanceDay:maintenanceDay": 0,
   "MaintenanceDeadline:maintenanceDeadline": 0,
   "MaintenanceScheduledDate:maintenanceScheduledDate": 0,
   "MaintenanceStartTime:maintenanceStartTime": 0,
 };
-const shape45 = { "ExpirationDate:expirationDate": 5, "Version:version": 0 };
-const shape46 = [
+const shape44 = { "ExpirationDate:expirationDate": 5, "Version:version": 0 };
+const shape45 = [
   {
     "ActiveInputAttachmentName:activeInputAttachmentName": 0,
     "ActiveInputSwitchActionName:activeInputSwitchActionName": 0,
     "ActiveMotionGraphicsActionName:activeMotionGraphicsActionName": 0,
     "ActiveMotionGraphicsUri:activeMotionGraphicsUri": 0,
     "PipelineId:pipelineId": 0,
-    "ChannelEngineVersion:channelEngineVersion": shape45,
+    "ChannelEngineVersion:channelEngineVersion": shape44,
     "MediaConnectRouterOutputConnectionMap:mediaConnectRouterOutputConnectionMap":
       ["key", "value", { "RouterInputArn:routerInputArn": 0 }],
   },
 ];
-const shape47 = {
+const shape46 = {
   "AvailabilityZones:availabilityZones": [0],
   "NetworkInterfaceIds:networkInterfaceIds": [0],
   "SecurityGroupIds:securityGroupIds": [0],
   "SubnetIds:subnetIds": [0],
 };
-const shape48 = {
-  "FollowerChannelSettings:followerChannelSettings": shape40,
+const shape47 = {
+  "FollowerChannelSettings:followerChannelSettings": shape39,
   "PrimaryChannelSettings:primaryChannelSettings": {
     "FollowingChannelArns:followingChannelArns": [0],
     "LinkedChannelType:linkedChannelType": 0,
   },
 };
-const shape49 = {
+const shape48 = {
   "Arn:arn": 0,
   "CdiInputSpecification:cdiInputSpecification": shape7,
   "ChannelClass:channelClass": 0,
   "Destinations:destinations": shape8,
-  "EgressEndpoints:egressEndpoints": shape43,
-  "EncoderSettings:encoderSettings": shape30,
+  "EgressEndpoints:egressEndpoints": shape42,
+  "EncoderSettings:encoderSettings": shape29,
   "Id:id": 0,
-  "InputAttachments:inputAttachments": shape35,
-  "InputSpecification:inputSpecification": shape36,
+  "InputAttachments:inputAttachments": shape34,
+  "InputSpecification:inputSpecification": shape35,
   "LogLevel:logLevel": 0,
-  "Maintenance:maintenance": shape44,
+  "Maintenance:maintenance": shape43,
   "Name:name": 0,
-  "PipelineDetails:pipelineDetails": shape46,
+  "PipelineDetails:pipelineDetails": shape45,
   "PipelinesRunningCount:pipelinesRunningCount": 1,
   "RoleArn:roleArn": 0,
   "State:state": 0,
-  "Tags:tags": shape37,
-  "Vpc:vpc": shape47,
-  "AnywhereSettings:anywhereSettings": shape38,
-  "ChannelEngineVersion:channelEngineVersion": shape45,
-  "LinkedChannelSettings:linkedChannelSettings": shape48,
+  "Tags:tags": shape36,
+  "Vpc:vpc": shape46,
+  "AnywhereSettings:anywhereSettings": shape37,
+  "ChannelEngineVersion:channelEngineVersion": shape44,
+  "LinkedChannelSettings:linkedChannelSettings": shape47,
   "ChannelSecurityGroups:channelSecurityGroups": [0],
-  "InferenceSettings:inferenceSettings": shape42,
-  "JpegXsInputSpecification:jpegXsInputSpecification": shape36,
+  "InferenceSettings:inferenceSettings": shape41,
+  "JpegXsInputSpecification:jpegXsInputSpecification": shape35,
 };
-const shape50 = { body: { "Channel:channel": shape49 } };
-const shape51 = {
+const shape49 = { body: { "Channel:channel": shape48 } };
+const shape50 = {
   "Arn:arn": 0,
   "Channels:channels": [0],
   "ClusterId:clusterId": 0,
@@ -1324,7 +1352,7 @@ const shape51 = {
   "Nodes:nodes": [0],
   "State:state": 0,
 };
-const shape52 = {
+const shape51 = {
   "Arn:arn": 0,
   "ComparisonOperator:comparisonOperator": 0,
   "CreatedAt:createdAt": 5,
@@ -1338,20 +1366,20 @@ const shape52 = {
   "Name:name": 0,
   "Period:period": 1,
   "Statistic:statistic": 0,
-  "Tags:tags": shape37,
+  "Tags:tags": shape36,
   "TargetResourceType:targetResourceType": 0,
   "Threshold:threshold": 1,
   "TreatMissingData:treatMissingData": 0,
 };
-const shape53 = {
+const shape52 = {
   body: {
     "Description:description": 0,
     "Name:name": 0,
-    "Tags:tags": shape37,
+    "Tags:tags": shape36,
     "RequestId:requestId": 0,
   },
 };
-const shape54 = {
+const shape53 = {
   body: {
     "Arn:arn": 0,
     "CreatedAt:createdAt": 5,
@@ -1359,10 +1387,10 @@ const shape54 = {
     "Id:id": 0,
     "ModifiedAt:modifiedAt": 5,
     "Name:name": 0,
-    "Tags:tags": shape37,
+    "Tags:tags": shape36,
   },
 };
-const shape55 = {
+const shape54 = {
   "DefaultRoute:defaultRoute": 0,
   "InterfaceMappings:interfaceMappings": [
     {
@@ -1371,17 +1399,17 @@ const shape55 = {
     },
   ],
 };
-const shape56 = {
+const shape55 = {
   "Arn:arn": 0,
   "ChannelIds:channelIds": [0],
   "ClusterType:clusterType": 0,
   "Id:id": 0,
   "InstanceRoleArn:instanceRoleArn": 0,
   "Name:name": 0,
-  "NetworkSettings:networkSettings": shape55,
+  "NetworkSettings:networkSettings": shape54,
   "State:state": 0,
 };
-const shape57 = {
+const shape56 = {
   body: {
     "Arn:arn": 0,
     "CreatedAt:createdAt": 5,
@@ -1392,30 +1420,30 @@ const shape57 = {
     "Id:id": 0,
     "ModifiedAt:modifiedAt": 5,
     "Name:name": 0,
-    "Tags:tags": shape37,
+    "Tags:tags": shape36,
   },
 };
-const shape58 = [{ "Cidr:cidr": 0, "Gateway:gateway": 0 }];
-const shape59 = [
+const shape57 = [{ "Cidr:cidr": 0, "Gateway:gateway": 0 }];
+const shape58 = [
   {
     "StreamName:streamName": 0,
     "Network:network": 0,
-    "NetworkRoutes:networkRoutes": shape58,
+    "NetworkRoutes:networkRoutes": shape57,
     "StaticIpAddress:staticIpAddress": 0,
   },
 ];
-const shape60 = [{ "FlowArn:flowArn": 0 }];
-const shape61 = [
+const shape59 = [{ "FlowArn:flowArn": 0 }];
+const shape60 = [
   { "PasswordParam:passwordParam": 0, "Url:url": 0, "Username:username": 0 },
 ];
-const shape62 = {
+const shape61 = {
   "Algorithm:algorithm": 0,
   "PassphraseSecretArn:passphraseSecretArn": 0,
 };
-const shape63 = {
+const shape62 = {
   "SrtCallerSources:srtCallerSources": [
     {
-      "Decryption:decryption": shape62,
+      "Decryption:decryption": shape61,
       "MinimumLatency:minimumLatency": 1,
       "SrtListenerAddress:srtListenerAddress": 0,
       "SrtListenerPort:srtListenerPort": 0,
@@ -1423,12 +1451,12 @@ const shape63 = {
     },
   ],
   "SrtListenerSettings:srtListenerSettings": {
-    "Decryption:decryption": shape62,
+    "Decryption:decryption": shape61,
     "MinimumLatency:minimumLatency": 1,
     "StreamId:streamId": 0,
   },
 };
-const shape64 = {
+const shape63 = {
   "Sources:sources": [
     {
       "SourceIp:sourceIp": 0,
@@ -1438,19 +1466,19 @@ const shape64 = {
     },
   ],
 };
-const shape65 = { "MediaIndex:mediaIndex": 1, "SdpUrl:sdpUrl": 0 };
-const shape66 = {
+const shape64 = { "MediaIndex:mediaIndex": 1, "SdpUrl:sdpUrl": 0 };
+const shape65 = {
   "Smpte2110ReceiverGroups:smpte2110ReceiverGroups": [
     {
       "SdpSettings:sdpSettings": {
-        "AncillarySdps:ancillarySdps": [shape65],
-        "AudioSdps:audioSdps": [shape65],
-        "VideoSdp:videoSdp": shape65,
+        "AncillarySdps:ancillarySdps": [shape64],
+        "AudioSdps:audioSdps": [shape64],
+        "VideoSdp:videoSdp": shape64,
       },
     },
   ],
 };
-const shape67 = {
+const shape66 = {
   "Arn:arn": 0,
   "AttachedChannels:attachedChannels": [0],
   "Destinations:destinations": [
@@ -1463,7 +1491,7 @@ const shape67 = {
         "NetworkInterfaceId:networkInterfaceId": 0,
       },
       "Network:network": 0,
-      "NetworkRoutes:networkRoutes": shape58,
+      "NetworkRoutes:networkRoutes": shape57,
     },
   ],
   "Id:id": 0,
@@ -1471,18 +1499,18 @@ const shape67 = {
   "InputDevices:inputDevices": [{ "Id:id": 0 }],
   "InputPartnerIds:inputPartnerIds": [0],
   "InputSourceType:inputSourceType": 0,
-  "MediaConnectFlows:mediaConnectFlows": shape60,
+  "MediaConnectFlows:mediaConnectFlows": shape59,
   "Name:name": 0,
   "RoleArn:roleArn": 0,
   "SecurityGroups:securityGroups": [0],
-  "Sources:sources": shape61,
+  "Sources:sources": shape60,
   "State:state": 0,
-  "Tags:tags": shape37,
+  "Tags:tags": shape36,
   "Type:type": 0,
-  "SrtSettings:srtSettings": shape63,
+  "SrtSettings:srtSettings": shape62,
   "InputNetworkLocation:inputNetworkLocation": 0,
-  "MulticastSettings:multicastSettings": shape64,
-  "Smpte2110ReceiverGroupSettings:smpte2110ReceiverGroupSettings": shape66,
+  "MulticastSettings:multicastSettings": shape63,
+  "Smpte2110ReceiverGroupSettings:smpte2110ReceiverGroupSettings": shape65,
   "SdiSources:sdiSources": [0],
   "RouterSettings:routerSettings": {
     "Destinations:destinations": [
@@ -1495,28 +1523,28 @@ const shape67 = {
     "SecretArn:secretArn": 0,
   },
 };
-const shape68 = { body: { "Input:input": shape67 } };
-const shape69 = [{ "Cidr:cidr": 0 }];
-const shape70 = {
-  body: { "Tags:tags": shape37, "WhitelistRules:whitelistRules": shape69 },
+const shape67 = { body: { "Input:input": shape66 } };
+const shape68 = [{ "Cidr:cidr": 0 }];
+const shape69 = {
+  body: { "Tags:tags": shape36, "WhitelistRules:whitelistRules": shape68 },
 };
-const shape71 = {
+const shape70 = {
   "Arn:arn": 0,
   "Id:id": 0,
   "Inputs:inputs": [0],
   "State:state": 0,
-  "Tags:tags": shape37,
-  "WhitelistRules:whitelistRules": shape69,
+  "Tags:tags": shape36,
+  "WhitelistRules:whitelistRules": shape68,
   "Channels:channels": [0],
 };
-const shape72 = { body: { "SecurityGroup:securityGroup": shape71 } };
-const shape73 = {
+const shape71 = { body: { "SecurityGroup:securityGroup": shape70 } };
+const shape72 = {
   "MaximumVideoBufferDelayMilliseconds:maximumVideoBufferDelayMilliseconds": 1,
   "TransportStreamBitrate:transportStreamBitrate": 1,
   "TransportStreamId:transportStreamId": 1,
   "TransportStreamReservedBitrate:transportStreamReservedBitrate": 1,
 };
-const shape74 = {
+const shape73 = {
   "Arn:arn": 0,
   "AvailabilityZones:availabilityZones": [0],
   "Destinations:destinations": [
@@ -1527,15 +1555,15 @@ const shape74 = {
     },
   ],
   "Id:id": 0,
-  "MultiplexSettings:multiplexSettings": shape73,
+  "MultiplexSettings:multiplexSettings": shape72,
   "Name:name": 0,
   "PipelinesRunningCount:pipelinesRunningCount": 1,
   "ProgramCount:programCount": 1,
   "State:state": 0,
-  "Tags:tags": shape37,
+  "Tags:tags": shape36,
 };
-const shape75 = { body: { "Multiplex:multiplex": shape74 } };
-const shape76 = {
+const shape74 = { body: { "Multiplex:multiplex": shape73 } };
+const shape75 = {
   "PreferredChannelPipeline:preferredChannelPipeline": 0,
   "ProgramNumber:programNumber": 1,
   "ServiceDescriptor:serviceDescriptor": {
@@ -1551,7 +1579,7 @@ const shape76 = {
     },
   },
 };
-const shape77 = {
+const shape76 = {
   "AudioPids:audioPids": [1],
   "DvbSubPids:dvbSubPids": [1],
   "DvbTeletextPid:dvbTeletextPid": 1,
@@ -1570,10 +1598,10 @@ const shape77 = {
   "EcmPid:ecmPid": 1,
   "Smpte2038Pid:smpte2038Pid": 1,
 };
-const shape78 = {
+const shape77 = {
   "ChannelId:channelId": 0,
-  "MultiplexProgramSettings:multiplexProgramSettings": shape76,
-  "PacketIdentifiersMap:packetIdentifiersMap": shape77,
+  "MultiplexProgramSettings:multiplexProgramSettings": shape75,
+  "PacketIdentifiersMap:packetIdentifiersMap": shape76,
   "PipelineDetails:pipelineDetails": [
     {
       "ActiveChannelPipeline:activeChannelPipeline": 0,
@@ -1582,17 +1610,17 @@ const shape78 = {
   ],
   "ProgramName:programName": 0,
 };
-const shape79 = { body: { "MultiplexProgram:multiplexProgram": shape78 } };
-const shape80 = {
+const shape78 = { body: { "MultiplexProgram:multiplexProgram": shape77 } };
+const shape79 = {
   "Arn:arn": 0,
   "AssociatedClusterIds:associatedClusterIds": [0],
   "Id:id": 0,
-  "IpPools:ipPools": shape69,
+  "IpPools:ipPools": shape68,
   "Name:name": 0,
-  "Routes:routes": shape58,
+  "Routes:routes": shape57,
   "State:state": 0,
 };
-const shape81 = [
+const shape80 = [
   {
     "LogicalInterfaceName:logicalInterfaceName": 0,
     "NetworkInterfaceMode:networkInterfaceMode": 0,
@@ -1600,14 +1628,14 @@ const shape81 = [
     "PhysicalInterfaceIpAddresses:physicalInterfaceIpAddresses": [0],
   },
 ];
-const shape82 = [
+const shape81 = [
   {
     "CardNumber:cardNumber": 1,
     "ChannelNumber:channelNumber": 1,
     "SdiSource:sdiSource": 0,
   },
 ];
-const shape83 = {
+const shape82 = {
   body: {
     "Arn:arn": 0,
     "ChannelPlacementGroups:channelPlacementGroups": [0],
@@ -1616,13 +1644,13 @@ const shape83 = {
     "Id:id": 0,
     "InstanceArn:instanceArn": 0,
     "Name:name": 0,
-    "NodeInterfaceMappings:nodeInterfaceMappings": shape81,
+    "NodeInterfaceMappings:nodeInterfaceMappings": shape80,
     "Role:role": 0,
     "State:state": 0,
-    "SdiSourceMappings:sdiSourceMappings": shape82,
+    "SdiSourceMappings:sdiSourceMappings": shape81,
   },
 };
-const shape84 = {
+const shape83 = {
   "Arn:arn": 0,
   "Id:id": 0,
   "Inputs:inputs": [0],
@@ -1631,18 +1659,18 @@ const shape84 = {
   "State:state": 0,
   "Type:type": 0,
 };
-const shape85 = { body: { "SdiSource:sdiSource": shape84 } };
-const shape86 = [{ "Arn:arn": 0, "Name:name": 0 }];
-const shape87 = [
+const shape84 = { body: { "SdiSource:sdiSource": shape83 } };
+const shape85 = [{ "Arn:arn": 0, "Name:name": 0 }];
+const shape86 = [
   "key",
   "value",
   {
-    "Destinations:destinations": shape86,
+    "Destinations:destinations": shape85,
     "Name:name": 0,
-    "Sources:sources": shape86,
+    "Sources:sources": shape85,
   },
 ];
-const shape88 = {
+const shape87 = {
   body: {
     "Arn:arn": 0,
     "CloudWatchAlarmTemplateGroupIds:cloudWatchAlarmTemplateGroupIds": [0],
@@ -1651,14 +1679,14 @@ const shape88 = {
     "DiscoveryEntryPointArn:discoveryEntryPointArn": 0,
     "ErrorMessage:errorMessage": 0,
     "EventBridgeRuleTemplateGroupIds:eventBridgeRuleTemplateGroupIds": [0],
-    "FailedMediaResourceMap:failedMediaResourceMap": shape87,
+    "FailedMediaResourceMap:failedMediaResourceMap": shape86,
     "Id:id": 0,
     "LastDiscoveredAt:lastDiscoveredAt": 5,
     "LastSuccessfulMonitorDeployment:lastSuccessfulMonitorDeployment": {
       "DetailsUri:detailsUri": 0,
       "Status:status": 0,
     },
-    "MediaResourceMap:mediaResourceMap": shape87,
+    "MediaResourceMap:mediaResourceMap": shape86,
     "ModifiedAt:modifiedAt": 5,
     "MonitorChangesPendingDeployment:monitorChangesPendingDeployment": 2,
     "MonitorDeployment:monitorDeployment": {
@@ -1668,15 +1696,15 @@ const shape88 = {
     },
     "Name:name": 0,
     "Status:status": 0,
-    "Tags:tags": shape37,
+    "Tags:tags": shape36,
   },
 };
-const shape89 = { body: { "Tags:tags": shape37 } };
-const shape90 = {
+const shape88 = { body: { "Tags:tags": shape36 } };
+const shape89 = {
   "AutomaticRenewal:automaticRenewal": 0,
   "RenewalCount:renewalCount": 1,
 };
-const shape91 = {
+const shape90 = {
   "ChannelClass:channelClass": 0,
   "Codec:codec": 0,
   "MaximumBitrate:maximumBitrate": 0,
@@ -1686,7 +1714,7 @@ const shape91 = {
   "SpecialFeature:specialFeature": 0,
   "VideoQuality:videoQuality": 0,
 };
-const shape92 = {
+const shape91 = {
   "Arn:arn": 0,
   "Count:count": 1,
   "CurrencyCode:currencyCode": 0,
@@ -1699,27 +1727,27 @@ const shape92 = {
   "OfferingId:offeringId": 0,
   "OfferingType:offeringType": 0,
   "Region:region": 0,
-  "RenewalSettings:renewalSettings": shape90,
+  "RenewalSettings:renewalSettings": shape89,
   "ReservationId:reservationId": 0,
-  "ResourceSpecification:resourceSpecification": shape91,
+  "ResourceSpecification:resourceSpecification": shape90,
   "Start:start": 0,
   "State:state": 0,
-  "Tags:tags": shape37,
+  "Tags:tags": shape36,
   "UsagePrice:usagePrice": 1,
 };
-const shape93 = {
+const shape92 = {
   body: {
     "AccountConfiguration:accountConfiguration": { "KmsKeyId:kmsKeyId": 0 },
   },
 };
-const shape94 = {
+const shape93 = {
   "FlowArn:flowArn": 0,
   "RoleArn:roleArn": 0,
   "SecretArn:secretArn": 0,
   "SourceName:sourceName": 0,
 };
-const shape95 = [{ "Id:id": 1, "Profile:profile": 0 }];
-const shape96 = {
+const shape94 = [{ "Id:id": 1, "Profile:profile": 0 }];
+const shape95 = {
   "Arn:arn": 0,
   "ConnectionState:connectionState": 0,
   "DeviceSettingsSyncState:deviceSettingsSyncState": 0,
@@ -1758,16 +1786,16 @@ const shape96 = {
     "Width:width": 1,
     "LatencyMs:latencyMs": 1,
     "Codec:codec": 0,
-    "MediaconnectSettings:mediaconnectSettings": shape94,
-    "AudioChannelPairs:audioChannelPairs": shape95,
+    "MediaconnectSettings:mediaconnectSettings": shape93,
+    "AudioChannelPairs:audioChannelPairs": shape94,
     "InputResolution:inputResolution": 0,
   },
-  "Tags:tags": shape37,
+  "Tags:tags": shape36,
   "AvailabilityZone:availabilityZone": 0,
   "MedialiveInputArns:medialiveInputArns": [0],
   "OutputType:outputType": 0,
 };
-const shape97 = {
+const shape96 = {
   "Arn:arn": 0,
   "CurrencyCode:currencyCode": 0,
   "Duration:duration": 1,
@@ -1777,20 +1805,20 @@ const shape97 = {
   "OfferingId:offeringId": 0,
   "OfferingType:offeringType": 0,
   "Region:region": 0,
-  "ResourceSpecification:resourceSpecification": shape91,
+  "ResourceSpecification:resourceSpecification": shape90,
   "UsagePrice:usagePrice": 1,
 };
-const shape98 = {
+const shape97 = {
   query: { "MaxResults:maxResults": 1, "NextToken:nextToken": 0 },
 };
-const shape99 = {
+const shape98 = {
   query: {
     "MaxResults:maxResults": 1,
     "NextToken:nextToken": 0,
     "StateFilter:stateFilter": 0,
   },
 };
-const shape100 = {
+const shape99 = {
   body: {
     "Alerts:alerts": [
       {
@@ -1806,7 +1834,7 @@ const shape100 = {
     "NextToken:nextToken": 0,
   },
 };
-const shape101 = [
+const shape100 = [
   {
     "Arn:arn": 0,
     "CreatedAt:createdAt": 5,
@@ -1814,20 +1842,20 @@ const shape101 = [
     "Id:id": 0,
     "ModifiedAt:modifiedAt": 5,
     "Name:name": 0,
-    "Tags:tags": shape37,
+    "Tags:tags": shape36,
     "TemplateCount:templateCount": 1,
   },
 ];
-const shape102 = { body: { "Reservation:reservation": shape92 } };
-const shape103 = { "RouterArn:routerArn": 0 };
-const shape104 = { body: { "Description:description": 0 } };
-const shape105 = {
+const shape101 = { body: { "Reservation:reservation": shape91 } };
+const shape102 = { "RouterArn:routerArn": 0 };
+const shape103 = { body: { "Description:description": 0 } };
+const shape104 = {
   "ConfiguredInput:configuredInput": 0,
   "MaxBitrate:maxBitrate": 1,
   "LatencyMs:latencyMs": 1,
   "Codec:codec": 0,
-  "MediaconnectSettings:mediaconnectSettings": shape94,
-  "AudioChannelPairs:audioChannelPairs": shape95,
+  "MediaconnectSettings:mediaconnectSettings": shape93,
+  "AudioChannelPairs:audioChannelPairs": shape94,
   "InputResolution:inputResolution": 0,
 };
 export const AcceptInputDeviceTransfer = {
@@ -1911,9 +1939,9 @@ export const CreateChannel = {
         "CdiInputSpecification:cdiInputSpecification": shape7,
         "ChannelClass:channelClass": 0,
         "Destinations:destinations": shape8,
-        "EncoderSettings:encoderSettings": shape30,
-        "InputAttachments:inputAttachments": shape35,
-        "InputSpecification:inputSpecification": shape36,
+        "EncoderSettings:encoderSettings": shape29,
+        "InputAttachments:inputAttachments": shape34,
+        "InputSpecification:inputSpecification": shape35,
         "LogLevel:logLevel": 0,
         "Maintenance:maintenance": {
           "MaintenanceDay:maintenanceDay": 0,
@@ -1923,22 +1951,22 @@ export const CreateChannel = {
         "RequestId:requestId": 0,
         "Reserved:reserved": 0,
         "RoleArn:roleArn": 0,
-        "Tags:tags": shape37,
+        "Tags:tags": shape36,
         "Vpc:vpc": {
           "PublicAddressAllocationIds:publicAddressAllocationIds": [0],
           "SecurityGroupIds:securityGroupIds": [0],
           "SubnetIds:subnetIds": [0],
         },
-        "AnywhereSettings:anywhereSettings": shape38,
-        "ChannelEngineVersion:channelEngineVersion": shape39,
+        "AnywhereSettings:anywhereSettings": shape37,
+        "ChannelEngineVersion:channelEngineVersion": shape38,
         "DryRun:dryRun": 2,
-        "LinkedChannelSettings:linkedChannelSettings": shape41,
+        "LinkedChannelSettings:linkedChannelSettings": shape40,
         "ChannelSecurityGroups:channelSecurityGroups": [0],
-        "InferenceSettings:inferenceSettings": shape42,
-        "JpegXsInputSpecification:jpegXsInputSpecification": shape36,
+        "InferenceSettings:inferenceSettings": shape41,
+        "JpegXsInputSpecification:jpegXsInputSpecification": shape35,
       },
     },
-    output: shape50,
+    output: shape49,
   },
 };
 export const CreateChannelPlacementGroup = {
@@ -1951,10 +1979,10 @@ export const CreateChannelPlacementGroup = {
         "Name:name": 0,
         "Nodes:nodes": [0],
         "RequestId:requestId": 0,
-        "Tags:tags": shape37,
+        "Tags:tags": shape36,
       },
     },
-    output: { body: shape51 },
+    output: { body: shape50 },
   },
 };
 export const CreateCloudWatchAlarmTemplate = {
@@ -1973,14 +2001,14 @@ export const CreateCloudWatchAlarmTemplate = {
         "Name:name": 0,
         "Period:period": 1,
         "Statistic:statistic": 0,
-        "Tags:tags": shape37,
+        "Tags:tags": shape36,
         "TargetResourceType:targetResourceType": 0,
         "Threshold:threshold": 1,
         "TreatMissingData:treatMissingData": 0,
         "RequestId:requestId": 0,
       },
     },
-    output: { body: shape52 },
+    output: { body: shape51 },
   },
 };
 export const CreateCloudWatchAlarmTemplateGroup = {
@@ -1988,8 +2016,8 @@ export const CreateCloudWatchAlarmTemplateGroup = {
   action: "CreateCloudWatchAlarmTemplateGroup",
   schema: {
     http: ["POST", "/prod/cloudwatch-alarm-template-groups"],
-    input: shape53,
-    output: shape54,
+    input: shape52,
+    output: shape53,
   },
 };
 export const CreateCluster = {
@@ -2002,12 +2030,12 @@ export const CreateCluster = {
         "ClusterType:clusterType": 0,
         "InstanceRoleArn:instanceRoleArn": 0,
         "Name:name": 0,
-        "NetworkSettings:networkSettings": shape55,
+        "NetworkSettings:networkSettings": shape54,
         "RequestId:requestId": 0,
-        "Tags:tags": shape37,
+        "Tags:tags": shape36,
       },
     },
-    output: { body: shape56 },
+    output: { body: shape55 },
   },
 };
 export const CreateEventBridgeRuleTemplate = {
@@ -2022,11 +2050,11 @@ export const CreateEventBridgeRuleTemplate = {
         "EventType:eventType": 0,
         "GroupIdentifier:groupIdentifier": 0,
         "Name:name": 0,
-        "Tags:tags": shape37,
+        "Tags:tags": shape36,
         "RequestId:requestId": 0,
       },
     },
-    output: shape57,
+    output: shape56,
   },
 };
 export const CreateEventBridgeRuleTemplateGroup = {
@@ -2034,8 +2062,8 @@ export const CreateEventBridgeRuleTemplateGroup = {
   action: "CreateEventBridgeRuleTemplateGroup",
   schema: {
     http: ["POST", "/prod/eventbridge-rule-template-groups"],
-    input: shape53,
-    output: shape54,
+    input: shape52,
+    output: shape53,
   },
 };
 export const CreateInput = {
@@ -2045,25 +2073,25 @@ export const CreateInput = {
     http: ["POST", "/prod/inputs"],
     input: {
       body: {
-        "Destinations:destinations": shape59,
+        "Destinations:destinations": shape58,
         "InputDevices:inputDevices": [{ "Id:id": 0 }],
         "InputSecurityGroups:inputSecurityGroups": [0],
-        "MediaConnectFlows:mediaConnectFlows": shape60,
+        "MediaConnectFlows:mediaConnectFlows": shape59,
         "Name:name": 0,
         "RequestId:requestId": 0,
         "RoleArn:roleArn": 0,
-        "Sources:sources": shape61,
-        "Tags:tags": shape37,
+        "Sources:sources": shape60,
+        "Tags:tags": shape36,
         "Type:type": 0,
         "Vpc:vpc": {
           "SecurityGroupIds:securityGroupIds": [0],
           "SubnetIds:subnetIds": [0],
         },
-        "SrtSettings:srtSettings": shape63,
+        "SrtSettings:srtSettings": shape62,
         "InputNetworkLocation:inputNetworkLocation": 0,
-        "MulticastSettings:multicastSettings": shape64,
+        "MulticastSettings:multicastSettings": shape63,
         "Smpte2110ReceiverGroupSettings:smpte2110ReceiverGroupSettings":
-          shape66,
+          shape65,
         "SdiSources:sdiSources": [0],
         "RouterSettings:routerSettings": {
           "Destinations:destinations": [
@@ -2074,7 +2102,7 @@ export const CreateInput = {
         },
       },
     },
-    output: shape68,
+    output: shape67,
   },
 };
 export const CreateInputSecurityGroup = {
@@ -2082,8 +2110,8 @@ export const CreateInputSecurityGroup = {
   action: "CreateInputSecurityGroup",
   schema: {
     http: ["POST", "/prod/inputSecurityGroups"],
-    input: shape70,
-    output: shape72,
+    input: shape69,
+    output: shape71,
   },
 };
 export const CreateMultiplex = {
@@ -2094,13 +2122,13 @@ export const CreateMultiplex = {
     input: {
       body: {
         "AvailabilityZones:availabilityZones": [0],
-        "MultiplexSettings:multiplexSettings": shape73,
+        "MultiplexSettings:multiplexSettings": shape72,
         "Name:name": 0,
         "RequestId:requestId": 0,
-        "Tags:tags": shape37,
+        "Tags:tags": shape36,
       },
     },
-    output: shape75,
+    output: shape74,
   },
 };
 export const CreateMultiplexProgram = {
@@ -2110,12 +2138,12 @@ export const CreateMultiplexProgram = {
     http: ["POST", "/prod/multiplexes/{MultiplexId}/programs"],
     input: {
       body: {
-        "MultiplexProgramSettings:multiplexProgramSettings": shape76,
+        "MultiplexProgramSettings:multiplexProgramSettings": shape75,
         "ProgramName:programName": 0,
         "RequestId:requestId": 0,
       },
     },
-    output: shape79,
+    output: shape78,
   },
 };
 export const CreateNetwork = {
@@ -2125,14 +2153,14 @@ export const CreateNetwork = {
     http: ["POST", "/prod/networks"],
     input: {
       body: {
-        "IpPools:ipPools": shape69,
+        "IpPools:ipPools": shape68,
         "Name:name": 0,
         "RequestId:requestId": 0,
-        "Routes:routes": shape58,
-        "Tags:tags": shape37,
+        "Routes:routes": shape57,
+        "Tags:tags": shape36,
       },
     },
-    output: { body: shape80 },
+    output: { body: shape79 },
   },
 };
 export const CreateNode = {
@@ -2152,10 +2180,10 @@ export const CreateNode = {
         ],
         "RequestId:requestId": 0,
         "Role:role": 0,
-        "Tags:tags": shape37,
+        "Tags:tags": shape36,
       },
     },
-    output: shape83,
+    output: shape82,
   },
 };
 export const CreateNodeRegistrationScript = {
@@ -2167,7 +2195,7 @@ export const CreateNodeRegistrationScript = {
       body: {
         "Id:id": 0,
         "Name:name": 0,
-        "NodeInterfaceMappings:nodeInterfaceMappings": shape81,
+        "NodeInterfaceMappings:nodeInterfaceMappings": shape80,
         "RequestId:requestId": 0,
         "Role:role": 0,
       },
@@ -2180,8 +2208,8 @@ export const CreatePartnerInput = {
   action: "CreatePartnerInput",
   schema: {
     http: ["POST", "/prod/inputs/{InputId}/partners"],
-    input: { body: { "RequestId:requestId": 0, "Tags:tags": shape37 } },
-    output: shape68,
+    input: { body: { "RequestId:requestId": 0, "Tags:tags": shape36 } },
+    output: shape67,
   },
 };
 export const CreateSdiSource = {
@@ -2194,11 +2222,11 @@ export const CreateSdiSource = {
         "Mode:mode": 0,
         "Name:name": 0,
         "RequestId:requestId": 0,
-        "Tags:tags": shape37,
+        "Tags:tags": shape36,
         "Type:type": 0,
       },
     },
-    output: shape85,
+    output: shape84,
   },
 };
 export const CreateSignalMap = {
@@ -2215,11 +2243,11 @@ export const CreateSignalMap = {
         "EventBridgeRuleTemplateGroupIdentifiers:eventBridgeRuleTemplateGroupIdentifiers":
           [0],
         "Name:name": 0,
-        "Tags:tags": shape37,
+        "Tags:tags": shape36,
         "RequestId:requestId": 0,
       },
     },
-    output: shape88,
+    output: shape87,
   },
 };
 export const CreateTags = {
@@ -2227,7 +2255,7 @@ export const CreateTags = {
   action: "CreateTags",
   schema: {
     http: ["POST", "/prod/tags/{ResourceArn}"],
-    input: shape89,
+    input: shape88,
     output: {},
   },
 };
@@ -2237,7 +2265,7 @@ export const DeleteChannel = {
   schema: {
     http: ["DELETE", "/prod/channels/{ChannelId}"],
     input: {},
-    output: { body: shape49 },
+    output: { body: shape48 },
   },
 };
 export const DeleteChannelPlacementGroup = {
@@ -2249,7 +2277,7 @@ export const DeleteChannelPlacementGroup = {
       "/prod/clusters/{ClusterId}/channelplacementgroups/{ChannelPlacementGroupId}",
     ],
     input: {},
-    output: { body: shape51 },
+    output: { body: shape50 },
   },
 };
 export const DeleteCloudWatchAlarmTemplate = {
@@ -2276,7 +2304,7 @@ export const DeleteCluster = {
   schema: {
     http: ["DELETE", "/prod/clusters/{ClusterId}"],
     input: {},
-    output: { body: shape56 },
+    output: { body: shape55 },
   },
 };
 export const DeleteEventBridgeRuleTemplate = {
@@ -2317,7 +2345,7 @@ export const DeleteMultiplex = {
   schema: {
     http: ["DELETE", "/prod/multiplexes/{MultiplexId}"],
     input: {},
-    output: { body: shape74 },
+    output: { body: shape73 },
   },
 };
 export const DeleteMultiplexProgram = {
@@ -2326,7 +2354,7 @@ export const DeleteMultiplexProgram = {
   schema: {
     http: ["DELETE", "/prod/multiplexes/{MultiplexId}/programs/{ProgramName}"],
     input: {},
-    output: { body: shape78 },
+    output: { body: shape77 },
   },
 };
 export const DeleteNetwork = {
@@ -2335,7 +2363,7 @@ export const DeleteNetwork = {
   schema: {
     http: ["DELETE", "/prod/networks/{NetworkId}"],
     input: {},
-    output: { body: shape80 },
+    output: { body: shape79 },
   },
 };
 export const DeleteNode = {
@@ -2344,7 +2372,7 @@ export const DeleteNode = {
   schema: {
     http: ["DELETE", "/prod/clusters/{ClusterId}/nodes/{NodeId}"],
     input: {},
-    output: shape83,
+    output: shape82,
   },
 };
 export const DeleteReservation = {
@@ -2353,7 +2381,7 @@ export const DeleteReservation = {
   schema: {
     http: ["DELETE", "/prod/reservations/{ReservationId}"],
     input: {},
-    output: { body: shape92 },
+    output: { body: shape91 },
   },
 };
 export const DeleteSchedule = {
@@ -2371,7 +2399,7 @@ export const DeleteSdiSource = {
   schema: {
     http: ["DELETE", "/prod/sdiSources/{SdiSourceId}"],
     input: {},
-    output: shape85,
+    output: shape84,
   },
 };
 export const DeleteSignalMap = {
@@ -2398,7 +2426,7 @@ export const DescribeAccountConfiguration = {
   schema: {
     http: ["GET", "/prod/accountConfiguration"],
     input: {},
-    output: shape93,
+    output: shape92,
   },
 };
 export const DescribeChannel = {
@@ -2407,7 +2435,7 @@ export const DescribeChannel = {
   schema: {
     http: ["GET", "/prod/channels/{ChannelId}"],
     input: {},
-    output: { body: shape49 },
+    output: { body: shape48 },
   },
 };
 export const DescribeChannelPlacementGroup = {
@@ -2419,7 +2447,7 @@ export const DescribeChannelPlacementGroup = {
       "/prod/clusters/{ClusterId}/channelplacementgroups/{ChannelPlacementGroupId}",
     ],
     input: {},
-    output: { body: shape51 },
+    output: { body: shape50 },
   },
 };
 export const DescribeCluster = {
@@ -2428,7 +2456,7 @@ export const DescribeCluster = {
   schema: {
     http: ["GET", "/prod/clusters/{ClusterId}"],
     input: {},
-    output: { body: shape56 },
+    output: { body: shape55 },
   },
 };
 export const DescribeInput = {
@@ -2437,7 +2465,7 @@ export const DescribeInput = {
   schema: {
     http: ["GET", "/prod/inputs/{InputId}"],
     input: {},
-    output: { body: shape67 },
+    output: { body: shape66 },
   },
 };
 export const DescribeInputDevice = {
@@ -2446,7 +2474,7 @@ export const DescribeInputDevice = {
   schema: {
     http: ["GET", "/prod/inputDevices/{InputDeviceId}"],
     input: {},
-    output: { body: shape96 },
+    output: { body: shape95 },
   },
 };
 export const DescribeInputDeviceThumbnail = {
@@ -2472,7 +2500,7 @@ export const DescribeInputSecurityGroup = {
   schema: {
     http: ["GET", "/prod/inputSecurityGroups/{InputSecurityGroupId}"],
     input: {},
-    output: { body: shape71 },
+    output: { body: shape70 },
   },
 };
 export const DescribeMultiplex = {
@@ -2481,7 +2509,7 @@ export const DescribeMultiplex = {
   schema: {
     http: ["GET", "/prod/multiplexes/{MultiplexId}"],
     input: {},
-    output: { body: shape74 },
+    output: { body: shape73 },
   },
 };
 export const DescribeMultiplexProgram = {
@@ -2490,7 +2518,7 @@ export const DescribeMultiplexProgram = {
   schema: {
     http: ["GET", "/prod/multiplexes/{MultiplexId}/programs/{ProgramName}"],
     input: {},
-    output: { body: shape78 },
+    output: { body: shape77 },
   },
 };
 export const DescribeNetwork = {
@@ -2499,7 +2527,7 @@ export const DescribeNetwork = {
   schema: {
     http: ["GET", "/prod/networks/{NetworkId}"],
     input: {},
-    output: { body: shape80 },
+    output: { body: shape79 },
   },
 };
 export const DescribeNode = {
@@ -2508,7 +2536,7 @@ export const DescribeNode = {
   schema: {
     http: ["GET", "/prod/clusters/{ClusterId}/nodes/{NodeId}"],
     input: {},
-    output: shape83,
+    output: shape82,
   },
 };
 export const DescribeOffering = {
@@ -2517,7 +2545,7 @@ export const DescribeOffering = {
   schema: {
     http: ["GET", "/prod/offerings/{OfferingId}"],
     input: {},
-    output: { body: shape97 },
+    output: { body: shape96 },
   },
 };
 export const DescribeReservation = {
@@ -2526,7 +2554,7 @@ export const DescribeReservation = {
   schema: {
     http: ["GET", "/prod/reservations/{ReservationId}"],
     input: {},
-    output: { body: shape92 },
+    output: { body: shape91 },
   },
 };
 export const DescribeSchedule = {
@@ -2534,7 +2562,7 @@ export const DescribeSchedule = {
   action: "DescribeSchedule",
   schema: {
     http: ["GET", "/prod/channels/{ChannelId}/schedule"],
-    input: shape98,
+    input: shape97,
     output: {
       body: {
         "NextToken:nextToken": 0,
@@ -2549,7 +2577,7 @@ export const DescribeSdiSource = {
   schema: {
     http: ["GET", "/prod/sdiSources/{SdiSourceId}"],
     input: {},
-    output: shape85,
+    output: shape84,
   },
 };
 export const DescribeThumbnails = {
@@ -2585,7 +2613,7 @@ export const GetCloudWatchAlarmTemplate = {
   schema: {
     http: ["GET", "/prod/cloudwatch-alarm-templates/{Identifier}"],
     input: {},
-    output: { body: shape52 },
+    output: { body: shape51 },
   },
 };
 export const GetCloudWatchAlarmTemplateGroup = {
@@ -2594,7 +2622,7 @@ export const GetCloudWatchAlarmTemplateGroup = {
   schema: {
     http: ["GET", "/prod/cloudwatch-alarm-template-groups/{Identifier}"],
     input: {},
-    output: shape54,
+    output: shape53,
   },
 };
 export const GetEventBridgeRuleTemplate = {
@@ -2603,7 +2631,7 @@ export const GetEventBridgeRuleTemplate = {
   schema: {
     http: ["GET", "/prod/eventbridge-rule-templates/{Identifier}"],
     input: {},
-    output: shape57,
+    output: shape56,
   },
 };
 export const GetEventBridgeRuleTemplateGroup = {
@@ -2612,7 +2640,7 @@ export const GetEventBridgeRuleTemplateGroup = {
   schema: {
     http: ["GET", "/prod/eventbridge-rule-template-groups/{Identifier}"],
     input: {},
-    output: shape54,
+    output: shape53,
   },
 };
 export const GetSignalMap = {
@@ -2621,7 +2649,7 @@ export const GetSignalMap = {
   schema: {
     http: ["GET", "/prod/signal-maps/{Identifier}"],
     input: {},
-    output: shape88,
+    output: shape87,
   },
 };
 export const ListAlerts = {
@@ -2629,8 +2657,8 @@ export const ListAlerts = {
   action: "ListAlerts",
   schema: {
     http: ["GET", "/prod/channels/{ChannelId}/alerts"],
-    input: shape99,
-    output: shape100,
+    input: shape98,
+    output: shape99,
   },
 };
 export const ListChannelPlacementGroups = {
@@ -2638,10 +2666,10 @@ export const ListChannelPlacementGroups = {
   action: "ListChannelPlacementGroups",
   schema: {
     http: ["GET", "/prod/clusters/{ClusterId}/channelplacementgroups"],
-    input: shape98,
+    input: shape97,
     output: {
       body: {
-        "ChannelPlacementGroups:channelPlacementGroups": [shape51],
+        "ChannelPlacementGroups:channelPlacementGroups": [shape50],
         "NextToken:nextToken": 0,
       },
     },
@@ -2652,7 +2680,7 @@ export const ListChannels = {
   action: "ListChannels",
   schema: {
     http: ["GET", "/prod/channels"],
-    input: shape98,
+    input: shape97,
     output: {
       body: {
         "Channels:channels": [
@@ -2661,25 +2689,25 @@ export const ListChannels = {
             "CdiInputSpecification:cdiInputSpecification": shape7,
             "ChannelClass:channelClass": 0,
             "Destinations:destinations": shape8,
-            "EgressEndpoints:egressEndpoints": shape43,
+            "EgressEndpoints:egressEndpoints": shape42,
             "Id:id": 0,
-            "InputAttachments:inputAttachments": shape35,
-            "InputSpecification:inputSpecification": shape36,
+            "InputAttachments:inputAttachments": shape34,
+            "InputSpecification:inputSpecification": shape35,
             "LogLevel:logLevel": 0,
-            "Maintenance:maintenance": shape44,
+            "Maintenance:maintenance": shape43,
             "Name:name": 0,
             "PipelinesRunningCount:pipelinesRunningCount": 1,
             "RoleArn:roleArn": 0,
             "State:state": 0,
-            "Tags:tags": shape37,
-            "Vpc:vpc": shape47,
-            "AnywhereSettings:anywhereSettings": shape38,
-            "ChannelEngineVersion:channelEngineVersion": shape45,
-            "UsedChannelEngineVersions:usedChannelEngineVersions": [shape45],
-            "LinkedChannelSettings:linkedChannelSettings": shape48,
+            "Tags:tags": shape36,
+            "Vpc:vpc": shape46,
+            "AnywhereSettings:anywhereSettings": shape37,
+            "ChannelEngineVersion:channelEngineVersion": shape44,
+            "UsedChannelEngineVersions:usedChannelEngineVersions": [shape44],
+            "LinkedChannelSettings:linkedChannelSettings": shape47,
             "ChannelSecurityGroups:channelSecurityGroups": [0],
-            "InferenceSettings:inferenceSettings": shape42,
-            "JpegXsInputSpecification:jpegXsInputSpecification": shape36,
+            "InferenceSettings:inferenceSettings": shape41,
+            "JpegXsInputSpecification:jpegXsInputSpecification": shape35,
           },
         ],
         "NextToken:nextToken": 0,
@@ -2702,7 +2730,7 @@ export const ListCloudWatchAlarmTemplateGroups = {
     },
     output: {
       body: {
-        "CloudWatchAlarmTemplateGroups:cloudWatchAlarmTemplateGroups": shape101,
+        "CloudWatchAlarmTemplateGroups:cloudWatchAlarmTemplateGroups": shape100,
         "NextToken:nextToken": 0,
       },
     },
@@ -2724,7 +2752,7 @@ export const ListCloudWatchAlarmTemplates = {
     },
     output: {
       body: {
-        "CloudWatchAlarmTemplates:cloudWatchAlarmTemplates": [shape52],
+        "CloudWatchAlarmTemplates:cloudWatchAlarmTemplates": [shape51],
         "NextToken:nextToken": 0,
       },
     },
@@ -2735,7 +2763,7 @@ export const ListClusterAlerts = {
   action: "ListClusterAlerts",
   schema: {
     http: ["GET", "/prod/clusters/{ClusterId}/alerts"],
-    input: shape99,
+    input: shape98,
     output: {
       body: {
         "Alerts:alerts": [
@@ -2760,9 +2788,9 @@ export const ListClusters = {
   action: "ListClusters",
   schema: {
     http: ["GET", "/prod/clusters"],
-    input: shape98,
+    input: shape97,
     output: {
-      body: { "Clusters:clusters": [shape56], "NextToken:nextToken": 0 },
+      body: { "Clusters:clusters": [shape55], "NextToken:nextToken": 0 },
     },
   },
 };
@@ -2780,7 +2808,7 @@ export const ListEventBridgeRuleTemplateGroups = {
     },
     output: {
       body: {
-        "EventBridgeRuleTemplateGroups:eventBridgeRuleTemplateGroups": shape101,
+        "EventBridgeRuleTemplateGroups:eventBridgeRuleTemplateGroups": shape100,
         "NextToken:nextToken": 0,
       },
     },
@@ -2812,7 +2840,7 @@ export const ListEventBridgeRuleTemplates = {
             "Id:id": 0,
             "ModifiedAt:modifiedAt": 5,
             "Name:name": 0,
-            "Tags:tags": shape37,
+            "Tags:tags": shape36,
           },
         ],
         "NextToken:nextToken": 0,
@@ -2852,10 +2880,10 @@ export const ListInputDevices = {
   action: "ListInputDevices",
   schema: {
     http: ["GET", "/prod/inputDevices"],
-    input: shape98,
+    input: shape97,
     output: {
       body: {
-        "InputDevices:inputDevices": [shape96],
+        "InputDevices:inputDevices": [shape95],
         "NextToken:nextToken": 0,
       },
     },
@@ -2866,10 +2894,10 @@ export const ListInputSecurityGroups = {
   action: "ListInputSecurityGroups",
   schema: {
     http: ["GET", "/prod/inputSecurityGroups"],
-    input: shape98,
+    input: shape97,
     output: {
       body: {
-        "InputSecurityGroups:inputSecurityGroups": [shape71],
+        "InputSecurityGroups:inputSecurityGroups": [shape70],
         "NextToken:nextToken": 0,
       },
     },
@@ -2880,8 +2908,8 @@ export const ListInputs = {
   action: "ListInputs",
   schema: {
     http: ["GET", "/prod/inputs"],
-    input: shape98,
-    output: { body: { "Inputs:inputs": [shape67], "NextToken:nextToken": 0 } },
+    input: shape97,
+    output: { body: { "Inputs:inputs": [shape66], "NextToken:nextToken": 0 } },
   },
 };
 export const ListMultiplexAlerts = {
@@ -2889,8 +2917,8 @@ export const ListMultiplexAlerts = {
   action: "ListMultiplexAlerts",
   schema: {
     http: ["GET", "/prod/multiplexes/{MultiplexId}/alerts"],
-    input: shape99,
-    output: shape100,
+    input: shape98,
+    output: shape99,
   },
 };
 export const ListMultiplexPrograms = {
@@ -2898,7 +2926,7 @@ export const ListMultiplexPrograms = {
   action: "ListMultiplexPrograms",
   schema: {
     http: ["GET", "/prod/multiplexes/{MultiplexId}/programs"],
-    input: shape98,
+    input: shape97,
     output: {
       body: {
         "MultiplexPrograms:multiplexPrograms": [
@@ -2914,7 +2942,7 @@ export const ListMultiplexes = {
   action: "ListMultiplexes",
   schema: {
     http: ["GET", "/prod/multiplexes"],
-    input: shape98,
+    input: shape97,
     output: {
       body: {
         "Multiplexes:multiplexes": [
@@ -2929,7 +2957,7 @@ export const ListMultiplexes = {
             "PipelinesRunningCount:pipelinesRunningCount": 1,
             "ProgramCount:programCount": 1,
             "State:state": 0,
-            "Tags:tags": shape37,
+            "Tags:tags": shape36,
           },
         ],
         "NextToken:nextToken": 0,
@@ -2942,9 +2970,9 @@ export const ListNetworks = {
   action: "ListNetworks",
   schema: {
     http: ["GET", "/prod/networks"],
-    input: shape98,
+    input: shape97,
     output: {
-      body: { "Networks:networks": [shape80], "NextToken:nextToken": 0 },
+      body: { "Networks:networks": [shape79], "NextToken:nextToken": 0 },
     },
   },
 };
@@ -2953,7 +2981,7 @@ export const ListNodes = {
   action: "ListNodes",
   schema: {
     http: ["GET", "/prod/clusters/{ClusterId}/nodes"],
-    input: shape98,
+    input: shape97,
     output: {
       body: {
         "NextToken:nextToken": 0,
@@ -2967,10 +2995,10 @@ export const ListNodes = {
             "InstanceArn:instanceArn": 0,
             "ManagedInstanceId:managedInstanceId": 0,
             "Name:name": 0,
-            "NodeInterfaceMappings:nodeInterfaceMappings": shape81,
+            "NodeInterfaceMappings:nodeInterfaceMappings": shape80,
             "Role:role": 0,
             "State:state": 0,
-            "SdiSourceMappings:sdiSourceMappings": shape82,
+            "SdiSourceMappings:sdiSourceMappings": shape81,
           },
         ],
       },
@@ -2999,7 +3027,7 @@ export const ListOfferings = {
       },
     },
     output: {
-      body: { "NextToken:nextToken": 0, "Offerings:offerings": [shape97] },
+      body: { "NextToken:nextToken": 0, "Offerings:offerings": [shape96] },
     },
   },
 };
@@ -3025,7 +3053,7 @@ export const ListReservations = {
     output: {
       body: {
         "NextToken:nextToken": 0,
-        "Reservations:reservations": [shape92],
+        "Reservations:reservations": [shape91],
       },
     },
   },
@@ -3035,9 +3063,9 @@ export const ListSdiSources = {
   action: "ListSdiSources",
   schema: {
     http: ["GET", "/prod/sdiSources"],
-    input: shape98,
+    input: shape97,
     output: {
-      body: { "NextToken:nextToken": 0, "SdiSources:sdiSources": [shape84] },
+      body: { "NextToken:nextToken": 0, "SdiSources:sdiSources": [shape83] },
     },
   },
 };
@@ -3067,7 +3095,7 @@ export const ListSignalMaps = {
             "MonitorDeploymentStatus:monitorDeploymentStatus": 0,
             "Name:name": 0,
             "Status:status": 0,
-            "Tags:tags": shape37,
+            "Tags:tags": shape36,
           },
         ],
       },
@@ -3080,7 +3108,7 @@ export const ListTagsForResource = {
   schema: {
     http: ["GET", "/prod/tags/{ResourceArn}"],
     input: {},
-    output: shape89,
+    output: shape88,
   },
 };
 export const ListVersions = {
@@ -3089,7 +3117,7 @@ export const ListVersions = {
   schema: {
     http: ["GET", "/prod/versions"],
     input: {},
-    output: { body: { "Versions:versions": [shape45] } },
+    output: { body: { "Versions:versions": [shape44] } },
   },
 };
 export const PurchaseOffering = {
@@ -3101,13 +3129,13 @@ export const PurchaseOffering = {
       body: {
         "Count:count": 1,
         "Name:name": 0,
-        "RenewalSettings:renewalSettings": shape90,
+        "RenewalSettings:renewalSettings": shape89,
         "RequestId:requestId": 0,
         "Start:start": 0,
-        "Tags:tags": shape37,
+        "Tags:tags": shape36,
       },
     },
-    output: shape102,
+    output: shape101,
   },
 };
 export const RebootInputDevice = {
@@ -3140,27 +3168,27 @@ export const RestartChannelPipelines = {
         "CdiInputSpecification:cdiInputSpecification": shape7,
         "ChannelClass:channelClass": 0,
         "Destinations:destinations": shape8,
-        "EgressEndpoints:egressEndpoints": shape43,
-        "EncoderSettings:encoderSettings": shape30,
+        "EgressEndpoints:egressEndpoints": shape42,
+        "EncoderSettings:encoderSettings": shape29,
         "Id:id": 0,
-        "InputAttachments:inputAttachments": shape35,
-        "InputSpecification:inputSpecification": shape36,
+        "InputAttachments:inputAttachments": shape34,
+        "InputSpecification:inputSpecification": shape35,
         "LogLevel:logLevel": 0,
-        "Maintenance:maintenance": shape44,
+        "Maintenance:maintenance": shape43,
         "MaintenanceStatus:maintenanceStatus": 0,
         "Name:name": 0,
-        "PipelineDetails:pipelineDetails": shape46,
+        "PipelineDetails:pipelineDetails": shape45,
         "PipelinesRunningCount:pipelinesRunningCount": 1,
         "RoleArn:roleArn": 0,
         "State:state": 0,
-        "Tags:tags": shape37,
-        "Vpc:vpc": shape47,
-        "AnywhereSettings:anywhereSettings": shape38,
-        "ChannelEngineVersion:channelEngineVersion": shape45,
-        "LinkedChannelSettings:linkedChannelSettings": shape48,
+        "Tags:tags": shape36,
+        "Vpc:vpc": shape46,
+        "AnywhereSettings:anywhereSettings": shape37,
+        "ChannelEngineVersion:channelEngineVersion": shape44,
+        "LinkedChannelSettings:linkedChannelSettings": shape47,
         "ChannelSecurityGroups:channelSecurityGroups": [0],
-        "InferenceSettings:inferenceSettings": shape42,
-        "JpegXsInputSpecification:jpegXsInputSpecification": shape36,
+        "InferenceSettings:inferenceSettings": shape41,
+        "JpegXsInputSpecification:jpegXsInputSpecification": shape35,
       },
     },
   },
@@ -3171,7 +3199,7 @@ export const StartChannel = {
   schema: {
     http: ["POST", "/prod/channels/{ChannelId}/start"],
     input: {},
-    output: { body: shape49 },
+    output: { body: shape48 },
   },
 };
 export const StartDeleteMonitorDeployment = {
@@ -3180,7 +3208,7 @@ export const StartDeleteMonitorDeployment = {
   schema: {
     http: ["DELETE", "/prod/signal-maps/{Identifier}/monitor-deployment"],
     input: {},
-    output: shape88,
+    output: shape87,
   },
 };
 export const StartInputDevice = {
@@ -3210,7 +3238,7 @@ export const StartMonitorDeployment = {
   schema: {
     http: ["POST", "/prod/signal-maps/{Identifier}/monitor-deployment"],
     input: { body: { "DryRun:dryRun": 2 } },
-    output: shape88,
+    output: shape87,
   },
 };
 export const StartMultiplex = {
@@ -3219,7 +3247,7 @@ export const StartMultiplex = {
   schema: {
     http: ["POST", "/prod/multiplexes/{MultiplexId}/start"],
     input: {},
-    output: { body: shape74 },
+    output: { body: shape73 },
   },
 };
 export const StartUpdateSignalMap = {
@@ -3239,7 +3267,7 @@ export const StartUpdateSignalMap = {
         "Name:name": 0,
       },
     },
-    output: shape88,
+    output: shape87,
   },
 };
 export const StopChannel = {
@@ -3248,7 +3276,7 @@ export const StopChannel = {
   schema: {
     http: ["POST", "/prod/channels/{ChannelId}/stop"],
     input: {},
-    output: { body: shape49 },
+    output: { body: shape48 },
   },
 };
 export const StopInputDevice = {
@@ -3266,7 +3294,7 @@ export const StopMultiplex = {
   schema: {
     http: ["POST", "/prod/multiplexes/{MultiplexId}/stop"],
     input: {},
-    output: { body: shape74 },
+    output: { body: shape73 },
   },
 };
 export const TransferInputDevice = {
@@ -3289,8 +3317,8 @@ export const UpdateAccountConfiguration = {
   action: "UpdateAccountConfiguration",
   schema: {
     http: ["PUT", "/prod/accountConfiguration"],
-    input: shape93,
-    output: shape93,
+    input: shape92,
+    output: shape92,
   },
 };
 export const UpdateChannel = {
@@ -3302,9 +3330,9 @@ export const UpdateChannel = {
       body: {
         "CdiInputSpecification:cdiInputSpecification": shape7,
         "Destinations:destinations": shape8,
-        "EncoderSettings:encoderSettings": shape30,
-        "InputAttachments:inputAttachments": shape35,
-        "InputSpecification:inputSpecification": shape36,
+        "EncoderSettings:encoderSettings": shape29,
+        "InputAttachments:inputAttachments": shape34,
+        "InputSpecification:inputSpecification": shape35,
         "LogLevel:logLevel": 0,
         "Maintenance:maintenance": {
           "MaintenanceDay:maintenanceDay": 0,
@@ -3313,17 +3341,17 @@ export const UpdateChannel = {
         },
         "Name:name": 0,
         "RoleArn:roleArn": 0,
-        "ChannelEngineVersion:channelEngineVersion": shape39,
+        "ChannelEngineVersion:channelEngineVersion": shape38,
         "DryRun:dryRun": 2,
-        "AnywhereSettings:anywhereSettings": shape38,
-        "LinkedChannelSettings:linkedChannelSettings": shape41,
+        "AnywhereSettings:anywhereSettings": shape37,
+        "LinkedChannelSettings:linkedChannelSettings": shape40,
         "ChannelSecurityGroups:channelSecurityGroups": [0],
-        "InferenceSettings:inferenceSettings": shape42,
-        "SpecialRouterSettings:specialRouterSettings": shape103,
-        "JpegXsInputSpecification:jpegXsInputSpecification": shape36,
+        "InferenceSettings:inferenceSettings": shape41,
+        "SpecialRouterSettings:specialRouterSettings": shape102,
+        "JpegXsInputSpecification:jpegXsInputSpecification": shape35,
       },
     },
-    output: shape50,
+    output: shape49,
   },
 };
 export const UpdateChannelClass = {
@@ -3337,7 +3365,7 @@ export const UpdateChannelClass = {
         "Destinations:destinations": shape8,
       },
     },
-    output: shape50,
+    output: shape49,
   },
 };
 export const UpdateChannelPlacementGroup = {
@@ -3349,7 +3377,7 @@ export const UpdateChannelPlacementGroup = {
       "/prod/clusters/{ClusterId}/channelplacementgroups/{ChannelPlacementGroupId}",
     ],
     input: { body: { "Name:name": 0, "Nodes:nodes": [0] } },
-    output: { body: shape51 },
+    output: { body: shape50 },
   },
 };
 export const UpdateCloudWatchAlarmTemplate = {
@@ -3373,7 +3401,7 @@ export const UpdateCloudWatchAlarmTemplate = {
         "TreatMissingData:treatMissingData": 0,
       },
     },
-    output: { body: shape52 },
+    output: { body: shape51 },
   },
 };
 export const UpdateCloudWatchAlarmTemplateGroup = {
@@ -3381,8 +3409,8 @@ export const UpdateCloudWatchAlarmTemplateGroup = {
   action: "UpdateCloudWatchAlarmTemplateGroup",
   schema: {
     http: ["PATCH", "/prod/cloudwatch-alarm-template-groups/{Identifier}"],
-    input: shape104,
-    output: shape54,
+    input: shape103,
+    output: shape53,
   },
 };
 export const UpdateCluster = {
@@ -3391,7 +3419,7 @@ export const UpdateCluster = {
   schema: {
     http: ["PUT", "/prod/clusters/{ClusterId}"],
     input: {
-      body: { "Name:name": 0, "NetworkSettings:networkSettings": shape55 },
+      body: { "Name:name": 0, "NetworkSettings:networkSettings": shape54 },
     },
     output: {
       body: {
@@ -3400,7 +3428,7 @@ export const UpdateCluster = {
         "ClusterType:clusterType": 0,
         "Id:id": 0,
         "Name:name": 0,
-        "NetworkSettings:networkSettings": shape55,
+        "NetworkSettings:networkSettings": shape54,
         "State:state": 0,
       },
     },
@@ -3420,7 +3448,7 @@ export const UpdateEventBridgeRuleTemplate = {
         "Name:name": 0,
       },
     },
-    output: shape57,
+    output: shape56,
   },
 };
 export const UpdateEventBridgeRuleTemplateGroup = {
@@ -3428,8 +3456,8 @@ export const UpdateEventBridgeRuleTemplateGroup = {
   action: "UpdateEventBridgeRuleTemplateGroup",
   schema: {
     http: ["PATCH", "/prod/eventbridge-rule-template-groups/{Identifier}"],
-    input: shape104,
-    output: shape54,
+    input: shape103,
+    output: shape53,
   },
 };
 export const UpdateInput = {
@@ -3439,22 +3467,22 @@ export const UpdateInput = {
     http: ["PUT", "/prod/inputs/{InputId}"],
     input: {
       body: {
-        "Destinations:destinations": shape59,
+        "Destinations:destinations": shape58,
         "InputDevices:inputDevices": [{ "Id:id": 0 }],
         "InputSecurityGroups:inputSecurityGroups": [0],
-        "MediaConnectFlows:mediaConnectFlows": shape60,
+        "MediaConnectFlows:mediaConnectFlows": shape59,
         "Name:name": 0,
         "RoleArn:roleArn": 0,
-        "Sources:sources": shape61,
-        "SrtSettings:srtSettings": shape63,
-        "MulticastSettings:multicastSettings": shape64,
+        "Sources:sources": shape60,
+        "SrtSettings:srtSettings": shape62,
+        "MulticastSettings:multicastSettings": shape63,
         "Smpte2110ReceiverGroupSettings:smpte2110ReceiverGroupSettings":
-          shape66,
+          shape65,
         "SdiSources:sdiSources": [0],
-        "SpecialRouterSettings:specialRouterSettings": shape103,
+        "SpecialRouterSettings:specialRouterSettings": shape102,
       },
     },
-    output: shape68,
+    output: shape67,
   },
 };
 export const UpdateInputDevice = {
@@ -3464,13 +3492,13 @@ export const UpdateInputDevice = {
     http: ["PUT", "/prod/inputDevices/{InputDeviceId}"],
     input: {
       body: {
-        "HdDeviceSettings:hdDeviceSettings": shape105,
+        "HdDeviceSettings:hdDeviceSettings": shape104,
         "Name:name": 0,
-        "UhdDeviceSettings:uhdDeviceSettings": shape105,
+        "UhdDeviceSettings:uhdDeviceSettings": shape104,
         "AvailabilityZone:availabilityZone": 0,
       },
     },
-    output: { body: shape96 },
+    output: { body: shape95 },
   },
 };
 export const UpdateInputSecurityGroup = {
@@ -3478,8 +3506,8 @@ export const UpdateInputSecurityGroup = {
   action: "UpdateInputSecurityGroup",
   schema: {
     http: ["PUT", "/prod/inputSecurityGroups/{InputSecurityGroupId}"],
-    input: shape70,
-    output: shape72,
+    input: shape69,
+    output: shape71,
   },
 };
 export const UpdateMultiplex = {
@@ -3489,16 +3517,16 @@ export const UpdateMultiplex = {
     http: ["PUT", "/prod/multiplexes/{MultiplexId}"],
     input: {
       body: {
-        "MultiplexSettings:multiplexSettings": shape73,
+        "MultiplexSettings:multiplexSettings": shape72,
         "Name:name": 0,
         "PacketIdentifiersMapping:packetIdentifiersMapping": [
           "key",
           "value",
-          shape77,
+          shape76,
         ],
       },
     },
-    output: shape75,
+    output: shape74,
   },
 };
 export const UpdateMultiplexProgram = {
@@ -3507,9 +3535,9 @@ export const UpdateMultiplexProgram = {
   schema: {
     http: ["PUT", "/prod/multiplexes/{MultiplexId}/programs/{ProgramName}"],
     input: {
-      body: { "MultiplexProgramSettings:multiplexProgramSettings": shape76 },
+      body: { "MultiplexProgramSettings:multiplexProgramSettings": shape75 },
     },
-    output: shape79,
+    output: shape78,
   },
 };
 export const UpdateNetwork = {
@@ -3519,12 +3547,12 @@ export const UpdateNetwork = {
     http: ["PUT", "/prod/networks/{NetworkId}"],
     input: {
       body: {
-        "IpPools:ipPools": shape69,
+        "IpPools:ipPools": shape68,
         "Name:name": 0,
-        "Routes:routes": shape58,
+        "Routes:routes": shape57,
       },
     },
-    output: { body: shape80 },
+    output: { body: shape79 },
   },
 };
 export const UpdateNode = {
@@ -3536,10 +3564,10 @@ export const UpdateNode = {
       body: {
         "Name:name": 0,
         "Role:role": 0,
-        "SdiSourceMappings:sdiSourceMappings": shape82,
+        "SdiSourceMappings:sdiSourceMappings": shape81,
       },
     },
-    output: shape83,
+    output: shape82,
   },
 };
 export const UpdateNodeState = {
@@ -3547,8 +3575,8 @@ export const UpdateNodeState = {
   action: "UpdateNodeState",
   schema: {
     http: ["PUT", "/prod/clusters/{ClusterId}/nodes/{NodeId}/state"],
-    input: { body: shape29 },
-    output: shape83,
+    input: { body: shape28 },
+    output: shape82,
   },
 };
 export const UpdateReservation = {
@@ -3557,9 +3585,9 @@ export const UpdateReservation = {
   schema: {
     http: ["PUT", "/prod/reservations/{ReservationId}"],
     input: {
-      body: { "Name:name": 0, "RenewalSettings:renewalSettings": shape90 },
+      body: { "Name:name": 0, "RenewalSettings:renewalSettings": shape89 },
     },
-    output: shape102,
+    output: shape101,
   },
 };
 export const UpdateSdiSource = {
@@ -3568,6 +3596,6 @@ export const UpdateSdiSource = {
   schema: {
     http: ["PUT", "/prod/sdiSources/{SdiSourceId}"],
     input: { body: { "Mode:mode": 0, "Name:name": 0, "Type:type": 0 } },
-    output: shape85,
+    output: shape84,
   },
 };

@@ -496,6 +496,7 @@ export interface CreateHubRequest {
   HubDisplayName?: string | undefined;
   HubSearchKeywords?: string[] | undefined;
   S3StorageConfig?: HubS3StorageConfig | undefined;
+  SecurityConfig?: HubSecurityConfig | undefined;
   Tags?: Tag[] | undefined;
 }
 export interface CreateHubResponse {
@@ -2049,6 +2050,7 @@ export interface DescribeHubResponse {
   HubDescription?: string | undefined;
   HubSearchKeywords?: string[] | undefined;
   S3StorageConfig?: HubS3StorageConfig | undefined;
+  SecurityConfig?: HubSecurityConfig | undefined;
   HubStatus: HubStatus | undefined;
   FailureReason?: string | undefined;
   CreationTime: Date | undefined;
@@ -2061,6 +2063,7 @@ export interface DescribeHubContentRequest {
   HubContentType: HubContentType | undefined;
   HubContentName: string | undefined;
   HubContentVersion?: string | undefined;
+  IncludedData?: IncludedData | undefined;
 }
 export interface DescribeHubContentResponse {
   HubContentName: string | undefined;
@@ -5897,6 +5900,9 @@ export type GlobalInferenceGatewayStatus =
 export interface HubS3StorageConfig {
   S3OutputPath?: string | undefined;
 }
+export interface HubSecurityConfig {
+  KmsKeyId?: string | undefined;
+}
 export declare const HubContentType: {
   readonly DATA_SET: "DataSet";
   readonly JSON_DOC: "JsonDoc";
@@ -7212,6 +7218,11 @@ export declare const HubStatus: {
   readonly UPDATING: "Updating";
 };
 export type HubStatus = (typeof HubStatus)[keyof typeof HubStatus];
+export declare const IncludedData: {
+  readonly ALL_DATA: "AllData";
+  readonly METADATA_ONLY: "MetadataOnly";
+};
+export type IncludedData = (typeof IncludedData)[keyof typeof IncludedData];
 export declare const HubContentSupportStatus: {
   readonly DEPRECATED: "Deprecated";
   readonly RESTRICTED: "Restricted";
@@ -7492,11 +7503,6 @@ export interface DeploymentRecommendation {
     | RealTimeInferenceRecommendation[]
     | undefined;
 }
-export declare const IncludedData: {
-  readonly ALL_DATA: "AllData";
-  readonly METADATA_ONLY: "MetadataOnly";
-};
-export type IncludedData = (typeof IncludedData)[keyof typeof IncludedData];
 export declare const ModelCardProcessingStatus: {
   readonly CONTENT_DELETED: "ContentDeleted";
   readonly DELETE_COMPLETED: "DeleteCompleted";

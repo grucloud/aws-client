@@ -708,6 +708,56 @@ export const WavCodingMode = {
   CODING_MODE_4_0: "CODING_MODE_4_0",
   CODING_MODE_8_0: "CODING_MODE_8_0",
 };
+export const Ac4DrcProfile = {
+  AUTO: "AUTO",
+  FILM_LIGHT: "FILM_LIGHT",
+  FILM_STANDARD: "FILM_STANDARD",
+  MUSIC_LIGHT: "MUSIC_LIGHT",
+  MUSIC_STANDARD: "MUSIC_STANDARD",
+  NONE: "NONE",
+  SPEECH: "SPEECH",
+};
+export const Ac4HeightDownmixGain = {
+  AUTO: "AUTO",
+  GAIN_0_0: "GAIN_0_0",
+  GAIN_MINUS_12_0: "GAIN_MINUS_12_0",
+  GAIN_MINUS_1_5: "GAIN_MINUS_1_5",
+  GAIN_MINUS_3_0: "GAIN_MINUS_3_0",
+  GAIN_MINUS_4_5: "GAIN_MINUS_4_5",
+  GAIN_MINUS_6_0: "GAIN_MINUS_6_0",
+  GAIN_MINUS_9_0: "GAIN_MINUS_9_0",
+  GAIN_MINUS_INF: "GAIN_MINUS_INF",
+};
+export const Ac4HeightDownmixTarget = {
+  AUTO: "AUTO",
+  FRONT: "FRONT",
+  FRONT_AND_SURROUND: "FRONT_AND_SURROUND",
+  SURROUND: "SURROUND",
+};
+export const Ac4CenterMixLevel = {
+  AUTO: "AUTO",
+  LEVEL_0_0: "LEVEL_0_0",
+  LEVEL_MINUS_1_5: "LEVEL_MINUS_1_5",
+  LEVEL_MINUS_3_0: "LEVEL_MINUS_3_0",
+  LEVEL_MINUS_4_5: "LEVEL_MINUS_4_5",
+  LEVEL_MINUS_6_0: "LEVEL_MINUS_6_0",
+  LEVEL_PLUS_1_5: "LEVEL_PLUS_1_5",
+  LEVEL_PLUS_3_0: "LEVEL_PLUS_3_0",
+};
+export const Ac4SurroundMixLevel = {
+  AUTO: "AUTO",
+  LEVEL_0_0: "LEVEL_0_0",
+  LEVEL_MINUS_1_5: "LEVEL_MINUS_1_5",
+  LEVEL_MINUS_3_0: "LEVEL_MINUS_3_0",
+  LEVEL_MINUS_4_5: "LEVEL_MINUS_4_5",
+  LEVEL_MINUS_6_0: "LEVEL_MINUS_6_0",
+  LEVEL_MINUS_INF: "LEVEL_MINUS_INF",
+};
+export const Ac4StereoDownmix = {
+  AUTO: "AUTO",
+  LO_RO: "LO_RO",
+  LT_RT: "LT_RT",
+};
 export const BurnInAlignment = {
   CENTERED: "CENTERED",
   LEFT: "LEFT",
@@ -1387,6 +1437,15 @@ export const Scte27OcrLanguage = {
 export const CaptionSynchronizationMode = {
   NO_VIDEO_DELAY: "NO_VIDEO_DELAY",
   VIDEO_ALIGNED_CAPTIONS: "VIDEO_ALIGNED_CAPTIONS",
+};
+export const Ac4BitstreamMode = {
+  COMPLETE_MAIN: "COMPLETE_MAIN",
+  EMERGENCY: "EMERGENCY",
+};
+export const Ac4CodingMode = {
+  CODING_MODE_2_0: "CODING_MODE_2_0",
+  CODING_MODE_5_1: "CODING_MODE_5_1",
+  CODING_MODE_5_1_4: "CODING_MODE_5_1_4",
 };
 export const AbWatermarkingFrequencyMode = {
   FRAMES: "FRAMES",

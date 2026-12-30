@@ -235,6 +235,8 @@ const shape23 = {
   "Metadata8:metadata8": 0,
 };
 const shape24 = {
+  "Duration:duration": 1,
+  "EndTime:endTime": 0,
   "Framerate:framerate": shape12,
   "Input:input": 0,
   "InsertionMode:insertionMode": 0,
@@ -692,6 +694,7 @@ const shape38 = {
   },
   "MxfSettings:mxfSettings": {
     "AfdSignaling:afdSignaling": 0,
+    "As10ProfileSettings:as10ProfileSettings": { "ShimName:shimName": 0 },
     "Profile:profile": 0,
     "UncompressedAudioWrapping:uncompressedAudioWrapping": 0,
     "XavcProfileSettings:xavcProfileSettings": {
@@ -1018,6 +1021,7 @@ const shape43 = {
   "Crop:crop": shape14,
   "DropFrameTimecode:dropFrameTimecode": 0,
   "DynamicMultiviewSettings:dynamicMultiviewSettings": {
+    "BorderWidth:borderWidth": 1,
     "Enabled:enabled": 0,
     "Regions:regions": [shape14],
   },
@@ -1153,6 +1157,7 @@ const shape44 = [
           "StaticKeyProvider:staticKeyProvider": shape31,
           "Type:type": 0,
         },
+        "FinalSegmentFill:finalSegmentFill": 0,
         "FragmentLength:fragmentLength": 1,
         "ImageBasedTrickPlay:imageBasedTrickPlay": 0,
         "ImageBasedTrickPlaySettings:imageBasedTrickPlaySettings": shape32,
@@ -1187,6 +1192,7 @@ const shape44 = [
           "PlaybackDeviceCompatibility:playbackDeviceCompatibility": 0,
           "SpekeKeyProvider:spekeKeyProvider": shape33,
         },
+        "FinalSegmentFill:finalSegmentFill": 0,
         "FragmentLength:fragmentLength": 1,
         "HbbtvCompliance:hbbtvCompliance": 0,
         "ImageBasedTrickPlay:imageBasedTrickPlay": 0,
@@ -1236,6 +1242,7 @@ const shape44 = [
           "StaticKeyProvider:staticKeyProvider": shape31,
           "Type:type": 0,
         },
+        "FinalSegmentFill:finalSegmentFill": 0,
         "ImageBasedTrickPlay:imageBasedTrickPlay": 0,
         "ImageBasedTrickPlaySettings:imageBasedTrickPlaySettings": shape32,
         "ImageBasedTrickPlayVariants:imageBasedTrickPlayVariants": [shape32],

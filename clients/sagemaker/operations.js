@@ -1512,44 +1512,38 @@ const shape298 = [{ EdgeDeploymentPlanName: 0, StageName: 0 }, {}];
 const shape299 = { EndpointConfigName: 0 };
 const shape300 = { ExperimentName: 0 };
 const shape301 = { FlowDefinitionName: 0 };
-const shape302 = {
-  HubName: 0,
-  HubContentType: 0,
-  HubContentName: 0,
-  HubContentVersion: 0,
-};
-const shape303 = { HumanTaskUiName: 0 };
-const shape304 = { ImageName: 0, Version: 1, Alias: 0 };
-const shape305 = { InferenceComponentName: 0 };
-const shape306 = [{ Name: 0 }, shape188];
-const shape307 = { InferenceRouterName: 0 };
-const shape308 = { JobName: 0, JobCategory: 0 };
-const shape309 = { TrackingServerName: 0 };
-const shape310 = { ModelMonitorConfigNameOrArn: 0 };
-const shape311 = { ModelPackageGroupName: 0 };
-const shape312 = { MonitoringScheduleName: 0 };
-const shape313 = { NotebookInstanceName: 0 };
-const shape314 = { NotebookInstanceLifecycleConfigName: 0 };
-const shape315 = { OptimizationJobName: 0 };
-const shape316 = { ProcessingJobName: 0 };
-const shape317 = { ProjectName: 0 };
-const shape318 = { DomainId: 0, SpaceName: 0 };
-const shape319 = { StudioLifecycleConfigName: 0 };
-const shape320 = { TrainingJobName: 0 };
-const shape321 = { TrainingSessionName: 0 };
-const shape322 = { TrialComponentName: 0 };
-const shape323 = { DomainId: 0, UserProfileName: 0 };
-const shape324 = { WorkforceName: 0 };
-const shape325 = { WorkteamName: 0 };
-const shape326 = {
+const shape302 = { HumanTaskUiName: 0 };
+const shape303 = { ImageName: 0, Version: 1, Alias: 0 };
+const shape304 = { InferenceComponentName: 0 };
+const shape305 = [{ Name: 0 }, shape188];
+const shape306 = { InferenceRouterName: 0 };
+const shape307 = { JobName: 0, JobCategory: 0 };
+const shape308 = { TrackingServerName: 0 };
+const shape309 = { ModelMonitorConfigNameOrArn: 0 };
+const shape310 = { ModelPackageGroupName: 0 };
+const shape311 = { MonitoringScheduleName: 0 };
+const shape312 = { NotebookInstanceName: 0 };
+const shape313 = { NotebookInstanceLifecycleConfigName: 0 };
+const shape314 = { OptimizationJobName: 0 };
+const shape315 = { ProcessingJobName: 0 };
+const shape316 = { ProjectName: 0 };
+const shape317 = { DomainId: 0, SpaceName: 0 };
+const shape318 = { StudioLifecycleConfigName: 0 };
+const shape319 = { TrainingJobName: 0 };
+const shape320 = { TrainingSessionName: 0 };
+const shape321 = { TrialComponentName: 0 };
+const shape322 = { DomainId: 0, UserProfileName: 0 };
+const shape323 = { WorkforceName: 0 };
+const shape324 = { WorkteamName: 0 };
+const shape325 = {
   UserProfileArn: 0,
   UserProfileName: 0,
   DomainId: 0,
   IamIdentity: { Arn: 0, PrincipalId: 0, SourceIdentity: 0 },
 };
-const shape327 = [{ Name: 0, Status: 0, FailureReason: 0 }];
-const shape328 = { ValidationStatuses: shape327, ImageScanStatuses: shape327 };
-const shape329 = {
+const shape326 = [{ Name: 0, Status: 0, FailureReason: 0 }];
+const shape327 = { ValidationStatuses: shape326, ImageScanStatuses: shape326 };
+const shape328 = {
   AppImageConfigArn: 0,
   AppImageConfigName: 0,
   CreationTime: 3,
@@ -1558,10 +1552,10 @@ const shape329 = {
   JupyterLabAppImageConfig: shape57,
   CodeEditorAppImageConfig: shape57,
 };
-const shape330 = { AutoMLJobName: 0 };
-const shape331 = [{ PartialFailureMessage: 0 }];
-const shape332 = [{ Image: 0, ModelDataUrl: 0, Environment: shape3 }];
-const shape333 = {
+const shape329 = { AutoMLJobName: 0 };
+const shape330 = [{ PartialFailureMessage: 0 }];
+const shape331 = [{ Image: 0, ModelDataUrl: 0, Environment: shape3 }];
+const shape332 = {
   CandidateName: 0,
   FinalAutoMLJobObjectiveMetric: {
     Type: 0,
@@ -1574,7 +1568,7 @@ const shape333 = {
     { CandidateStepType: 0, CandidateStepArn: 0, CandidateStepName: 0 },
   ],
   CandidateStatus: 0,
-  InferenceContainers: shape332,
+  InferenceContainers: shape331,
   CreationTime: 3,
   EndTime: 3,
   LastModifiedTime: 3,
@@ -1589,13 +1583,13 @@ const shape333 = {
       { MetricName: 0, StandardMetricName: 0, Value: 1, Set: 0 },
     ],
   },
-  InferenceContainerDefinitions: ["key", "value", shape332],
+  InferenceContainerDefinitions: ["key", "value", shape331],
 };
-const shape334 = {
+const shape333 = {
   CandidateDefinitionNotebookLocation: 0,
   DataExplorationNotebookLocation: 0,
 };
-const shape335 = {
+const shape334 = {
   SMCapacityReservationArn: 0,
   SMCapacityReservationId: 0,
   Owner: 0,
@@ -1608,41 +1602,41 @@ const shape335 = {
   EndTime: 3,
   CreationTime: 3,
 };
-const shape336 = {
+const shape335 = {
   CurrentLabels: shape3,
   DesiredLabels: shape3,
   CurrentTaints: shape82,
   DesiredTaints: shape82,
 };
-const shape337 = { Arn: 0, Type: 0 };
-const shape338 = { Status: 0, Message: 0 };
-const shape339 = { Id: 0, Type: 0 };
-const shape340 = { CurrentCount: 1, TargetCount: 1, MinCount: 1 };
-const shape341 = [
+const shape336 = { Arn: 0, Type: 0 };
+const shape337 = { Status: 0, Message: 0 };
+const shape338 = { Id: 0, Type: 0 };
+const shape339 = { CurrentCount: 1, TargetCount: 1, MinCount: 1 };
+const shape340 = [
   { InstanceGroupName: 0, InstanceIds: [0], DeepHealthChecks: [0] },
 ];
-const shape342 = {
+const shape341 = {
   CodeRepositoryName: 0,
   CodeRepositoryArn: 0,
   CreationTime: 3,
   LastModifiedTime: 3,
   GitConfig: shape95,
 };
-const shape343 = { S3ModelArtifacts: 0 };
-const shape344 = { EdgePackagingJobName: 0 };
-const shape345 = { SpecifiedImage: 0, ResolvedImage: 0, ResolutionTime: 3 };
-const shape346 = [{ InstanceType: 0, CurrentInstanceCount: 1 }];
-const shape347 = [{ Status: 0, StatusMessage: 0, StartTime: 3 }];
-const shape348 = [
+const shape342 = { S3ModelArtifacts: 0 };
+const shape343 = { EdgePackagingJobName: 0 };
+const shape344 = { SpecifiedImage: 0, ResolvedImage: 0, ResolutionTime: 3 };
+const shape345 = [{ InstanceType: 0, CurrentInstanceCount: 1 }];
+const shape346 = [{ Status: 0, StatusMessage: 0, StartTime: 3 }];
+const shape347 = [
   {
     VariantName: 0,
-    DeployedImages: [shape345],
+    DeployedImages: [shape344],
     CurrentWeight: 1,
     DesiredWeight: 1,
     CurrentInstanceCount: 1,
     DesiredInstanceCount: 1,
-    InstancePools: shape346,
-    VariantStatus: shape347,
+    InstancePools: shape345,
+    VariantStatus: shape346,
     CurrentServerlessConfig: shape137,
     DesiredServerlessConfig: shape137,
     ManagedInstanceScaling: shape138,
@@ -1665,25 +1659,25 @@ const shape348 = [
     AcceleratorPartitionLayouts: shape140,
   },
 ];
-const shape349 = {
+const shape348 = {
   EnableCapture: 2,
   CaptureStatus: 0,
   CurrentSamplingPercentage: 1,
   DestinationS3Uri: 0,
   KmsKeyId: 0,
 };
-const shape350 = [
+const shape349 = [
   {
     VariantName: 0,
-    DeployedImages: [shape345],
+    DeployedImages: [shape344],
     CurrentWeight: 1,
     DesiredWeight: 1,
     CurrentInstanceCount: 1,
     DesiredInstanceCount: 1,
     InstanceType: 0,
-    InstancePools: shape346,
+    InstancePools: shape345,
     AcceleratorType: 0,
-    VariantStatus: shape347,
+    VariantStatus: shape346,
     CurrentServerlessConfig: shape137,
     DesiredServerlessConfig: shape137,
     ManagedInstanceScaling: shape138,
@@ -1691,10 +1685,10 @@ const shape350 = [
     AcceleratorPartitionLayouts: shape140,
   },
 ];
-const shape351 = { SourceArn: 0, SourceType: 0 };
-const shape352 = { Status: 0, BlockedReason: 0 };
-const shape353 = { Status: 0, FailureReason: 0 };
-const shape354 = {
+const shape350 = { SourceArn: 0, SourceType: 0 };
+const shape351 = { Status: 0, BlockedReason: 0 };
+const shape352 = { Status: 0, FailureReason: 0 };
+const shape353 = {
   FeatureGroupArn: 0,
   FeatureGroupName: 0,
   FeatureName: 0,
@@ -1704,16 +1698,16 @@ const shape354 = {
   Description: 0,
   Parameters: shape4,
 };
-const shape355 = [{ DependencyOriginPath: 0, DependencyCopyPath: 0 }];
-const shape356 = {
+const shape354 = [{ DependencyOriginPath: 0, DependencyCopyPath: 0 }];
+const shape355 = {
   Completed: 1,
   InProgress: 1,
   RetryableError: 1,
   NonRetryableError: 1,
   Stopped: 1,
 };
-const shape357 = { Succeeded: 1, Pending: 1, Failed: 1 };
-const shape358 = {
+const shape356 = { Succeeded: 1, Pending: 1, Failed: 1 };
+const shape357 = {
   TrainingJobDefinitionName: 0,
   TrainingJobName: 0,
   TrainingJobArn: 0,
@@ -1731,16 +1725,16 @@ const shape358 = {
   },
   ObjectiveStatus: 0,
 };
-const shape359 = {
+const shape358 = {
   NumberOfTrainingJobsObjectiveNotImproving: 1,
   ConvergenceDetectedTime: 3,
 };
-const shape360 = { RuntimeInSeconds: 1 };
-const shape361 = {
+const shape359 = { RuntimeInSeconds: 1 };
+const shape360 = {
   InstanceType: 0,
   ModelName: 0,
   Container: {
-    DeployedImage: shape345,
+    DeployedImage: shape344,
     ArtifactUrl: 0,
     Environment: shape3,
     ContainerMetricsConfig: shape175,
@@ -1751,11 +1745,11 @@ const shape361 = {
   DataCacheConfig: shape178,
   SchedulingConfig: shape179,
 };
-const shape362 = {
+const shape361 = {
   RollingUpdatePolicy: shape134,
   AutoRollbackConfiguration: { Alarms: shape77 },
 };
-const shape363 = {
+const shape362 = {
   CostPerHour: 1,
   CostPerInference: 1,
   MaxInvocations: 1,
@@ -1764,21 +1758,21 @@ const shape363 = {
   MemoryUtilization: 1,
   ModelSetupTime: 1,
 };
-const shape364 = {
+const shape363 = {
   EndpointName: 0,
   VariantName: 0,
   InstanceType: 0,
   InitialInstanceCount: 1,
   ServerlessConfig: shape137,
 };
-const shape365 = {
+const shape364 = {
   InferenceSpecificationName: 0,
   EnvironmentParameters: [{ Key: 0, ValueType: 0, Value: 0 }],
   CompilationJobName: 0,
 };
-const shape366 = { MaxInvocations: 1, ModelLatency: 1 };
-const shape367 = [{ Status: 0, StartTime: 3, EndTime: 3, StatusMessage: 0 }];
-const shape368 = {
+const shape365 = { MaxInvocations: 1, ModelLatency: 1 };
+const shape366 = [{ Status: 0, StartTime: 3, EndTime: 3, StatusMessage: 0 }];
+const shape367 = {
   JobName: 0,
   JobArn: 0,
   RoleArn: 0,
@@ -1790,27 +1784,27 @@ const shape368 = {
   EndTime: 3,
   JobStatus: 0,
   SecondaryStatus: 0,
-  SecondaryStatusTransitions: shape367,
+  SecondaryStatusTransitions: shape366,
   FailureReason: 0,
   Tags: shape4,
 };
-const shape369 = { LabelingJobName: 0 };
-const shape370 = {
+const shape368 = { LabelingJobName: 0 };
+const shape369 = {
   TotalLabeled: 1,
   HumanLabeled: 1,
   MachineLabeled: 1,
   FailedNonRetryableError: 1,
   Unlabeled: 1,
 };
-const shape371 = { OutputDatasetS3Uri: 0, FinalActiveLearningModelArn: 0 };
-const shape372 = { LineageGroupName: 0 };
-const shape373 = {
+const shape370 = { OutputDatasetS3Uri: 0, FinalActiveLearningModelArn: 0 };
+const shape371 = { LineageGroupName: 0 };
+const shape372 = {
   RecommendationStatus: 0,
   RealTimeInferenceRecommendations: [
     { RecommendationId: 0, InstanceType: 0, Environment: shape3 },
   ],
 };
-const shape374 = {
+const shape373 = {
   MonitoringScheduleName: 0,
   ScheduledTime: 3,
   CreationTime: 3,
@@ -1822,17 +1816,17 @@ const shape374 = {
   MonitoringJobDefinitionName: 0,
   MonitoringType: 0,
 };
-const shape375 = { PipelineExecutionArn: 0 };
-const shape376 = { ExperimentName: 0, TrialName: 0 };
-const shape377 = {
+const shape374 = { PipelineExecutionArn: 0 };
+const shape375 = { ExperimentName: 0, TrialName: 0 };
+const shape376 = {
   SourcePipelineExecutionArn: 0,
   SelectedSteps: [{ StepName: 0 }],
 };
-const shape378 = {
+const shape377 = {
   ProvisionedProductId: 0,
   ProvisionedProductStatusMessage: 0,
 };
-const shape379 = [
+const shape378 = [
   {
     CfnTemplateProviderDetail: {
       TemplateName: 0,
@@ -1843,27 +1837,27 @@ const shape379 = [
     },
   },
 ];
-const shape380 = {
+const shape379 = {
   RepositoryConfig: shape247,
   RepositoryUrl: 0,
   LeaderboardArn: 0,
   StatusMessage: 0,
 };
-const shape381 = { SMCapacityReservationArn: 0, MaxResults: 1, NextToken: 0 };
-const shape382 = {
+const shape380 = { SMCapacityReservationArn: 0, MaxResults: 1, NextToken: 0 };
+const shape381 = {
   WorkteamArn: 0,
   MarketplaceTitle: 0,
   SellerName: 0,
   MarketplaceDescription: 0,
   ListingId: 0,
 };
-const shape383 = {
+const shape382 = {
   Status: 0,
   ResourceRetainedBillableTimeInSeconds: 1,
   ReusedByJob: 0,
 };
-const shape384 = [{ MetricName: 0, Value: 1, Timestamp: 3 }];
-const shape385 = [
+const shape383 = [{ MetricName: 0, Value: 1, Timestamp: 3 }];
+const shape384 = [
   {
     RuleConfigurationName: 0,
     RuleEvaluationJobArn: 0,
@@ -1872,8 +1866,8 @@ const shape385 = [
     LastModifiedTime: 3,
   },
 ];
-const shape386 = [{ TargetResource: 0, Status: 0 }];
-const shape387 = [
+const shape385 = [{ TargetResource: 0, Status: 0 }];
+const shape386 = [
   {
     ReservedCapacityArn: 0,
     ReservedCapacityType: 0,
@@ -1890,7 +1884,7 @@ const shape387 = [
     EndTime: 3,
   },
 ];
-const shape388 = [
+const shape387 = [
   {
     TrainingPlanExtensionOfferingId: 0,
     ExtendedAt: 3,
@@ -1905,8 +1899,8 @@ const shape388 = [
     CurrencyCode: 0,
   },
 ];
-const shape389 = { TransformJobName: 0 };
-const shape390 = [
+const shape388 = { TransformJobName: 0 };
+const shape389 = [
   {
     MetricName: 0,
     SourceArn: 0,
@@ -1919,7 +1913,7 @@ const shape390 = [
     StdDev: 1,
   },
 ];
-const shape391 = {
+const shape390 = {
   WorkforceName: 0,
   WorkforceArn: 0,
   LastUpdatedDate: 3,
@@ -1948,8 +1942,8 @@ const shape391 = {
   FailureReason: 0,
   IpAddressType: 0,
 };
-const shape392 = { Workforce: shape391 };
-const shape393 = {
+const shape391 = { Workforce: shape390 };
+const shape392 = {
   WorkteamName: 0,
   MemberDefinitions: shape280,
   WorkteamArn: 0,
@@ -1962,9 +1956,9 @@ const shape393 = {
   NotificationConfiguration: shape281,
   WorkerAccessConfiguration: shape282,
 };
-const shape394 = { Workteam: shape393 };
-const shape395 = { MinInvocationsPerMinute: 1, MaxInvocationsPerMinute: 1 };
-const shape396 = {
+const shape393 = { Workteam: shape392 };
+const shape394 = { MinInvocationsPerMinute: 1, MaxInvocationsPerMinute: 1 };
+const shape395 = {
   MaxResults: 1,
   NextToken: 0,
   NameContains: 0,
@@ -1974,7 +1968,7 @@ const shape396 = {
   SortBy: 0,
   SortOrder: 0,
 };
-const shape397 = {
+const shape396 = {
   CreationTimeAfter: 3,
   CreationTimeBefore: 3,
   LastModifiedTimeAfter: 3,
@@ -1985,7 +1979,7 @@ const shape397 = {
   SortBy: 0,
   SortOrder: 0,
 };
-const shape398 = [
+const shape397 = [
   {
     EndpointName: 0,
     SortBy: 0,
@@ -2008,7 +2002,7 @@ const shape398 = [
     NextToken: 0,
   },
 ];
-const shape399 = {
+const shape398 = {
   SortBy: 0,
   SortOrder: 0,
   NextToken: 0,
@@ -2017,7 +2011,7 @@ const shape399 = {
   CreationTimeBefore: 3,
   CreationTimeAfter: 3,
 };
-const shape400 = [
+const shape399 = [
   {
     EndpointName: 0,
     EndpointArn: 0,
@@ -2026,7 +2020,7 @@ const shape400 = [
     EndpointStatus: 0,
   },
 ];
-const shape401 = {
+const shape400 = {
   CreatedAfter: 3,
   CreatedBefore: 3,
   SortBy: 0,
@@ -2034,15 +2028,15 @@ const shape401 = {
   NextToken: 0,
   MaxResults: 1,
 };
-const shape402 = {
+const shape401 = {
   CreationTimeAfter: 3,
   CreationTimeBefore: 3,
   SortOrder: 0,
   NextToken: 0,
   MaxResults: 1,
 };
-const shape403 = [{ Name: 0, Value: 0 }];
-const shape404 = {
+const shape402 = [{ Name: 0, Value: 0 }];
+const shape403 = {
   HubContentSummaries: [
     {
       HubContentName: 0,
@@ -2062,8 +2056,8 @@ const shape404 = {
   ],
   NextToken: 0,
 };
-const shape405 = { MaxResults: 1, NextToken: 0 };
-const shape406 = [
+const shape404 = { MaxResults: 1, NextToken: 0 };
+const shape405 = [
   {
     MonitoringAlertName: 0,
     CreationTime: 3,
@@ -2074,8 +2068,8 @@ const shape406 = [
     Actions: { ModelDashboardIndicator: { Enabled: 2 } },
   },
 ];
-const shape407 = { SourcePipelineExecutionArn: 0 };
-const shape408 = {
+const shape406 = { SourcePipelineExecutionArn: 0 };
+const shape407 = {
   CreationTimeAfter: 3,
   CreationTimeBefore: 3,
   LastModifiedTimeAfter: 3,
@@ -2087,22 +2081,22 @@ const shape408 = {
   NextToken: 0,
   MaxResults: 1,
 };
-const shape409 = {
+const shape408 = {
   SortBy: 0,
   SortOrder: 0,
   NameContains: 0,
   NextToken: 0,
   MaxResults: 1,
 };
-const shape410 = [{ DeviceName: 0, Description: 0, IotThingName: 0 }];
-const shape411 = [{ Name: 0, Operator: 0, Value: 0 }];
-const shape412 = {
+const shape409 = [{ DeviceName: 0, Description: 0, IotThingName: 0 }];
+const shape410 = [{ Name: 0, Operator: 0, Value: 0 }];
+const shape411 = {
   TrainingJobName: 0,
   TrainingJobArn: 0,
   TuningJobArn: 0,
   LabelingJobArn: 0,
   AutoMLJobArn: 0,
-  ModelArtifacts: shape343,
+  ModelArtifacts: shape342,
   TrainingJobStatus: 0,
   SecondaryStatus: 0,
   FailureReason: 0,
@@ -2112,15 +2106,15 @@ const shape412 = {
   InputDataConfig: shape44,
   OutputDataConfig: shape45,
   ResourceConfig: shape46,
-  WarmPoolStatus: shape383,
+  WarmPoolStatus: shape382,
   VpcConfig: shape25,
   StoppingCondition: shape47,
   CreationTime: 3,
   TrainingStartTime: 3,
   TrainingEndTime: 3,
   LastModifiedTime: 3,
-  SecondaryStatusTransitions: shape367,
-  FinalMetricDataList: shape384,
+  SecondaryStatusTransitions: shape366,
+  FinalMetricDataList: shape383,
   EnableNetworkIsolation: 2,
   EnableInterContainerTrafficEncryption: 2,
   EnableManagedSpotTraining: 2,
@@ -2131,7 +2125,7 @@ const shape412 = {
   ExperimentConfig: shape245,
   DebugRuleConfigurations: shape256,
   TensorBoardOutputConfig: shape257,
-  DebugRuleEvaluationStatuses: shape385,
+  DebugRuleEvaluationStatuses: shape384,
   OutputModelPackageArn: 0,
   ModelPackageConfig: shape262,
   ProfilerConfig: shape258,
@@ -2139,7 +2133,7 @@ const shape412 = {
   RetryStrategy: shape170,
   Tags: shape4,
 };
-const shape413 = {
+const shape412 = {
   TransformJobName: 0,
   TransformJobArn: 0,
   TransformJobStatus: 0,
@@ -2163,7 +2157,7 @@ const shape413 = {
   ExperimentConfig: shape245,
   Tags: shape4,
 };
-const shape414 = { PipelineArn: 0, PipelineVersionId: 1 };
+const shape413 = { PipelineArn: 0, PipelineVersionId: 1 };
 export const AddAssociation = {
   service: "sagemaker",
   action: "AddAssociation",
@@ -2781,6 +2775,7 @@ export const CreateHub = {
       HubDisplayName: 0,
       HubSearchKeywords: [0],
       S3StorageConfig: shape162,
+      SecurityConfig: { KmsKeyId: 0 },
       Tags: shape4,
     },
     { HubArn: 0 },
@@ -3740,7 +3735,10 @@ export const DeleteHub = {
 export const DeleteHubContent = {
   service: "sagemaker",
   action: "DeleteHubContent",
-  schema: [shape302, {}],
+  schema: [
+    { HubName: 0, HubContentType: 0, HubContentName: 0, HubContentVersion: 0 },
+    {},
+  ],
 };
 export const DeleteHubContentReference = {
   service: "sagemaker",
@@ -3750,7 +3748,7 @@ export const DeleteHubContentReference = {
 export const DeleteHumanTaskUi = {
   service: "sagemaker",
   action: "DeleteHumanTaskUi",
-  schema: [shape303, {}],
+  schema: [shape302, {}],
 };
 export const DeleteHyperParameterTuningJob = {
   service: "sagemaker",
@@ -3765,27 +3763,27 @@ export const DeleteImage = {
 export const DeleteImageVersion = {
   service: "sagemaker",
   action: "DeleteImageVersion",
-  schema: [shape304, {}],
+  schema: [shape303, {}],
 };
 export const DeleteInferenceComponent = {
   service: "sagemaker",
   action: "DeleteInferenceComponent",
-  schema: [shape305, {}],
+  schema: [shape304, {}],
 };
 export const DeleteInferenceExperiment = {
   service: "sagemaker",
   action: "DeleteInferenceExperiment",
-  schema: shape306,
+  schema: shape305,
 };
 export const DeleteInferenceRouter = {
   service: "sagemaker",
   action: "DeleteInferenceRouter",
-  schema: [shape307, {}],
+  schema: [shape306, {}],
 };
 export const DeleteJob = {
   service: "sagemaker",
   action: "DeleteJob",
-  schema: [shape308, {}],
+  schema: [shape307, {}],
 };
 export const DeleteLeaderboard = {
   service: "sagemaker",
@@ -3800,7 +3798,7 @@ export const DeleteMlflowApp = {
 export const DeleteMlflowTrackingServer = {
   service: "sagemaker",
   action: "DeleteMlflowTrackingServer",
-  schema: [shape309, shape201],
+  schema: [shape308, shape201],
 };
 export const DeleteModel = {
   service: "sagemaker",
@@ -3825,7 +3823,7 @@ export const DeleteModelExplainabilityJobDefinition = {
 export const DeleteModelMonitorConfig = {
   service: "sagemaker",
   action: "DeleteModelMonitorConfig",
-  schema: [shape310, {}],
+  schema: [shape309, {}],
 };
 export const DeleteModelPackage = {
   service: "sagemaker",
@@ -3835,12 +3833,12 @@ export const DeleteModelPackage = {
 export const DeleteModelPackageGroup = {
   service: "sagemaker",
   action: "DeleteModelPackageGroup",
-  schema: [shape311, {}],
+  schema: [shape310, {}],
 };
 export const DeleteModelPackageGroupPolicy = {
   service: "sagemaker",
   action: "DeleteModelPackageGroupPolicy",
-  schema: [shape311, {}],
+  schema: [shape310, {}],
 };
 export const DeleteModelQualityJobDefinition = {
   service: "sagemaker",
@@ -3850,22 +3848,22 @@ export const DeleteModelQualityJobDefinition = {
 export const DeleteMonitoringSchedule = {
   service: "sagemaker",
   action: "DeleteMonitoringSchedule",
-  schema: [shape312, {}],
+  schema: [shape311, {}],
 };
 export const DeleteNotebookInstance = {
   service: "sagemaker",
   action: "DeleteNotebookInstance",
-  schema: [shape313, {}],
+  schema: [shape312, {}],
 };
 export const DeleteNotebookInstanceLifecycleConfig = {
   service: "sagemaker",
   action: "DeleteNotebookInstanceLifecycleConfig",
-  schema: [shape314, {}],
+  schema: [shape313, {}],
 };
 export const DeleteOptimizationJob = {
   service: "sagemaker",
   action: "DeleteOptimizationJob",
-  schema: [shape315, {}],
+  schema: [shape314, {}],
 };
 export const DeletePartnerApp = {
   service: "sagemaker",
@@ -3880,22 +3878,22 @@ export const DeletePipeline = {
 export const DeleteProcessingJob = {
   service: "sagemaker",
   action: "DeleteProcessingJob",
-  schema: [shape316, {}],
+  schema: [shape315, {}],
 };
 export const DeleteProject = {
   service: "sagemaker",
   action: "DeleteProject",
-  schema: [shape317, {}],
+  schema: [shape316, {}],
 };
 export const DeleteSpace = {
   service: "sagemaker",
   action: "DeleteSpace",
-  schema: [shape318, {}],
+  schema: [shape317, {}],
 };
 export const DeleteStudioLifecycleConfig = {
   service: "sagemaker",
   action: "DeleteStudioLifecycleConfig",
-  schema: [shape319, {}],
+  schema: [shape318, {}],
 };
 export const DeleteTags = {
   service: "sagemaker",
@@ -3905,12 +3903,12 @@ export const DeleteTags = {
 export const DeleteTrainingJob = {
   service: "sagemaker",
   action: "DeleteTrainingJob",
-  schema: [shape320, {}],
+  schema: [shape319, {}],
 };
 export const DeleteTrainingSession = {
   service: "sagemaker",
   action: "DeleteTrainingSession",
-  schema: [shape321, {}],
+  schema: [shape320, {}],
 };
 export const DeleteTrial = {
   service: "sagemaker",
@@ -3920,22 +3918,22 @@ export const DeleteTrial = {
 export const DeleteTrialComponent = {
   service: "sagemaker",
   action: "DeleteTrialComponent",
-  schema: [shape322, shape275],
+  schema: [shape321, shape275],
 };
 export const DeleteUserProfile = {
   service: "sagemaker",
   action: "DeleteUserProfile",
-  schema: [shape323, {}],
+  schema: [shape322, {}],
 };
 export const DeleteWorkforce = {
   service: "sagemaker",
   action: "DeleteWorkforce",
-  schema: [shape324, {}],
+  schema: [shape323, {}],
 };
 export const DeleteWorkteam = {
   service: "sagemaker",
   action: "DeleteWorkteam",
-  schema: [shape325, { Success: 2 }],
+  schema: [shape324, { Success: 2 }],
 };
 export const DeregisterDevices = {
   service: "sagemaker",
@@ -4060,9 +4058,9 @@ export const DescribeAction = {
       Status: 0,
       Properties: shape3,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
       MetadataProperties: shape39,
       LineageGroupArn: 0,
     },
@@ -4082,7 +4080,7 @@ export const DescribeAlgorithm = {
       InferenceSpecification: shape21,
       ValidationSpecification: shape53,
       AlgorithmStatus: 0,
-      AlgorithmStatusDetails: shape328,
+      AlgorithmStatusDetails: shape327,
       ProductId: 0,
       CertifyForMarketplace: 2,
     },
@@ -4115,7 +4113,7 @@ export const DescribeApp = {
 export const DescribeAppImageConfig = {
   service: "sagemaker",
   action: "DescribeAppImageConfig",
-  schema: [shape289, shape329],
+  schema: [shape289, shape328],
 };
 export const DescribeArtifact = {
   service: "sagemaker",
@@ -4129,9 +4127,9 @@ export const DescribeArtifact = {
       ArtifactType: 0,
       Properties: shape3,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
       MetadataProperties: shape39,
       LineageGroupArn: 0,
     },
@@ -4141,7 +4139,7 @@ export const DescribeAutoMLJob = {
   service: "sagemaker",
   action: "DescribeAutoMLJob",
   schema: [
-    shape330,
+    shape329,
     {
       AutoMLJobName: 0,
       AutoMLJobArn: 0,
@@ -4155,12 +4153,12 @@ export const DescribeAutoMLJob = {
       EndTime: 3,
       LastModifiedTime: 3,
       FailureReason: 0,
-      PartialFailureReasons: shape331,
-      BestCandidate: shape333,
+      PartialFailureReasons: shape330,
+      BestCandidate: shape332,
       AutoMLJobStatus: 0,
       AutoMLJobSecondaryStatus: 0,
       GenerateCandidateDefinitionsOnly: 2,
-      AutoMLJobArtifacts: shape334,
+      AutoMLJobArtifacts: shape333,
       ResolvedAttributes: {
         AutoMLJobObjective: { MetricName: 0 },
         ProblemType: 0,
@@ -4175,7 +4173,7 @@ export const DescribeAutoMLJobV2 = {
   service: "sagemaker",
   action: "DescribeAutoMLJobV2",
   schema: [
-    shape330,
+    shape329,
     {
       AutoMLJobName: 0,
       AutoMLJobArn: 0,
@@ -4189,11 +4187,11 @@ export const DescribeAutoMLJobV2 = {
       EndTime: 3,
       LastModifiedTime: 3,
       FailureReason: 0,
-      PartialFailureReasons: shape331,
-      BestCandidate: shape333,
+      PartialFailureReasons: shape330,
+      BestCandidate: shape332,
       AutoMLJobStatus: 0,
       AutoMLJobSecondaryStatus: 0,
-      AutoMLJobArtifacts: shape334,
+      AutoMLJobArtifacts: shape333,
       ResolvedAttributes: {
         AutoMLJobObjective: { MetricName: 0 },
         CompletionCriteria: shape63,
@@ -4213,7 +4211,7 @@ export const DescribeAutoMLJobV2 = {
 export const DescribeCapacityReservation = {
   service: "sagemaker",
   action: "DescribeCapacityReservation",
-  schema: [{ SMCapacityReservationArn: 0 }, { CapacityReservation: shape335 }],
+  schema: [{ SMCapacityReservationArn: 0 }, { CapacityReservation: shape334 }],
 };
 export const DescribeCluster = {
   service: "sagemaker",
@@ -4264,7 +4262,7 @@ export const DescribeCluster = {
           DesiredImageReleaseVersion: 0,
           ImageVersionStatus: 0,
           ActiveOperations: shape6,
-          KubernetesConfig: shape336,
+          KubernetesConfig: shape335,
           CapacityRequirements: shape84,
           TargetStateCount: 1,
           SoftwareUpdateStatus: 0,
@@ -4333,7 +4331,7 @@ export const DescribeClusterEvent = {
             InstanceGroup: {
               FailureMessage: 0,
               AvailabilityZoneId: 0,
-              CapacityReservation: shape337,
+              CapacityReservation: shape336,
               SubnetId: 0,
               SecurityGroupIds: [0],
               AmiOverride: 0,
@@ -4350,7 +4348,7 @@ export const DescribeClusterEvent = {
               InstanceRequirementsEniConfigurations: [
                 { CustomerEni: 0, AdditionalEnis: { EfaEnis: [0] } },
               ],
-              CapacityReservation: shape337,
+              CapacityReservation: shape336,
               FailureMessage: 0,
               LcsExecutionState: 0,
               NodeLogicalId: 0,
@@ -4401,7 +4399,7 @@ export const DescribeClusterNode = {
         InstanceGroupName: 0,
         InstanceId: 0,
         NodeLogicalId: 0,
-        InstanceStatus: shape338,
+        InstanceStatus: shape337,
         InstanceType: 0,
         LaunchTime: 3,
         LastSoftwareUpdateTime: 3,
@@ -4418,8 +4416,8 @@ export const DescribeClusterNode = {
         CurrentImageReleaseVersion: 0,
         DesiredImageReleaseVersion: 0,
         ImageVersionStatus: 0,
-        UltraServerInfo: shape339,
-        KubernetesConfig: shape336,
+        UltraServerInfo: shape338,
+        KubernetesConfig: shape335,
         CapacityType: 0,
         NetworkInterface: shape85,
       },
@@ -4441,11 +4439,11 @@ export const DescribeClusterOperation = {
         {
           InstanceGroupName: 0,
           Status: 0,
-          Original: shape340,
-          Desired: shape340,
+          Original: shape339,
+          Desired: shape339,
         },
       ],
-      DeepHealthCheckDetails: shape341,
+      DeepHealthCheckDetails: shape340,
     },
   ],
 };
@@ -4466,16 +4464,16 @@ export const DescribeClusterSchedulerConfig = {
       SchedulerConfig: shape94,
       Description: 0,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
     },
   ],
 };
 export const DescribeCodeRepository = {
   service: "sagemaker",
   action: "DescribeCodeRepository",
-  schema: [shape293, shape342],
+  schema: [shape293, shape341],
 };
 export const DescribeCompilationJob = {
   service: "sagemaker",
@@ -4494,7 +4492,7 @@ export const DescribeCompilationJob = {
       CreationTime: 3,
       LastModifiedTime: 3,
       FailureReason: 0,
-      ModelArtifacts: shape343,
+      ModelArtifacts: shape342,
       ModelDigests: { ArtifactDigest: 0 },
       RoleArn: 0,
       InputConfig: shape97,
@@ -4522,9 +4520,9 @@ export const DescribeComputeQuota = {
       ComputeQuotaTarget: shape101,
       ActivationState: 0,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
     },
   ],
 };
@@ -4541,9 +4539,9 @@ export const DescribeContext = {
       Description: 0,
       Properties: shape3,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
       LineageGroupArn: 0,
     },
   ],
@@ -4683,7 +4681,7 @@ export const DescribeEdgePackagingJob = {
   service: "sagemaker",
   action: "DescribeEdgePackagingJob",
   schema: [
-    shape344,
+    shape343,
     {
       EdgePackagingJobArn: 0,
       EdgePackagingJobName: 0,
@@ -4717,8 +4715,8 @@ export const DescribeEndpoint = {
       EndpointName: 0,
       EndpointArn: 0,
       EndpointConfigName: 0,
-      ProductionVariants: shape348,
-      DataCaptureConfig: shape349,
+      ProductionVariants: shape347,
+      DataCaptureConfig: shape348,
       EndpointStatus: 0,
       FailureReason: 0,
       CreationTime: 3,
@@ -4727,12 +4725,12 @@ export const DescribeEndpoint = {
       AsyncInferenceConfig: shape144,
       PendingDeploymentSummary: {
         EndpointConfigName: 0,
-        ProductionVariants: shape350,
+        ProductionVariants: shape349,
         StartTime: 3,
-        ShadowProductionVariants: shape350,
+        ShadowProductionVariants: shape349,
       },
       ExplainerConfig: shape145,
-      ShadowProductionVariants: shape348,
+      ShadowProductionVariants: shape347,
       MetricsConfig: shape146,
       TracingConfig: shape147,
       CrossRegionTrafficConfig: shape148,
@@ -4772,12 +4770,12 @@ export const DescribeExperiment = {
       ExperimentName: 0,
       ExperimentArn: 0,
       DisplayName: 0,
-      Source: shape351,
+      Source: shape350,
       Description: 0,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
     },
   ],
 };
@@ -4799,8 +4797,8 @@ export const DescribeFeatureGroup = {
       ThroughputConfig: shape154,
       RoleArn: 0,
       FeatureGroupStatus: 0,
-      OfflineStoreStatus: shape352,
-      LastUpdateStatus: shape353,
+      OfflineStoreStatus: shape351,
+      LastUpdateStatus: shape352,
       FailureReason: 0,
       Description: 0,
       NextToken: 0,
@@ -4811,7 +4809,7 @@ export const DescribeFeatureGroup = {
 export const DescribeFeatureMetadata = {
   service: "sagemaker",
   action: "DescribeFeatureMetadata",
-  schema: [{ FeatureGroupName: 0, FeatureName: 0 }, shape354],
+  schema: [{ FeatureGroupName: 0, FeatureName: 0 }, shape353],
 };
 export const DescribeFlowDefinition = {
   service: "sagemaker",
@@ -4863,12 +4861,13 @@ export const DescribeHub = {
       HubDescription: 0,
       HubSearchKeywords: [0],
       S3StorageConfig: shape162,
+      SecurityConfig: { KmsKeyId: 0 },
       HubStatus: 0,
       FailureReason: 0,
       CreationTime: 3,
       LastModifiedTime: 3,
-      CreatedBy: shape326,
-      LastModifiedBy: shape326,
+      CreatedBy: shape325,
+      LastModifiedBy: shape325,
     },
   ],
 };
@@ -4876,7 +4875,13 @@ export const DescribeHubContent = {
   service: "sagemaker",
   action: "DescribeHubContent",
   schema: [
-    shape302,
+    {
+      HubName: 0,
+      HubContentType: 0,
+      HubContentName: 0,
+      HubContentVersion: 0,
+      IncludedData: 0,
+    },
     {
       HubContentName: 0,
       HubContentArn: 0,
@@ -4893,13 +4898,13 @@ export const DescribeHubContent = {
       ReferenceMinVersion: 0,
       SupportStatus: 0,
       HubContentSearchKeywords: [0],
-      HubContentDependencies: shape355,
+      HubContentDependencies: shape354,
       HubContentStatus: 0,
       FailureReason: 0,
       CreationTime: 3,
       LastModifiedTime: 3,
-      CreatedBy: shape326,
-      LastModifiedBy: shape326,
+      CreatedBy: shape325,
+      LastModifiedBy: shape325,
     },
   ],
 };
@@ -4907,7 +4912,7 @@ export const DescribeHumanTaskUi = {
   service: "sagemaker",
   action: "DescribeHumanTaskUi",
   schema: [
-    shape303,
+    shape302,
     {
       HumanTaskUiArn: 0,
       HumanTaskUiName: 0,
@@ -4932,15 +4937,15 @@ export const DescribeHyperParameterTuningJob = {
       CreationTime: 3,
       HyperParameterTuningEndTime: 3,
       LastModifiedTime: 3,
-      TrainingJobStatusCounters: shape356,
-      ObjectiveStatusCounters: shape357,
-      BestTrainingJob: shape358,
-      OverallBestTrainingJob: shape358,
+      TrainingJobStatusCounters: shape355,
+      ObjectiveStatusCounters: shape356,
+      BestTrainingJob: shape357,
+      OverallBestTrainingJob: shape357,
       WarmStartConfig: shape173,
       Autotune: { Mode: 0 },
       FailureReason: 0,
-      TuningJobCompletionDetails: shape359,
-      ConsumedResources: shape360,
+      TuningJobCompletionDetails: shape358,
+      ConsumedResources: shape359,
     },
   ],
 };
@@ -4966,7 +4971,7 @@ export const DescribeImageVersion = {
   service: "sagemaker",
   action: "DescribeImageVersion",
   schema: [
-    shape304,
+    shape303,
     {
       BaseImage: 0,
       ContainerImage: 0,
@@ -4991,7 +4996,7 @@ export const DescribeInferenceComponent = {
   service: "sagemaker",
   action: "DescribeInferenceComponent",
   schema: [
-    shape305,
+    shape304,
     {
       InferenceComponentName: 0,
       InferenceComponentArn: 0,
@@ -4999,8 +5004,8 @@ export const DescribeInferenceComponent = {
       EndpointArn: 0,
       VariantName: 0,
       FailureReason: 0,
-      Specification: shape361,
-      Specifications: [shape361],
+      Specification: shape360,
+      Specifications: [shape360],
       RuntimeConfig: {
         DesiredCopyCount: 1,
         CurrentCopyCount: 1,
@@ -5009,7 +5014,7 @@ export const DescribeInferenceComponent = {
       CreationTime: 3,
       LastModifiedTime: 3,
       InferenceComponentStatus: 0,
-      LastDeploymentConfig: shape362,
+      LastDeploymentConfig: shape361,
     },
   ],
 };
@@ -5071,14 +5076,14 @@ export const DescribeInferenceRecommendationsJob = {
       InferenceRecommendations: [
         {
           RecommendationId: 0,
-          Metrics: shape363,
-          EndpointConfiguration: shape364,
-          ModelConfiguration: shape365,
+          Metrics: shape362,
+          EndpointConfiguration: shape363,
+          ModelConfiguration: shape364,
           InvocationEndTime: 3,
           InvocationStartTime: 3,
         },
       ],
-      EndpointPerformances: [{ Metrics: shape366, EndpointInfo: shape189 }],
+      EndpointPerformances: [{ Metrics: shape365, EndpointInfo: shape189 }],
     },
   ],
 };
@@ -5086,7 +5091,7 @@ export const DescribeInferenceRouter = {
   service: "sagemaker",
   action: "DescribeInferenceRouter",
   schema: [
-    shape307,
+    shape306,
     {
       InferenceRouterName: 0,
       InferenceRouterArn: 0,
@@ -5101,7 +5106,7 @@ export const DescribeInferenceRouter = {
 export const DescribeJob = {
   service: "sagemaker",
   action: "DescribeJob",
-  schema: [shape308, shape368],
+  schema: [shape307, shape367],
 };
 export const DescribeJobSchemaVersion = {
   service: "sagemaker",
@@ -5115,10 +5120,10 @@ export const DescribeLabelingJob = {
   service: "sagemaker",
   action: "DescribeLabelingJob",
   schema: [
-    shape369,
+    shape368,
     {
       LabelingJobStatus: 0,
-      LabelCounters: shape370,
+      LabelCounters: shape369,
       FailureReason: 0,
       CreationTime: 3,
       LastModifiedTime: 3,
@@ -5134,7 +5139,7 @@ export const DescribeLabelingJob = {
       LabelingJobAlgorithmsConfig: shape197,
       HumanTaskConfig: shape198,
       Tags: shape4,
-      LabelingJobOutput: shape371,
+      LabelingJobOutput: shape370,
     },
   ],
 };
@@ -5142,16 +5147,16 @@ export const DescribeLineageGroup = {
   service: "sagemaker",
   action: "DescribeLineageGroup",
   schema: [
-    shape372,
+    shape371,
     {
       LineageGroupName: 0,
       LineageGroupArn: 0,
       DisplayName: 0,
       Description: 0,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
     },
   ],
 };
@@ -5173,9 +5178,9 @@ export const DescribeMlflowApp = {
       AccountDefaultStatus: 0,
       DefaultDomainIdList: [0],
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
       WeeklyMaintenanceWindowStart: 0,
       MaintenanceStatus: 0,
     },
@@ -5185,7 +5190,7 @@ export const DescribeMlflowTrackingServer = {
   service: "sagemaker",
   action: "DescribeMlflowTrackingServer",
   schema: [
-    shape309,
+    shape308,
     {
       TrackingServerArn: 0,
       TrackingServerName: 0,
@@ -5200,9 +5205,9 @@ export const DescribeMlflowTrackingServer = {
       WeeklyMaintenanceWindowStart: 0,
       AutomaticModelRegistration: 2,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
       S3BucketOwnerAccountId: 0,
       S3BucketOwnerVerification: 2,
     },
@@ -5223,7 +5228,7 @@ export const DescribeModel = {
       CreationTime: 3,
       ModelArn: 0,
       EnableNetworkIsolation: 2,
-      DeploymentRecommendation: shape373,
+      DeploymentRecommendation: shape372,
     },
   ],
 };
@@ -5260,9 +5265,9 @@ export const DescribeModelCard = {
       ModelCardStatus: 0,
       SecurityConfig: { KmsKeyId: 0 },
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
       ModelCardProcessingStatus: 0,
     },
   ],
@@ -5323,14 +5328,14 @@ export const DescribeModelPackage = {
       SourceAlgorithmSpecification: shape213,
       ValidationSpecification: shape212,
       ModelPackageStatus: 0,
-      ModelPackageStatusDetails: shape328,
+      ModelPackageStatusDetails: shape327,
       CertifyForMarketplace: 2,
       ModelApprovalStatus: 0,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       MetadataProperties: shape39,
       ModelMetrics: shape216,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
       ApprovalDescription: 0,
       Domain: 0,
       Task: 0,
@@ -5351,13 +5356,13 @@ export const DescribeModelPackageGroup = {
   service: "sagemaker",
   action: "DescribeModelPackageGroup",
   schema: [
-    shape311,
+    shape310,
     {
       ModelPackageGroupName: 0,
       ModelPackageGroupArn: 0,
       ModelPackageGroupDescription: 0,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       ModelPackageGroupStatus: 0,
       ManagedConfiguration: shape222,
     },
@@ -5387,7 +5392,7 @@ export const DescribeMonitoringSchedule = {
   service: "sagemaker",
   action: "DescribeMonitoringSchedule",
   schema: [
-    shape312,
+    shape311,
     {
       MonitoringScheduleArn: 0,
       MonitoringScheduleName: 0,
@@ -5398,7 +5403,7 @@ export const DescribeMonitoringSchedule = {
       LastModifiedTime: 3,
       MonitoringScheduleConfig: shape225,
       EndpointName: 0,
-      LastMonitoringExecutionSummary: shape374,
+      LastMonitoringExecutionSummary: shape373,
     },
   ],
 };
@@ -5406,7 +5411,7 @@ export const DescribeNotebookInstance = {
   service: "sagemaker",
   action: "DescribeNotebookInstance",
   schema: [
-    shape313,
+    shape312,
     {
       NotebookInstanceArn: 0,
       NotebookInstanceName: 0,
@@ -5438,7 +5443,7 @@ export const DescribeNotebookInstanceLifecycleConfig = {
   service: "sagemaker",
   action: "DescribeNotebookInstanceLifecycleConfig",
   schema: [
-    shape314,
+    shape313,
     {
       NotebookInstanceLifecycleConfigArn: 0,
       NotebookInstanceLifecycleConfigName: 0,
@@ -5453,7 +5458,7 @@ export const DescribeOptimizationJob = {
   service: "sagemaker",
   action: "DescribeOptimizationJob",
   schema: [
-    shape315,
+    shape314,
     {
       OptimizationJobArn: 0,
       OptimizationJobStatus: 0,
@@ -5522,8 +5527,8 @@ export const DescribePipeline = {
       CreationTime: 3,
       LastModifiedTime: 3,
       LastRunTime: 3,
-      CreatedBy: shape326,
-      LastModifiedBy: shape326,
+      CreatedBy: shape325,
+      LastModifiedBy: shape325,
       ParallelismConfiguration: shape237,
       PipelineVersionDisplayName: 0,
       PipelineVersionDescription: 0,
@@ -5534,27 +5539,27 @@ export const DescribePipeline = {
 export const DescribePipelineDefinitionForExecution = {
   service: "sagemaker",
   action: "DescribePipelineDefinitionForExecution",
-  schema: [shape375, { PipelineDefinition: 0, CreationTime: 3 }],
+  schema: [shape374, { PipelineDefinition: 0, CreationTime: 3 }],
 };
 export const DescribePipelineExecution = {
   service: "sagemaker",
   action: "DescribePipelineExecution",
   schema: [
-    shape375,
+    shape374,
     {
       PipelineArn: 0,
       PipelineExecutionArn: 0,
       PipelineExecutionDisplayName: 0,
       PipelineExecutionStatus: 0,
       PipelineExecutionDescription: 0,
-      PipelineExperimentConfig: shape376,
+      PipelineExperimentConfig: shape375,
       FailureReason: 0,
       CreationTime: 3,
       LastModifiedTime: 3,
-      CreatedBy: shape326,
-      LastModifiedBy: shape326,
+      CreatedBy: shape325,
+      LastModifiedBy: shape325,
       ParallelismConfiguration: shape237,
-      SelectiveExecutionConfig: shape377,
+      SelectiveExecutionConfig: shape376,
       PipelineVersionId: 1,
       MLflowConfig: { MlflowResourceArn: 0, MlflowExperimentName: 0 },
       PipelineVersionAliases: [0],
@@ -5566,7 +5571,7 @@ export const DescribeProcessingJob = {
   service: "sagemaker",
   action: "DescribeProcessingJob",
   schema: [
-    shape316,
+    shape315,
     {
       ProcessingInputs: shape240,
       ProcessingOutputConfig: shape242,
@@ -5596,22 +5601,22 @@ export const DescribeProject = {
   service: "sagemaker",
   action: "DescribeProject",
   schema: [
-    shape317,
+    shape316,
     {
       ProjectArn: 0,
       ProjectName: 0,
       ProjectId: 0,
       ProjectDescription: 0,
       ServiceCatalogProvisioningDetails: shape246,
-      ServiceCatalogProvisionedProductDetails: shape378,
+      ServiceCatalogProvisionedProductDetails: shape377,
       ProjectStatus: 0,
-      TemplateProviderDetails: shape379,
-      CreatedBy: shape326,
+      TemplateProviderDetails: shape378,
+      CreatedBy: shape325,
       CreationTime: 3,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
       ProjectType: 0,
-      ProjectConfigDetails: shape380,
+      ProjectConfigDetails: shape379,
     },
   ],
 };
@@ -5648,7 +5653,7 @@ export const DescribeResourceAssociations = {
   service: "sagemaker",
   action: "DescribeResourceAssociations",
   schema: [
-    shape381,
+    shape380,
     {
       SMCapacityReservationArn: 0,
       SMCapacityReservationId: 0,
@@ -5674,7 +5679,7 @@ export const DescribeSpace = {
   service: "sagemaker",
   action: "DescribeSpace",
   schema: [
-    shape318,
+    shape317,
     {
       DomainId: 0,
       SpaceArn: 0,
@@ -5696,7 +5701,7 @@ export const DescribeStudioLifecycleConfig = {
   service: "sagemaker",
   action: "DescribeStudioLifecycleConfig",
   schema: [
-    shape319,
+    shape318,
     {
       StudioLifecycleConfigArn: 0,
       StudioLifecycleConfigName: 0,
@@ -5710,20 +5715,20 @@ export const DescribeStudioLifecycleConfig = {
 export const DescribeSubscribedWorkteam = {
   service: "sagemaker",
   action: "DescribeSubscribedWorkteam",
-  schema: [shape283, { SubscribedWorkteam: shape382 }],
+  schema: [shape283, { SubscribedWorkteam: shape381 }],
 };
 export const DescribeTrainingJob = {
   service: "sagemaker",
   action: "DescribeTrainingJob",
   schema: [
-    shape320,
+    shape319,
     {
       TrainingJobName: 0,
       TrainingJobArn: 0,
       TuningJobArn: 0,
       LabelingJobArn: 0,
       AutoMLJobArn: 0,
-      ModelArtifacts: shape343,
+      ModelArtifacts: shape342,
       TrainingJobStatus: 0,
       SecondaryStatus: 0,
       FailureReason: 0,
@@ -5733,15 +5738,15 @@ export const DescribeTrainingJob = {
       InputDataConfig: shape44,
       OutputDataConfig: shape45,
       ResourceConfig: shape46,
-      WarmPoolStatus: shape383,
+      WarmPoolStatus: shape382,
       VpcConfig: shape25,
       StoppingCondition: shape47,
       CreationTime: 3,
       TrainingStartTime: 3,
       TrainingEndTime: 3,
       LastModifiedTime: 3,
-      SecondaryStatusTransitions: shape367,
-      FinalMetricDataList: shape384,
+      SecondaryStatusTransitions: shape366,
+      FinalMetricDataList: shape383,
       EnableNetworkIsolation: 2,
       EnableInterContainerTrafficEncryption: 2,
       EnableManagedSpotTraining: 2,
@@ -5753,10 +5758,10 @@ export const DescribeTrainingJob = {
       ExperimentConfig: shape245,
       DebugRuleConfigurations: shape256,
       TensorBoardOutputConfig: shape257,
-      DebugRuleEvaluationStatuses: shape385,
+      DebugRuleEvaluationStatuses: shape384,
       ProfilerConfig: shape258,
       ProfilerRuleConfigurations: shape256,
-      ProfilerRuleEvaluationStatuses: shape385,
+      ProfilerRuleEvaluationStatuses: shape384,
       ProfilingStatus: 0,
       Environment: shape3,
       RetryStrategy: shape170,
@@ -5800,8 +5805,8 @@ export const DescribeTrainingPlan = {
       AvailableSpareInstanceCount: 1,
       TotalUltraServerCount: 1,
       TargetResources: [0],
-      ResourceAssociations: shape386,
-      ReservedCapacitySummaries: shape387,
+      ResourceAssociations: shape385,
+      ReservedCapacitySummaries: shape386,
     },
   ],
 };
@@ -5810,14 +5815,14 @@ export const DescribeTrainingPlanExtensionHistory = {
   action: "DescribeTrainingPlanExtensionHistory",
   schema: [
     { TrainingPlanArn: 0, NextToken: 0, MaxResults: 1 },
-    { TrainingPlanExtensions: shape388, NextToken: 0 },
+    { TrainingPlanExtensions: shape387, NextToken: 0 },
   ],
 };
 export const DescribeTrainingSession = {
   service: "sagemaker",
   action: "DescribeTrainingSession",
   schema: [
-    shape321,
+    shape320,
     {
       TrainingSessionDetail: {
         TrainingSessionArn: 0,
@@ -5848,7 +5853,7 @@ export const DescribeTransformJob = {
   service: "sagemaker",
   action: "DescribeTransformJob",
   schema: [
-    shape389,
+    shape388,
     {
       TransformJobName: 0,
       TransformJobArn: 0,
@@ -5884,11 +5889,11 @@ export const DescribeTrial = {
       TrialArn: 0,
       DisplayName: 0,
       ExperimentName: 0,
-      Source: shape351,
+      Source: shape350,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
       MetadataProperties: shape39,
     },
   ],
@@ -5897,26 +5902,26 @@ export const DescribeTrialComponent = {
   service: "sagemaker",
   action: "DescribeTrialComponent",
   schema: [
-    shape322,
+    shape321,
     {
       TrialComponentName: 0,
       TrialComponentArn: 0,
       DisplayName: 0,
-      Source: shape351,
+      Source: shape350,
       Status: shape272,
       StartTime: 3,
       EndTime: 3,
       CreationTime: 3,
-      CreatedBy: shape326,
+      CreatedBy: shape325,
       LastModifiedTime: 3,
-      LastModifiedBy: shape326,
+      LastModifiedBy: shape325,
       Parameters: shape273,
       InputArtifacts: shape274,
       OutputArtifacts: shape274,
       MetadataProperties: shape39,
-      Metrics: shape390,
+      Metrics: shape389,
       LineageGroupArn: 0,
-      Sources: [shape351],
+      Sources: [shape350],
     },
   ],
 };
@@ -5924,7 +5929,7 @@ export const DescribeUserProfile = {
   service: "sagemaker",
   action: "DescribeUserProfile",
   schema: [
-    shape323,
+    shape322,
     {
       DomainId: 0,
       UserProfileArn: 0,
@@ -5943,12 +5948,12 @@ export const DescribeUserProfile = {
 export const DescribeWorkforce = {
   service: "sagemaker",
   action: "DescribeWorkforce",
-  schema: [shape324, shape392],
+  schema: [shape323, shape391],
 };
 export const DescribeWorkteam = {
   service: "sagemaker",
   action: "DescribeWorkteam",
-  schema: [shape325, shape394],
+  schema: [shape324, shape393],
 };
 export const DetachClusterNodeVolume = {
   service: "sagemaker",
@@ -5975,7 +5980,7 @@ export const ExtendTrainingPlan = {
   action: "ExtendTrainingPlan",
   schema: [
     { TrainingPlanExtensionOfferingId: 0 },
-    { TrainingPlanExtensions: shape388 },
+    { TrainingPlanExtensions: shape387 },
   ],
 };
 export const GetCandidate = {
@@ -5999,7 +6004,7 @@ export const GetCapacityReservationUsage = {
   service: "sagemaker",
   action: "GetCapacityReservationUsage",
   schema: [
-    shape381,
+    shape380,
     {
       SMCapacityReservationId: 0,
       TotalInstanceCount: 1,
@@ -6066,13 +6071,13 @@ export const GetLeaderboard = {
 export const GetLineageGroupPolicy = {
   service: "sagemaker",
   action: "GetLineageGroupPolicy",
-  schema: [shape372, { LineageGroupArn: 0, ResourcePolicy: 0 }],
+  schema: [shape371, { LineageGroupArn: 0, ResourcePolicy: 0 }],
 };
 export const GetModelMonitorConfig = {
   service: "sagemaker",
   action: "GetModelMonitorConfig",
   schema: [
-    shape310,
+    shape309,
     {
       ModelMonitorConfigArn: 0,
       ModelMonitorConfigName: 0,
@@ -6125,7 +6130,7 @@ export const GetModelMonitorExecution = {
 export const GetModelPackageGroupPolicy = {
   service: "sagemaker",
   action: "GetModelPackageGroupPolicy",
-  schema: [shape311, { ResourcePolicy: 0 }],
+  schema: [shape310, { ResourcePolicy: 0 }],
 };
 export const GetSagemakerServicecatalogPortfolioStatus = {
   service: "sagemaker",
@@ -6141,14 +6146,14 @@ export const GetScalingConfigurationRecommendation = {
       RecommendationId: 0,
       EndpointName: 0,
       TargetCpuUtilizationPerCore: 1,
-      ScalingPolicyObjective: shape395,
+      ScalingPolicyObjective: shape394,
     },
     {
       InferenceRecommendationsJobName: 0,
       RecommendationId: 0,
       EndpointName: 0,
       TargetCpuUtilizationPerCore: 1,
-      ScalingPolicyObjective: shape395,
+      ScalingPolicyObjective: shape394,
       Metric: { InvocationsPerInstance: 1, ModelLatency: 1 },
       DynamicScalingConfiguration: {
         MinCapacity: 1,
@@ -6206,7 +6211,7 @@ export const ListAIBenchmarkJobs = {
   service: "sagemaker",
   action: "ListAIBenchmarkJobs",
   schema: [
-    shape396,
+    shape395,
     {
       AIBenchmarkJobs: [
         {
@@ -6226,7 +6231,7 @@ export const ListAIRecommendationJobs = {
   service: "sagemaker",
   action: "ListAIRecommendationJobs",
   schema: [
-    shape396,
+    shape395,
     {
       AIRecommendationJobs: [
         {
@@ -6342,7 +6347,7 @@ export const ListAppImageConfigs = {
       SortBy: 0,
       SortOrder: 0,
     },
-    { NextToken: 0, AppImageConfigs: [shape329] },
+    { NextToken: 0, AppImageConfigs: [shape328] },
   ],
 };
 export const ListApps = {
@@ -6432,7 +6437,7 @@ export const ListAssociations = {
           SourceName: 0,
           DestinationName: 0,
           CreationTime: 3,
-          CreatedBy: shape326,
+          CreatedBy: shape325,
         },
       ],
       NextToken: 0,
@@ -6466,7 +6471,7 @@ export const ListAutoMLJobs = {
           EndTime: 3,
           LastModifiedTime: 3,
           FailureReason: 0,
-          PartialFailureReasons: shape331,
+          PartialFailureReasons: shape330,
         },
       ],
       NextToken: 0,
@@ -6515,7 +6520,7 @@ export const ListCandidatesForAutoMLJob = {
       MaxResults: 1,
       NextToken: 0,
     },
-    { Candidates: [shape333], NextToken: 0 },
+    { Candidates: [shape332], NextToken: 0 },
   ],
 };
 export const ListCapacityReservations = {
@@ -6523,7 +6528,7 @@ export const ListCapacityReservations = {
   action: "ListCapacityReservations",
   schema: [
     { MaxResults: 1, NextToken: 0, Filters: shape166 },
-    { CapacityReservationSummaries: [shape335], NextToken: 0 },
+    { CapacityReservationSummaries: [shape334], NextToken: 0 },
   ],
 };
 export const ListClusterEvents = {
@@ -6620,8 +6625,8 @@ export const ListClusterNodes = {
           InstanceType: 0,
           LaunchTime: 3,
           LastSoftwareUpdateTime: 3,
-          InstanceStatus: shape338,
-          UltraServerInfo: shape339,
+          InstanceStatus: shape337,
+          UltraServerInfo: shape338,
           PrivateDnsHostname: 0,
           CurrentImageReleaseVersion: 0,
           ImageVersionStatus: 0,
@@ -6717,7 +6722,7 @@ export const ListClusters = {
 export const ListCodeRepositories = {
   service: "sagemaker",
   action: "ListCodeRepositories",
-  schema: [shape397, { CodeRepositorySummaryList: [shape342], NextToken: 0 }],
+  schema: [shape396, { CodeRepositorySummaryList: [shape341], NextToken: 0 }],
 };
 export const ListCompilationJobs = {
   service: "sagemaker",
@@ -6822,7 +6827,7 @@ export const ListContexts = {
 export const ListDataQualityJobDefinitions = {
   service: "sagemaker",
   action: "ListDataQualityJobDefinitions",
-  schema: shape398,
+  schema: shape397,
 };
 export const ListDeviceFleets = {
   service: "sagemaker",
@@ -6973,7 +6978,7 @@ export const ListEndpointConfigs = {
   service: "sagemaker",
   action: "ListEndpointConfigs",
   schema: [
-    shape399,
+    shape398,
     {
       EndpointConfigs: [
         { EndpointConfigName: 0, EndpointConfigArn: 0, CreationTime: 3 },
@@ -6998,21 +7003,21 @@ export const ListEndpoints = {
       LastModifiedTimeAfter: 3,
       StatusEquals: 0,
     },
-    { Endpoints: shape400, NextToken: 0 },
+    { Endpoints: shape399, NextToken: 0 },
   ],
 };
 export const ListExperiments = {
   service: "sagemaker",
   action: "ListExperiments",
   schema: [
-    shape401,
+    shape400,
     {
       ExperimentSummaries: [
         {
           ExperimentArn: 0,
           ExperimentName: 0,
           DisplayName: 0,
-          ExperimentSource: shape351,
+          ExperimentSource: shape350,
           CreationTime: 3,
           LastModifiedTime: 3,
         },
@@ -7043,7 +7048,7 @@ export const ListFeatureGroups = {
           FeatureGroupArn: 0,
           CreationTime: 3,
           FeatureGroupStatus: 0,
-          OfflineStoreStatus: shape352,
+          OfflineStoreStatus: shape351,
         },
       ],
       NextToken: 0,
@@ -7054,7 +7059,7 @@ export const ListFlowDefinitions = {
   service: "sagemaker",
   action: "ListFlowDefinitions",
   schema: [
-    shape402,
+    shape401,
     {
       FlowDefinitionSummaries: [
         {
@@ -7073,7 +7078,7 @@ export const ListGlobalInferenceGateways = {
   service: "sagemaker",
   action: "ListGlobalInferenceGateways",
   schema: [
-    { Filters: shape403, NextToken: 0, MaxResults: 1 },
+    { Filters: shape402, NextToken: 0, MaxResults: 1 },
     {
       GlobalInferenceGatewaySummaries: [
         { Arn: 0, Id: 0, Name: 0, Status: 0, CreationTime: 3 },
@@ -7099,7 +7104,7 @@ export const ListHubContentVersions = {
       MaxResults: 1,
       NextToken: 0,
     },
-    shape404,
+    shape403,
   ],
 };
 export const ListHubContents = {
@@ -7118,7 +7123,7 @@ export const ListHubContents = {
       MaxResults: 1,
       NextToken: 0,
     },
-    shape404,
+    shape403,
   ],
 };
 export const ListHubs = {
@@ -7157,7 +7162,7 @@ export const ListHumanTaskUis = {
   service: "sagemaker",
   action: "ListHumanTaskUis",
   schema: [
-    shape402,
+    shape401,
     {
       HumanTaskUiSummaries: [
         { HumanTaskUiName: 0, HumanTaskUiArn: 0, CreationTime: 3 },
@@ -7192,8 +7197,8 @@ export const ListHyperParameterTuningJobs = {
           CreationTime: 3,
           HyperParameterTuningEndTime: 3,
           LastModifiedTime: 3,
-          TrainingJobStatusCounters: shape356,
-          ObjectiveStatusCounters: shape357,
+          TrainingJobStatusCounters: shape355,
+          ObjectiveStatusCounters: shape356,
           ResourceLimits: shape164,
         },
       ],
@@ -7236,7 +7241,7 @@ export const ListImages = {
   service: "sagemaker",
   action: "ListImages",
   schema: [
-    shape397,
+    shape396,
     {
       Images: [
         {
@@ -7329,7 +7334,7 @@ export const ListInferenceGateways = {
   service: "sagemaker",
   action: "ListInferenceGateways",
   schema: [
-    { Identifier: 0, Filters: shape403, NextToken: 0, MaxResults: 1 },
+    { Identifier: 0, Filters: shape402, NextToken: 0, MaxResults: 1 },
     {
       InferenceGatewaySummaries: [
         { Name: 0, Namespace: 0, ClusterArn: 0, Status: 0, FailureReason: 0 },
@@ -7350,10 +7355,10 @@ export const ListInferenceRecommendationsJobSteps = {
           JobName: 0,
           Status: 0,
           InferenceBenchmark: {
-            Metrics: shape363,
-            EndpointMetrics: shape366,
-            EndpointConfiguration: shape364,
-            ModelConfiguration: shape365,
+            Metrics: shape362,
+            EndpointMetrics: shape365,
+            EndpointConfiguration: shape363,
+            ModelConfiguration: shape364,
             FailureReason: 0,
             InvocationEndTime: 3,
             InvocationStartTime: 3,
@@ -7408,7 +7413,7 @@ export const ListInferenceRouters = {
   service: "sagemaker",
   action: "ListInferenceRouters",
   schema: [
-    shape405,
+    shape404,
     {
       InferenceRouters: [
         {
@@ -7488,12 +7493,12 @@ export const ListLabelingJobs = {
           CreationTime: 3,
           LastModifiedTime: 3,
           LabelingJobStatus: 0,
-          LabelCounters: shape370,
+          LabelCounters: shape369,
           WorkteamArn: 0,
           PreHumanTaskLambdaArn: 0,
           AnnotationConsolidationLambdaArn: 0,
           FailureReason: 0,
-          LabelingJobOutput: shape371,
+          LabelingJobOutput: shape370,
           InputConfig: shape194,
         },
       ],
@@ -7534,7 +7539,7 @@ export const ListLeaderboards = {
   service: "sagemaker",
   action: "ListLeaderboards",
   schema: [
-    shape405,
+    shape404,
     {
       Items: [{ Arn: 0, Name: 0, CreationTime: 3, LastModifiedTime: 3 }],
       NextToken: 0,
@@ -7545,7 +7550,7 @@ export const ListLineageGroups = {
   service: "sagemaker",
   action: "ListLineageGroups",
   schema: [
-    shape401,
+    shape400,
     {
       LineageGroupSummaries: [
         {
@@ -7624,7 +7629,7 @@ export const ListMlflowTrackingServers = {
 export const ListModelBiasJobDefinitions = {
   service: "sagemaker",
   action: "ListModelBiasJobDefinitions",
-  schema: shape398,
+  schema: shape397,
 };
 export const ListModelCardExportJobs = {
   service: "sagemaker",
@@ -7718,13 +7723,13 @@ export const ListModelCards = {
 export const ListModelExplainabilityJobDefinitions = {
   service: "sagemaker",
   action: "ListModelExplainabilityJobDefinitions",
-  schema: shape398,
+  schema: shape397,
 };
 export const ListModelMetadata = {
   service: "sagemaker",
   action: "ListModelMetadata",
   schema: [
-    { SearchExpression: { Filters: shape403 }, NextToken: 0, MaxResults: 1 },
+    { SearchExpression: { Filters: shape402 }, NextToken: 0, MaxResults: 1 },
     {
       ModelMetadataSummaries: [
         { Domain: 0, Framework: 0, Task: 0, Model: 0, FrameworkVersion: 0 },
@@ -7846,13 +7851,13 @@ export const ListModelPackages = {
 export const ListModelQualityJobDefinitions = {
   service: "sagemaker",
   action: "ListModelQualityJobDefinitions",
-  schema: shape398,
+  schema: shape397,
 };
 export const ListModels = {
   service: "sagemaker",
   action: "ListModels",
   schema: [
-    shape399,
+    shape398,
     { Models: [{ ModelName: 0, ModelArn: 0, CreationTime: 3 }], NextToken: 0 },
   ],
 };
@@ -7889,7 +7894,7 @@ export const ListMonitoringAlerts = {
   action: "ListMonitoringAlerts",
   schema: [
     { MonitoringScheduleName: 0, NextToken: 0, MaxResults: 1 },
-    { MonitoringAlertSummaries: shape406, NextToken: 0 },
+    { MonitoringAlertSummaries: shape405, NextToken: 0 },
   ],
 };
 export const ListMonitoringExecutions = {
@@ -7913,7 +7918,7 @@ export const ListMonitoringExecutions = {
       MonitoringJobDefinitionName: 0,
       MonitoringTypeEquals: 0,
     },
-    { MonitoringExecutionSummaries: [shape374], NextToken: 0 },
+    { MonitoringExecutionSummaries: [shape373], NextToken: 0 },
   ],
 };
 export const ListMonitoringSchedules = {
@@ -8058,7 +8063,7 @@ export const ListPartnerApps = {
   service: "sagemaker",
   action: "ListPartnerApps",
   schema: [
-    shape405,
+    shape404,
     {
       Summaries: [{ Arn: 0, Name: 0, Type: 0, Status: 0, CreationTime: 3 }],
       NextToken: 0,
@@ -8079,7 +8084,7 @@ export const ListPipelineExecutionSteps = {
           StartTime: 3,
           EndTime: 3,
           StepStatus: 0,
-          CacheHitResult: shape407,
+          CacheHitResult: shape406,
           FailureReason: 0,
           Metadata: {
             TrainingJob: { Arn: 0 },
@@ -8092,9 +8097,9 @@ export const ListPipelineExecutionSteps = {
             Callback: {
               CallbackToken: 0,
               SqsQueueUrl: 0,
-              OutputParameters: shape403,
+              OutputParameters: shape402,
             },
-            Lambda: { Arn: 0, OutputParameters: shape403 },
+            Lambda: { Arn: 0, OutputParameters: shape402 },
             EMR: { ClusterId: 0, StepId: 0, StepName: 0, LogFilePath: 0 },
             EMRServerless: {
               ApplicationId: 0,
@@ -8158,7 +8163,7 @@ export const ListPipelineExecutionSteps = {
             HubContent: shape163,
           },
           AttemptCount: 1,
-          SelectiveExecutionResult: shape407,
+          SelectiveExecutionResult: shape406,
           IterationContext: { ParentStepName: 0, Index: 1, Item: 0 },
         },
       ],
@@ -8201,7 +8206,7 @@ export const ListPipelineParametersForExecution = {
   action: "ListPipelineParametersForExecution",
   schema: [
     { PipelineExecutionArn: 0, NextToken: 0, MaxResults: 1 },
-    { PipelineParameters: shape403, NextToken: 0 },
+    { PipelineParameters: shape402, NextToken: 0 },
   ],
 };
 export const ListPipelineVersions = {
@@ -8267,7 +8272,7 @@ export const ListProcessingJobs = {
   service: "sagemaker",
   action: "ListProcessingJobs",
   schema: [
-    shape408,
+    shape407,
     {
       ProcessingJobSummaries: [
         {
@@ -8441,7 +8446,7 @@ export const ListSubscribedWorkteams = {
   action: "ListSubscribedWorkteams",
   schema: [
     { NameContains: 0, NextToken: 0, MaxResults: 1 },
-    { SubscribedWorkteams: [shape382], NextToken: 0 },
+    { SubscribedWorkteams: [shape381], NextToken: 0 },
   ],
 };
 export const ListTags = {
@@ -8480,7 +8485,7 @@ export const ListTrainingJobs = {
           LastModifiedTime: 3,
           TrainingJobStatus: 0,
           SecondaryStatus: 0,
-          WarmPoolStatus: shape383,
+          WarmPoolStatus: shape382,
           TrainingPlanArn: 0,
         },
       ],
@@ -8500,7 +8505,7 @@ export const ListTrainingJobsForHyperParameterTuningJob = {
       SortBy: 0,
       SortOrder: 0,
     },
-    { TrainingJobSummaries: [shape358], NextToken: 0 },
+    { TrainingJobSummaries: [shape357], NextToken: 0 },
   ],
 };
 export const ListTrainingPlans = {
@@ -8514,7 +8519,7 @@ export const ListTrainingPlans = {
       StartTimeBefore: 3,
       SortBy: 0,
       SortOrder: 0,
-      Filters: shape403,
+      Filters: shape402,
     },
     {
       NextToken: 0,
@@ -8535,7 +8540,7 @@ export const ListTrainingPlans = {
           InUseInstanceCount: 1,
           TotalUltraServerCount: 1,
           TargetResources: [0],
-          ReservedCapacitySummaries: shape387,
+          ReservedCapacitySummaries: shape386,
         },
       ],
     },
@@ -8570,7 +8575,7 @@ export const ListTransformJobs = {
   service: "sagemaker",
   action: "ListTransformJobs",
   schema: [
-    shape408,
+    shape407,
     {
       TransformJobSummaries: [
         {
@@ -8608,14 +8613,14 @@ export const ListTrialComponents = {
           TrialComponentName: 0,
           TrialComponentArn: 0,
           DisplayName: 0,
-          TrialComponentSource: shape351,
+          TrialComponentSource: shape350,
           Status: shape272,
           StartTime: 3,
           EndTime: 3,
           CreationTime: 3,
-          CreatedBy: shape326,
+          CreatedBy: shape325,
           LastModifiedTime: 3,
-          LastModifiedBy: shape326,
+          LastModifiedBy: shape325,
         },
       ],
       NextToken: 0,
@@ -8642,7 +8647,7 @@ export const ListTrials = {
           TrialArn: 0,
           TrialName: 0,
           DisplayName: 0,
-          TrialSource: shape351,
+          TrialSource: shape350,
           CreationTime: 3,
           LastModifiedTime: 3,
         },
@@ -8705,12 +8710,12 @@ export const ListUserProfiles = {
 export const ListWorkforces = {
   service: "sagemaker",
   action: "ListWorkforces",
-  schema: [shape409, { Workforces: [shape391], NextToken: 0 }],
+  schema: [shape408, { Workforces: [shape390], NextToken: 0 }],
 };
 export const ListWorkteams = {
   service: "sagemaker",
   action: "ListWorkteams",
-  schema: [shape409, { Workteams: [shape393], NextToken: 0 }],
+  schema: [shape408, { Workteams: [shape392], NextToken: 0 }],
 };
 export const MoveClusterNodes = {
   service: "sagemaker",
@@ -8776,7 +8781,7 @@ export const QueryLineage = {
 export const RegisterDevices = {
   service: "sagemaker",
   action: "RegisterDevices",
-  schema: [{ DeviceFleetName: 0, Devices: shape410, Tags: shape4 }, {}],
+  schema: [{ DeviceFleetName: 0, Devices: shape409, Tags: shape4 }, {}],
 };
 export const RemoveInferenceGateway = {
   service: "sagemaker",
@@ -8805,7 +8810,7 @@ export const RetryPipelineExecution = {
       ClientRequestToken: 0,
       ParallelismConfiguration: shape237,
     },
-    shape375,
+    shape374,
   ],
 };
 export const Search = {
@@ -8815,8 +8820,8 @@ export const Search = {
     {
       Resource: 0,
       SearchExpression: {
-        Filters: shape411,
-        NestedFilters: [{ NestedPropertyName: 0, Filters: shape411 }],
+        Filters: shape410,
+        NestedFilters: [{ NestedPropertyName: 0, Filters: shape410 }],
         SubExpressions: [7],
         Operator: 0,
       },
@@ -8830,17 +8835,17 @@ export const Search = {
     {
       Results: [
         {
-          TrainingJob: shape412,
+          TrainingJob: shape411,
           Experiment: {
             ExperimentName: 0,
             ExperimentArn: 0,
             DisplayName: 0,
-            Source: shape351,
+            Source: shape350,
             Description: 0,
             CreationTime: 3,
-            CreatedBy: shape326,
+            CreatedBy: shape325,
             LastModifiedTime: 3,
-            LastModifiedBy: shape326,
+            LastModifiedBy: shape325,
             Tags: shape4,
           },
           Trial: {
@@ -8848,20 +8853,20 @@ export const Search = {
             TrialArn: 0,
             DisplayName: 0,
             ExperimentName: 0,
-            Source: shape351,
+            Source: shape350,
             CreationTime: 3,
-            CreatedBy: shape326,
+            CreatedBy: shape325,
             LastModifiedTime: 3,
-            LastModifiedBy: shape326,
+            LastModifiedBy: shape325,
             MetadataProperties: shape39,
             Tags: shape4,
             TrialComponentSummaries: [
               {
                 TrialComponentName: 0,
                 TrialComponentArn: 0,
-                TrialComponentSource: shape351,
+                TrialComponentSource: shape350,
                 CreationTime: 3,
-                CreatedBy: shape326,
+                CreatedBy: shape325,
               },
             ],
           },
@@ -8869,22 +8874,22 @@ export const Search = {
             TrialComponentName: 0,
             DisplayName: 0,
             TrialComponentArn: 0,
-            Source: shape351,
+            Source: shape350,
             Status: shape272,
             StartTime: 3,
             EndTime: 3,
             CreationTime: 3,
-            CreatedBy: shape326,
+            CreatedBy: shape325,
             LastModifiedTime: 3,
-            LastModifiedBy: shape326,
+            LastModifiedBy: shape325,
             Parameters: shape273,
             InputArtifacts: shape274,
             OutputArtifacts: shape274,
-            Metrics: shape390,
+            Metrics: shape389,
             MetadataProperties: shape39,
             SourceDetail: {
               SourceArn: 0,
-              TrainingJob: shape412,
+              TrainingJob: shape411,
               ProcessingJob: {
                 ProcessingInputs: shape240,
                 ProcessingOutputConfig: shape242,
@@ -8909,7 +8914,7 @@ export const Search = {
                 TrainingJobArn: 0,
                 Tags: shape4,
               },
-              TransformJob: shape413,
+              TransformJob: shape412,
             },
             LineageGroupArn: 0,
             Tags: shape4,
@@ -8920,8 +8925,8 @@ export const Search = {
             EndpointName: 0,
             EndpointArn: 0,
             EndpointConfigName: 0,
-            ProductionVariants: shape348,
-            DataCaptureConfig: shape349,
+            ProductionVariants: shape347,
+            DataCaptureConfig: shape348,
             EndpointStatus: 0,
             FailureReason: 0,
             CreationTime: 3,
@@ -8937,12 +8942,12 @@ export const Search = {
                 LastModifiedTime: 3,
                 MonitoringScheduleConfig: shape225,
                 EndpointName: 0,
-                LastMonitoringExecutionSummary: shape374,
+                LastMonitoringExecutionSummary: shape373,
                 Tags: shape4,
               },
             ],
             Tags: shape4,
-            ShadowProductionVariants: shape348,
+            ShadowProductionVariants: shape347,
           },
           ModelPackage: {
             ModelPackageName: 0,
@@ -8956,14 +8961,14 @@ export const Search = {
             SourceAlgorithmSpecification: shape213,
             ValidationSpecification: shape212,
             ModelPackageStatus: 0,
-            ModelPackageStatusDetails: shape328,
+            ModelPackageStatusDetails: shape327,
             CertifyForMarketplace: 2,
             ModelApprovalStatus: 0,
-            CreatedBy: shape326,
+            CreatedBy: shape325,
             MetadataProperties: shape39,
             ModelMetrics: shape216,
             LastModifiedTime: 3,
-            LastModifiedBy: shape326,
+            LastModifiedBy: shape325,
             ApprovalDescription: 0,
             Domain: 0,
             Task: 0,
@@ -8983,7 +8988,7 @@ export const Search = {
             ModelPackageGroupArn: 0,
             ModelPackageGroupDescription: 0,
             CreationTime: 3,
-            CreatedBy: shape326,
+            CreatedBy: shape325,
             ModelPackageGroupStatus: 0,
             Tags: shape4,
           },
@@ -8997,8 +9002,8 @@ export const Search = {
             CreationTime: 3,
             LastModifiedTime: 3,
             LastRunTime: 3,
-            CreatedBy: shape326,
-            LastModifiedBy: shape326,
+            CreatedBy: shape325,
+            LastModifiedBy: shape325,
             ParallelismConfiguration: shape237,
             Tags: shape4,
           },
@@ -9008,15 +9013,15 @@ export const Search = {
             PipelineExecutionDisplayName: 0,
             PipelineExecutionStatus: 0,
             PipelineExecutionDescription: 0,
-            PipelineExperimentConfig: shape376,
+            PipelineExperimentConfig: shape375,
             FailureReason: 0,
             CreationTime: 3,
             LastModifiedTime: 3,
-            CreatedBy: shape326,
-            LastModifiedBy: shape326,
+            CreatedBy: shape325,
+            LastModifiedBy: shape325,
             ParallelismConfiguration: shape237,
-            SelectiveExecutionConfig: shape377,
-            PipelineParameters: shape403,
+            SelectiveExecutionConfig: shape376,
+            PipelineParameters: shape402,
             PipelineVersionId: 1,
             PipelineVersionDisplayName: 0,
           },
@@ -9027,8 +9032,8 @@ export const Search = {
             PipelineVersionDescription: 0,
             CreationTime: 3,
             LastModifiedTime: 3,
-            CreatedBy: shape326,
-            LastModifiedBy: shape326,
+            CreatedBy: shape325,
+            LastModifiedBy: shape325,
             LastExecutedPipelineExecutionArn: 0,
             LastExecutedPipelineExecutionDisplayName: 0,
             LastExecutedPipelineExecutionStatus: 0,
@@ -9046,29 +9051,29 @@ export const Search = {
             OfflineStoreConfig: shape153,
             RoleArn: 0,
             FeatureGroupStatus: 0,
-            OfflineStoreStatus: shape352,
-            LastUpdateStatus: shape353,
+            OfflineStoreStatus: shape351,
+            LastUpdateStatus: shape352,
             FailureReason: 0,
             Description: 0,
             Tags: shape4,
           },
-          FeatureMetadata: shape354,
+          FeatureMetadata: shape353,
           Project: {
             ProjectArn: 0,
             ProjectName: 0,
             ProjectId: 0,
             ProjectDescription: 0,
             ServiceCatalogProvisioningDetails: shape246,
-            ServiceCatalogProvisionedProductDetails: shape378,
+            ServiceCatalogProvisionedProductDetails: shape377,
             ProjectStatus: 0,
-            CreatedBy: shape326,
+            CreatedBy: shape325,
             CreationTime: 3,
-            TemplateProviderDetails: shape379,
+            TemplateProviderDetails: shape378,
             Tags: shape4,
             LastModifiedTime: 3,
-            LastModifiedBy: shape326,
+            LastModifiedBy: shape325,
             ProjectType: 0,
-            ProjectConfigDetails: shape380,
+            ProjectConfigDetails: shape379,
           },
           HyperParameterTuningJob: {
             HyperParameterTuningJobName: 0,
@@ -9080,14 +9085,14 @@ export const Search = {
             CreationTime: 3,
             HyperParameterTuningEndTime: 3,
             LastModifiedTime: 3,
-            TrainingJobStatusCounters: shape356,
-            ObjectiveStatusCounters: shape357,
-            BestTrainingJob: shape358,
-            OverallBestTrainingJob: shape358,
+            TrainingJobStatusCounters: shape355,
+            ObjectiveStatusCounters: shape356,
+            BestTrainingJob: shape357,
+            OverallBestTrainingJob: shape357,
             WarmStartConfig: shape173,
             FailureReason: 0,
-            TuningJobCompletionDetails: shape359,
-            ConsumedResources: shape360,
+            TuningJobCompletionDetails: shape358,
+            ConsumedResources: shape359,
             Tags: shape4,
           },
           ModelCard: {
@@ -9098,9 +9103,9 @@ export const Search = {
             ModelCardStatus: 0,
             SecurityConfig: { KmsKeyId: 0 },
             CreationTime: 3,
-            CreatedBy: shape326,
+            CreatedBy: shape325,
             LastModifiedTime: 3,
-            LastModifiedBy: shape326,
+            LastModifiedBy: shape325,
             Tags: shape4,
             ModelId: 0,
             RiskRating: 0,
@@ -9118,10 +9123,10 @@ export const Search = {
               ModelArn: 0,
               EnableNetworkIsolation: 2,
               Tags: shape4,
-              DeploymentRecommendation: shape373,
+              DeploymentRecommendation: shape372,
             },
-            Endpoints: shape400,
-            LastBatchTransformJob: shape413,
+            Endpoints: shape399,
+            LastBatchTransformJob: shape412,
             MonitoringSchedules: [
               {
                 MonitoringScheduleArn: 0,
@@ -9133,8 +9138,8 @@ export const Search = {
                 LastModifiedTime: 3,
                 MonitoringScheduleConfig: shape225,
                 EndpointName: 0,
-                MonitoringAlertSummaries: shape406,
-                LastMonitoringExecutionSummary: shape374,
+                MonitoringAlertSummaries: shape405,
+                LastMonitoringExecutionSummary: shape373,
                 BatchTransformInput: shape105,
               },
             ],
@@ -9145,15 +9150,15 @@ export const Search = {
               ModelCardStatus: 0,
               SecurityConfig: { KmsKeyId: 0 },
               CreationTime: 3,
-              CreatedBy: shape326,
+              CreatedBy: shape325,
               LastModifiedTime: 3,
-              LastModifiedBy: shape326,
+              LastModifiedBy: shape325,
               Tags: shape4,
               ModelId: 0,
               RiskRating: 0,
             },
           },
-          Job: shape368,
+          Job: shape367,
           HubContent: {
             HubContentName: 0,
             HubContentArn: 0,
@@ -9170,13 +9175,13 @@ export const Search = {
             ReferenceMinVersion: 0,
             SupportStatus: 0,
             HubContentSearchKeywords: [0],
-            HubContentDependencies: shape355,
+            HubContentDependencies: shape354,
             HubContentStatus: 0,
             FailureReason: 0,
             CreationTime: 3,
             LastModifiedTime: 3,
-            CreatedBy: shape326,
-            LastModifiedBy: shape326,
+            CreatedBy: shape325,
+            LastModifiedBy: shape325,
             Tags: shape4,
           },
         },
@@ -9251,22 +9256,22 @@ export const SendPipelineExecutionStepFailure = {
   action: "SendPipelineExecutionStepFailure",
   schema: [
     { CallbackToken: 0, FailureReason: 0, ClientRequestToken: 0 },
-    shape375,
+    shape374,
   ],
 };
 export const SendPipelineExecutionStepSuccess = {
   service: "sagemaker",
   action: "SendPipelineExecutionStepSuccess",
   schema: [
-    { CallbackToken: 0, OutputParameters: shape403, ClientRequestToken: 0 },
-    shape375,
+    { CallbackToken: 0, OutputParameters: shape402, ClientRequestToken: 0 },
+    shape374,
   ],
 };
 export const StartClusterHealthCheck = {
   service: "sagemaker",
   action: "StartClusterHealthCheck",
   schema: [
-    { ClusterName: 0, DeepHealthCheckConfigurations: shape341 },
+    { ClusterName: 0, DeepHealthCheckConfigurations: shape340 },
     { ClusterArn: 0 },
   ],
 };
@@ -9278,22 +9283,22 @@ export const StartEdgeDeploymentStage = {
 export const StartInferenceExperiment = {
   service: "sagemaker",
   action: "StartInferenceExperiment",
-  schema: shape306,
+  schema: shape305,
 };
 export const StartMlflowTrackingServer = {
   service: "sagemaker",
   action: "StartMlflowTrackingServer",
-  schema: [shape309, shape201],
+  schema: [shape308, shape201],
 };
 export const StartMonitoringSchedule = {
   service: "sagemaker",
   action: "StartMonitoringSchedule",
-  schema: [shape312, {}],
+  schema: [shape311, {}],
 };
 export const StartNotebookInstance = {
   service: "sagemaker",
   action: "StartNotebookInstance",
-  schema: [shape313, {}],
+  schema: [shape312, {}],
 };
 export const StartPipelineExecution = {
   service: "sagemaker",
@@ -9302,17 +9307,17 @@ export const StartPipelineExecution = {
     {
       PipelineName: 0,
       PipelineExecutionDisplayName: 0,
-      PipelineParameters: shape403,
+      PipelineParameters: shape402,
       PipelineExecutionDescription: 0,
       ClientRequestToken: 0,
       ParallelismConfiguration: shape237,
-      SelectiveExecutionConfig: shape377,
+      SelectiveExecutionConfig: shape376,
       PipelineVersionId: 1,
       MlflowExperimentName: 0,
       PipelineVersionAlias: 0,
       RoleArn: 0,
     },
-    shape375,
+    shape374,
   ],
 };
 export const StartSession = {
@@ -9336,7 +9341,7 @@ export const StopAIRecommendationJob = {
 export const StopAutoMLJob = {
   service: "sagemaker",
   action: "StopAutoMLJob",
-  schema: [shape330, {}],
+  schema: [shape329, {}],
 };
 export const StopCompilationJob = {
   service: "sagemaker",
@@ -9351,7 +9356,7 @@ export const StopEdgeDeploymentStage = {
 export const StopEdgePackagingJob = {
   service: "sagemaker",
   action: "StopEdgePackagingJob",
-  schema: [shape344, {}],
+  schema: [shape343, {}],
 };
 export const StopHyperParameterTuningJob = {
   service: "sagemaker",
@@ -9380,57 +9385,57 @@ export const StopInferenceRecommendationsJob = {
 export const StopJob = {
   service: "sagemaker",
   action: "StopJob",
-  schema: [shape308, {}],
+  schema: [shape307, {}],
 };
 export const StopLabelingJob = {
   service: "sagemaker",
   action: "StopLabelingJob",
-  schema: [shape369, {}],
+  schema: [shape368, {}],
 };
 export const StopMlflowTrackingServer = {
   service: "sagemaker",
   action: "StopMlflowTrackingServer",
-  schema: [shape309, shape201],
+  schema: [shape308, shape201],
 };
 export const StopMonitoringSchedule = {
   service: "sagemaker",
   action: "StopMonitoringSchedule",
-  schema: [shape312, {}],
+  schema: [shape311, {}],
 };
 export const StopNotebookInstance = {
   service: "sagemaker",
   action: "StopNotebookInstance",
-  schema: [shape313, {}],
+  schema: [shape312, {}],
 };
 export const StopOptimizationJob = {
   service: "sagemaker",
   action: "StopOptimizationJob",
-  schema: [shape315, {}],
+  schema: [shape314, {}],
 };
 export const StopPipelineExecution = {
   service: "sagemaker",
   action: "StopPipelineExecution",
-  schema: [{ PipelineExecutionArn: 0, ClientRequestToken: 0 }, shape375],
+  schema: [{ PipelineExecutionArn: 0, ClientRequestToken: 0 }, shape374],
 };
 export const StopProcessingJob = {
   service: "sagemaker",
   action: "StopProcessingJob",
-  schema: [shape316, {}],
+  schema: [shape315, {}],
 };
 export const StopTrainingJob = {
   service: "sagemaker",
   action: "StopTrainingJob",
-  schema: [shape320, {}],
+  schema: [shape319, {}],
 };
 export const StopTrainingSession = {
   service: "sagemaker",
   action: "StopTrainingSession",
-  schema: [shape321, {}],
+  schema: [shape320, {}],
 };
 export const StopTransformJob = {
   service: "sagemaker",
   action: "StopTransformJob",
-  schema: [shape389, {}],
+  schema: [shape388, {}],
 };
 export const UpdateAction = {
   service: "sagemaker",
@@ -9582,7 +9587,7 @@ export const UpdateDeviceFleet = {
 export const UpdateDevices = {
   service: "sagemaker",
   action: "UpdateDevices",
-  schema: [{ DeviceFleetName: 0, Devices: shape410 }, {}],
+  schema: [{ DeviceFleetName: 0, Devices: shape409 }, {}],
 };
 export const UpdateDomain = {
   service: "sagemaker",
@@ -9776,7 +9781,7 @@ export const UpdateInferenceComponent = {
       Specification: shape180,
       Specifications: [shape180],
       RuntimeConfig: { CopyCount: 1 },
-      DeploymentConfig: shape362,
+      DeploymentConfig: shape361,
     },
     shape181,
   ],
@@ -9975,7 +9980,7 @@ export const UpdatePipeline = {
       ParallelismConfiguration: shape237,
       PipelineVersionAliases: [0],
     },
-    shape414,
+    shape413,
   ],
 };
 export const UpdatePipelineExecution = {
@@ -9988,7 +9993,7 @@ export const UpdatePipelineExecution = {
       PipelineExecutionDisplayName: 0,
       ParallelismConfiguration: shape237,
     },
-    shape375,
+    shape374,
   ],
 };
 export const UpdatePipelineVersion = {
@@ -10002,7 +10007,7 @@ export const UpdatePipelineVersion = {
       PipelineVersionDescription: 0,
       PipelineVersionAliasOperations: { Add: [0], Remove: [0] },
     },
-    shape414,
+    shape413,
   ],
 };
 export const UpdateProject = {
@@ -10061,7 +10066,7 @@ export const UpdateTrainingPlan = {
       TrainingPlanArn: 0,
       Status: 0,
       TargetResources: [0],
-      ResourceAssociations: shape386,
+      ResourceAssociations: shape385,
     },
   ],
 };
@@ -10109,7 +10114,7 @@ export const UpdateWorkforce = {
       WorkforceVpcConfig: shape279,
       IpAddressType: 0,
     },
-    shape392,
+    shape391,
   ],
 };
 export const UpdateWorkteam = {
@@ -10123,6 +10128,6 @@ export const UpdateWorkteam = {
       NotificationConfiguration: shape281,
       WorkerAccessConfiguration: shape282,
     },
-    shape394,
+    shape393,
   ],
 };

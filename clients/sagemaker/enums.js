@@ -558,6 +558,10 @@ export const HubStatus = {
   UPDATE_FAILED: "UpdateFailed",
   UPDATING: "Updating",
 };
+export const IncludedData = {
+  ALL_DATA: "AllData",
+  METADATA_ONLY: "MetadataOnly",
+};
 export const HubContentSupportStatus = {
   DEPRECATED: "Deprecated",
   RESTRICTED: "Restricted",
@@ -717,10 +721,6 @@ export const TrackingServerMaintenanceStatus = {
 export const IsTrackingServerActive = {
   ACTIVE: "Active",
   INACTIVE: "Inactive",
-};
-export const IncludedData = {
-  ALL_DATA: "AllData",
-  METADATA_ONLY: "MetadataOnly",
 };
 export const ModelCardProcessingStatus = {
   CONTENT_DELETED: "ContentDeleted",

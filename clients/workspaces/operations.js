@@ -106,7 +106,8 @@ const shape26 = {
   GlobalAccelerator: shape25,
   NestedVirtualizationEnabled: 2,
 };
-const shape27 = {
+const shape27 = { WorkspaceIamRoleArn: 0 };
+const shape28 = {
   DirectoryId: 0,
   UserName: 0,
   BundleId: 0,
@@ -118,8 +119,9 @@ const shape27 = {
   WorkspaceName: 0,
   Ipv6Address: 0,
   AgenticPersonaConfigurationId: 0,
+  IamProperties: shape27,
 };
-const shape28 = [
+const shape29 = [
   {
     WorkspaceId: 0,
     DirectoryId: 0,
@@ -136,6 +138,7 @@ const shape28 = [
     UserVolumeEncryptionEnabled: 2,
     RootVolumeEncryptionEnabled: 2,
     WorkspaceName: 0,
+    IamProperties: shape27,
     WorkspaceProperties: shape26,
     ModificationStates: [{ Resource: 0, State: 0 }],
     RelatedWorkspaces: [{ WorkspaceId: 0, Region: 0, State: 0, Type: 0 }],
@@ -146,14 +149,14 @@ const shape28 = [
     WorkspaceCategory: 0,
   },
 ];
-const shape29 = { DesiredUserSessions: 1 };
-const shape30 = { Status: 0, SettingsGroup: 0 };
-const shape31 = {
+const shape30 = { DesiredUserSessions: 1 };
+const shape31 = { Status: 0, SettingsGroup: 0 };
+const shape32 = {
   DisconnectTimeoutInSeconds: 1,
   IdleDisconnectTimeoutInSeconds: 1,
   MaxUserDurationInSeconds: 1,
 };
-const shape32 = {
+const shape33 = {
   PoolId: 0,
   PoolArn: 0,
   CapacityStatus: {
@@ -170,25 +173,25 @@ const shape32 = {
   DirectoryId: 0,
   Errors: [shape9],
   ApplicationSettings: { Status: 0, SettingsGroup: 0, S3BucketName: 0 },
-  TimeoutSettings: shape31,
+  TimeoutSettings: shape32,
   RunningMode: 0,
 };
-const shape33 = { WorkspacesPool: shape32 };
-const shape34 = [{ PolicyId: 0 }, {}];
-const shape35 = [{ AliasId: 0 }, {}];
-const shape36 = { Associations: [shape10] };
-const shape37 = ["key", "value", 0];
-const shape38 = {
+const shape34 = { WorkspacesPool: shape33 };
+const shape35 = [{ PolicyId: 0 }, {}];
+const shape36 = [{ AliasId: 0 }, {}];
+const shape37 = { Associations: [shape10] };
+const shape38 = ["key", "value", 0];
+const shape39 = {
   LogoUrl: 0,
   SupportEmail: 0,
   SupportLink: 0,
   ForgotPasswordLink: 0,
-  LoginMessage: shape37,
+  LoginMessage: shape38,
 };
-const shape39 = {
-  DeviceTypeWindows: shape38,
-  DeviceTypeOsx: shape38,
-  DeviceTypeAndroid: shape38,
+const shape40 = {
+  DeviceTypeWindows: shape39,
+  DeviceTypeOsx: shape39,
+  DeviceTypeAndroid: shape39,
   DeviceTypeIos: {
     LogoUrl: 0,
     Logo2xUrl: 0,
@@ -196,12 +199,12 @@ const shape39 = {
     SupportEmail: 0,
     SupportLink: 0,
     ForgotPasswordLink: 0,
-    LoginMessage: shape37,
+    LoginMessage: shape38,
   },
-  DeviceTypeLinux: shape38,
-  DeviceTypeWeb: shape38,
+  DeviceTypeLinux: shape39,
+  DeviceTypeWeb: shape39,
 };
-const shape40 = {
+const shape41 = {
   ResourceId: 0,
   ClientProperties: {
     ReconnectEnabled: 0,
@@ -209,10 +212,10 @@ const shape40 = {
     ClientExperiencePolicy: 0,
   },
 };
-const shape41 = { AddInId: 0, ResourceId: 0, Name: 0, URL: 0 };
-const shape42 = { SharedAccountId: 0, AllowAssociation: 2 };
-const shape43 = { Ec2ImportTaskId: 0, ImageBuildVersionArn: 0, Ec2ImageId: 0 };
-const shape44 = {
+const shape42 = { AddInId: 0, ResourceId: 0, Name: 0, URL: 0 };
+const shape43 = { SharedAccountId: 0, AllowAssociation: 2 };
+const shape44 = { Ec2ImportTaskId: 0, ImageBuildVersionArn: 0, Ec2ImageId: 0 };
+const shape45 = {
   EnableInternetAccess: 2,
   DefaultOu: 0,
   CustomSecurityGroupId: 0,
@@ -220,7 +223,7 @@ const shape44 = {
   EnableMaintenanceMode: 2,
   InstanceIamRoleArn: 0,
 };
-const shape45 = {
+const shape46 = {
   DeviceTypeWindows: 0,
   DeviceTypeOsx: 0,
   DeviceTypeWeb: 0,
@@ -235,7 +238,7 @@ const shape45 = {
     InternetFallbackProtocols: [0],
   },
 };
-const shape46 = {
+const shape47 = {
   RestartWorkspace: 0,
   IncreaseVolumeSize: 0,
   ChangeComputeType: 0,
@@ -244,18 +247,18 @@ const shape46 = {
   NestedVirtualization: 0,
   EnableEndUserAdvisor: 0,
 };
-const shape47 = { Status: 0, UserAccessUrl: 0, RelayStateParameterName: 0 };
-const shape48 = { Status: 0, CertificateAuthorityArn: 0 };
-const shape49 = { TenantId: 0, ApplicationConfigSecretArn: 0 };
-const shape50 = { DomainName: 0, ServiceAccountSecretArn: 0 };
-const shape51 = {
+const shape48 = { Status: 0, UserAccessUrl: 0, RelayStateParameterName: 0 };
+const shape49 = { Status: 0, CertificateAuthorityArn: 0 };
+const shape50 = { TenantId: 0, ApplicationConfigSecretArn: 0 };
+const shape51 = { DomainName: 0, ServiceAccountSecretArn: 0 };
+const shape52 = {
   StreamingExperiencePreferredProtocol: 0,
   UserSettings: [{ Action: 0, Permission: 0, MaximumLength: 1 }],
   StorageConnectors: [{ ConnectorType: 0, Status: 0 }],
   GlobalAccelerator: shape25,
 };
-const shape52 = { WorkspaceId: 0 };
-const shape53 = [
+const shape53 = { WorkspaceId: 0 };
+const shape54 = [
   {
     SnapshotTime: 3,
     ExpirationTime: 3,
@@ -273,26 +276,26 @@ const shape53 = [
     },
   },
 ];
-const shape54 = { Status: 0, ErrorCode: 0, ErrorMessage: 0 };
-const shape55 = { AgenticAccountSetup: shape54 };
-const shape56 = { PolicyId: 0, SyncStatus: 0, ErrorCode: 0, ErrorMessage: 0 };
-const shape57 = {
+const shape55 = { Status: 0, ErrorCode: 0, ErrorMessage: 0 };
+const shape56 = { AgenticAccountSetup: shape55 };
+const shape57 = { PolicyId: 0, SyncStatus: 0, ErrorCode: 0, ErrorMessage: 0 };
+const shape58 = {
   Logo: 4,
   SupportEmail: 0,
   SupportLink: 0,
   ForgotPasswordLink: 0,
-  LoginMessage: shape37,
+  LoginMessage: shape38,
 };
-const shape58 = { MaxResults: 1, NextToken: 0 };
-const shape59 = [
+const shape59 = { MaxResults: 1, NextToken: 0 };
+const shape60 = [
   { Owner: 0, MaxResults: 1, NextToken: 0 },
   { PolicySummaries: [{ Id: 0, Name: 0, Owner: 0 }], NextToken: 0 },
 ];
-const shape60 = {
+const shape61 = {
   FailedRequests: [{ WorkspaceId: 0, ErrorCode: 0, ErrorMessage: 0 }],
 };
-const shape61 = { WorkspaceId: 0, SelectedSnapshotTimestamp: 3 };
-const shape62 = [{ PoolId: 0 }, {}];
+const shape62 = { WorkspaceId: 0, SelectedSnapshotTimestamp: 3 };
+const shape63 = [{ PoolId: 0 }, {}];
 export const AcceptAccountLinkInvitation = {
   service: "workspaces",
   action: "AcceptAccountLinkInvitation",
@@ -582,12 +585,12 @@ export const CreateWorkspaces = {
   service: "workspaces",
   action: "CreateWorkspaces",
   schema: [
-    { Workspaces: [shape27] },
+    { Workspaces: [shape28] },
     {
       FailedRequests: [
-        { WorkspaceRequest: shape27, ErrorCode: 0, ErrorMessage: 0 },
+        { WorkspaceRequest: shape28, ErrorCode: 0, ErrorMessage: 0 },
       ],
-      PendingRequests: shape28,
+      PendingRequests: shape29,
     },
   ],
 };
@@ -600,13 +603,13 @@ export const CreateWorkspacesPool = {
       Description: 0,
       BundleId: 0,
       DirectoryId: 0,
-      Capacity: shape29,
+      Capacity: shape30,
       Tags: shape19,
-      ApplicationSettings: shape30,
-      TimeoutSettings: shape31,
+      ApplicationSettings: shape31,
+      TimeoutSettings: shape32,
       RunningMode: 0,
     },
-    shape33,
+    shape34,
   ],
 };
 export const DeleteAccountLinkInvitation = {
@@ -617,7 +620,7 @@ export const DeleteAccountLinkInvitation = {
 export const DeleteAgentEnforcedPolicy = {
   service: "workspaces",
   action: "DeleteAgentEnforcedPolicy",
-  schema: shape34,
+  schema: shape35,
 };
 export const DeleteAgenticContext = {
   service: "workspaces",
@@ -642,7 +645,7 @@ export const DeleteConnectClientAddIn = {
 export const DeleteConnectionAlias = {
   service: "workspaces",
   action: "DeleteConnectionAlias",
-  schema: shape35,
+  schema: shape36,
 };
 export const DeleteIpGroup = {
   service: "workspaces",
@@ -662,7 +665,7 @@ export const DeleteWorkspaceBundle = {
 export const DeleteWorkspaceEnforcedPolicy = {
   service: "workspaces",
   action: "DeleteWorkspaceEnforcedPolicy",
-  schema: shape34,
+  schema: shape35,
 };
 export const DeleteWorkspaceImage = {
   service: "workspaces",
@@ -672,7 +675,7 @@ export const DeleteWorkspaceImage = {
 export const DeployWorkspaceApplications = {
   service: "workspaces",
   action: "DeployWorkspaceApplications",
-  schema: [{ WorkspaceId: 0, Force: 2 }, { Deployment: shape36 }],
+  schema: [{ WorkspaceId: 0, Force: 2 }, { Deployment: shape37 }],
 };
 export const DeregisterWorkspaceDirectory = {
   service: "workspaces",
@@ -792,19 +795,19 @@ export const DescribeBundleAssociations = {
 export const DescribeClientBranding = {
   service: "workspaces",
   action: "DescribeClientBranding",
-  schema: [{ ResourceId: 0 }, shape39],
+  schema: [{ ResourceId: 0 }, shape40],
 };
 export const DescribeClientProperties = {
   service: "workspaces",
   action: "DescribeClientProperties",
-  schema: [{ ResourceIds: [0] }, { ClientPropertiesList: [shape40] }],
+  schema: [{ ResourceIds: [0] }, { ClientPropertiesList: [shape41] }],
 };
 export const DescribeConnectClientAddIns = {
   service: "workspaces",
   action: "DescribeConnectClientAddIns",
   schema: [
     { ResourceId: 0, NextToken: 0, MaxResults: 1 },
-    { AddIns: [shape41], NextToken: 0 },
+    { AddIns: [shape42], NextToken: 0 },
   ],
 };
 export const DescribeConnectionAliasPermissions = {
@@ -812,7 +815,7 @@ export const DescribeConnectionAliasPermissions = {
   action: "DescribeConnectionAliasPermissions",
   schema: [
     { AliasId: 0, NextToken: 0, MaxResults: 1 },
-    { AliasId: 0, ConnectionAliasPermissions: [shape42], NextToken: 0 },
+    { AliasId: 0, ConnectionAliasPermissions: [shape43], NextToken: 0 },
   ],
 };
 export const DescribeConnectionAliases = {
@@ -854,7 +857,7 @@ export const DescribeCustomWorkspaceImageImport = {
       ProgressPercentage: 1,
       Created: 3,
       LastUpdatedTime: 3,
-      ImageSource: shape43,
+      ImageSource: shape44,
       ImageBuilderInstanceId: 0,
       ErrorDetails: [shape9],
     },
@@ -899,7 +902,7 @@ export const DescribeTags = {
 export const DescribeWorkspaceAssociations = {
   service: "workspaces",
   action: "DescribeWorkspaceAssociations",
-  schema: [{ WorkspaceId: 0, AssociatedResourceTypes: [0] }, shape36],
+  schema: [{ WorkspaceId: 0, AssociatedResourceTypes: [0] }, shape37],
 };
 export const DescribeWorkspaceBundles = {
   service: "workspaces",
@@ -935,23 +938,24 @@ export const DescribeWorkspaceDirectories = {
           DirectoryType: 0,
           WorkspaceSecurityGroupId: 0,
           State: 0,
-          WorkspaceCreationProperties: shape44,
+          WorkspaceCreationProperties: shape45,
           ipGroupIds: [0],
-          WorkspaceAccessProperties: shape45,
+          WorkspaceAccessProperties: shape46,
           Tenancy: 0,
-          SelfservicePermissions: shape46,
-          SamlProperties: shape47,
-          CertificateBasedAuthProperties: shape48,
+          SelfservicePermissions: shape47,
+          SamlProperties: shape48,
+          CertificateBasedAuthProperties: shape49,
           EndpointEncryptionMode: 0,
-          MicrosoftEntraConfig: shape49,
+          MicrosoftEntraConfig: shape50,
           WorkspaceDirectoryName: 0,
           WorkspaceDirectoryDescription: 0,
           UserIdentityType: 0,
           WorkspaceType: 0,
           IDCConfig: { InstanceArn: 0, ApplicationArn: 0 },
-          ActiveDirectoryConfig: shape50,
-          StreamingProperties: shape51,
+          ActiveDirectoryConfig: shape51,
+          StreamingProperties: shape52,
           WorkspaceOsUserMode: 0,
+          IamProperties: shape27,
           ErrorMessage: 0,
         },
       ],
@@ -996,7 +1000,7 @@ export const DescribeWorkspaceImages = {
 export const DescribeWorkspaceSnapshots = {
   service: "workspaces",
   action: "DescribeWorkspaceSnapshots",
-  schema: [shape52, { RebuildSnapshots: shape53, RestoreSnapshots: shape53 }],
+  schema: [shape53, { RebuildSnapshots: shape54, RestoreSnapshots: shape54 }],
 };
 export const DescribeWorkspaces = {
   service: "workspaces",
@@ -1011,7 +1015,7 @@ export const DescribeWorkspaces = {
       NextToken: 0,
       WorkspaceName: 0,
     },
-    { Workspaces: shape28, NextToken: 0 },
+    { Workspaces: shape29, NextToken: 0 },
   ],
 };
 export const DescribeWorkspacesConnectionStatus = {
@@ -1065,7 +1069,7 @@ export const DescribeWorkspacesPools = {
       Limit: 1,
       NextToken: 0,
     },
-    { WorkspacesPools: [shape32], NextToken: 0 },
+    { WorkspacesPools: [shape33], NextToken: 0 },
   ],
 };
 export const DisassociateAccountModels = {
@@ -1076,7 +1080,7 @@ export const DisassociateAccountModels = {
 export const DisassociateConnectionAlias = {
   service: "workspaces",
   action: "DisassociateConnectionAlias",
-  schema: shape35,
+  schema: shape36,
 };
 export const DisassociateIpGroups = {
   service: "workspaces",
@@ -1111,7 +1115,7 @@ export const GetAccountLink = {
 export const GetAgenticAccountSetup = {
   service: "workspaces",
   action: "GetAgenticAccountSetup",
-  schema: [{}, shape55],
+  schema: [{}, shape56],
 };
 export const GetAgenticContext = {
   service: "workspaces",
@@ -1137,16 +1141,16 @@ export const GetAgenticWorkspaceConfiguration = {
   service: "workspaces",
   action: "GetAgenticWorkspaceConfiguration",
   schema: [
-    shape52,
+    shape53,
     {
       AgenticWorkspaceConfiguration: {
         Models: [shape16],
         AgentRuntime: shape16,
         Connectors: [shape16],
         Contexts: [{ Id: 0, Name: 0, ContextType: 0, FileName: 0 }],
-        WorkspaceEnforcedPolicy: shape56,
-        AgentEnforcedPolicy: shape56,
-        AgenticRuntimeState: shape54,
+        WorkspaceEnforcedPolicy: shape57,
+        AgentEnforcedPolicy: shape57,
+        AgenticRuntimeState: shape55,
         AgenticManagementMode: 0,
       },
     },
@@ -1158,9 +1162,9 @@ export const ImportClientBranding = {
   schema: [
     {
       ResourceId: 0,
-      DeviceTypeWindows: shape57,
-      DeviceTypeOsx: shape57,
-      DeviceTypeAndroid: shape57,
+      DeviceTypeWindows: shape58,
+      DeviceTypeOsx: shape58,
+      DeviceTypeAndroid: shape58,
       DeviceTypeIos: {
         Logo: 4,
         Logo2x: 4,
@@ -1168,12 +1172,12 @@ export const ImportClientBranding = {
         SupportEmail: 0,
         SupportLink: 0,
         ForgotPasswordLink: 0,
-        LoginMessage: shape37,
+        LoginMessage: shape38,
       },
-      DeviceTypeLinux: shape57,
-      DeviceTypeWeb: shape57,
+      DeviceTypeLinux: shape58,
+      DeviceTypeWeb: shape58,
     },
-    shape39,
+    shape40,
   ],
 };
 export const ImportCustomWorkspaceImage = {
@@ -1185,7 +1189,7 @@ export const ImportCustomWorkspaceImage = {
       ImageDescription: 0,
       ComputeType: 0,
       Protocol: 0,
-      ImageSource: shape43,
+      ImageSource: shape44,
       InfrastructureConfigurationArn: 0,
       Platform: 0,
       OsVersion: 0,
@@ -1222,14 +1226,14 @@ export const ListAccountModels = {
   service: "workspaces",
   action: "ListAccountModels",
   schema: [
-    shape58,
+    shape59,
     { Models: [{ ModelId: 0, Name: 0, Status: 0 }], NextToken: 0 },
   ],
 };
 export const ListAgentEnforcedPolicies = {
   service: "workspaces",
   action: "ListAgentEnforcedPolicies",
-  schema: shape59,
+  schema: shape60,
 };
 export const ListAgenticConnectors = {
   service: "workspaces",
@@ -1268,7 +1272,7 @@ export const ListAgenticPersonaConfigurations = {
   service: "workspaces",
   action: "ListAgenticPersonaConfigurations",
   schema: [
-    shape58,
+    shape59,
     {
       AgenticPersonaConfigurationSummaries: [
         { Id: 0, Name: 0, Description: 0, AgenticManagementMode: 0 },
@@ -1288,12 +1292,12 @@ export const ListAvailableManagementCidrRanges = {
 export const ListSupportedModels = {
   service: "workspaces",
   action: "ListSupportedModels",
-  schema: [shape58, { ModelSummaries: shape18, NextToken: 0 }],
+  schema: [shape59, { ModelSummaries: shape18, NextToken: 0 }],
 };
 export const ListWorkspaceEnforcedPolicies = {
   service: "workspaces",
   action: "ListWorkspaceEnforcedPolicies",
-  schema: shape59,
+  schema: shape60,
 };
 export const MigrateWorkspace = {
   service: "workspaces",
@@ -1317,7 +1321,7 @@ export const ModifyCertificateBasedAuthProperties = {
   schema: [
     {
       ResourceId: 0,
-      CertificateBasedAuthProperties: shape48,
+      CertificateBasedAuthProperties: shape49,
       PropertiesToDelete: [0],
     },
     {},
@@ -1326,7 +1330,7 @@ export const ModifyCertificateBasedAuthProperties = {
 export const ModifyClientProperties = {
   service: "workspaces",
   action: "ModifyClientProperties",
-  schema: [shape40, {}],
+  schema: [shape41, {}],
 };
 export const ModifyEndpointEncryptionMode = {
   service: "workspaces",
@@ -1337,29 +1341,37 @@ export const ModifySamlProperties = {
   service: "workspaces",
   action: "ModifySamlProperties",
   schema: [
-    { ResourceId: 0, SamlProperties: shape47, PropertiesToDelete: [0] },
+    { ResourceId: 0, SamlProperties: shape48, PropertiesToDelete: [0] },
     {},
   ],
 };
 export const ModifySelfservicePermissions = {
   service: "workspaces",
   action: "ModifySelfservicePermissions",
-  schema: [{ ResourceId: 0, SelfservicePermissions: shape46 }, {}],
+  schema: [{ ResourceId: 0, SelfservicePermissions: shape47 }, {}],
 };
 export const ModifyStreamingProperties = {
   service: "workspaces",
   action: "ModifyStreamingProperties",
-  schema: [{ ResourceId: 0, StreamingProperties: shape51 }, {}],
+  schema: [{ ResourceId: 0, StreamingProperties: shape52 }, {}],
 };
 export const ModifyWorkspaceAccessProperties = {
   service: "workspaces",
   action: "ModifyWorkspaceAccessProperties",
-  schema: [{ ResourceId: 0, WorkspaceAccessProperties: shape45 }, {}],
+  schema: [{ ResourceId: 0, WorkspaceAccessProperties: shape46 }, {}],
 };
 export const ModifyWorkspaceCreationProperties = {
   service: "workspaces",
   action: "ModifyWorkspaceCreationProperties",
-  schema: [{ ResourceId: 0, WorkspaceCreationProperties: shape44 }, {}],
+  schema: [{ ResourceId: 0, WorkspaceCreationProperties: shape45 }, {}],
+};
+export const ModifyWorkspaceIamProperties = {
+  service: "workspaces",
+  action: "ModifyWorkspaceIamProperties",
+  schema: [
+    { ResourceId: 0, WorkspaceIamRoleArn: 0, PropertiesToDelete: [0] },
+    {},
+  ],
 };
 export const ModifyWorkspaceProperties = {
   service: "workspaces",
@@ -1377,12 +1389,12 @@ export const ModifyWorkspaceState = {
 export const RebootWorkspaces = {
   service: "workspaces",
   action: "RebootWorkspaces",
-  schema: [{ RebootWorkspaceRequests: [shape52] }, shape60],
+  schema: [{ RebootWorkspaceRequests: [shape53] }, shape61],
 };
 export const RebuildWorkspaces = {
   service: "workspaces",
   action: "RebuildWorkspaces",
-  schema: [{ RebuildWorkspaceRequests: [shape61] }, shape60],
+  schema: [{ RebuildWorkspaceRequests: [shape62] }, shape61],
 };
 export const RegisterWorkspaceDirectory = {
   service: "workspaces",
@@ -1399,9 +1411,9 @@ export const RegisterWorkspaceDirectory = {
       UserIdentityType: 0,
       WorkspaceOsUserMode: 0,
       IdcInstanceArn: 0,
-      MicrosoftEntraConfig: shape49,
+      MicrosoftEntraConfig: shape50,
       WorkspaceType: 0,
-      ActiveDirectoryConfig: shape50,
+      ActiveDirectoryConfig: shape51,
     },
     { DirectoryId: 0, State: 0 },
   ],
@@ -1414,7 +1426,7 @@ export const RejectAccountLinkInvitation = {
 export const RestoreWorkspace = {
   service: "workspaces",
   action: "RestoreWorkspace",
-  schema: [shape61, {}],
+  schema: [shape62, {}],
 };
 export const RevokeIpRules = {
   service: "workspaces",
@@ -1424,37 +1436,37 @@ export const RevokeIpRules = {
 export const StartAgenticAccountSetup = {
   service: "workspaces",
   action: "StartAgenticAccountSetup",
-  schema: [{ ClientToken: 0 }, shape55],
+  schema: [{ ClientToken: 0 }, shape56],
 };
 export const StartWorkspaces = {
   service: "workspaces",
   action: "StartWorkspaces",
-  schema: [{ StartWorkspaceRequests: [shape52] }, shape60],
+  schema: [{ StartWorkspaceRequests: [shape53] }, shape61],
 };
 export const StartWorkspacesPool = {
   service: "workspaces",
   action: "StartWorkspacesPool",
-  schema: shape62,
+  schema: shape63,
 };
 export const StopWorkspaces = {
   service: "workspaces",
   action: "StopWorkspaces",
-  schema: [{ StopWorkspaceRequests: [shape52] }, shape60],
+  schema: [{ StopWorkspaceRequests: [shape53] }, shape61],
 };
 export const StopWorkspacesPool = {
   service: "workspaces",
   action: "StopWorkspacesPool",
-  schema: shape62,
+  schema: shape63,
 };
 export const TerminateWorkspaces = {
   service: "workspaces",
   action: "TerminateWorkspaces",
-  schema: [{ TerminateWorkspaceRequests: [shape52] }, shape60],
+  schema: [{ TerminateWorkspaceRequests: [shape53] }, shape61],
 };
 export const TerminateWorkspacesPool = {
   service: "workspaces",
   action: "TerminateWorkspacesPool",
-  schema: shape62,
+  schema: shape63,
 };
 export const TerminateWorkspacesPoolSession = {
   service: "workspaces",
@@ -1472,12 +1484,12 @@ export const UpdateAgenticConnectorActivationStatus = {
 export const UpdateConnectClientAddIn = {
   service: "workspaces",
   action: "UpdateConnectClientAddIn",
-  schema: [shape41, {}],
+  schema: [shape42, {}],
 };
 export const UpdateConnectionAliasPermission = {
   service: "workspaces",
   action: "UpdateConnectionAliasPermission",
-  schema: [{ AliasId: 0, ConnectionAliasPermission: shape42 }, {}],
+  schema: [{ AliasId: 0, ConnectionAliasPermission: shape43 }, {}],
 };
 export const UpdateRulesOfIpGroup = {
   service: "workspaces",
@@ -1503,11 +1515,11 @@ export const UpdateWorkspacesPool = {
       Description: 0,
       BundleId: 0,
       DirectoryId: 0,
-      Capacity: shape29,
-      ApplicationSettings: shape30,
-      TimeoutSettings: shape31,
+      Capacity: shape30,
+      ApplicationSettings: shape31,
+      TimeoutSettings: shape32,
       RunningMode: 0,
     },
-    shape33,
+    shape34,
   ],
 };

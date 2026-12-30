@@ -793,6 +793,12 @@ export interface ModifyWorkspaceCreationPropertiesRequest {
   WorkspaceCreationProperties: WorkspaceCreationProperties | undefined;
 }
 export interface ModifyWorkspaceCreationPropertiesResult {}
+export interface ModifyWorkspaceIamPropertiesRequest {
+  ResourceId: string | undefined;
+  WorkspaceIamRoleArn?: string | undefined;
+  PropertiesToDelete?: DeletableIamProperty[] | undefined;
+}
+export interface ModifyWorkspaceIamPropertiesResult {}
 export interface ModifyWorkspacePropertiesRequest {
   WorkspaceId: string | undefined;
   WorkspaceProperties?: WorkspaceProperties | undefined;
@@ -1592,6 +1598,7 @@ export interface WorkspaceRequest {
   WorkspaceName?: string | undefined;
   Ipv6Address?: string | undefined;
   AgenticPersonaConfigurationId?: string | undefined;
+  IamProperties?: IamProperties | undefined;
 }
 export interface FailedCreateWorkspaceRequest {
   WorkspaceRequest?: WorkspaceRequest | undefined;
@@ -1614,6 +1621,7 @@ export interface Workspace {
   UserVolumeEncryptionEnabled?: boolean | undefined;
   RootVolumeEncryptionEnabled?: boolean | undefined;
   WorkspaceName?: string | undefined;
+  IamProperties?: IamProperties | undefined;
   WorkspaceProperties?: WorkspaceProperties | undefined;
   ModificationStates?: ModificationState[] | undefined;
   RelatedWorkspaces?: RelatedWorkspaceProperties[] | undefined;
@@ -1807,6 +1815,7 @@ export interface WorkspaceDirectory {
   ActiveDirectoryConfig?: ActiveDirectoryConfig | undefined;
   StreamingProperties?: StreamingProperties | undefined;
   WorkspaceOsUserMode?: WorkspaceOSUserMode | undefined;
+  IamProperties?: IamProperties | undefined;
   ErrorMessage?: string | undefined;
 }
 export interface ImagePermission {
@@ -1993,6 +2002,11 @@ export interface AccessEndpointConfig {
   AccessEndpoints: AccessEndpoint[] | undefined;
   InternetFallbackProtocols?: InternetFallbackProtocol[] | undefined;
 }
+export declare const DeletableIamProperty: {
+  readonly WORKSPACE_IAM_ROLE_ARN: "WORKSPACE_IAM_ROLE_ARN";
+};
+export type DeletableIamProperty =
+  (typeof DeletableIamProperty)[keyof typeof DeletableIamProperty];
 export declare const RunningMode: {
   readonly ALWAYS_ON: "ALWAYS_ON";
   readonly AUTO_STOP: "AUTO_STOP";
@@ -2106,6 +2120,9 @@ export declare const WorkspaceState: {
 };
 export type WorkspaceState =
   (typeof WorkspaceState)[keyof typeof WorkspaceState];
+export interface IamProperties {
+  WorkspaceIamRoleArn?: string | undefined;
+}
 export interface DataReplicationSettings {
   DataReplication?: DataReplication | undefined;
   RecoverySnapshotTime?: Date | undefined;
@@ -4072,6 +4089,19 @@ export declare class ModifyWorkspaceCreationPropertiesCommand extends core.Comma
   constructor(input: ModifyWorkspaceCreationPropertiesCommandInput);
 }
 
+export interface ModifyWorkspaceIamPropertiesCommandInput
+  extends ModifyWorkspaceIamPropertiesRequest {}
+export interface ModifyWorkspaceIamPropertiesCommandOutput
+  extends ModifyWorkspaceIamPropertiesResult,
+    core.MetadataBearer {}
+export declare class ModifyWorkspaceIamPropertiesCommand extends core.Command<
+  "WorkSpaces",
+  ModifyWorkspaceIamPropertiesCommandInput,
+  ModifyWorkspaceIamPropertiesCommandOutput
+> {
+  constructor(input: ModifyWorkspaceIamPropertiesCommandInput);
+}
+
 export interface ModifyWorkspacePropertiesCommandInput
   extends ModifyWorkspacePropertiesRequest {}
 export interface ModifyWorkspacePropertiesCommandOutput
@@ -4787,6 +4817,10 @@ export declare class WorkSpaces extends WorkSpacesClient {
     input: ModifyWorkspaceCreationPropertiesCommandInput,
     options?: core.SendOptions,
   ): Promise<ModifyWorkspaceCreationPropertiesCommandOutput>;
+  modifyWorkspaceIamProperties(
+    input: ModifyWorkspaceIamPropertiesCommandInput,
+    options?: core.SendOptions,
+  ): Promise<ModifyWorkspaceIamPropertiesCommandOutput>;
   modifyWorkspaceProperties(
     input: ModifyWorkspacePropertiesCommandInput,
     options?: core.SendOptions,

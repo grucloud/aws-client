@@ -464,6 +464,7 @@ export interface ParametricMonitoringConfiguration {
     | ParametricCloudWatchMonitoringConfiguration
     | undefined;
   s3MonitoringConfiguration?: ParametricS3MonitoringConfiguration | undefined;
+  managedLogs?: ManagedLogs | undefined;
 }
 export interface TemplateParameterConfiguration {
   type?: TemplateParameterDataType | undefined;
@@ -525,6 +526,7 @@ export interface ParametricCloudWatchMonitoringConfiguration {
 }
 export interface ParametricS3MonitoringConfiguration {
   logUri?: string | undefined;
+  encryptionKeyArn?: string | undefined;
 }
 export declare const TemplateParameterDataType: {
   readonly NUMBER: "NUMBER";

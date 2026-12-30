@@ -271,6 +271,9 @@ export const StreamingExperiencePreferredProtocolEnum = {
   UDP: "UDP",
 };
 export const AccessPropertyValue = { ALLOW: "ALLOW", DENY: "DENY" };
+export const DeletableIamProperty = {
+  WORKSPACE_IAM_ROLE_ARN: "WORKSPACE_IAM_ROLE_ARN",
+};
 export const RunningMode = {
   ALWAYS_ON: "ALWAYS_ON",
   AUTO_STOP: "AUTO_STOP",
