@@ -226,15 +226,17 @@ const toPlain = switchCase(
   identity,
 );
 
-const run = ({ send, requests = [], ...options }) =>
-  pipe(
-    { ...options, keep: (request) => requests.push(request) },
-    tryCatch(
-      pipe(send, omit(["$metadata"]), map(toPlain), map(readEvents)),
-      errorOf,
-    ),
-    (output) => ({ output, request: summary(requests[0]) }),
-  );
+const run =
+  (send) =>
+  ({ requests = [], ...options }) =>
+    pipe(
+      { ...options, keep: (request) => requests.push(request) },
+      tryCatch(
+        pipe(send, omit(["$metadata"]), map(toPlain), map(readEvents)),
+        errorOf,
+      ),
+      (output) => ({ output, request: summary(requests[0]) }),
+    );
 
 const compare = ({ sdk, name, action, operation, ...options }) =>
   pipe(
@@ -249,10 +251,7 @@ const compare = ({ sdk, name, action, operation, ...options }) =>
       Command: sdk[action + "Command"],
       ...options,
     }),
-    all([
-      (common) => run({ ...common, send: ours }),
-      (common) => run({ ...common, send: theirs }),
-    ]),
+    all([run(ours), run(theirs)]),
     ([actual, expected]) => assert.deepEqual(actual, expected, action),
   );
 
