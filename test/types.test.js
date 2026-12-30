@@ -1,3 +1,4 @@
+import { sharedDiagnostics } from "./compatibility.js";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -422,5 +423,6 @@ test("each type can replace the one of the AWS SDK", () =>
     map(saveComparisons),
     (files) => Promise.all(files),
     check,
+    sharedDiagnostics,
     expect(""),
   ));

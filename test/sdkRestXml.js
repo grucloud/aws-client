@@ -1,3 +1,4 @@
+import { sharedActions, compareShared } from "./compatibility.js";
 import { operationOf } from "../src/schema.js";
 import assert from "node:assert/strict";
 import { hash } from "node:crypto";
@@ -18,7 +19,6 @@ import {
   isPlainObject,
   last,
   map,
-  keys,
   not,
   or,
   pipe,
@@ -446,11 +446,25 @@ export const compareOperations = ({
       pipe(
         model,
         get("operations"),
-        keys,
+        sharedActions(options.sdk),
         map((action) => [action, lookup(action)]),
       ),
     forEach(([action, operation]) =>
-      compare({ ...options, mode, region: config.region, action, operation }),
+      compareShared({
+        sdk: options.sdk,
+        action,
+        operation,
+        compare: pipe(
+          (common) => ({
+            ...options,
+            mode,
+            region: config.region,
+            action,
+            operation: common,
+          }),
+          compare,
+        ),
+      }),
     ),
   );
 

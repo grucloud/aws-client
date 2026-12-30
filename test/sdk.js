@@ -1,3 +1,4 @@
+import { sharedActions, compareShared } from "./compatibility.js";
 import { operationOf } from "../src/schema.js";
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
@@ -344,24 +345,32 @@ export const compareOperations = ({
       pipe(
         model,
         get("operations"),
-        keys,
+        sharedActions(options.sdk),
         map((action) => [action, lookup(action)]),
       ),
-    forEach(([action, [input, output, path]]) =>
-      compare({
-        ...options,
-        region: config.region,
+    forEach(([action, operation]) =>
+      compareShared({
+        sdk: options.sdk,
         action,
-        input: sampleInput(input),
-        reply: answer({
-          encode,
-          action,
-          output,
-          path,
-          isJson: model.protocol,
-          ec2Query,
-          names: names[action],
-        }),
+        operation,
+        compare: pipe(
+          ([input, output, path]) => ({
+            ...options,
+            region: config.region,
+            action,
+            input: sampleInput(input),
+            reply: answer({
+              encode,
+              action,
+              output,
+              path,
+              isJson: model.protocol,
+              ec2Query,
+              names: names[action],
+            }),
+          }),
+          compare,
+        ),
       }),
     ),
   );

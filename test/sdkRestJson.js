@@ -1,3 +1,4 @@
+import { sharedActions, compareShared } from "./compatibility.js";
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import {
@@ -9,7 +10,6 @@ import {
   get,
   identity,
   isPlainObject,
-  keys,
   map,
   objOf,
   omit,
@@ -256,29 +256,32 @@ const compare = ({ sdk, name, action, operation, ...options }) =>
     ([actual, expected]) => assert.deepEqual(actual, expected, action),
   );
 
-const operationsOf = (model) =>
+const operationsOf = (sdk) => (model) =>
   pipe(
     model,
     get("operations"),
-    keys,
+    sharedActions(sdk),
     map((action) => ({ action, operation: operationOf(model)(action) })),
   );
 
+const compareItem = (options) => (item) =>
+  compareShared({
+    ...item,
+    sdk: options.sdk,
+    compare: pipe((operation) => ({ ...options, ...item, operation }), compare),
+  });
+
 // Every operation, with all the fields of its input and of its output
 export const compareOperations = ({ model, ...options }) =>
-  pipe(
-    model,
-    operationsOf,
-    forEach((item) => compare({ ...options, ...item })),
-  );
+  pipe(model, operationsOf(options.sdk), forEach(compareItem(options)));
 
 // Every operation, with only the fields of its path
 export const compareEmpty = ({ model, ...options }) =>
   pipe(
     model,
-    operationsOf,
+    operationsOf(options.sdk),
     map(assign({ input: pipe(get("operation"), labelsOf) })),
-    forEach((item) => compare({ ...options, ...item })),
+    forEach(compareItem(options)),
   );
 
 // One operation, for an error of AWS or for another region

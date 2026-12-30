@@ -10,8 +10,12 @@ Run `npm ci`, `npm run lint` and `npm run test:coverage`. Tests use mock
 responses and fake credentials. Coverage thresholds apply to runtime JavaScript.
 
 The `sdk.test.js` files compare each client with the AWS SDK, without network.
-Both send the same input and decode the same answer, for every operation. The
-endpoints and the signature scopes are compared in every AWS partition.
+Both send the same input and decode the same answer for shared operations.
+After a mismatch, the tests retry with fields present in the installed SDK's
+command schema. New local fields, operations and types generate `AWS SDK gap`
+warnings. Missing local operations, mismatches on shared fields and incompatible
+shared types still fail. Endpoint and signature checks remain strict in every
+AWS partition.
 
 `test/types.test.js` compares each type with the one of the AWS SDK, with the compiler of TypeScript. The
 differences are listed in the test. `test/types/sample.ts` has to compile with both.

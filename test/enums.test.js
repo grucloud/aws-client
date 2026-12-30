@@ -1,3 +1,4 @@
+import { objectLambdaCommand } from "./compatibility.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
@@ -214,7 +215,7 @@ const isSchema = or(
 
 // The known gaps, which are in the README
 const MISSING = {
-  s3: ["WriteGetObjectResponseCommand"],
+  s3: [objectLambdaCommand],
   sts: [
     "decorateDefaultCredentialProvider",
     "getDefaultRoleAssumer",

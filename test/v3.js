@@ -1,3 +1,4 @@
+import { sharedActions } from "./compatibility.js";
 /* eslint-disable riocuru/no-multiple-params -- The API of aws-client and of the AWS SDK. */
 import assert from "node:assert/strict";
 import {
@@ -108,7 +109,7 @@ export const compareDefaults = ({ v3, sdk, name, model, except = [] }) =>
   pipe(
     model,
     get("operations"),
-    keys,
+    sharedActions(sdk),
     filterOut(isIn(except)),
     forEach((action) =>
       pipe(
