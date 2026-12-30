@@ -285,15 +285,14 @@ export const compareEmpty = ({ model, ...options }) =>
   );
 
 // One operation, for an error of AWS or for another region
-export const compareOne = ({ model, action, ...options }) =>
-  compare({ ...options, action, operation: operationOf(model)(action) });
+export const compareOne =
+  ({ model, action, ...options }) =>
+  (region = config.region) =>
+    compare({ ...options, action, region, operation: operationOf(model)(action) });
 
 // The endpoint and the signature scope, in every partition
 export const compareRegions = (options) =>
-  pipe(
-    regions,
-    forEach((region) => compareOne({ ...options, region })),
-  );
+  pipe(regions, forEach(compareOne(options)));
 
 const signingDate = new Date("2026-01-02T03:04:05Z");
 

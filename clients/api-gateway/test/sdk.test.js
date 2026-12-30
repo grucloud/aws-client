@@ -33,7 +33,7 @@ test("API Gateway gives the errors of the AWS SDK", () =>
       "x-amzn-errortype": "TooManyRequestsException",
       "retry-after": "3",
     },
-  }));
+  })());
 
 test("API Gateway gives the errors of the AWS SDK for every code", () =>
   compareErrors({ ...options, action: "GetRestApis", format: "json" }));

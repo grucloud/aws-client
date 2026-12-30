@@ -299,7 +299,7 @@ const sameValues = pipe(
 );
 
 test("the declared values are the ones of the clients", () =>
-  pipe(SERVICES, map(sameValues), (checks) => Promise.all(checks)));
+  pipe(SERVICES, map(sameValues)));
 
 // The other types are the same in both directions.
 // Streaming responses in Node.js always use Readable.
@@ -395,7 +395,6 @@ test("the types of the document client can replace the ones of the AWS SDK", () 
     DOCUMENT,
     Object.entries,
     map(saveDocumentComparisons),
-    (files) => Promise.all(files),
     check,
     expect(""),
   ));
@@ -421,7 +420,6 @@ test("each type can replace the one of the AWS SDK", () =>
   pipe(
     SERVICES,
     map(saveComparisons),
-    (files) => Promise.all(files),
     check,
     sharedDiagnostics,
     expect(""),
