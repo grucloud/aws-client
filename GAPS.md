@@ -1,6 +1,6 @@
 # Differences with the AWS SDK
 
-This comparison covers the [supported clients](SERVICES.md) and AWS SDK for JavaScript v3.1197.0.
+This comparison covers the [supported clients](SERVICES.md) and AWS SDK for JavaScript v3.1199.0.
 
 ## Ignored options
 

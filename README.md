@@ -13,7 +13,7 @@ Each service is its own npm package, so you install only the ones you use.
 
 [Supported services](SERVICES.md) lists each package, its factory, operation count and protocol.
 
-The name of a package ends as the one of the AWS SDK: `@aws-sdk/client-route-53` is `@grucloud/aws-client-route-53`.
+The packages have the same names as in the AWS SDK: `@aws-sdk/client-route-53` is `@grucloud/aws-client-route-53`.
 
 Each client has two entry points:
 
@@ -51,7 +51,9 @@ const { Attributes } = await client(
 ```
 
 The arguments are the operation, its input and the options. The last two are optional.
-Bundlers can discard the operations you do not import. `s3Presigner` is called the same way.
+Bundlers can discard the operations you do not import. [`s3Presigner`](clients/s3/README.md#signed-urls) is called the same way.
+
+A request is sent once: retries and pagination are up to you. The `v3` entry point has both.
 
 ### Region and credentials
 
@@ -81,7 +83,7 @@ const credentials = fromIni(options);
 const client = sns({ region, credentials });
 ```
 
-See [the function API](FUNCTION_API.md) for the input values, the errors, how the credentials are kept, and local testing.
+See [the function API](FUNCTION_API.md) for the input values, the errors, retries and pagination, how the credentials are kept, and local testing.
 
 ## Replace the AWS SDK
 

@@ -15,7 +15,7 @@ Run `npm run compileBenchmark` to regenerate the [size benchmark](benchmark/READ
 Each client has its own `test/` directory. Run one suite with, for example,
 `node --test clients/ec2/test/*.test.js`. Shared mock helpers live in `test/`.
 
-Run `npm ci`, `npm run lint` and `npm run test:coverage`. Tests use mock
+Run `npm run lint` and `npm run test:coverage`. Tests use mock
 responses and fake credentials. Coverage thresholds apply to runtime JavaScript.
 
 The `sdk.test.js` files compare each client with the AWS SDK, without network.
@@ -61,8 +61,8 @@ each client's `awsApiVersion`, fetches its model from
 `clients/<service>/smithy.json`, and updates SHA-256 checksums in `NOTICE`.
 Git and npm packages exclude the raw files.
 
-Compile writes `operations.js`, `v3.js` and `v3.d.ts` in `clients/<service>/`, and the types in
-`types/<service>.d.ts`. The package of the client has the first three, and the tests compare each operation of `operations.js` with the AWS SDK.
+Compile writes `operations.js`, `enums.js`, `v3.js` and `v3.d.ts` in `clients/<service>/`, and the types in
+`types/<service>.d.ts`. The package of the client has the first four, and the tests compare each operation of `operations.js` with the AWS SDK.
 To use an alternative local file, run
 `npm run compile -- ec2 /path/to/ec2-2016-11-15.json`.
 

@@ -12,6 +12,11 @@ not base64: the client encodes it. Invalid input is refused before any request.
 The errors have the names of the AWS SDK. `error.Code` is the code that AWS answers, which may differ:
 `NoSuchEntity` for a `NoSuchEntityException` of IAM.
 
+## Retries and pagination
+
+A request is sent once, and an operation gives one page. To retry, call the client again after an error. For the next page,
+pass the token of the answer, such as `NextToken`, in the next input. The [v3 entry point](V3.md) does both.
+
 ## Credentials
 
 Use a credentials object or an async provider. When the provider returns an

@@ -31,6 +31,14 @@ const text = new TextDecoder().decode(Body);
 
 You can also supply an async credentials provider. Pagination and retries are managed by the caller.
 
+To replace `@aws-sdk/client-s3`, import `S3`, `S3Client` and the commands from
+`@grucloud/aws-client-s3/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
+This entry point needs `@grucloud/credential-providers`:
+
+```sh
+npm install @grucloud/aws-client-s3 @grucloud/credential-providers
+```
+
 The bucket is in the host name. It is in the path with a custom `endpoint`, or when its name has a dot.
 
 With the `v3` entry point, `useAccelerateEndpoint: true` sends the requests for a bucket to `s3-accelerate.amazonaws.com`.
@@ -136,11 +144,3 @@ These ones may be a surprise, and are the same as in the AWS SDK:
   instance, are named `Unknown`: read `error.$metadata.httpStatusCode`.
 
 Access points and S3 Object Lambda (`WriteGetObjectResponse`) are not supported.
-
-To replace `@aws-sdk/client-s3`, import `S3`, `S3Client` and the commands from
-`@grucloud/aws-client-s3/v3`. See [Replace the AWS SDK](https://github.com/grucloud/aws-client#replace-the-aws-sdk).
-This entry point needs `@grucloud/credential-providers`:
-
-```sh
-npm install @grucloud/aws-client-s3 @grucloud/credential-providers
-```
