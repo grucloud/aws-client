@@ -299,46 +299,88 @@ test("a strategy without the functions is refused", () =>
     }),
   ));
 
+const withController = (toContext) =>
+  pipe(() => new AbortController(), toContext, sendWith, get("outcome"));
+
 const never = () => new Promise(() => undefined);
 
-const abortSoon = pipe(
-  () => new AbortController(),
-  tap((controller) => {
-    setTimeout(() => controller.abort(), 20);
-  }),
-  get("signal"),
-);
+// A wait without end, which the signal stops once it has started
+const waitAndAbort = (controller) =>
+  pipe(
+    tap(() => {
+      setImmediate(() => controller.abort());
+    }),
+    never,
+  );
 
-const WAITS = [
-  { acquireInitialRetryToken: never },
-  { refreshRetryTokenForRetry: never },
-];
+const stopWait = (name) =>
+  withController((controller) => ({
+    options: {
+      retryStrategy: {
+        acquireInitialRetryToken: () => ({ getRetryCount: () => 0 }),
+        refreshRetryTokenForRetry: () => undefined,
+        recordSuccess: () => undefined,
+        [name]: waitAndAbort(controller),
+      },
+    },
+    sendOptions: { abortSignal: controller.signal },
+  }));
 
 test("a signal stops the wait of any strategy", () =>
   pipe(
-    WAITS,
-    map((functions) => ({
-      acquireInitialRetryToken: () => ({ getRetryCount: () => 0 }),
-      refreshRetryTokenForRetry: never,
-      recordSuccess: () => undefined,
-      ...functions,
-    })),
-    map((retryStrategy) =>
-      sendWith({
-        options: { retryStrategy },
-        sendOptions: { abortSignal: abortSoon() },
-      }),
-    ),
+    ["acquireInitialRetryToken", "refreshRetryTokenForRetry"],
+    map((name) => stopWait(name)()),
+    pluck("name"),
+    expect(["AbortError", "AbortError"]),
+  ));
+
+const abortNow = (controller) => pipe(() => controller.abort(), never);
+
+// [the signal, a wait without end], when the event of the signal comes too early
+const NO_EVENT = [
+  () => [AbortSignal.abort(), never],
+  pipe(() => new AbortController(), all([get("signal"), abortNow])),
+];
+
+const stopFirstToken = ([abortSignal, acquireInitialRetryToken]) =>
+  sendWith({
+    options: {
+      retryStrategy: {
+        acquireInitialRetryToken,
+        refreshRetryTokenForRetry: () => undefined,
+        recordSuccess: () => undefined,
+      },
+    },
+    sendOptions: { abortSignal },
+  });
+
+test("a signal aborted before the wait, or when it starts, stops it", () =>
+  pipe(
+    NO_EVENT,
+    map(pipe(applyTo(), stopFirstToken)),
     pluck("outcome.name"),
     expect(["AbortError", "AbortError"]),
   ));
 
+// The time starts with the answer: a slow computer does not abort the request instead of the wait.
+const downThenAbort = (controller) =>
+  pipe(
+    tap(() => {
+      setTimeout(() => controller.abort(), 200);
+    }),
+    () => DOWN,
+    set("headers", { "retry-after": "4" }),
+  );
+
+const stopOurWait = withController((controller) => ({
+  answer: downThenAbort(controller),
+  sendOptions: { abortSignal: controller.signal },
+}));
+
 test("a signal stops the wait of our strategy", () =>
   pipe(
-    { answer: () => ({ ...DOWN, headers: { "retry-after": "4" } }) },
-    assign({ sendOptions: all({ abortSignal: abortSoon }) }),
-    sendWith,
-    get("outcome"),
+    {},
+    stopOurWait,
     pick(["name", "message"]),
     expect({
       name: "AbortError",

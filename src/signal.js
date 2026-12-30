@@ -84,7 +84,8 @@ export const sleep = when(gt(get("delay"), 0), ({ delay, signal }) =>
   wait(delay, undefined, { signal }),
 );
 
-const waitForAbort = tap(({ signal, done }) =>
+// The event is not sent again when the signal is already aborted, by the call for example.
+const waitForAbort = tap.if(not(get("signal.aborted")), ({ signal, done }) =>
   once(signal, "abort", { signal: done.signal }),
 );
 
