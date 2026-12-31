@@ -121,16 +121,16 @@ export const CreateGatewayCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateRouterInputCommand = /* @__PURE__ */ createCommand(
   operations.CreateRouterInput,
-  "ClientToken",
+  operations.CreateRouterInput.token,
 );
 export const CreateRouterNetworkInterfaceCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateRouterNetworkInterface,
-    "ClientToken",
+    operations.CreateRouterNetworkInterface.token,
   );
 export const CreateRouterOutputCommand = /* @__PURE__ */ createCommand(
   operations.CreateRouterOutput,
-  "ClientToken",
+  operations.CreateRouterOutput.token,
 );
 export const DeleteBridgeCommand = /* @__PURE__ */ createCommand(
   operations.DeleteBridge,
@@ -254,11 +254,11 @@ export const PurchaseOfferingCommand = /* @__PURE__ */ createCommand(
 );
 export const RegisterDestinationEndpointCommand = /* @__PURE__ */ createCommand(
   operations.RegisterDestinationEndpoint,
-  "ClientToken",
+  operations.RegisterDestinationEndpoint.token,
 );
 export const RegisterSourceEndpointCommand = /* @__PURE__ */ createCommand(
   operations.RegisterSourceEndpoint,
-  "ClientToken",
+  operations.RegisterSourceEndpoint.token,
 );
 export const RemoveBridgeOutputCommand = /* @__PURE__ */ createCommand(
   operations.RemoveBridgeOutput,

@@ -68,7 +68,7 @@ export const CreateNamespaceCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateReservationCommand = /* @__PURE__ */ createCommand(
   operations.CreateReservation,
-  "clientToken",
+  operations.CreateReservation.token,
 );
 export const CreateRoleAssociationCommand = /* @__PURE__ */ createCommand(
   operations.CreateRoleAssociation,

@@ -382,6 +382,7 @@ export const CreateBackupAccessPoint = {
 export const CreateBackupPlan = {
   service: "backup",
   action: "CreateBackupPlan",
+  token: "CreatorRequestId",
   schema: {
     http: ["PUT", "/backup/plans"],
     input: {
@@ -401,6 +402,7 @@ export const CreateBackupPlan = {
 export const CreateBackupSelection = {
   service: "backup",
   action: "CreateBackupSelection",
+  token: "CreatorRequestId",
   schema: {
     http: ["PUT", "/backup/plans/{BackupPlanId}/selections"],
     input: { body: { BackupSelection: shape11, CreatorRequestId: 0 } },
@@ -410,6 +412,7 @@ export const CreateBackupSelection = {
 export const CreateBackupVault = {
   service: "backup",
   action: "CreateBackupVault",
+  token: "CreatorRequestId",
   schema: {
     http: ["PUT", "/backup-vaults/{BackupVaultName}"],
     input: {
@@ -425,6 +428,7 @@ export const CreateBackupVault = {
 export const CreateFramework = {
   service: "backup",
   action: "CreateFramework",
+  token: "IdempotencyToken",
   schema: {
     http: ["POST", "/audit/frameworks"],
     input: {
@@ -442,6 +446,7 @@ export const CreateFramework = {
 export const CreateLegalHold = {
   service: "backup",
   action: "CreateLegalHold",
+  token: "IdempotencyToken",
   schema: {
     http: ["POST", "/legal-holds"],
     input: {
@@ -469,6 +474,7 @@ export const CreateLegalHold = {
 export const CreateLocalBackupVault = {
   service: "backup",
   action: "CreateLocalBackupVault",
+  token: "CreatorRequestId",
   schema: {
     http: ["PUT", "/local-backup-vaults/{BackupVaultName}"],
     input: {
@@ -485,6 +491,7 @@ export const CreateLocalBackupVault = {
 export const CreateLogicallyAirGappedBackupVault = {
   service: "backup",
   action: "CreateLogicallyAirGappedBackupVault",
+  token: "CreatorRequestId",
   schema: {
     http: ["PUT", "/logically-air-gapped-backup-vaults/{BackupVaultName}"],
     input: {
@@ -509,6 +516,7 @@ export const CreateLogicallyAirGappedBackupVault = {
 export const CreateReportPlan = {
   service: "backup",
   action: "CreateReportPlan",
+  token: "IdempotencyToken",
   schema: {
     http: ["POST", "/audit/report-plans"],
     input: {
@@ -527,6 +535,7 @@ export const CreateReportPlan = {
 export const CreateRestoreAccessBackupVault = {
   service: "backup",
   action: "CreateRestoreAccessBackupVault",
+  token: "CreatorRequestId",
   schema: {
     http: ["PUT", "/restore-access-backup-vaults"],
     input: {
@@ -607,6 +616,7 @@ export const CreateRestoreTestingSelection = {
 export const CreateTieringConfiguration = {
   service: "backup",
   action: "CreateTieringConfiguration",
+  token: "CreatorRequestId",
   schema: {
     http: ["PUT", "/tiering-configurations"],
     input: {
@@ -2130,6 +2140,7 @@ export const RevokeRestoreAccessBackupVault = {
 export const StartBackupJob = {
   service: "backup",
   action: "StartBackupJob",
+  token: "IdempotencyToken",
   schema: {
     http: ["PUT", "/backup-jobs"],
     input: {
@@ -2160,6 +2171,7 @@ export const StartBackupJob = {
 export const StartCopyJob = {
   service: "backup",
   action: "StartCopyJob",
+  token: "IdempotencyToken",
   schema: {
     http: ["PUT", "/copy-jobs"],
     input: {
@@ -2178,6 +2190,7 @@ export const StartCopyJob = {
 export const StartReportJob = {
   service: "backup",
   action: "StartReportJob",
+  token: "IdempotencyToken",
   schema: {
     http: ["POST", "/audit/report-jobs/{ReportPlanName}"],
     input: { body: { IdempotencyToken: 0 } },
@@ -2187,6 +2200,7 @@ export const StartReportJob = {
 export const StartRestoreJob = {
   service: "backup",
   action: "StartRestoreJob",
+  token: "IdempotencyToken",
   schema: {
     http: ["PUT", "/restore-jobs"],
     input: {
@@ -2271,6 +2285,7 @@ export const UpdateBackupPlan = {
 export const UpdateFramework = {
   service: "backup",
   action: "UpdateFramework",
+  token: "IdempotencyToken",
   schema: {
     http: ["PUT", "/audit/frameworks/{FrameworkName}"],
     input: {
@@ -2338,6 +2353,7 @@ export const UpdateRegionSettings = {
 export const UpdateReportPlan = {
   service: "backup",
   action: "UpdateReportPlan",
+  token: "IdempotencyToken",
   schema: {
     http: ["PUT", "/audit/report-plans/{ReportPlanName}"],
     input: {

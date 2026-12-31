@@ -97,7 +97,7 @@ export const SignPayloadCommand = /* @__PURE__ */ createCommand(
 );
 export const StartSigningJobCommand = /* @__PURE__ */ createCommand(
   operations.StartSigningJob,
-  "clientRequestToken",
+  operations.StartSigningJob.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,

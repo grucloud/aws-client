@@ -52,14 +52,14 @@ export const CreateAccountAssignmentCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateApplicationCommand = /* @__PURE__ */ createCommand(
   operations.CreateApplication,
-  "ClientToken",
+  operations.CreateApplication.token,
 );
 export const CreateApplicationAssignmentCommand = /* @__PURE__ */ createCommand(
   operations.CreateApplicationAssignment,
 );
 export const CreateInstanceCommand = /* @__PURE__ */ createCommand(
   operations.CreateInstance,
-  "ClientToken",
+  operations.CreateInstance.token,
 );
 export const CreateInstanceAccessControlAttributeConfigurationCommand =
   /* @__PURE__ */ createCommand(
@@ -70,7 +70,7 @@ export const CreatePermissionSetCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateTrustedTokenIssuerCommand = /* @__PURE__ */ createCommand(
   operations.CreateTrustedTokenIssuer,
-  "ClientToken",
+  operations.CreateTrustedTokenIssuer.token,
 );
 export const DeleteAccountAssignmentCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAccountAssignment,

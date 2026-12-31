@@ -97,7 +97,7 @@ export const CompareDomainConfigurationCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateApplicationCommand = /* @__PURE__ */ createCommand(
   operations.CreateApplication,
-  "clientToken",
+  operations.CreateApplication.token,
 );
 export const CreateDomainCommand = /* @__PURE__ */ createCommand(
   operations.CreateDomain,

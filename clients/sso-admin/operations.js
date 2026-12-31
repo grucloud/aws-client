@@ -167,6 +167,7 @@ export const CreateAccountAssignment = {
 export const CreateApplication = {
   service: "sso-admin",
   action: "CreateApplication",
+  token: "ClientToken",
   schema: [
     {
       InstanceArn: 0,
@@ -189,6 +190,7 @@ export const CreateApplicationAssignment = {
 export const CreateInstance = {
   service: "sso-admin",
   action: "CreateInstance",
+  token: "ClientToken",
   schema: [{ Name: 0, ClientToken: 0, Tags: shape11 }, shape13],
 };
 export const CreateInstanceAccessControlAttributeConfiguration = {
@@ -214,6 +216,7 @@ export const CreatePermissionSet = {
 export const CreateTrustedTokenIssuer = {
   service: "sso-admin",
   action: "CreateTrustedTokenIssuer",
+  token: "ClientToken",
   schema: [
     {
       InstanceArn: 0,

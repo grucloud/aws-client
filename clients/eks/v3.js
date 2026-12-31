@@ -63,61 +63,61 @@ export const UnsupportedAvailabilityZoneException =
 export const ActivateCertificateAuthorityCommand =
   /* @__PURE__ */ createCommand(
     operations.ActivateCertificateAuthority,
-    "clientRequestToken",
+    operations.ActivateCertificateAuthority.token,
   );
 export const AssociateAccessPolicyCommand = /* @__PURE__ */ createCommand(
   operations.AssociateAccessPolicy,
 );
 export const AssociateEncryptionConfigCommand = /* @__PURE__ */ createCommand(
   operations.AssociateEncryptionConfig,
-  "clientRequestToken",
+  operations.AssociateEncryptionConfig.token,
 );
 export const AssociateIdentityProviderConfigCommand =
   /* @__PURE__ */ createCommand(
     operations.AssociateIdentityProviderConfig,
-    "clientRequestToken",
+    operations.AssociateIdentityProviderConfig.token,
   );
 export const CancelUpdateCommand = /* @__PURE__ */ createCommand(
   operations.CancelUpdate,
-  "clientRequestToken",
+  operations.CancelUpdate.token,
 );
 export const CreateAccessEntryCommand = /* @__PURE__ */ createCommand(
   operations.CreateAccessEntry,
-  "clientRequestToken",
+  operations.CreateAccessEntry.token,
 );
 export const CreateAddonCommand = /* @__PURE__ */ createCommand(
   operations.CreateAddon,
-  "clientRequestToken",
+  operations.CreateAddon.token,
 );
 export const CreateCapabilityCommand = /* @__PURE__ */ createCommand(
   operations.CreateCapability,
-  "clientRequestToken",
+  operations.CreateCapability.token,
 );
 export const CreateCertificateAuthorityCommand = /* @__PURE__ */ createCommand(
   operations.CreateCertificateAuthority,
-  "clientRequestToken",
+  operations.CreateCertificateAuthority.token,
 );
 export const CreateClusterCommand = /* @__PURE__ */ createCommand(
   operations.CreateCluster,
-  "clientRequestToken",
+  operations.CreateCluster.token,
 );
 export const CreateEksAnywhereSubscriptionCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateEksAnywhereSubscription,
-    "clientRequestToken",
+    operations.CreateEksAnywhereSubscription.token,
   );
 export const CreateFargateProfileCommand = /* @__PURE__ */ createCommand(
   operations.CreateFargateProfile,
-  "clientRequestToken",
+  operations.CreateFargateProfile.token,
 );
 export const CreateNodegroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateNodegroup,
-  "clientRequestToken",
+  operations.CreateNodegroup.token,
 );
 export const CreatePodIdentityAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreatePodIdentityAssociation,
-    "clientRequestToken",
+    operations.CreatePodIdentityAssociation.token,
   );
 export const DeleteAccessEntryCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAccessEntry,
@@ -130,7 +130,7 @@ export const DeleteCapabilityCommand = /* @__PURE__ */ createCommand(
 );
 export const DeleteCertificateAuthorityCommand = /* @__PURE__ */ createCommand(
   operations.DeleteCertificateAuthority,
-  "clientRequestToken",
+  operations.DeleteCertificateAuthority.token,
 );
 export const DeleteClusterCommand = /* @__PURE__ */ createCommand(
   operations.DeleteCluster,
@@ -198,7 +198,7 @@ export const DisassociateAccessPolicyCommand = /* @__PURE__ */ createCommand(
 export const DisassociateIdentityProviderConfigCommand =
   /* @__PURE__ */ createCommand(
     operations.DisassociateIdentityProviderConfig,
-    "clientRequestToken",
+    operations.DisassociateIdentityProviderConfig.token,
   );
 export const ListAccessEntriesCommand = /* @__PURE__ */ createCommand(
   operations.ListAccessEntries,
@@ -245,7 +245,7 @@ export const ListUpdatesCommand = /* @__PURE__ */ createCommand(
 );
 export const RegisterClusterCommand = /* @__PURE__ */ createCommand(
   operations.RegisterCluster,
-  "clientRequestToken",
+  operations.RegisterCluster.token,
 );
 export const StartInsightsRefreshCommand = /* @__PURE__ */ createCommand(
   operations.StartInsightsRefresh,
@@ -258,41 +258,41 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateAccessEntryCommand = /* @__PURE__ */ createCommand(
   operations.UpdateAccessEntry,
-  "clientRequestToken",
+  operations.UpdateAccessEntry.token,
 );
 export const UpdateAddonCommand = /* @__PURE__ */ createCommand(
   operations.UpdateAddon,
-  "clientRequestToken",
+  operations.UpdateAddon.token,
 );
 export const UpdateCapabilityCommand = /* @__PURE__ */ createCommand(
   operations.UpdateCapability,
-  "clientRequestToken",
+  operations.UpdateCapability.token,
 );
 export const UpdateClusterConfigCommand = /* @__PURE__ */ createCommand(
   operations.UpdateClusterConfig,
-  "clientRequestToken",
+  operations.UpdateClusterConfig.token,
 );
 export const UpdateClusterVersionCommand = /* @__PURE__ */ createCommand(
   operations.UpdateClusterVersion,
-  "clientRequestToken",
+  operations.UpdateClusterVersion.token,
 );
 export const UpdateEksAnywhereSubscriptionCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateEksAnywhereSubscription,
-    "clientRequestToken",
+    operations.UpdateEksAnywhereSubscription.token,
   );
 export const UpdateNodegroupConfigCommand = /* @__PURE__ */ createCommand(
   operations.UpdateNodegroupConfig,
-  "clientRequestToken",
+  operations.UpdateNodegroupConfig.token,
 );
 export const UpdateNodegroupVersionCommand = /* @__PURE__ */ createCommand(
   operations.UpdateNodegroupVersion,
-  "clientRequestToken",
+  operations.UpdateNodegroupVersion.token,
 );
 export const UpdatePodIdentityAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdatePodIdentityAssociation,
-    "clientRequestToken",
+    operations.UpdatePodIdentityAssociation.token,
   );
 export const EKS = /* @__PURE__ */ createAggregate(service, [
   ActivateCertificateAuthorityCommand,

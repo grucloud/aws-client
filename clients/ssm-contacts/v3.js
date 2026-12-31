@@ -49,11 +49,11 @@ export const ActivateContactChannelCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateContactCommand = /* @__PURE__ */ createCommand(
   operations.CreateContact,
-  "IdempotencyToken",
+  operations.CreateContact.token,
 );
 export const CreateContactChannelCommand = /* @__PURE__ */ createCommand(
   operations.CreateContactChannel,
-  "IdempotencyToken",
+  operations.CreateContactChannel.token,
 );
 export const CreateRotationCommand = /* @__PURE__ */ createCommand(
   operations.CreateRotation,
@@ -141,7 +141,7 @@ export const SendActivationCodeCommand = /* @__PURE__ */ createCommand(
 );
 export const StartEngagementCommand = /* @__PURE__ */ createCommand(
   operations.StartEngagement,
-  "IdempotencyToken",
+  operations.StartEngagement.token,
 );
 export const StopEngagementCommand = /* @__PURE__ */ createCommand(
   operations.StopEngagement,

@@ -14,6 +14,7 @@ const shape7 = { body: { Tags: shape2 } };
 export const CreateNotificationRule = {
   service: "codestar-notifications",
   action: "CreateNotificationRule",
+  token: "ClientRequestToken",
   schema: {
     http: ["POST", "/createNotificationRule"],
     input: {

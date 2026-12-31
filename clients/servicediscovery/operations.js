@@ -52,6 +52,7 @@ const shape14 = [
 export const CreateHttpNamespace = {
   service: "servicediscovery",
   action: "CreateHttpNamespace",
+  token: "CreatorRequestId",
   schema: [
     { Name: 0, CreatorRequestId: 0, Description: 0, Tags: shape1 },
     shape2,
@@ -60,6 +61,7 @@ export const CreateHttpNamespace = {
 export const CreatePrivateDnsNamespace = {
   service: "servicediscovery",
   action: "CreatePrivateDnsNamespace",
+  token: "CreatorRequestId",
   schema: [
     {
       Name: 0,
@@ -75,6 +77,7 @@ export const CreatePrivateDnsNamespace = {
 export const CreatePublicDnsNamespace = {
   service: "servicediscovery",
   action: "CreatePublicDnsNamespace",
+  token: "CreatorRequestId",
   schema: [
     {
       Name: 0,
@@ -89,6 +92,7 @@ export const CreatePublicDnsNamespace = {
 export const CreateService = {
   service: "servicediscovery",
   action: "CreateService",
+  token: "CreatorRequestId",
   schema: [
     {
       Name: 0,
@@ -319,6 +323,7 @@ export const ListTagsForResource = {
 export const RegisterInstance = {
   service: "servicediscovery",
   action: "RegisterInstance",
+  token: "CreatorRequestId",
   schema: [
     { ServiceId: 0, InstanceId: 0, CreatorRequestId: 0, Attributes: shape10 },
     shape2,
@@ -337,6 +342,7 @@ export const UntagResource = {
 export const UpdateHttpNamespace = {
   service: "servicediscovery",
   action: "UpdateHttpNamespace",
+  token: "UpdaterRequestId",
   schema: [
     { Id: 0, UpdaterRequestId: 0, Namespace: { Description: 0 } },
     shape2,
@@ -350,11 +356,13 @@ export const UpdateInstanceCustomHealthStatus = {
 export const UpdatePrivateDnsNamespace = {
   service: "servicediscovery",
   action: "UpdatePrivateDnsNamespace",
+  token: "UpdaterRequestId",
   schema: shape14,
 };
 export const UpdatePublicDnsNamespace = {
   service: "servicediscovery",
   action: "UpdatePublicDnsNamespace",
+  token: "UpdaterRequestId",
   schema: shape14,
 };
 export const UpdateService = {

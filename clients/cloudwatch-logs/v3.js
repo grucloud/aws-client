@@ -362,7 +362,7 @@ export const PutMetricFilterCommand = /* @__PURE__ */ createCommand(
 );
 export const PutQueryDefinitionCommand = /* @__PURE__ */ createCommand(
   operations.PutQueryDefinition,
-  "clientToken",
+  operations.PutQueryDefinition.token,
 );
 export const PutResourcePolicyCommand = /* @__PURE__ */ createCommand(
   operations.PutResourcePolicy,

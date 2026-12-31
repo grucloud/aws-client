@@ -48,14 +48,14 @@ export const BatchGetViewCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateIndexCommand = /* @__PURE__ */ createCommand(
   operations.CreateIndex,
-  "ClientToken",
+  operations.CreateIndex.token,
 );
 export const CreateResourceExplorerSetupCommand = /* @__PURE__ */ createCommand(
   operations.CreateResourceExplorerSetup,
 );
 export const CreateViewCommand = /* @__PURE__ */ createCommand(
   operations.CreateView,
-  "ClientToken",
+  operations.CreateView.token,
 );
 export const DeleteIndexCommand = /* @__PURE__ */ createCommand(
   operations.DeleteIndex,

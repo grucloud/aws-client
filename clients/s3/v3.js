@@ -370,7 +370,7 @@ export const PutPublicAccessBlockCommand = /* @__PURE__ */ createCommand(
 );
 export const RenameObjectCommand = /* @__PURE__ */ createCommand(
   operations.RenameObject,
-  "ClientToken",
+  operations.RenameObject.token,
 );
 export const RestoreObjectCommand = /* @__PURE__ */ createCommand(
   operations.RestoreObject,

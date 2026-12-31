@@ -1075,6 +1075,7 @@ export const SearchPlaceIndexForText = {
 export const StartJob = {
   service: "location",
   action: "StartJob",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/metadata/v0/jobs"],
     input: {

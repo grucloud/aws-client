@@ -739,6 +739,7 @@ export const RollbackStage = {
 export const StartPipelineExecution = {
   service: "codepipeline",
   action: "StartPipelineExecution",
+  token: "clientRequestToken",
   schema: [
     {
       name: 0,

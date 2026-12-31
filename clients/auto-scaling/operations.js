@@ -924,6 +924,7 @@ export const GetPredictiveScalingForecast = {
 export const LaunchInstances = {
   service: "auto-scaling",
   action: "LaunchInstances",
+  token: "ClientToken",
   schema: [
     {
       AutoScalingGroupName: 0,

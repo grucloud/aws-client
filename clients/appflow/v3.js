@@ -52,11 +52,11 @@ export const CancelFlowExecutionsCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateConnectorProfileCommand = /* @__PURE__ */ createCommand(
   operations.CreateConnectorProfile,
-  "clientToken",
+  operations.CreateConnectorProfile.token,
 );
 export const CreateFlowCommand = /* @__PURE__ */ createCommand(
   operations.CreateFlow,
-  "clientToken",
+  operations.CreateFlow.token,
 );
 export const DeleteConnectorProfileCommand = /* @__PURE__ */ createCommand(
   operations.DeleteConnectorProfile,
@@ -95,14 +95,14 @@ export const ListTagsForResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const RegisterConnectorCommand = /* @__PURE__ */ createCommand(
   operations.RegisterConnector,
-  "clientToken",
+  operations.RegisterConnector.token,
 );
 export const ResetConnectorMetadataCacheCommand = /* @__PURE__ */ createCommand(
   operations.ResetConnectorMetadataCache,
 );
 export const StartFlowCommand = /* @__PURE__ */ createCommand(
   operations.StartFlow,
-  "clientToken",
+  operations.StartFlow.token,
 );
 export const StopFlowCommand = /* @__PURE__ */ createCommand(
   operations.StopFlow,
@@ -118,15 +118,15 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateConnectorProfileCommand = /* @__PURE__ */ createCommand(
   operations.UpdateConnectorProfile,
-  "clientToken",
+  operations.UpdateConnectorProfile.token,
 );
 export const UpdateConnectorRegistrationCommand = /* @__PURE__ */ createCommand(
   operations.UpdateConnectorRegistration,
-  "clientToken",
+  operations.UpdateConnectorRegistration.token,
 );
 export const UpdateFlowCommand = /* @__PURE__ */ createCommand(
   operations.UpdateFlow,
-  "clientToken",
+  operations.UpdateFlow.token,
 );
 export const Appflow = /* @__PURE__ */ createAggregate(service, [
   CancelFlowExecutionsCommand,

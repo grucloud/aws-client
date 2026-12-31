@@ -2166,6 +2166,7 @@ export const AddAssociation = {
 export const AddCandidate = {
   service: "sagemaker",
   action: "AddCandidate",
+  token: "ClientToken",
   schema: [
     {
       LeaderboardArn: 0,
@@ -2209,6 +2210,7 @@ export const AttachClusterNodeVolume = {
 export const BatchAddClusterNodes = {
   service: "sagemaker",
   action: "BatchAddClusterNodes",
+  token: "ClientToken",
   schema: [
     {
       ClusterName: 0,
@@ -2488,6 +2490,7 @@ export const CreateCluster = {
 export const CreateClusterExtension = {
   service: "sagemaker",
   action: "CreateClusterExtension",
+  token: "ClientToken",
   schema: [
     {
       ClusterArn: 0,
@@ -2745,6 +2748,7 @@ export const CreateFlowDefinition = {
 export const CreateGlobalInferenceGateway = {
   service: "sagemaker",
   action: "CreateGlobalInferenceGateway",
+  token: "ClientToken",
   schema: [
     {
       Name: 0,
@@ -2846,6 +2850,7 @@ export const CreateImage = {
 export const CreateImageVersion = {
   service: "sagemaker",
   action: "CreateImageVersion",
+  token: "ClientToken",
   schema: [
     {
       BaseImage: 0,
@@ -2919,6 +2924,7 @@ export const CreateInferenceRecommendationsJob = {
 export const CreateInferenceRouter = {
   service: "sagemaker",
   action: "CreateInferenceRouter",
+  token: "ClientToken",
   schema: [
     {
       InferenceRouterName: 0,
@@ -2966,6 +2972,7 @@ export const CreateLabelingJob = {
 export const CreateLeaderboard = {
   service: "sagemaker",
   action: "CreateLeaderboard",
+  token: "ClientToken",
   schema: [
     {
       Name: 0,
@@ -3101,6 +3108,7 @@ export const CreateModelExplainabilityJobDefinition = {
 export const CreateModelMonitorConfig = {
   service: "sagemaker",
   action: "CreateModelMonitorConfig",
+  token: "ClientToken",
   schema: [
     {
       ModelMonitorConfigName: 0,
@@ -3117,6 +3125,7 @@ export const CreateModelMonitorConfig = {
 export const CreateModelPackage = {
   service: "sagemaker",
   action: "CreateModelPackage",
+  token: "ClientToken",
   schema: [
     {
       ModelPackageName: 0,
@@ -3255,6 +3264,7 @@ export const CreateOptimizationJob = {
 export const CreatePartnerApp = {
   service: "sagemaker",
   action: "CreatePartnerApp",
+  token: "ClientToken",
   schema: [
     {
       Name: 0,
@@ -3282,6 +3292,7 @@ export const CreatePartnerAppPresignedUrl = {
 export const CreatePipeline = {
   service: "sagemaker",
   action: "CreatePipeline",
+  token: "ClientRequestToken",
   schema: [
     {
       PipelineName: 0,
@@ -3868,11 +3879,13 @@ export const DeleteOptimizationJob = {
 export const DeletePartnerApp = {
   service: "sagemaker",
   action: "DeletePartnerApp",
+  token: "ClientToken",
   schema: [{ Arn: 0, ClientToken: 0 }, { Arn: 0 }],
 };
 export const DeletePipeline = {
   service: "sagemaker",
   action: "DeletePipeline",
+  token: "ClientRequestToken",
   schema: [{ PipelineName: 0, ClientRequestToken: 0 }, shape238],
 };
 export const DeleteProcessingJob = {
@@ -8720,6 +8733,7 @@ export const ListWorkteams = {
 export const MoveClusterNodes = {
   service: "sagemaker",
   action: "MoveClusterNodes",
+  token: "ClientToken",
   schema: [
     {
       SourceClusterArn: 0,
@@ -8804,6 +8818,7 @@ export const RenderUiTemplate = {
 export const RetryPipelineExecution = {
   service: "sagemaker",
   action: "RetryPipelineExecution",
+  token: "ClientRequestToken",
   schema: [
     {
       PipelineExecutionArn: 0,
@@ -9254,6 +9269,7 @@ export const SearchTrainingPlanOfferings = {
 export const SendPipelineExecutionStepFailure = {
   service: "sagemaker",
   action: "SendPipelineExecutionStepFailure",
+  token: "ClientRequestToken",
   schema: [
     { CallbackToken: 0, FailureReason: 0, ClientRequestToken: 0 },
     shape374,
@@ -9262,6 +9278,7 @@ export const SendPipelineExecutionStepFailure = {
 export const SendPipelineExecutionStepSuccess = {
   service: "sagemaker",
   action: "SendPipelineExecutionStepSuccess",
+  token: "ClientRequestToken",
   schema: [
     { CallbackToken: 0, OutputParameters: shape402, ClientRequestToken: 0 },
     shape374,
@@ -9303,6 +9320,7 @@ export const StartNotebookInstance = {
 export const StartPipelineExecution = {
   service: "sagemaker",
   action: "StartPipelineExecution",
+  token: "ClientRequestToken",
   schema: [
     {
       PipelineName: 0,
@@ -9415,6 +9433,7 @@ export const StopOptimizationJob = {
 export const StopPipelineExecution = {
   service: "sagemaker",
   action: "StopPipelineExecution",
+  token: "ClientRequestToken",
   schema: [{ PipelineExecutionArn: 0, ClientRequestToken: 0 }, shape374],
 };
 export const StopProcessingJob = {
@@ -9500,6 +9519,7 @@ export const UpdateCluster = {
 export const UpdateClusterExtension = {
   service: "sagemaker",
   action: "UpdateClusterExtension",
+  token: "ClientToken",
   schema: [
     {
       ClusterArn: 0,
@@ -9855,6 +9875,7 @@ export const UpdateModelCard = {
 export const UpdateModelMonitorConfig = {
   service: "sagemaker",
   action: "UpdateModelMonitorConfig",
+  token: "ClientToken",
   schema: [
     {
       ModelMonitorConfigNameOrArn: 0,
@@ -9949,6 +9970,7 @@ export const UpdateNotebookInstanceLifecycleConfig = {
 export const UpdatePartnerApp = {
   service: "sagemaker",
   action: "UpdatePartnerApp",
+  token: "ClientToken",
   schema: [
     {
       Arn: 0,

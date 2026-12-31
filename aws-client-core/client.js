@@ -1,3 +1,4 @@
+import { addToken } from "./idempotency.js";
 import {
   and,
   filterOut,
@@ -305,6 +306,22 @@ const unknownAction = ({ operation, service }) =>
   `Unknown ${service} action: ${operation?.action ?? operation}. ` +
   `Import the operation from @grucloud/aws-client-${service}.`;
 
+// Prepare once outside a caller's retry loop, including the idempotency token.
+const withPreparation = (dispatch) =>
+  pipe(
+    () =>
+      (...[operation, input = {}, options]) =>
+        pipe(
+          () => ({ token: operation?.token, input }),
+          addToken,
+          (params) => () => dispatch(operation, params, options),
+        )(),
+    (prepare) =>
+      Object.defineProperty((...args) => prepare(...args)(), "prepare", {
+        value: prepare,
+      }),
+  )();
+
 const invoke =
   ({ model, signingName, send, resolve = resolveOperation(model) }) =>
   (config) =>
@@ -441,7 +458,10 @@ const create =
     );
 
 export const client = (definition) =>
-  switchCase(get("region"), create(definition), () => noRegion);
+  pipe(
+    switchCase(get("region"), create(definition), () => noRegion),
+    withPreparation,
+  );
 
 // Gives a signed URL instead of sending the request. Only for the REST-XML protocol.
 export const presigner = (definition) =>

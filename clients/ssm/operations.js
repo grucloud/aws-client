@@ -544,6 +544,7 @@ export const CreateDocument = {
 export const CreateMaintenanceWindow = {
   service: "ssm",
   action: "CreateMaintenanceWindow",
+  token: "ClientToken",
   schema: [
     {
       Name: 0,
@@ -595,6 +596,7 @@ export const CreateOpsMetadata = {
 export const CreatePatchBaseline = {
   service: "ssm",
   action: "CreatePatchBaseline",
+  token: "ClientToken",
   schema: [
     {
       OperatingSystem: 0,
@@ -646,6 +648,7 @@ export const DeleteDocument = {
 export const DeleteInventory = {
   service: "ssm",
   action: "DeleteInventory",
+  token: "ClientToken",
   schema: [
     { TypeName: 0, SchemaDeleteOption: 0, DryRun: 2, ClientToken: 0 },
     { DeletionId: 0, TypeName: 0, DeletionSummary: shape32 },
@@ -2507,6 +2510,7 @@ export const RegisterPatchBaselineForPatchGroup = {
 export const RegisterTargetWithMaintenanceWindow = {
   service: "ssm",
   action: "RegisterTargetWithMaintenanceWindow",
+  token: "ClientToken",
   schema: [
     {
       WindowId: 0,
@@ -2523,6 +2527,7 @@ export const RegisterTargetWithMaintenanceWindow = {
 export const RegisterTaskWithMaintenanceWindow = {
   service: "ssm",
   action: "RegisterTaskWithMaintenanceWindow",
+  token: "ClientToken",
   schema: [
     {
       WindowId: 0,

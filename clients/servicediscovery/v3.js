@@ -55,19 +55,19 @@ export const ServiceNotFound = service.exceptions.ServiceNotFound;
 export const TooManyTagsException = service.exceptions.TooManyTagsException;
 export const CreateHttpNamespaceCommand = /* @__PURE__ */ createCommand(
   operations.CreateHttpNamespace,
-  "CreatorRequestId",
+  operations.CreateHttpNamespace.token,
 );
 export const CreatePrivateDnsNamespaceCommand = /* @__PURE__ */ createCommand(
   operations.CreatePrivateDnsNamespace,
-  "CreatorRequestId",
+  operations.CreatePrivateDnsNamespace.token,
 );
 export const CreatePublicDnsNamespaceCommand = /* @__PURE__ */ createCommand(
   operations.CreatePublicDnsNamespace,
-  "CreatorRequestId",
+  operations.CreatePublicDnsNamespace.token,
 );
 export const CreateServiceCommand = /* @__PURE__ */ createCommand(
   operations.CreateService,
-  "CreatorRequestId",
+  operations.CreateService.token,
 );
 export const DeleteNamespaceCommand = /* @__PURE__ */ createCommand(
   operations.DeleteNamespace,
@@ -122,7 +122,7 @@ export const ListTagsForResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const RegisterInstanceCommand = /* @__PURE__ */ createCommand(
   operations.RegisterInstance,
-  "CreatorRequestId",
+  operations.RegisterInstance.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,
@@ -132,17 +132,17 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateHttpNamespaceCommand = /* @__PURE__ */ createCommand(
   operations.UpdateHttpNamespace,
-  "UpdaterRequestId",
+  operations.UpdateHttpNamespace.token,
 );
 export const UpdateInstanceCustomHealthStatusCommand =
   /* @__PURE__ */ createCommand(operations.UpdateInstanceCustomHealthStatus);
 export const UpdatePrivateDnsNamespaceCommand = /* @__PURE__ */ createCommand(
   operations.UpdatePrivateDnsNamespace,
-  "UpdaterRequestId",
+  operations.UpdatePrivateDnsNamespace.token,
 );
 export const UpdatePublicDnsNamespaceCommand = /* @__PURE__ */ createCommand(
   operations.UpdatePublicDnsNamespace,
-  "UpdaterRequestId",
+  operations.UpdatePublicDnsNamespace.token,
 );
 export const UpdateServiceCommand = /* @__PURE__ */ createCommand(
   operations.UpdateService,

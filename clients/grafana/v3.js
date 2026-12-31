@@ -44,7 +44,7 @@ export const AssociateLicenseCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateWorkspaceCommand = /* @__PURE__ */ createCommand(
   operations.CreateWorkspace,
-  "clientToken",
+  operations.CreateWorkspace.token,
 );
 export const CreateWorkspaceApiKeyCommand = /* @__PURE__ */ createCommand(
   operations.CreateWorkspaceApiKey,

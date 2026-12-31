@@ -67,7 +67,7 @@ export const AllocateHostsCommand = /* @__PURE__ */ createCommand(
 );
 export const AllocateIpamPoolCidrCommand = /* @__PURE__ */ createCommand(
   operations.AllocateIpamPoolCidr,
-  "ClientToken",
+  operations.AllocateIpamPoolCidr.token,
 );
 export const ApplySecurityGroupsToClientVpnTargetNetworkCommand =
   /* @__PURE__ */ createCommand(
@@ -87,7 +87,7 @@ export const AssociateAddressCommand = /* @__PURE__ */ createCommand(
 export const AssociateApplicationStatusCheckCommand =
   /* @__PURE__ */ createCommand(
     operations.AssociateApplicationStatusCheck,
-    "ClientToken",
+    operations.AssociateApplicationStatusCheck.token,
   );
 export const AssociateCapacityReservationBillingOwnerCommand =
   /* @__PURE__ */ createCommand(
@@ -96,7 +96,7 @@ export const AssociateCapacityReservationBillingOwnerCommand =
 export const AssociateClientVpnTargetNetworkCommand =
   /* @__PURE__ */ createCommand(
     operations.AssociateClientVpnTargetNetwork,
-    "ClientToken",
+    operations.AssociateClientVpnTargetNetwork.token,
   );
 export const AssociateDhcpOptionsCommand = /* @__PURE__ */ createCommand(
   operations.AssociateDhcpOptions,
@@ -114,7 +114,7 @@ export const AssociateIpamByoasnCommand = /* @__PURE__ */ createCommand(
 export const AssociateIpamResourceDiscoveryCommand =
   /* @__PURE__ */ createCommand(
     operations.AssociateIpamResourceDiscovery,
-    "ClientToken",
+    operations.AssociateIpamResourceDiscovery.token,
   );
 export const AssociateKmsKeyIdCommand = /* @__PURE__ */ createCommand(
   operations.AssociateKmsKeyId,
@@ -125,7 +125,7 @@ export const AssociateNatGatewayAddressCommand = /* @__PURE__ */ createCommand(
 export const AssociateNetworkingFlexCostAllocationPolicyCommand =
   /* @__PURE__ */ createCommand(
     operations.AssociateNetworkingFlexCostAllocationPolicy,
-    "ClientToken",
+    operations.AssociateNetworkingFlexCostAllocationPolicy.token,
   );
 export const AssociateRouteServerCommand = /* @__PURE__ */ createCommand(
   operations.AssociateRouteServer,
@@ -149,7 +149,7 @@ export const AssociateTransitGatewayRouteTableCommand =
   /* @__PURE__ */ createCommand(operations.AssociateTransitGatewayRouteTable);
 export const AssociateTrunkInterfaceCommand = /* @__PURE__ */ createCommand(
   operations.AssociateTrunkInterface,
-  "ClientToken",
+  operations.AssociateTrunkInterface.token,
 );
 export const AssociateVpcCidrBlockCommand = /* @__PURE__ */ createCommand(
   operations.AssociateVpcCidrBlock,
@@ -169,7 +169,7 @@ export const AttachNetworkInterfaceCommand = /* @__PURE__ */ createCommand(
 export const AttachVerifiedAccessTrustProviderCommand =
   /* @__PURE__ */ createCommand(
     operations.AttachVerifiedAccessTrustProvider,
-    "ClientToken",
+    operations.AttachVerifiedAccessTrustProvider.token,
   );
 export const AttachVolumeCommand = /* @__PURE__ */ createCommand(
   operations.AttachVolume,
@@ -179,7 +179,7 @@ export const AttachVpnGatewayCommand = /* @__PURE__ */ createCommand(
 );
 export const AuthorizeClientVpnIngressCommand = /* @__PURE__ */ createCommand(
   operations.AuthorizeClientVpnIngress,
-  "ClientToken",
+  operations.AuthorizeClientVpnIngress.token,
 );
 export const AuthorizeSecurityGroupEgressCommand =
   /* @__PURE__ */ createCommand(operations.AuthorizeSecurityGroupEgress);
@@ -188,7 +188,7 @@ export const AuthorizeSecurityGroupIngressCommand =
 export const BatchModifyIpamRoutingPolicyRegistrationsCommand =
   /* @__PURE__ */ createCommand(
     operations.BatchModifyIpamRoutingPolicyRegistrations,
-    "ClientToken",
+    operations.BatchModifyIpamRoutingPolicyRegistrations.token,
   );
 export const BundleInstanceCommand = /* @__PURE__ */ createCommand(
   operations.BundleInstance,
@@ -231,24 +231,24 @@ export const CopyFpgaImageCommand = /* @__PURE__ */ createCommand(
 );
 export const CopyImageCommand = /* @__PURE__ */ createCommand(
   operations.CopyImage,
-  "ClientToken",
+  operations.CopyImage.token,
 );
 export const CopySnapshotCommand = /* @__PURE__ */ createCommand(
   operations.CopySnapshot,
 );
 export const CopyVolumesCommand = /* @__PURE__ */ createCommand(
   operations.CopyVolumes,
-  "ClientToken",
+  operations.CopyVolumes.token,
 );
 export const CreateApplicationStatusCheckCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateApplicationStatusCheck,
-    "ClientToken",
+    operations.CreateApplicationStatusCheck.token,
   );
 export const CreateCapacityManagerDataExportCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCapacityManagerDataExport,
-    "ClientToken",
+    operations.CreateCapacityManagerDataExport.token,
   );
 export const CreateCapacityReservationCommand = /* @__PURE__ */ createCommand(
   operations.CreateCapacityReservation,
@@ -256,34 +256,34 @@ export const CreateCapacityReservationCommand = /* @__PURE__ */ createCommand(
 export const CreateCapacityReservationBySplittingCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCapacityReservationBySplitting,
-    "ClientToken",
+    operations.CreateCapacityReservationBySplitting.token,
   );
 export const CreateCapacityReservationCancellationQuoteCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCapacityReservationCancellationQuote,
-    "ClientToken",
+    operations.CreateCapacityReservationCancellationQuote.token,
   );
 export const CreateCapacityReservationDateChangeQuoteCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCapacityReservationDateChangeQuote,
-    "ClientToken",
+    operations.CreateCapacityReservationDateChangeQuote.token,
   );
 export const CreateCapacityReservationFleetCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCapacityReservationFleet,
-    "ClientToken",
+    operations.CreateCapacityReservationFleet.token,
   );
 export const CreateCarrierGatewayCommand = /* @__PURE__ */ createCommand(
   operations.CreateCarrierGateway,
-  "ClientToken",
+  operations.CreateCarrierGateway.token,
 );
 export const CreateClientVpnEndpointCommand = /* @__PURE__ */ createCommand(
   operations.CreateClientVpnEndpoint,
-  "ClientToken",
+  operations.CreateClientVpnEndpoint.token,
 );
 export const CreateClientVpnRouteCommand = /* @__PURE__ */ createCommand(
   operations.CreateClientVpnRoute,
-  "ClientToken",
+  operations.CreateClientVpnRoute.token,
 );
 export const CreateCoipCidrCommand = /* @__PURE__ */ createCommand(
   operations.CreateCoipCidr,
@@ -303,7 +303,7 @@ export const CreateDefaultVpcCommand = /* @__PURE__ */ createCommand(
 export const CreateDelegateMacVolumeOwnershipTaskCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateDelegateMacVolumeOwnershipTask,
-    "ClientToken",
+    operations.CreateDelegateMacVolumeOwnershipTask.token,
   );
 export const CreateDhcpOptionsCommand = /* @__PURE__ */ createCommand(
   operations.CreateDhcpOptions,
@@ -312,7 +312,7 @@ export const CreateEgressOnlyInternetGatewayCommand =
   /* @__PURE__ */ createCommand(operations.CreateEgressOnlyInternetGateway);
 export const CreateFleetCommand = /* @__PURE__ */ createCommand(
   operations.CreateFleet,
-  "ClientToken",
+  operations.CreateFleet.token,
 );
 export const CreateFlowLogsCommand = /* @__PURE__ */ createCommand(
   operations.CreateFlowLogs,
@@ -325,12 +325,12 @@ export const CreateImageCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateImageUsageReportCommand = /* @__PURE__ */ createCommand(
   operations.CreateImageUsageReport,
-  "ClientToken",
+  operations.CreateImageUsageReport.token,
 );
 export const CreateInstanceConnectEndpointCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateInstanceConnectEndpoint,
-    "ClientToken",
+    operations.CreateInstanceConnectEndpoint.token,
   );
 export const CreateInstanceEventWindowCommand = /* @__PURE__ */ createCommand(
   operations.CreateInstanceEventWindow,
@@ -344,63 +344,63 @@ export const CreateInternetGatewayCommand = /* @__PURE__ */ createCommand(
 export const CreateInterruptibleCapacityReservationAllocationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateInterruptibleCapacityReservationAllocation,
-    "ClientToken",
+    operations.CreateInterruptibleCapacityReservationAllocation.token,
   );
 export const CreateIpamCommand = /* @__PURE__ */ createCommand(
   operations.CreateIpam,
-  "ClientToken",
+  operations.CreateIpam.token,
 );
 export const CreateIpamExternalResourceVerificationTokenCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateIpamExternalResourceVerificationToken,
-    "ClientToken",
+    operations.CreateIpamExternalResourceVerificationToken.token,
   );
 export const CreateIpamInternetRegistryAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateIpamInternetRegistryAssociation,
-    "ClientToken",
+    operations.CreateIpamInternetRegistryAssociation.token,
   );
 export const CreateIpamPolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreateIpamPolicy,
-  "ClientToken",
+  operations.CreateIpamPolicy.token,
 );
 export const CreateIpamPoolCommand = /* @__PURE__ */ createCommand(
   operations.CreateIpamPool,
-  "ClientToken",
+  operations.CreateIpamPool.token,
 );
 export const CreateIpamPrefixListResolverCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateIpamPrefixListResolver,
-    "ClientToken",
+    operations.CreateIpamPrefixListResolver.token,
   );
 export const CreateIpamPrefixListResolverTargetCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateIpamPrefixListResolverTarget,
-    "ClientToken",
+    operations.CreateIpamPrefixListResolverTarget.token,
   );
 export const CreateIpamResourceDiscoveryCommand = /* @__PURE__ */ createCommand(
   operations.CreateIpamResourceDiscovery,
-  "ClientToken",
+  operations.CreateIpamResourceDiscovery.token,
 );
 export const CreateIpamRoutingPolicyRegistrationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateIpamRoutingPolicyRegistration,
-    "ClientToken",
+    operations.CreateIpamRoutingPolicyRegistration.token,
   );
 export const CreateIpamScopeCommand = /* @__PURE__ */ createCommand(
   operations.CreateIpamScope,
-  "ClientToken",
+  operations.CreateIpamScope.token,
 );
 export const CreateKeyPairCommand = /* @__PURE__ */ createCommand(
   operations.CreateKeyPair,
 );
 export const CreateLaunchTemplateCommand = /* @__PURE__ */ createCommand(
   operations.CreateLaunchTemplate,
-  "ClientToken",
+  operations.CreateLaunchTemplate.token,
 );
 export const CreateLaunchTemplateVersionCommand = /* @__PURE__ */ createCommand(
   operations.CreateLaunchTemplateVersion,
-  "ClientToken",
+  operations.CreateLaunchTemplateVersion.token,
 );
 export const CreateLocalGatewayRouteCommand = /* @__PURE__ */ createCommand(
   operations.CreateLocalGatewayRoute,
@@ -424,23 +424,23 @@ export const CreateLocalGatewayVirtualInterfaceGroupCommand =
 export const CreateMacSystemIntegrityProtectionModificationTaskCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateMacSystemIntegrityProtectionModificationTask,
-    "ClientToken",
+    operations.CreateMacSystemIntegrityProtectionModificationTask.token,
   );
 export const CreateManagedPrefixListCommand = /* @__PURE__ */ createCommand(
   operations.CreateManagedPrefixList,
-  "ClientToken",
+  operations.CreateManagedPrefixList.token,
 );
 export const CreateMetricCategoryCommand = /* @__PURE__ */ createCommand(
   operations.CreateMetricCategory,
-  "ClientToken",
+  operations.CreateMetricCategory.token,
 );
 export const CreateNatGatewayCommand = /* @__PURE__ */ createCommand(
   operations.CreateNatGateway,
-  "ClientToken",
+  operations.CreateNatGateway.token,
 );
 export const CreateNetworkAclCommand = /* @__PURE__ */ createCommand(
   operations.CreateNetworkAcl,
-  "ClientToken",
+  operations.CreateNetworkAcl.token,
 );
 export const CreateNetworkAclEntryCommand = /* @__PURE__ */ createCommand(
   operations.CreateNetworkAclEntry,
@@ -448,22 +448,22 @@ export const CreateNetworkAclEntryCommand = /* @__PURE__ */ createCommand(
 export const CreateNetworkInsightsAccessScopeCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateNetworkInsightsAccessScope,
-    "ClientToken",
+    operations.CreateNetworkInsightsAccessScope.token,
   );
 export const CreateNetworkInsightsPathCommand = /* @__PURE__ */ createCommand(
   operations.CreateNetworkInsightsPath,
-  "ClientToken",
+  operations.CreateNetworkInsightsPath.token,
 );
 export const CreateNetworkInterfaceCommand = /* @__PURE__ */ createCommand(
   operations.CreateNetworkInterface,
-  "ClientToken",
+  operations.CreateNetworkInterface.token,
 );
 export const CreateNetworkInterfacePermissionCommand =
   /* @__PURE__ */ createCommand(operations.CreateNetworkInterfacePermission);
 export const CreateNetworkingFlexCostAllocationPolicyCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateNetworkingFlexCostAllocationPolicy,
-    "ClientToken",
+    operations.CreateNetworkingFlexCostAllocationPolicy.token,
   );
 export const CreatePlacementGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreatePlacementGroup,
@@ -473,7 +473,7 @@ export const CreatePublicIpv4PoolCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateReplaceRootVolumeTaskCommand = /* @__PURE__ */ createCommand(
   operations.CreateReplaceRootVolumeTask,
-  "ClientToken",
+  operations.CreateReplaceRootVolumeTask.token,
 );
 export const CreateReservedInstancesListingCommand =
   /* @__PURE__ */ createCommand(operations.CreateReservedInstancesListing);
@@ -485,37 +485,37 @@ export const CreateRouteCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateRouteServerCommand = /* @__PURE__ */ createCommand(
   operations.CreateRouteServer,
-  "ClientToken",
+  operations.CreateRouteServer.token,
 );
 export const CreateRouteServerEndpointCommand = /* @__PURE__ */ createCommand(
   operations.CreateRouteServerEndpoint,
-  "ClientToken",
+  operations.CreateRouteServerEndpoint.token,
 );
 export const CreateRouteServerPeerCommand = /* @__PURE__ */ createCommand(
   operations.CreateRouteServerPeer,
 );
 export const CreateRouteTableCommand = /* @__PURE__ */ createCommand(
   operations.CreateRouteTable,
-  "ClientToken",
+  operations.CreateRouteTable.token,
 );
 export const CreateSecondaryNetworkCommand = /* @__PURE__ */ createCommand(
   operations.CreateSecondaryNetwork,
-  "ClientToken",
+  operations.CreateSecondaryNetwork.token,
 );
 export const CreateSecondaryNetworkAclCommand = /* @__PURE__ */ createCommand(
   operations.CreateSecondaryNetworkAcl,
-  "ClientToken",
+  operations.CreateSecondaryNetworkAcl.token,
 );
 export const CreateSecondaryNetworkAclAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateSecondaryNetworkAclAssociation,
-    "ClientToken",
+    operations.CreateSecondaryNetworkAclAssociation.token,
   );
 export const CreateSecondaryNetworkAclEntriesCommand =
   /* @__PURE__ */ createCommand(operations.CreateSecondaryNetworkAclEntries);
 export const CreateSecondarySubnetCommand = /* @__PURE__ */ createCommand(
   operations.CreateSecondarySubnet,
-  "ClientToken",
+  operations.CreateSecondarySubnet.token,
 );
 export const CreateSecurityGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateSecurityGroup,
@@ -542,20 +542,20 @@ export const CreateTagsCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateTrafficMirrorFilterCommand = /* @__PURE__ */ createCommand(
   operations.CreateTrafficMirrorFilter,
-  "ClientToken",
+  operations.CreateTrafficMirrorFilter.token,
 );
 export const CreateTrafficMirrorFilterRuleCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateTrafficMirrorFilterRule,
-    "ClientToken",
+    operations.CreateTrafficMirrorFilterRule.token,
   );
 export const CreateTrafficMirrorSessionCommand = /* @__PURE__ */ createCommand(
   operations.CreateTrafficMirrorSession,
-  "ClientToken",
+  operations.CreateTrafficMirrorSession.token,
 );
 export const CreateTrafficMirrorTargetCommand = /* @__PURE__ */ createCommand(
   operations.CreateTrafficMirrorTarget,
-  "ClientToken",
+  operations.CreateTrafficMirrorTarget.token,
 );
 export const CreateTransitGatewayCommand = /* @__PURE__ */ createCommand(
   operations.CreateTransitGateway,
@@ -605,26 +605,26 @@ export const CreateTransitGatewayVpcAttachmentCommand =
 export const CreateVerifiedAccessEndpointCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateVerifiedAccessEndpoint,
-    "ClientToken",
+    operations.CreateVerifiedAccessEndpoint.token,
   );
 export const CreateVerifiedAccessGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateVerifiedAccessGroup,
-  "ClientToken",
+  operations.CreateVerifiedAccessGroup.token,
 );
 export const CreateVerifiedAccessInstanceCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateVerifiedAccessInstance,
-    "ClientToken",
+    operations.CreateVerifiedAccessInstance.token,
   );
 export const CreateVerifiedAccessTrustProviderCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateVerifiedAccessTrustProvider,
-    "ClientToken",
+    operations.CreateVerifiedAccessTrustProvider.token,
   );
 export const CreateVirtualEdgeNetworkGatewayCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateVirtualEdgeNetworkGateway,
-    "ClientToken",
+    operations.CreateVirtualEdgeNetworkGateway.token,
   );
 export const CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand =
   /* @__PURE__ */ createCommand(
@@ -633,12 +633,12 @@ export const CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand =
 export const CreateVirtualEdgeNetworkGatewayRouteTableCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateVirtualEdgeNetworkGatewayRouteTable,
-    "ClientToken",
+    operations.CreateVirtualEdgeNetworkGatewayRouteTable.token,
   );
 export const CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateVirtualEdgeNetworkGatewayRouteTableAssociation,
-    "ClientToken",
+    operations.CreateVirtualEdgeNetworkGatewayRouteTableAssociation.token,
   );
 export const CreateVirtualEdgeNetworkGatewayRoutesCommand =
   /* @__PURE__ */ createCommand(
@@ -647,11 +647,11 @@ export const CreateVirtualEdgeNetworkGatewayRoutesCommand =
 export const CreateVirtualEdgeNetworkRouteServerPeerCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateVirtualEdgeNetworkRouteServerPeer,
-    "ClientToken",
+    operations.CreateVirtualEdgeNetworkRouteServerPeer.token,
   );
 export const CreateVolumeCommand = /* @__PURE__ */ createCommand(
   operations.CreateVolume,
-  "ClientToken",
+  operations.CreateVolume.token,
 );
 export const CreateVpcCommand = /* @__PURE__ */ createCommand(
   operations.CreateVpc,
@@ -690,7 +690,7 @@ export const CreateVpnGatewayCommand = /* @__PURE__ */ createCommand(
 export const DeleteApplicationStatusCheckCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteApplicationStatusCheck,
-    "ClientToken",
+    operations.DeleteApplicationStatusCheck.token,
   );
 export const DeleteCapacityManagerDataExportCommand =
   /* @__PURE__ */ createCommand(operations.DeleteCapacityManagerDataExport);
@@ -768,7 +768,7 @@ export const DeleteIpamResourceDiscoveryCommand = /* @__PURE__ */ createCommand(
 export const DeleteIpamRoutingPolicyRegistrationCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteIpamRoutingPolicyRegistration,
-    "ClientToken",
+    operations.DeleteIpamRoutingPolicyRegistration.token,
   );
 export const DeleteIpamScopeCommand = /* @__PURE__ */ createCommand(
   operations.DeleteIpamScope,
@@ -860,22 +860,22 @@ export const DeleteRouteTableCommand = /* @__PURE__ */ createCommand(
 );
 export const DeleteSecondaryNetworkCommand = /* @__PURE__ */ createCommand(
   operations.DeleteSecondaryNetwork,
-  "ClientToken",
+  operations.DeleteSecondaryNetwork.token,
 );
 export const DeleteSecondaryNetworkAclCommand = /* @__PURE__ */ createCommand(
   operations.DeleteSecondaryNetworkAcl,
-  "ClientToken",
+  operations.DeleteSecondaryNetworkAcl.token,
 );
 export const DeleteSecondaryNetworkAclAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteSecondaryNetworkAclAssociation,
-    "ClientToken",
+    operations.DeleteSecondaryNetworkAclAssociation.token,
   );
 export const DeleteSecondaryNetworkAclEntriesCommand =
   /* @__PURE__ */ createCommand(operations.DeleteSecondaryNetworkAclEntries);
 export const DeleteSecondarySubnetCommand = /* @__PURE__ */ createCommand(
   operations.DeleteSecondarySubnet,
-  "ClientToken",
+  operations.DeleteSecondarySubnet.token,
 );
 export const DeleteSecurityGroupCommand = /* @__PURE__ */ createCommand(
   operations.DeleteSecurityGroup,
@@ -957,26 +957,26 @@ export const DeleteTransitGatewayVpcAttachmentCommand =
 export const DeleteVerifiedAccessEndpointCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteVerifiedAccessEndpoint,
-    "ClientToken",
+    operations.DeleteVerifiedAccessEndpoint.token,
   );
 export const DeleteVerifiedAccessGroupCommand = /* @__PURE__ */ createCommand(
   operations.DeleteVerifiedAccessGroup,
-  "ClientToken",
+  operations.DeleteVerifiedAccessGroup.token,
 );
 export const DeleteVerifiedAccessInstanceCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteVerifiedAccessInstance,
-    "ClientToken",
+    operations.DeleteVerifiedAccessInstance.token,
   );
 export const DeleteVerifiedAccessTrustProviderCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteVerifiedAccessTrustProvider,
-    "ClientToken",
+    operations.DeleteVerifiedAccessTrustProvider.token,
   );
 export const DeleteVirtualEdgeNetworkGatewayCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteVirtualEdgeNetworkGateway,
-    "ClientToken",
+    operations.DeleteVirtualEdgeNetworkGateway.token,
   );
 export const DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand =
   /* @__PURE__ */ createCommand(
@@ -985,12 +985,12 @@ export const DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand =
 export const DeleteVirtualEdgeNetworkGatewayRouteTableCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteVirtualEdgeNetworkGatewayRouteTable,
-    "ClientToken",
+    operations.DeleteVirtualEdgeNetworkGatewayRouteTable.token,
   );
 export const DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation,
-    "ClientToken",
+    operations.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation.token,
   );
 export const DeleteVirtualEdgeNetworkGatewayRoutesCommand =
   /* @__PURE__ */ createCommand(
@@ -999,7 +999,7 @@ export const DeleteVirtualEdgeNetworkGatewayRoutesCommand =
 export const DeleteVirtualEdgeNetworkRouteServerPeerCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteVirtualEdgeNetworkRouteServerPeer,
-    "ClientToken",
+    operations.DeleteVirtualEdgeNetworkRouteServerPeer.token,
   );
 export const DeleteVolumeCommand = /* @__PURE__ */ createCommand(
   operations.DeleteVolume,
@@ -1686,7 +1686,7 @@ export const DetachNetworkInterfaceCommand = /* @__PURE__ */ createCommand(
 export const DetachVerifiedAccessTrustProviderCommand =
   /* @__PURE__ */ createCommand(
     operations.DetachVerifiedAccessTrustProvider,
-    "ClientToken",
+    operations.DetachVerifiedAccessTrustProvider.token,
   );
 export const DetachVolumeCommand = /* @__PURE__ */ createCommand(
   operations.DetachVolume,
@@ -1702,7 +1702,7 @@ export const DisableAllowedImagesSettingsCommand =
 export const DisableApplicationStatusCheckSuppressionCommand =
   /* @__PURE__ */ createCommand(
     operations.DisableApplicationStatusCheckSuppression,
-    "ClientToken",
+    operations.DisableApplicationStatusCheckSuppression.token,
   );
 export const DisableAwsNetworkPerformanceMetricSubscriptionCommand =
   /* @__PURE__ */ createCommand(
@@ -1714,7 +1714,7 @@ export const DisableAwsOrganizationsManagementCommand =
   /* @__PURE__ */ createCommand(operations.DisableAwsOrganizationsManagement);
 export const DisableCapacityManagerCommand = /* @__PURE__ */ createCommand(
   operations.DisableCapacityManager,
-  "ClientToken",
+  operations.DisableCapacityManager.token,
 );
 export const DisableEbsEncryptionByDefaultCommand =
   /* @__PURE__ */ createCommand(operations.DisableEbsEncryptionByDefault);
@@ -1770,7 +1770,7 @@ export const DisassociateAddressCommand = /* @__PURE__ */ createCommand(
 export const DisassociateApplicationStatusCheckCommand =
   /* @__PURE__ */ createCommand(
     operations.DisassociateApplicationStatusCheck,
-    "ClientToken",
+    operations.DisassociateApplicationStatusCheck.token,
   );
 export const DisassociateCapacityReservationBillingOwnerCommand =
   /* @__PURE__ */ createCommand(
@@ -1825,7 +1825,7 @@ export const DisassociateTransitGatewayRouteTableCommand =
   );
 export const DisassociateTrunkInterfaceCommand = /* @__PURE__ */ createCommand(
   operations.DisassociateTrunkInterface,
-  "ClientToken",
+  operations.DisassociateTrunkInterface.token,
 );
 export const DisassociateVpcCidrBlockCommand = /* @__PURE__ */ createCommand(
   operations.DisassociateVpcCidrBlock,
@@ -1839,7 +1839,7 @@ export const EnableAllowedImagesSettingsCommand = /* @__PURE__ */ createCommand(
 export const EnableApplicationStatusCheckSuppressionCommand =
   /* @__PURE__ */ createCommand(
     operations.EnableApplicationStatusCheckSuppression,
-    "ClientToken",
+    operations.EnableApplicationStatusCheckSuppression.token,
   );
 export const EnableAwsNetworkPerformanceMetricSubscriptionCommand =
   /* @__PURE__ */ createCommand(
@@ -1851,7 +1851,7 @@ export const EnableAwsOrganizationsManagementCommand =
   /* @__PURE__ */ createCommand(operations.EnableAwsOrganizationsManagement);
 export const EnableCapacityManagerCommand = /* @__PURE__ */ createCommand(
   operations.EnableCapacityManager,
-  "ClientToken",
+  operations.EnableCapacityManager.token,
 );
 export const EnableEbsEncryptionByDefaultCommand =
   /* @__PURE__ */ createCommand(operations.EnableEbsEncryptionByDefault);
@@ -1878,7 +1878,7 @@ export const EnableInstanceSqlHaStandbyDetectionsCommand =
 export const EnableIpamInternetRegistryAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.EnableIpamInternetRegistryAssociation,
-    "ClientToken",
+    operations.EnableIpamInternetRegistryAssociation.token,
   );
 export const EnableIpamOrganizationAdminAccountCommand =
   /* @__PURE__ */ createCommand(operations.EnableIpamOrganizationAdminAccount);
@@ -1919,7 +1919,7 @@ export const ExportClientVpnClientConfigurationCommand =
   /* @__PURE__ */ createCommand(operations.ExportClientVpnClientConfiguration);
 export const ExportImageCommand = /* @__PURE__ */ createCommand(
   operations.ExportImage,
-  "ClientToken",
+  operations.ExportImage.token,
 );
 export const ExportTransitGatewayRoutesCommand = /* @__PURE__ */ createCommand(
   operations.ExportTransitGatewayRoutes,
@@ -2208,7 +2208,7 @@ export const ModifyAddressAttributeCommand = /* @__PURE__ */ createCommand(
 export const ModifyApplicationStatusCheckCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyApplicationStatusCheck,
-    "ClientToken",
+    operations.ModifyApplicationStatusCheck.token,
   );
 export const ModifyAvailabilityZoneGroupCommand = /* @__PURE__ */ createCommand(
   operations.ModifyAvailabilityZoneGroup,
@@ -2224,7 +2224,7 @@ export const ModifyClientVpnEndpointCommand = /* @__PURE__ */ createCommand(
 export const ModifyClientVpnEndpointAuthorizationPolicyCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyClientVpnEndpointAuthorizationPolicy,
-    "ClientToken",
+    operations.ModifyClientVpnEndpointAuthorizationPolicy.token,
   );
 export const ModifyDefaultCreditSpecificationCommand =
   /* @__PURE__ */ createCommand(operations.ModifyDefaultCreditSpecification);
@@ -2297,7 +2297,7 @@ export const ModifyIpamPrefixListResolverCommand =
 export const ModifyIpamPrefixListResolverTargetCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyIpamPrefixListResolverTarget,
-    "ClientToken",
+    operations.ModifyIpamPrefixListResolverTarget.token,
   );
 export const ModifyIpamResourceCidrCommand = /* @__PURE__ */ createCommand(
   operations.ModifyIpamResourceCidr,
@@ -2308,14 +2308,14 @@ export const ModifyIpamResourceDiscoveryCommand = /* @__PURE__ */ createCommand(
 export const ModifyIpamRoutingPolicyRegistrationCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyIpamRoutingPolicyRegistration,
-    "ClientToken",
+    operations.ModifyIpamRoutingPolicyRegistration.token,
   );
 export const ModifyIpamScopeCommand = /* @__PURE__ */ createCommand(
   operations.ModifyIpamScope,
 );
 export const ModifyLaunchTemplateCommand = /* @__PURE__ */ createCommand(
   operations.ModifyLaunchTemplate,
-  "ClientToken",
+  operations.ModifyLaunchTemplate.token,
 );
 export const ModifyLocalGatewayRouteCommand = /* @__PURE__ */ createCommand(
   operations.ModifyLocalGatewayRoute,
@@ -2333,7 +2333,7 @@ export const ModifyNetworkInterfaceAttributeCommand =
 export const ModifyNetworkingFlexCostAllocationPolicyCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyNetworkingFlexCostAllocationPolicy,
-    "ClientToken",
+    operations.ModifyNetworkingFlexCostAllocationPolicy.token,
   );
 export const ModifyPrivateDnsNameOptionsCommand = /* @__PURE__ */ createCommand(
   operations.ModifyPrivateDnsNameOptions,
@@ -2402,36 +2402,36 @@ export const ModifyTransitGatewayVpcAttachmentCommand =
 export const ModifyVerifiedAccessEndpointCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyVerifiedAccessEndpoint,
-    "ClientToken",
+    operations.ModifyVerifiedAccessEndpoint.token,
   );
 export const ModifyVerifiedAccessEndpointPolicyCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyVerifiedAccessEndpointPolicy,
-    "ClientToken",
+    operations.ModifyVerifiedAccessEndpointPolicy.token,
   );
 export const ModifyVerifiedAccessGroupCommand = /* @__PURE__ */ createCommand(
   operations.ModifyVerifiedAccessGroup,
-  "ClientToken",
+  operations.ModifyVerifiedAccessGroup.token,
 );
 export const ModifyVerifiedAccessGroupPolicyCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyVerifiedAccessGroupPolicy,
-    "ClientToken",
+    operations.ModifyVerifiedAccessGroupPolicy.token,
   );
 export const ModifyVerifiedAccessInstanceCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyVerifiedAccessInstance,
-    "ClientToken",
+    operations.ModifyVerifiedAccessInstance.token,
   );
 export const ModifyVerifiedAccessInstanceLoggingConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyVerifiedAccessInstanceLoggingConfiguration,
-    "ClientToken",
+    operations.ModifyVerifiedAccessInstanceLoggingConfiguration.token,
   );
 export const ModifyVerifiedAccessTrustProviderCommand =
   /* @__PURE__ */ createCommand(
     operations.ModifyVerifiedAccessTrustProvider,
-    "ClientToken",
+    operations.ModifyVerifiedAccessTrustProvider.token,
   );
 export const ModifyVolumeCommand = /* @__PURE__ */ createCommand(
   operations.ModifyVolume,
@@ -2499,7 +2499,7 @@ export const MoveByoipCidrToIpamCommand = /* @__PURE__ */ createCommand(
 export const MoveCapacityReservationInstancesCommand =
   /* @__PURE__ */ createCommand(
     operations.MoveCapacityReservationInstances,
-    "ClientToken",
+    operations.MoveCapacityReservationInstances.token,
   );
 export const ProvisionByoipCidrCommand = /* @__PURE__ */ createCommand(
   operations.ProvisionByoipCidr,
@@ -2509,7 +2509,7 @@ export const ProvisionIpamByoasnCommand = /* @__PURE__ */ createCommand(
 );
 export const ProvisionIpamPoolCidrCommand = /* @__PURE__ */ createCommand(
   operations.ProvisionIpamPoolCidr,
-  "ClientToken",
+  operations.ProvisionIpamPoolCidr.token,
 );
 export const ProvisionPublicIpv4PoolCidrCommand = /* @__PURE__ */ createCommand(
   operations.ProvisionPublicIpv4PoolCidr,
@@ -2526,7 +2526,7 @@ export const PurchaseReservedInstancesOfferingCommand =
   /* @__PURE__ */ createCommand(operations.PurchaseReservedInstancesOffering);
 export const PurchaseScheduledInstancesCommand = /* @__PURE__ */ createCommand(
   operations.PurchaseScheduledInstances,
-  "ClientToken",
+  operations.PurchaseScheduledInstances.token,
 );
 export const RebootInstancesCommand = /* @__PURE__ */ createCommand(
   operations.RebootInstances,
@@ -2669,11 +2669,11 @@ export const RevokeSecurityGroupIngressCommand = /* @__PURE__ */ createCommand(
 );
 export const RunInstancesCommand = /* @__PURE__ */ createCommand(
   operations.RunInstances,
-  "ClientToken",
+  operations.RunInstances.token,
 );
 export const RunScheduledInstancesCommand = /* @__PURE__ */ createCommand(
   operations.RunScheduledInstances,
-  "ClientToken",
+  operations.RunScheduledInstances.token,
 );
 export const SearchLocalGatewayRoutesCommand = /* @__PURE__ */ createCommand(
   operations.SearchLocalGatewayRoutes,
@@ -2694,12 +2694,12 @@ export const StartInstancesCommand = /* @__PURE__ */ createCommand(
 export const StartNetworkInsightsAccessScopeAnalysisCommand =
   /* @__PURE__ */ createCommand(
     operations.StartNetworkInsightsAccessScopeAnalysis,
-    "ClientToken",
+    operations.StartNetworkInsightsAccessScopeAnalysis.token,
   );
 export const StartNetworkInsightsAnalysisCommand =
   /* @__PURE__ */ createCommand(
     operations.StartNetworkInsightsAnalysis,
-    "ClientToken",
+    operations.StartNetworkInsightsAnalysis.token,
   );
 export const StartVpcEndpointServicePrivateDnsVerificationCommand =
   /* @__PURE__ */ createCommand(
@@ -2730,12 +2730,12 @@ export const UnmonitorInstancesCommand = /* @__PURE__ */ createCommand(
 export const UpdateCapacityManagerMonitoredTagKeysCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateCapacityManagerMonitoredTagKeys,
-    "ClientToken",
+    operations.UpdateCapacityManagerMonitoredTagKeys.token,
   );
 export const UpdateCapacityManagerOrganizationsAccessCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateCapacityManagerOrganizationsAccess,
-    "ClientToken",
+    operations.UpdateCapacityManagerOrganizationsAccess.token,
   );
 export const UpdateInterruptibleCapacityReservationAllocationCommand =
   /* @__PURE__ */ createCommand(

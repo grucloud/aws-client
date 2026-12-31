@@ -296,6 +296,7 @@ export const CreateDataCatalog = {
 export const CreateNamedQuery = {
   service: "athena",
   action: "CreateNamedQuery",
+  token: "ClientRequestToken",
   schema: {
     http: ["POST", "/named-queries"],
     input: {
@@ -343,6 +344,7 @@ export const CreatePresignedNotebookUrl = {
 export const CreateSystemTableConfiguration = {
   service: "athena",
   action: "CreateSystemTableConfiguration",
+  token: "ClientRequestToken",
   schema: {
     http: ["POST", "/system-tables/configurations"],
     input: {
@@ -388,6 +390,7 @@ export const DeleteDataCatalog = {
 export const DeleteNamedQuery = {
   service: "athena",
   action: "DeleteNamedQuery",
+  token: "NamedQueryId",
   schema: {
     http: ["DELETE", "/named-queries/{NamedQueryId}"],
     input: {},
@@ -1047,6 +1050,7 @@ export const StartCalculationExecution = {
 export const StartQueryExecution = {
   service: "athena",
   action: "StartQueryExecution",
+  token: "ClientRequestToken",
   schema: {
     http: ["POST", "/query-executions"],
     input: {
@@ -1098,6 +1102,7 @@ export const StopCalculationExecution = {
 export const StopQueryExecution = {
   service: "athena",
   action: "StopQueryExecution",
+  token: "QueryExecutionId",
   schema: {
     http: ["POST", "/query-executions/{QueryExecutionId}/stop"],
     input: {},

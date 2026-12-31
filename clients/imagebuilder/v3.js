@@ -80,49 +80,49 @@ export const TooManyRequestsException =
   service.exceptions.TooManyRequestsException;
 export const CancelImageCreationCommand = /* @__PURE__ */ createCommand(
   operations.CancelImageCreation,
-  "clientToken",
+  operations.CancelImageCreation.token,
 );
 export const CancelLifecycleExecutionCommand = /* @__PURE__ */ createCommand(
   operations.CancelLifecycleExecution,
-  "clientToken",
+  operations.CancelLifecycleExecution.token,
 );
 export const CreateComponentCommand = /* @__PURE__ */ createCommand(
   operations.CreateComponent,
-  "clientToken",
+  operations.CreateComponent.token,
 );
 export const CreateContainerRecipeCommand = /* @__PURE__ */ createCommand(
   operations.CreateContainerRecipe,
-  "clientToken",
+  operations.CreateContainerRecipe.token,
 );
 export const CreateDistributionConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateDistributionConfiguration,
-    "clientToken",
+    operations.CreateDistributionConfiguration.token,
   );
 export const CreateImageCommand = /* @__PURE__ */ createCommand(
   operations.CreateImage,
-  "clientToken",
+  operations.CreateImage.token,
 );
 export const CreateImagePipelineCommand = /* @__PURE__ */ createCommand(
   operations.CreateImagePipeline,
-  "clientToken",
+  operations.CreateImagePipeline.token,
 );
 export const CreateImageRecipeCommand = /* @__PURE__ */ createCommand(
   operations.CreateImageRecipe,
-  "clientToken",
+  operations.CreateImageRecipe.token,
 );
 export const CreateInfrastructureConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateInfrastructureConfiguration,
-    "clientToken",
+    operations.CreateInfrastructureConfiguration.token,
   );
 export const CreateLifecyclePolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreateLifecyclePolicy,
-  "clientToken",
+  operations.CreateLifecyclePolicy.token,
 );
 export const CreateWorkflowCommand = /* @__PURE__ */ createCommand(
   operations.CreateWorkflow,
-  "clientToken",
+  operations.CreateWorkflow.token,
 );
 export const DeleteComponentCommand = /* @__PURE__ */ createCommand(
   operations.DeleteComponent,
@@ -151,7 +151,7 @@ export const DeleteWorkflowCommand = /* @__PURE__ */ createCommand(
 );
 export const DistributeImageCommand = /* @__PURE__ */ createCommand(
   operations.DistributeImage,
-  "clientToken",
+  operations.DistributeImage.token,
 );
 export const GetComponentCommand = /* @__PURE__ */ createCommand(
   operations.GetComponent,
@@ -204,15 +204,15 @@ export const GetWorkflowStepExecutionCommand = /* @__PURE__ */ createCommand(
 );
 export const ImportComponentCommand = /* @__PURE__ */ createCommand(
   operations.ImportComponent,
-  "clientToken",
+  operations.ImportComponent.token,
 );
 export const ImportDiskImageCommand = /* @__PURE__ */ createCommand(
   operations.ImportDiskImage,
-  "clientToken",
+  operations.ImportDiskImage.token,
 );
 export const ImportVmImageCommand = /* @__PURE__ */ createCommand(
   operations.ImportVmImage,
-  "clientToken",
+  operations.ImportVmImage.token,
 );
 export const ListComponentBuildVersionsCommand = /* @__PURE__ */ createCommand(
   operations.ListComponentBuildVersions,
@@ -290,19 +290,19 @@ export const PutImageRecipePolicyCommand = /* @__PURE__ */ createCommand(
 );
 export const RetryImageCommand = /* @__PURE__ */ createCommand(
   operations.RetryImage,
-  "clientToken",
+  operations.RetryImage.token,
 );
 export const SendWorkflowStepActionCommand = /* @__PURE__ */ createCommand(
   operations.SendWorkflowStepAction,
-  "clientToken",
+  operations.SendWorkflowStepAction.token,
 );
 export const StartImagePipelineExecutionCommand = /* @__PURE__ */ createCommand(
   operations.StartImagePipelineExecution,
-  "clientToken",
+  operations.StartImagePipelineExecution.token,
 );
 export const StartResourceStateUpdateCommand = /* @__PURE__ */ createCommand(
   operations.StartResourceStateUpdate,
-  "clientToken",
+  operations.StartResourceStateUpdate.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,
@@ -313,20 +313,20 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 export const UpdateDistributionConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateDistributionConfiguration,
-    "clientToken",
+    operations.UpdateDistributionConfiguration.token,
   );
 export const UpdateImagePipelineCommand = /* @__PURE__ */ createCommand(
   operations.UpdateImagePipeline,
-  "clientToken",
+  operations.UpdateImagePipeline.token,
 );
 export const UpdateInfrastructureConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateInfrastructureConfiguration,
-    "clientToken",
+    operations.UpdateInfrastructureConfiguration.token,
   );
 export const UpdateLifecyclePolicyCommand = /* @__PURE__ */ createCommand(
   operations.UpdateLifecyclePolicy,
-  "clientToken",
+  operations.UpdateLifecyclePolicy.token,
 );
 export const Imagebuilder = /* @__PURE__ */ createAggregate(service, [
   CancelImageCreationCommand,

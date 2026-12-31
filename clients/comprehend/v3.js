@@ -90,23 +90,23 @@ export const ContainsPiiEntitiesCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateDatasetCommand = /* @__PURE__ */ createCommand(
   operations.CreateDataset,
-  "ClientRequestToken",
+  operations.CreateDataset.token,
 );
 export const CreateDocumentClassifierCommand = /* @__PURE__ */ createCommand(
   operations.CreateDocumentClassifier,
-  "ClientRequestToken",
+  operations.CreateDocumentClassifier.token,
 );
 export const CreateEndpointCommand = /* @__PURE__ */ createCommand(
   operations.CreateEndpoint,
-  "ClientRequestToken",
+  operations.CreateEndpoint.token,
 );
 export const CreateEntityRecognizerCommand = /* @__PURE__ */ createCommand(
   operations.CreateEntityRecognizer,
-  "ClientRequestToken",
+  operations.CreateEntityRecognizer.token,
 );
 export const CreateFlywheelCommand = /* @__PURE__ */ createCommand(
   operations.CreateFlywheel,
-  "ClientRequestToken",
+  operations.CreateFlywheel.token,
 );
 export const DeleteDocumentClassifierCommand = /* @__PURE__ */ createCommand(
   operations.DeleteDocumentClassifier,
@@ -248,45 +248,45 @@ export const PutResourcePolicyCommand = /* @__PURE__ */ createCommand(
 export const StartDocumentClassificationJobCommand =
   /* @__PURE__ */ createCommand(
     operations.StartDocumentClassificationJob,
-    "ClientRequestToken",
+    operations.StartDocumentClassificationJob.token,
   );
 export const StartDominantLanguageDetectionJobCommand =
   /* @__PURE__ */ createCommand(
     operations.StartDominantLanguageDetectionJob,
-    "ClientRequestToken",
+    operations.StartDominantLanguageDetectionJob.token,
   );
 export const StartEntitiesDetectionJobCommand = /* @__PURE__ */ createCommand(
   operations.StartEntitiesDetectionJob,
-  "ClientRequestToken",
+  operations.StartEntitiesDetectionJob.token,
 );
 export const StartEventsDetectionJobCommand = /* @__PURE__ */ createCommand(
   operations.StartEventsDetectionJob,
-  "ClientRequestToken",
+  operations.StartEventsDetectionJob.token,
 );
 export const StartFlywheelIterationCommand = /* @__PURE__ */ createCommand(
   operations.StartFlywheelIteration,
 );
 export const StartKeyPhrasesDetectionJobCommand = /* @__PURE__ */ createCommand(
   operations.StartKeyPhrasesDetectionJob,
-  "ClientRequestToken",
+  operations.StartKeyPhrasesDetectionJob.token,
 );
 export const StartPiiEntitiesDetectionJobCommand =
   /* @__PURE__ */ createCommand(
     operations.StartPiiEntitiesDetectionJob,
-    "ClientRequestToken",
+    operations.StartPiiEntitiesDetectionJob.token,
   );
 export const StartSentimentDetectionJobCommand = /* @__PURE__ */ createCommand(
   operations.StartSentimentDetectionJob,
-  "ClientRequestToken",
+  operations.StartSentimentDetectionJob.token,
 );
 export const StartTargetedSentimentDetectionJobCommand =
   /* @__PURE__ */ createCommand(
     operations.StartTargetedSentimentDetectionJob,
-    "ClientRequestToken",
+    operations.StartTargetedSentimentDetectionJob.token,
   );
 export const StartTopicsDetectionJobCommand = /* @__PURE__ */ createCommand(
   operations.StartTopicsDetectionJob,
-  "ClientRequestToken",
+  operations.StartTopicsDetectionJob.token,
 );
 export const StopDominantLanguageDetectionJobCommand =
   /* @__PURE__ */ createCommand(operations.StopDominantLanguageDetectionJob);

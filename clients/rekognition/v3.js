@@ -86,7 +86,7 @@ export const ThrottlingException = service.exceptions.ThrottlingException;
 export const VideoTooLargeException = service.exceptions.VideoTooLargeException;
 export const AssociateFacesCommand = /* @__PURE__ */ createCommand(
   operations.AssociateFaces,
-  "ClientRequestToken",
+  operations.AssociateFaces.token,
 );
 export const CompareFacesCommand = /* @__PURE__ */ createCommand(
   operations.CompareFaces,
@@ -114,7 +114,7 @@ export const CreateStreamProcessorCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateUserCommand = /* @__PURE__ */ createCommand(
   operations.CreateUser,
-  "ClientRequestToken",
+  operations.CreateUser.token,
 );
 export const DeleteCollectionCommand = /* @__PURE__ */ createCommand(
   operations.DeleteCollection,
@@ -139,7 +139,7 @@ export const DeleteStreamProcessorCommand = /* @__PURE__ */ createCommand(
 );
 export const DeleteUserCommand = /* @__PURE__ */ createCommand(
   operations.DeleteUser,
-  "ClientRequestToken",
+  operations.DeleteUser.token,
 );
 export const DescribeCollectionCommand = /* @__PURE__ */ createCommand(
   operations.DescribeCollection,
@@ -176,7 +176,7 @@ export const DetectTextCommand = /* @__PURE__ */ createCommand(
 );
 export const DisassociateFacesCommand = /* @__PURE__ */ createCommand(
   operations.DisassociateFaces,
-  "ClientRequestToken",
+  operations.DisassociateFaces.token,
 );
 export const DistributeDatasetEntriesCommand = /* @__PURE__ */ createCommand(
   operations.DistributeDatasetEntries,
@@ -278,7 +278,7 @@ export const StartLabelDetectionCommand = /* @__PURE__ */ createCommand(
 );
 export const StartMediaAnalysisJobCommand = /* @__PURE__ */ createCommand(
   operations.StartMediaAnalysisJob,
-  "ClientRequestToken",
+  operations.StartMediaAnalysisJob.token,
 );
 export const StartPersonTrackingCommand = /* @__PURE__ */ createCommand(
   operations.StartPersonTracking,

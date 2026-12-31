@@ -91,6 +91,7 @@ export const AssociateLicense = {
 export const CreateWorkspace = {
   service: "grafana",
   action: "CreateWorkspace",
+  token: "clientToken",
   schema: {
     http: ["POST", "/workspaces"],
     input: {

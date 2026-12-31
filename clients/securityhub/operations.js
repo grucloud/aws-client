@@ -3498,6 +3498,7 @@ export const CreateActionTarget = {
 export const CreateAggregatorV2 = {
   service: "securityhub",
   action: "CreateAggregatorV2",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/aggregatorv2/create"],
     input: {
@@ -3534,6 +3535,7 @@ export const CreateAutomationRule = {
 export const CreateAutomationRuleV2 = {
   service: "securityhub",
   action: "CreateAutomationRuleV2",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/automationrulesv2/create"],
     input: {
@@ -3570,6 +3572,7 @@ export const CreateConfigurationPolicy = {
 export const CreateConnector = {
   service: "securityhub",
   action: "CreateConnector",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/connectors"],
     input: {
@@ -3594,6 +3597,7 @@ export const CreateConnector = {
 export const CreateConnectorV2 = {
   service: "securityhub",
   action: "CreateConnectorV2",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/connectorsv2"],
     input: {
@@ -3648,6 +3652,7 @@ export const CreateMembers = {
 export const CreateProviderDeployment = {
   service: "securityhub",
   action: "CreateProviderDeployment",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/providerdeployments"],
     input: {
@@ -3670,6 +3675,7 @@ export const CreateProviderDeployment = {
 export const CreateProviderTenant = {
   service: "securityhub",
   action: "CreateProviderTenant",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/providertenants"],
     input: {
@@ -3688,6 +3694,7 @@ export const CreateProviderTenant = {
 export const CreateTicketV2 = {
   service: "securityhub",
   action: "CreateTicketV2",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/ticketsv2"],
     input: {
@@ -3798,6 +3805,7 @@ export const DeleteMembers = {
 export const DeleteProviderDeployment = {
   service: "securityhub",
   action: "DeleteProviderDeployment",
+  token: "ClientToken",
   schema: {
     http: ["DELETE", "/providerdeployments/{DeploymentId}"],
     input: { query: shape110 },
@@ -3814,6 +3822,7 @@ export const DeleteProviderDeployment = {
 export const DeleteProviderTenant = {
   service: "securityhub",
   action: "DeleteProviderTenant",
+  token: "ClientToken",
   schema: {
     http: ["DELETE", "/providertenants/{TenantId}"],
     input: { query: shape110 },
@@ -5184,6 +5193,7 @@ export const ListTagsForResource = {
 export const PutProviderParameters = {
   service: "securityhub",
   action: "PutProviderParameters",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/providerparameters/{MessageId}"],
     input: {
@@ -5228,6 +5238,7 @@ export const StartConfigurationPolicyDisassociation = {
 export const StartExportJobV2 = {
   service: "securityhub",
   action: "StartExportJobV2",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/exportjobsv2"],
     input: {
@@ -5245,6 +5256,7 @@ export const StartExportJobV2 = {
 export const StartProviderDeployment = {
   service: "securityhub",
   action: "StartProviderDeployment",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/providerdeployments/{DeploymentId}/start"],
     input: { body: shape110 },
@@ -5398,6 +5410,7 @@ export const UpdateOrganizationConfiguration = {
 export const UpdateProviderDeployment = {
   service: "securityhub",
   action: "UpdateProviderDeployment",
+  token: "ClientToken",
   schema: {
     http: ["PATCH", "/providerdeployments/{DeploymentId}"],
     input: {
@@ -5417,6 +5430,7 @@ export const UpdateProviderDeployment = {
 export const UpdateProviderTenant = {
   service: "securityhub",
   action: "UpdateProviderTenant",
+  token: "ClientToken",
   schema: {
     http: ["PATCH", "/providertenants/{TenantId}"],
     input: {

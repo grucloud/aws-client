@@ -19,7 +19,7 @@ const importSource = pipe(
 
 test("the generated operations have their complete shapes", () =>
   pipe(
-    { version: "1", operations },
+    { version: "1", operations, v3: { tokens: { Update: "ClientToken" } } },
     compact,
     operationsSource("test"),
     importSource,
@@ -32,6 +32,7 @@ test("the generated operations have their complete shapes", () =>
           Update: {
             service: "test",
             action: "Update",
+            token: "ClientToken",
             schema: operations.Update,
           },
         },

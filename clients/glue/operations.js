@@ -2255,6 +2255,7 @@ const shape219 = [
 export const AssociateGlossaryTerms = {
   service: "glue",
   action: "AssociateGlossaryTerms",
+  token: "ClientToken",
   schema: shape1,
 };
 export const BatchCreatePartition = {
@@ -2617,6 +2618,7 @@ export const CreateCustomEntityType = {
 export const CreateDataQualityEvaluationConfig = {
   service: "glue",
   action: "CreateDataQualityEvaluationConfig",
+  token: "ClientToken",
   schema: [
     {
       Name: 0,
@@ -2707,11 +2709,13 @@ export const CreateDevEndpoint = {
 export const CreateGlossary = {
   service: "glue",
   action: "CreateGlossary",
+  token: "ClientToken",
   schema: [{ Name: 0, Description: 0, ClientToken: 0 }, shape103],
 };
 export const CreateGlossaryTerm = {
   service: "glue",
   action: "CreateGlossaryTerm",
+  token: "ClientToken",
   schema: [
     {
       GlossaryIdentifier: 0,
@@ -3364,6 +3368,7 @@ export const DescribeIntegrations = {
 export const DisassociateGlossaryTerms = {
   service: "glue",
   action: "DisassociateGlossaryTerms",
+  token: "ClientToken",
   schema: shape1,
 };
 export const GetAsset = {
@@ -4898,6 +4903,7 @@ export const PostLineageEvent = {
 export const PublishDataQualityResultV2 = {
   service: "glue",
   action: "PublishDataQualityResultV2",
+  token: "ClientToken",
   schema: [
     {
       Dimensions: shape2,
@@ -4931,6 +4937,7 @@ export const PublishDataQualityResultV2 = {
 export const PutAsset = {
   service: "glue",
   action: "PutAsset",
+  token: "ClientToken",
   schema: [
     {
       AssetTypeIdentifier: 0,
@@ -4953,6 +4960,7 @@ export const PutAsset = {
 export const PutAttachment = {
   service: "glue",
   action: "PutAttachment",
+  token: "ClientToken",
   schema: [
     {
       AssetIdentifier: 0,
@@ -4986,6 +4994,7 @@ export const PutDataCatalogEncryptionSettings = {
 export const PutDataCatalogExportConfiguration = {
   service: "glue",
   action: "PutDataCatalogExportConfiguration",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -5010,6 +5019,7 @@ export const PutDataQualityProfileAnnotation = {
 export const PutFormType = {
   service: "glue",
   action: "PutFormType",
+  token: "ClientToken",
   schema: [
     { Name: 0, Schema: 0, ClientToken: 0 },
     { Id: 0, Name: 0, Schema: 0 },
@@ -5419,6 +5429,7 @@ export const UntagResource = {
 export const UpdateAsset = {
   service: "glue",
   action: "UpdateAsset",
+  token: "ClientToken",
   schema: [shape216, { Id: 0, Name: 0, Description: 0, UpdatedAt: 3 }],
 };
 export const UpdateBlueprint = {
@@ -5580,11 +5591,13 @@ export const UpdateDevEndpoint = {
 export const UpdateGlossary = {
   service: "glue",
   action: "UpdateGlossary",
+  token: "ClientToken",
   schema: [shape216, shape103],
 };
 export const UpdateGlossaryTerm = {
   service: "glue",
   action: "UpdateGlossaryTerm",
+  token: "ClientToken",
   schema: [
     {
       Identifier: 0,

@@ -293,6 +293,7 @@ export const CreateCommit = {
 export const CreatePullRequest = {
   service: "codecommit",
   action: "CreatePullRequest",
+  token: "clientRequestToken",
   schema: [
     {
       title: 0,
@@ -859,6 +860,7 @@ export const OverridePullRequestApprovalRules = {
 export const PostCommentForComparedCommit = {
   service: "codecommit",
   action: "PostCommentForComparedCommit",
+  token: "clientRequestToken",
   schema: [
     {
       repositoryName: 0,
@@ -882,6 +884,7 @@ export const PostCommentForComparedCommit = {
 export const PostCommentForPullRequest = {
   service: "codecommit",
   action: "PostCommentForPullRequest",
+  token: "clientRequestToken",
   schema: [
     {
       pullRequestId: 0,
@@ -907,6 +910,7 @@ export const PostCommentForPullRequest = {
 export const PostCommentReply = {
   service: "codecommit",
   action: "PostCommentReply",
+  token: "clientRequestToken",
   schema: [
     { inReplyTo: 0, clientRequestToken: 0, content: 0 },
     { comment: shape25 },

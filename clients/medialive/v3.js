@@ -68,75 +68,75 @@ export const ClaimDeviceCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateChannelCommand = /* @__PURE__ */ createCommand(
   operations.CreateChannel,
-  "RequestId",
+  operations.CreateChannel.token,
 );
 export const CreateChannelPlacementGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateChannelPlacementGroup,
-  "RequestId",
+  operations.CreateChannelPlacementGroup.token,
 );
 export const CreateCloudWatchAlarmTemplateCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCloudWatchAlarmTemplate,
-    "RequestId",
+    operations.CreateCloudWatchAlarmTemplate.token,
   );
 export const CreateCloudWatchAlarmTemplateGroupCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCloudWatchAlarmTemplateGroup,
-    "RequestId",
+    operations.CreateCloudWatchAlarmTemplateGroup.token,
   );
 export const CreateClusterCommand = /* @__PURE__ */ createCommand(
   operations.CreateCluster,
-  "RequestId",
+  operations.CreateCluster.token,
 );
 export const CreateEventBridgeRuleTemplateCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateEventBridgeRuleTemplate,
-    "RequestId",
+    operations.CreateEventBridgeRuleTemplate.token,
   );
 export const CreateEventBridgeRuleTemplateGroupCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateEventBridgeRuleTemplateGroup,
-    "RequestId",
+    operations.CreateEventBridgeRuleTemplateGroup.token,
   );
 export const CreateInputCommand = /* @__PURE__ */ createCommand(
   operations.CreateInput,
-  "RequestId",
+  operations.CreateInput.token,
 );
 export const CreateInputSecurityGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateInputSecurityGroup,
 );
 export const CreateMultiplexCommand = /* @__PURE__ */ createCommand(
   operations.CreateMultiplex,
-  "RequestId",
+  operations.CreateMultiplex.token,
 );
 export const CreateMultiplexProgramCommand = /* @__PURE__ */ createCommand(
   operations.CreateMultiplexProgram,
-  "RequestId",
+  operations.CreateMultiplexProgram.token,
 );
 export const CreateNetworkCommand = /* @__PURE__ */ createCommand(
   operations.CreateNetwork,
-  "RequestId",
+  operations.CreateNetwork.token,
 );
 export const CreateNodeCommand = /* @__PURE__ */ createCommand(
   operations.CreateNode,
-  "RequestId",
+  operations.CreateNode.token,
 );
 export const CreateNodeRegistrationScriptCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateNodeRegistrationScript,
-    "RequestId",
+    operations.CreateNodeRegistrationScript.token,
   );
 export const CreatePartnerInputCommand = /* @__PURE__ */ createCommand(
   operations.CreatePartnerInput,
-  "RequestId",
+  operations.CreatePartnerInput.token,
 );
 export const CreateSdiSourceCommand = /* @__PURE__ */ createCommand(
   operations.CreateSdiSource,
-  "RequestId",
+  operations.CreateSdiSource.token,
 );
 export const CreateSignalMapCommand = /* @__PURE__ */ createCommand(
   operations.CreateSignalMap,
-  "RequestId",
+  operations.CreateSignalMap.token,
 );
 export const CreateTagsCommand = /* @__PURE__ */ createCommand(
   operations.CreateTags,
@@ -322,7 +322,7 @@ export const ListVersionsCommand = /* @__PURE__ */ createCommand(
 );
 export const PurchaseOfferingCommand = /* @__PURE__ */ createCommand(
   operations.PurchaseOffering,
-  "RequestId",
+  operations.PurchaseOffering.token,
 );
 export const RebootInputDeviceCommand = /* @__PURE__ */ createCommand(
   operations.RebootInputDevice,

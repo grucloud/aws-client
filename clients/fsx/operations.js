@@ -685,6 +685,7 @@ const shape74 = {
 export const AssociateFileSystemAliases = {
   service: "fsx",
   action: "AssociateFileSystemAliases",
+  token: "ClientRequestToken",
   schema: shape2,
 };
 export const CancelDataRepositoryTask = {
@@ -695,6 +696,7 @@ export const CancelDataRepositoryTask = {
 export const CopyBackup = {
   service: "fsx",
   action: "CopyBackup",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -710,6 +712,7 @@ export const CopyBackup = {
 export const CopySnapshotAndUpdateVolume = {
   service: "fsx",
   action: "CopySnapshotAndUpdateVolume",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -724,6 +727,7 @@ export const CopySnapshotAndUpdateVolume = {
 export const CreateAndAttachS3AccessPoint = {
   service: "fsx",
   action: "CreateAndAttachS3AccessPoint",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -739,6 +743,7 @@ export const CreateAndAttachS3AccessPoint = {
 export const CreateBackup = {
   service: "fsx",
   action: "CreateBackup",
+  token: "ClientRequestToken",
   schema: [
     { FileSystemId: 0, ClientRequestToken: 0, Tags: shape3, VolumeId: 0 },
     { Backup: shape34 },
@@ -747,6 +752,7 @@ export const CreateBackup = {
 export const CreateClusterPeer = {
   service: "fsx",
   action: "CreateClusterPeer",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -764,6 +770,7 @@ export const CreateClusterPeer = {
 export const CreateDataRepositoryAssociation = {
   service: "fsx",
   action: "CreateDataRepositoryAssociation",
+  token: "ClientRequestToken",
   schema: [
     {
       FileSystemId: 0,
@@ -781,6 +788,7 @@ export const CreateDataRepositoryAssociation = {
 export const CreateDataRepositoryTask = {
   service: "fsx",
   action: "CreateDataRepositoryTask",
+  token: "ClientRequestToken",
   schema: [
     {
       Type: 0,
@@ -798,6 +806,7 @@ export const CreateDataRepositoryTask = {
 export const CreateFileCache = {
   service: "fsx",
   action: "CreateFileCache",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -851,6 +860,7 @@ export const CreateFileCache = {
 export const CreateFileSystem = {
   service: "fsx",
   action: "CreateFileSystem",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -888,6 +898,7 @@ export const CreateFileSystem = {
 export const CreateFileSystemFromBackup = {
   service: "fsx",
   action: "CreateFileSystemFromBackup",
+  token: "ClientRequestToken",
   schema: [
     {
       BackupId: 0,
@@ -910,6 +921,7 @@ export const CreateFileSystemFromBackup = {
 export const CreateSnapmirrorPolicy = {
   service: "fsx",
   action: "CreateSnapmirrorPolicy",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -929,6 +941,7 @@ export const CreateSnapmirrorPolicy = {
 export const CreateSnapmirrorRelationship = {
   service: "fsx",
   action: "CreateSnapmirrorRelationship",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -945,6 +958,7 @@ export const CreateSnapmirrorRelationship = {
 export const CreateSnapshot = {
   service: "fsx",
   action: "CreateSnapshot",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -959,6 +973,7 @@ export const CreateSnapshot = {
 export const CreateSnapshotPolicy = {
   service: "fsx",
   action: "CreateSnapshotPolicy",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -975,6 +990,7 @@ export const CreateSnapshotPolicy = {
 export const CreateStorageVirtualMachine = {
   service: "fsx",
   action: "CreateStorageVirtualMachine",
+  token: "ClientRequestToken",
   schema: [
     {
       ActiveDirectoryConfiguration: {
@@ -994,6 +1010,7 @@ export const CreateStorageVirtualMachine = {
 export const CreateStorageVirtualMachinePeer = {
   service: "fsx",
   action: "CreateStorageVirtualMachinePeer",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -1010,6 +1027,7 @@ export const CreateStorageVirtualMachinePeer = {
 export const CreateVolume = {
   service: "fsx",
   action: "CreateVolume",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -1036,6 +1054,7 @@ export const CreateVolume = {
 export const CreateVolumeFromBackup = {
   service: "fsx",
   action: "CreateVolumeFromBackup",
+  token: "ClientRequestToken",
   schema: [
     {
       BackupId: 0,
@@ -1050,6 +1069,7 @@ export const CreateVolumeFromBackup = {
 export const DeleteBackup = {
   service: "fsx",
   action: "DeleteBackup",
+  token: "ClientRequestToken",
   schema: [
     { BackupId: 0, ClientRequestToken: 0 },
     { BackupId: 0, Lifecycle: 0 },
@@ -1058,6 +1078,7 @@ export const DeleteBackup = {
 export const DeleteClusterPeer = {
   service: "fsx",
   action: "DeleteClusterPeer",
+  token: "ClientRequestToken",
   schema: [
     { ClientRequestToken: 0, ClusterPeerId: 0 },
     { ClusterPeerId: 0, Lifecycle: 0 },
@@ -1066,6 +1087,7 @@ export const DeleteClusterPeer = {
 export const DeleteDataRepositoryAssociation = {
   service: "fsx",
   action: "DeleteDataRepositoryAssociation",
+  token: "ClientRequestToken",
   schema: [
     { AssociationId: 0, ClientRequestToken: 0, DeleteDataInFileSystem: 2 },
     { AssociationId: 0, Lifecycle: 0, DeleteDataInFileSystem: 2 },
@@ -1074,6 +1096,7 @@ export const DeleteDataRepositoryAssociation = {
 export const DeleteFileCache = {
   service: "fsx",
   action: "DeleteFileCache",
+  token: "ClientRequestToken",
   schema: [
     { FileCacheId: 0, ClientRequestToken: 0 },
     { FileCacheId: 0, Lifecycle: 0 },
@@ -1082,6 +1105,7 @@ export const DeleteFileCache = {
 export const DeleteFileSystem = {
   service: "fsx",
   action: "DeleteFileSystem",
+  token: "ClientRequestToken",
   schema: [
     {
       FileSystemId: 0,
@@ -1106,6 +1130,7 @@ export const DeleteFileSystem = {
 export const DeleteSnapmirrorPolicy = {
   service: "fsx",
   action: "DeleteSnapmirrorPolicy",
+  token: "ClientRequestToken",
   schema: [
     { ClientRequestToken: 0, SnapmirrorPolicyId: 0 },
     { SnapmirrorPolicyId: 0, Lifecycle: 0 },
@@ -1114,6 +1139,7 @@ export const DeleteSnapmirrorPolicy = {
 export const DeleteSnapmirrorRelationship = {
   service: "fsx",
   action: "DeleteSnapmirrorRelationship",
+  token: "ClientRequestToken",
   schema: [
     { ClientRequestToken: 0, SnapmirrorRelationshipId: 0 },
     { SnapmirrorRelationshipId: 0, Lifecycle: 0 },
@@ -1122,6 +1148,7 @@ export const DeleteSnapmirrorRelationship = {
 export const DeleteSnapshot = {
   service: "fsx",
   action: "DeleteSnapshot",
+  token: "ClientRequestToken",
   schema: [
     { ClientRequestToken: 0, SnapshotId: 0 },
     { SnapshotId: 0, Lifecycle: 0 },
@@ -1130,6 +1157,7 @@ export const DeleteSnapshot = {
 export const DeleteSnapshotPolicy = {
   service: "fsx",
   action: "DeleteSnapshotPolicy",
+  token: "ClientRequestToken",
   schema: [
     { ClientRequestToken: 0, SnapshotPolicyId: 0 },
     { SnapshotPolicyId: 0, Lifecycle: 0 },
@@ -1138,6 +1166,7 @@ export const DeleteSnapshotPolicy = {
 export const DeleteStorageVirtualMachine = {
   service: "fsx",
   action: "DeleteStorageVirtualMachine",
+  token: "ClientRequestToken",
   schema: [
     { ClientRequestToken: 0, StorageVirtualMachineId: 0 },
     { StorageVirtualMachineId: 0, Lifecycle: 0 },
@@ -1146,6 +1175,7 @@ export const DeleteStorageVirtualMachine = {
 export const DeleteStorageVirtualMachinePeer = {
   service: "fsx",
   action: "DeleteStorageVirtualMachinePeer",
+  token: "ClientRequestToken",
   schema: [
     { ClientRequestToken: 0, StorageVirtualMachinePeerId: 0 },
     { StorageVirtualMachinePeerId: 0, Lifecycle: 0 },
@@ -1154,6 +1184,7 @@ export const DeleteStorageVirtualMachinePeer = {
 export const DeleteVolume = {
   service: "fsx",
   action: "DeleteVolume",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -1211,6 +1242,7 @@ export const DescribeFileCaches = {
 export const DescribeFileSystemAliases = {
   service: "fsx",
   action: "DescribeFileSystemAliases",
+  token: "ClientRequestToken",
   schema: [
     { ClientRequestToken: 0, FileSystemId: 0, MaxResults: 1, NextToken: 0 },
     { Aliases: shape1, NextToken: 0 },
@@ -1317,6 +1349,7 @@ export const DescribeVolumes = {
 export const DetachAndDeleteS3AccessPoint = {
   service: "fsx",
   action: "DetachAndDeleteS3AccessPoint",
+  token: "ClientRequestToken",
   schema: [
     { ClientRequestToken: 0, Name: 0 },
     { Lifecycle: 0, Name: 0 },
@@ -1325,6 +1358,7 @@ export const DetachAndDeleteS3AccessPoint = {
 export const DisassociateFileSystemAliases = {
   service: "fsx",
   action: "DisassociateFileSystemAliases",
+  token: "ClientRequestToken",
   schema: shape2,
 };
 export const ListTagsForResource = {
@@ -1338,11 +1372,13 @@ export const ListTagsForResource = {
 export const ReleaseFileSystemNfsV3Locks = {
   service: "fsx",
   action: "ReleaseFileSystemNfsV3Locks",
+  token: "ClientRequestToken",
   schema: [{ FileSystemId: 0, ClientRequestToken: 0 }, shape53],
 };
 export const RestoreVolumeFromSnapshot = {
   service: "fsx",
   action: "RestoreVolumeFromSnapshot",
+  token: "ClientRequestToken",
   schema: [
     { ClientRequestToken: 0, VolumeId: 0, SnapshotId: 0, Options: [0] },
     shape35,
@@ -1351,6 +1387,7 @@ export const RestoreVolumeFromSnapshot = {
 export const StartMisconfiguredStateRecovery = {
   service: "fsx",
   action: "StartMisconfiguredStateRecovery",
+  token: "ClientRequestToken",
   schema: [{ ClientRequestToken: 0, FileSystemId: 0 }, shape53],
 };
 export const TagResource = {
@@ -1366,6 +1403,7 @@ export const UntagResource = {
 export const UpdateClusterPeer = {
   service: "fsx",
   action: "UpdateClusterPeer",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -1379,6 +1417,7 @@ export const UpdateClusterPeer = {
 export const UpdateDataRepositoryAssociation = {
   service: "fsx",
   action: "UpdateDataRepositoryAssociation",
+  token: "ClientRequestToken",
   schema: [
     {
       AssociationId: 0,
@@ -1392,6 +1431,7 @@ export const UpdateDataRepositoryAssociation = {
 export const UpdateFileCache = {
   service: "fsx",
   action: "UpdateFileCache",
+  token: "ClientRequestToken",
   schema: [
     {
       FileCacheId: 0,
@@ -1404,6 +1444,7 @@ export const UpdateFileCache = {
 export const UpdateFileSystem = {
   service: "fsx",
   action: "UpdateFileSystem",
+  token: "ClientRequestToken",
   schema: [
     {
       FileSystemId: 0,
@@ -1468,6 +1509,7 @@ export const UpdateFileSystem = {
 export const UpdateSharedVpcConfiguration = {
   service: "fsx",
   action: "UpdateSharedVpcConfiguration",
+  token: "ClientRequestToken",
   schema: [
     {
       EnableFsxRouteTableUpdatesFromParticipantAccounts: 0,
@@ -1479,6 +1521,7 @@ export const UpdateSharedVpcConfiguration = {
 export const UpdateSnapmirrorPolicy = {
   service: "fsx",
   action: "UpdateSnapmirrorPolicy",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -1494,6 +1537,7 @@ export const UpdateSnapmirrorPolicy = {
 export const UpdateSnapmirrorRelationship = {
   service: "fsx",
   action: "UpdateSnapmirrorRelationship",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -1509,6 +1553,7 @@ export const UpdateSnapmirrorRelationship = {
 export const UpdateSnapshot = {
   service: "fsx",
   action: "UpdateSnapshot",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -1522,11 +1567,13 @@ export const UpdateSnapshot = {
 export const UpdateSnapshotPolicy = {
   service: "fsx",
   action: "UpdateSnapshotPolicy",
+  token: "ClientRequestToken",
   schema: [{ ClientRequestToken: 0, SnapshotPolicyId: 0, Enabled: 2 }, shape63],
 };
 export const UpdateStorageVirtualMachine = {
   service: "fsx",
   action: "UpdateStorageVirtualMachine",
+  token: "ClientRequestToken",
   schema: [
     {
       ActiveDirectoryConfiguration: {
@@ -1543,6 +1590,7 @@ export const UpdateStorageVirtualMachine = {
 export const UpdateStorageVirtualMachinePeer = {
   service: "fsx",
   action: "UpdateStorageVirtualMachinePeer",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,
@@ -1557,6 +1605,7 @@ export const UpdateStorageVirtualMachinePeer = {
 export const UpdateVolume = {
   service: "fsx",
   action: "UpdateVolume",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,

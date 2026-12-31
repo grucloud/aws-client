@@ -201,7 +201,7 @@ export const SearchPlaceIndexForTextCommand = /* @__PURE__ */ createCommand(
 );
 export const StartJobCommand = /* @__PURE__ */ createCommand(
   operations.StartJob,
-  "ClientToken",
+  operations.StartJob.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,

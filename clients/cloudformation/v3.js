@@ -134,14 +134,14 @@ export const CreateStackCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateStackInstancesCommand = /* @__PURE__ */ createCommand(
   operations.CreateStackInstances,
-  "OperationId",
+  operations.CreateStackInstances.token,
 );
 export const CreateStackRefactorCommand = /* @__PURE__ */ createCommand(
   operations.CreateStackRefactor,
 );
 export const CreateStackSetCommand = /* @__PURE__ */ createCommand(
   operations.CreateStackSet,
-  "ClientRequestToken",
+  operations.CreateStackSet.token,
 );
 export const DeactivateOrganizationsAccessCommand =
   /* @__PURE__ */ createCommand(operations.DeactivateOrganizationsAccess);
@@ -159,7 +159,7 @@ export const DeleteStackCommand = /* @__PURE__ */ createCommand(
 );
 export const DeleteStackInstancesCommand = /* @__PURE__ */ createCommand(
   operations.DeleteStackInstances,
-  "OperationId",
+  operations.DeleteStackInstances.token,
 );
 export const DeleteStackSetCommand = /* @__PURE__ */ createCommand(
   operations.DeleteStackSet,
@@ -237,7 +237,7 @@ export const DetectStackResourceDriftCommand = /* @__PURE__ */ createCommand(
 );
 export const DetectStackSetDriftCommand = /* @__PURE__ */ createCommand(
   operations.DetectStackSetDrift,
-  "OperationId",
+  operations.DetectStackSetDrift.token,
 );
 export const EstimateTemplateCostCommand = /* @__PURE__ */ createCommand(
   operations.EstimateTemplateCost,
@@ -268,7 +268,7 @@ export const GetTypePolicyCommand = /* @__PURE__ */ createCommand(
 );
 export const ImportStacksToStackSetCommand = /* @__PURE__ */ createCommand(
   operations.ImportStacksToStackSet,
-  "OperationId",
+  operations.ImportStacksToStackSet.token,
 );
 export const ListChangeSetsCommand = /* @__PURE__ */ createCommand(
   operations.ListChangeSets,
@@ -382,11 +382,11 @@ export const UpdateStackCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateStackInstancesCommand = /* @__PURE__ */ createCommand(
   operations.UpdateStackInstances,
-  "OperationId",
+  operations.UpdateStackInstances.token,
 );
 export const UpdateStackSetCommand = /* @__PURE__ */ createCommand(
   operations.UpdateStackSet,
-  "OperationId",
+  operations.UpdateStackSet.token,
 );
 export const UpdateTerminationProtectionCommand = /* @__PURE__ */ createCommand(
   operations.UpdateTerminationProtection,

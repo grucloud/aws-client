@@ -251,6 +251,7 @@ const shape46 = { ReturnValue: 2 };
 export const AssociateFirewallRuleGroup = {
   service: "route53resolver",
   action: "AssociateFirewallRuleGroup",
+  token: "CreatorRequestId",
   schema: [
     {
       CreatorRequestId: 0,
@@ -315,16 +316,19 @@ export const BatchUpdateFirewallRule = {
 export const CreateFirewallDomainList = {
   service: "route53resolver",
   action: "CreateFirewallDomainList",
+  token: "CreatorRequestId",
   schema: [shape17, shape19],
 };
 export const CreateFirewallRule = {
   service: "route53resolver",
   action: "CreateFirewallRule",
+  token: "CreatorRequestId",
   schema: [shape13, shape20],
 };
 export const CreateFirewallRuleGroup = {
   service: "route53resolver",
   action: "CreateFirewallRuleGroup",
+  token: "CreatorRequestId",
   schema: [shape17, shape21],
 };
 export const CreateOutpostResolver = {
@@ -368,6 +372,7 @@ export const CreateResolverEndpoint = {
 export const CreateResolverQueryLogConfig = {
   service: "route53resolver",
   action: "CreateResolverQueryLogConfig",
+  token: "CreatorRequestId",
   schema: [
     { Name: 0, DestinationArn: 0, CreatorRequestId: 0, Tags: shape1 },
     shape25,

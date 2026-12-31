@@ -156,6 +156,7 @@ export const AddTagsToCertificate = {
 export const CreateAcmeDomainValidation = {
   service: "acm",
   action: "CreateAcmeDomainValidation",
+  token: "IdempotencyToken",
   schema: [
     {
       IdempotencyToken: 0,
@@ -170,6 +171,7 @@ export const CreateAcmeDomainValidation = {
 export const CreateAcmeEndpoint = {
   service: "acm",
   action: "CreateAcmeEndpoint",
+  token: "IdempotencyToken",
   schema: [
     {
       IdempotencyToken: 0,
@@ -185,6 +187,7 @@ export const CreateAcmeEndpoint = {
 export const CreateAcmeExternalAccountBinding = {
   service: "acm",
   action: "CreateAcmeExternalAccountBinding",
+  token: "IdempotencyToken",
   schema: [
     {
       IdempotencyToken: 0,

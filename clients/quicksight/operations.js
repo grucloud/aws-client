@@ -4914,6 +4914,7 @@ export const CreateDlpSetting = {
 export const CreateFlow = {
   service: "quicksight",
   action: "CreateFlow",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/accounts/{AwsAccountId}/flows"],
     input: {
@@ -9263,6 +9264,7 @@ export const UpdateDlpSetting = {
 export const UpdateFlow = {
   service: "quicksight",
   action: "UpdateFlow",
+  token: "ClientToken",
   schema: {
     http: ["PUT", "/accounts/{AwsAccountId}/flows/{FlowId}"],
     input: {

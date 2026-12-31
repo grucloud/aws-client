@@ -92,7 +92,7 @@ export const CreateCodeSecurityScanConfigurationCommand =
   /* @__PURE__ */ createCommand(operations.CreateCodeSecurityScanConfiguration);
 export const CreateConnectorCommand = /* @__PURE__ */ createCommand(
   operations.CreateConnector,
-  "clientToken",
+  operations.CreateConnector.token,
 );
 export const CreateFilterCommand = /* @__PURE__ */ createCommand(
   operations.CreateFilter,
@@ -126,11 +126,11 @@ export const DisassociateMemberCommand = /* @__PURE__ */ createCommand(
 );
 export const EnableCommand = /* @__PURE__ */ createCommand(
   operations.Enable,
-  "clientToken",
+  operations.Enable.token,
 );
 export const EnableDelegatedAdminAccountCommand = /* @__PURE__ */ createCommand(
   operations.EnableDelegatedAdminAccount,
-  "clientToken",
+  operations.EnableDelegatedAdminAccount.token,
 );
 export const GetCisScanReportCommand = /* @__PURE__ */ createCommand(
   operations.GetCisScanReport,
@@ -249,11 +249,11 @@ export const StartCisSessionCommand = /* @__PURE__ */ createCommand(
 );
 export const StartCodeSecurityScanCommand = /* @__PURE__ */ createCommand(
   operations.StartCodeSecurityScan,
-  "clientToken",
+  operations.StartCodeSecurityScan.token,
 );
 export const StartOnDemandScanCommand = /* @__PURE__ */ createCommand(
   operations.StartOnDemandScan,
-  "clientToken",
+  operations.StartOnDemandScan.token,
 );
 export const StopCisSessionCommand = /* @__PURE__ */ createCommand(
   operations.StopCisSession,

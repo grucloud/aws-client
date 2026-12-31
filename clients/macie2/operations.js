@@ -203,6 +203,7 @@ export const BatchUpdateAutomatedDiscoveryAccounts = {
 export const CreateAllowList = {
   service: "macie2",
   action: "CreateAllowList",
+  token: "clientToken",
   schema: {
     http: ["POST", "/allow-lists"],
     input: {
@@ -220,6 +221,7 @@ export const CreateAllowList = {
 export const CreateClassificationJob = {
   service: "macie2",
   action: "CreateClassificationJob",
+  token: "clientToken",
   schema: {
     http: ["POST", "/jobs"],
     input: {
@@ -245,6 +247,7 @@ export const CreateClassificationJob = {
 export const CreateCustomDataIdentifier = {
   service: "macie2",
   action: "CreateCustomDataIdentifier",
+  token: "clientToken",
   schema: {
     http: ["POST", "/custom-data-identifiers"],
     input: {
@@ -266,6 +269,7 @@ export const CreateCustomDataIdentifier = {
 export const CreateFindingsFilter = {
   service: "macie2",
   action: "CreateFindingsFilter",
+  token: "clientToken",
   schema: {
     http: ["POST", "/findingsfilters"],
     input: {
@@ -498,6 +502,7 @@ export const DisassociateMember = {
 export const EnableMacie = {
   service: "macie2",
   action: "EnableMacie",
+  token: "clientToken",
   schema: {
     http: ["POST", "/macie"],
     input: {
@@ -509,6 +514,7 @@ export const EnableMacie = {
 export const EnableOrganizationAdminAccount = {
   service: "macie2",
   action: "EnableOrganizationAdminAccount",
+  token: "clientToken",
   schema: {
     http: ["POST", "/admin"],
     input: { body: { adminAccountId: 0, clientToken: 0 } },
@@ -1203,6 +1209,7 @@ export const PutClassificationExportConfiguration = {
 export const PutFindingsPublicationConfiguration = {
   service: "macie2",
   action: "PutFindingsPublicationConfiguration",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/findings-publication-configuration"],
     input: { body: { clientToken: 0, securityHubConfiguration: shape32 } },
@@ -1321,6 +1328,7 @@ export const UpdateClassificationScope = {
 export const UpdateFindingsFilter = {
   service: "macie2",
   action: "UpdateFindingsFilter",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/findingsfilters/{id}"],
     input: {

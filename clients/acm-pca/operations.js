@@ -149,6 +149,7 @@ export const CreateCertificateAuthorityAuditReport = {
 export const CreateCertificateAuthorityReplica = {
   service: "acm-pca",
   action: "CreateCertificateAuthorityReplica",
+  token: "IdempotencyToken",
   schema: [
     {
       CertificateAuthorityArn: 0,

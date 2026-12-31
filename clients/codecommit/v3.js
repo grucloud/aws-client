@@ -608,7 +608,7 @@ export const CreateCommitCommand = /* @__PURE__ */ createCommand(
 );
 export const CreatePullRequestCommand = /* @__PURE__ */ createCommand(
   operations.CreatePullRequest,
-  "clientRequestToken",
+  operations.CreatePullRequest.token,
 );
 export const CreatePullRequestApprovalRuleCommand =
   /* @__PURE__ */ createCommand(operations.CreatePullRequestApprovalRule);
@@ -748,15 +748,15 @@ export const OverridePullRequestApprovalRulesCommand =
 export const PostCommentForComparedCommitCommand =
   /* @__PURE__ */ createCommand(
     operations.PostCommentForComparedCommit,
-    "clientRequestToken",
+    operations.PostCommentForComparedCommit.token,
   );
 export const PostCommentForPullRequestCommand = /* @__PURE__ */ createCommand(
   operations.PostCommentForPullRequest,
-  "clientRequestToken",
+  operations.PostCommentForPullRequest.token,
 );
 export const PostCommentReplyCommand = /* @__PURE__ */ createCommand(
   operations.PostCommentReply,
-  "clientRequestToken",
+  operations.PostCommentReply.token,
 );
 export const PutCommentReactionCommand = /* @__PURE__ */ createCommand(
   operations.PutCommentReaction,

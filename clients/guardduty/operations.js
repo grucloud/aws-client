@@ -452,6 +452,7 @@ export const ArchiveFindings = {
 export const CreateCustomDetectionRuleAssociation = {
   service: "guardduty",
   action: "CreateCustomDetectionRuleAssociation",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/custom-detection-rule/association"],
     input: {
@@ -468,6 +469,7 @@ export const CreateCustomDetectionRuleAssociation = {
 export const CreateCustomDetectionRuleOrgConfiguration = {
   service: "guardduty",
   action: "CreateCustomDetectionRuleOrgConfiguration",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/custom-detection-rule/org-configuration"],
     input: {
@@ -485,6 +487,7 @@ export const CreateCustomDetectionRuleOrgConfiguration = {
 export const CreateDetector = {
   service: "guardduty",
   action: "CreateDetector",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/detector"],
     input: {
@@ -510,6 +513,7 @@ export const CreateDetector = {
 export const CreateFilter = {
   service: "guardduty",
   action: "CreateFilter",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/detector/{DetectorId}/filter"],
     input: {
@@ -529,6 +533,7 @@ export const CreateFilter = {
 export const CreateIPSet = {
   service: "guardduty",
   action: "CreateIPSet",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/detector/{DetectorId}/ipset"],
     input: shape11,
@@ -538,6 +543,7 @@ export const CreateIPSet = {
 export const CreateInvestigation = {
   service: "guardduty",
   action: "CreateInvestigation",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/detector/{DetectorId}/investigation"],
     input: {
@@ -549,6 +555,7 @@ export const CreateInvestigation = {
 export const CreateMalwareProtectionPlan = {
   service: "guardduty",
   action: "CreateMalwareProtectionPlan",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/malware-protection-plan"],
     input: {
@@ -581,6 +588,7 @@ export const CreateMembers = {
 export const CreatePublishingDestination = {
   service: "guardduty",
   action: "CreatePublishingDestination",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/detector/{DetectorId}/publishingDestination"],
     input: {
@@ -606,6 +614,7 @@ export const CreateSampleFindings = {
 export const CreateThreatEntitySet = {
   service: "guardduty",
   action: "CreateThreatEntitySet",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/detector/{DetectorId}/threatentityset"],
     input: shape19,
@@ -615,6 +624,7 @@ export const CreateThreatEntitySet = {
 export const CreateThreatIntelSet = {
   service: "guardduty",
   action: "CreateThreatIntelSet",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/detector/{DetectorId}/threatintelset"],
     input: shape11,
@@ -624,6 +634,7 @@ export const CreateThreatIntelSet = {
 export const CreateTrustedEntitySet = {
   service: "guardduty",
   action: "CreateTrustedEntitySet",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/detector/{DetectorId}/trustedentityset"],
     input: shape19,
@@ -3005,6 +3016,7 @@ export const SendObjectMalwareScan = {
 export const StartMalwareScan = {
   service: "guardduty",
   action: "StartMalwareScan",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/malware-scan/start"],
     input: {

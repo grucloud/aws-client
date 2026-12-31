@@ -321,6 +321,7 @@ export const SignPayload = {
 export const StartSigningJob = {
   service: "signer",
   action: "StartSigningJob",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/signing-jobs"],
     input: {

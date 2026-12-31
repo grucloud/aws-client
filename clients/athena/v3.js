@@ -61,7 +61,7 @@ export const CreateDataCatalogCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateNamedQueryCommand = /* @__PURE__ */ createCommand(
   operations.CreateNamedQuery,
-  "ClientRequestToken",
+  operations.CreateNamedQuery.token,
 );
 export const CreateNotebookCommand = /* @__PURE__ */ createCommand(
   operations.CreateNotebook,
@@ -75,7 +75,7 @@ export const CreatePresignedNotebookUrlCommand = /* @__PURE__ */ createCommand(
 export const CreateSystemTableConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateSystemTableConfiguration,
-    "ClientRequestToken",
+    operations.CreateSystemTableConfiguration.token,
   );
 export const CreateWorkGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateWorkGroup,
@@ -88,7 +88,7 @@ export const DeleteDataCatalogCommand = /* @__PURE__ */ createCommand(
 );
 export const DeleteNamedQueryCommand = /* @__PURE__ */ createCommand(
   operations.DeleteNamedQuery,
-  "NamedQueryId",
+  operations.DeleteNamedQuery.token,
 );
 export const DeleteNotebookCommand = /* @__PURE__ */ createCommand(
   operations.DeleteNotebook,
@@ -226,7 +226,7 @@ export const StartCalculationExecutionCommand = /* @__PURE__ */ createCommand(
 );
 export const StartQueryExecutionCommand = /* @__PURE__ */ createCommand(
   operations.StartQueryExecution,
-  "ClientRequestToken",
+  operations.StartQueryExecution.token,
 );
 export const StartSessionCommand = /* @__PURE__ */ createCommand(
   operations.StartSession,
@@ -236,7 +236,7 @@ export const StopCalculationExecutionCommand = /* @__PURE__ */ createCommand(
 );
 export const StopQueryExecutionCommand = /* @__PURE__ */ createCommand(
   operations.StopQueryExecution,
-  "QueryExecutionId",
+  operations.StopQueryExecution.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,

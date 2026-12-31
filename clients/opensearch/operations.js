@@ -699,6 +699,7 @@ export const CompareDomainConfiguration = {
 export const CreateApplication = {
   service: "opensearch",
   action: "CreateApplication",
+  token: "clientToken",
   schema: {
     http: ["POST", "/2021-01-01/opensearch/application"],
     input: {

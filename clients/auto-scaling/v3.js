@@ -200,7 +200,7 @@ export const GetPredictiveScalingForecastCommand =
   /* @__PURE__ */ createCommand(operations.GetPredictiveScalingForecast);
 export const LaunchInstancesCommand = /* @__PURE__ */ createCommand(
   operations.LaunchInstances,
-  "ClientToken",
+  operations.LaunchInstances.token,
 );
 export const PutAccountSettingCommand = /* @__PURE__ */ createCommand(
   operations.PutAccountSetting,

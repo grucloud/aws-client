@@ -1615,6 +1615,7 @@ export const CancelJob = {
 export const CreateJob = {
   service: "mediaconvert",
   action: "CreateJob",
+  token: "ClientRequestToken",
   schema: {
     http: ["POST", "/2017-08-29/jobs"],
     input: {

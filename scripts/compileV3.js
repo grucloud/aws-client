@@ -15,7 +15,6 @@ import {
   pipe,
   prepend,
   switchCase,
-  unless,
   join,
 } from "riocuru";
 
@@ -25,8 +24,11 @@ const exceptionBinding = (name) =>
 // The second argument, for the operations with an idempotency token
 const tokenArgument = (tokens) =>
   pipe(
-    (action) => tokens[action] ?? "",
-    unless(isEmpty, pipe(JSON.stringify, prepend(", "))),
+    switchCase(
+      (action) => Object.hasOwn(tokens, action),
+      (action) => `, operations.${action}.token`,
+      "",
+    ),
   );
 
 const commandBinding = (tokens) =>

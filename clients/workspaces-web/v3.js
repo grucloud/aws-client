@@ -64,45 +64,45 @@ export const AssociateUserSettingsCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateBrowserSettingsCommand = /* @__PURE__ */ createCommand(
   operations.CreateBrowserSettings,
-  "clientToken",
+  operations.CreateBrowserSettings.token,
 );
 export const CreateDataProtectionSettingsCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateDataProtectionSettings,
-    "clientToken",
+    operations.CreateDataProtectionSettings.token,
   );
 export const CreateIdentityProviderCommand = /* @__PURE__ */ createCommand(
   operations.CreateIdentityProvider,
-  "clientToken",
+  operations.CreateIdentityProvider.token,
 );
 export const CreateIpAccessSettingsCommand = /* @__PURE__ */ createCommand(
   operations.CreateIpAccessSettings,
-  "clientToken",
+  operations.CreateIpAccessSettings.token,
 );
 export const CreateNetworkSettingsCommand = /* @__PURE__ */ createCommand(
   operations.CreateNetworkSettings,
-  "clientToken",
+  operations.CreateNetworkSettings.token,
 );
 export const CreatePortalCommand = /* @__PURE__ */ createCommand(
   operations.CreatePortal,
-  "clientToken",
+  operations.CreatePortal.token,
 );
 export const CreateSessionLoggerCommand = /* @__PURE__ */ createCommand(
   operations.CreateSessionLogger,
-  "clientToken",
+  operations.CreateSessionLogger.token,
 );
 export const CreateTrustStoreCommand = /* @__PURE__ */ createCommand(
   operations.CreateTrustStore,
-  "clientToken",
+  operations.CreateTrustStore.token,
 );
 export const CreateUserAccessLoggingSettingsCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateUserAccessLoggingSettings,
-    "clientToken",
+    operations.CreateUserAccessLoggingSettings.token,
   );
 export const CreateUserSettingsCommand = /* @__PURE__ */ createCommand(
   operations.CreateUserSettings,
-  "clientToken",
+  operations.CreateUserSettings.token,
 );
 export const DeleteBrowserSettingsCommand = /* @__PURE__ */ createCommand(
   operations.DeleteBrowserSettings,
@@ -235,31 +235,31 @@ export const ListUserSettingsCommand = /* @__PURE__ */ createCommand(
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,
-  "clientToken",
+  operations.TagResource.token,
 );
 export const UntagResourceCommand = /* @__PURE__ */ createCommand(
   operations.UntagResource,
 );
 export const UpdateBrowserSettingsCommand = /* @__PURE__ */ createCommand(
   operations.UpdateBrowserSettings,
-  "clientToken",
+  operations.UpdateBrowserSettings.token,
 );
 export const UpdateDataProtectionSettingsCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateDataProtectionSettings,
-    "clientToken",
+    operations.UpdateDataProtectionSettings.token,
   );
 export const UpdateIdentityProviderCommand = /* @__PURE__ */ createCommand(
   operations.UpdateIdentityProvider,
-  "clientToken",
+  operations.UpdateIdentityProvider.token,
 );
 export const UpdateIpAccessSettingsCommand = /* @__PURE__ */ createCommand(
   operations.UpdateIpAccessSettings,
-  "clientToken",
+  operations.UpdateIpAccessSettings.token,
 );
 export const UpdateNetworkSettingsCommand = /* @__PURE__ */ createCommand(
   operations.UpdateNetworkSettings,
-  "clientToken",
+  operations.UpdateNetworkSettings.token,
 );
 export const UpdatePortalCommand = /* @__PURE__ */ createCommand(
   operations.UpdatePortal,
@@ -269,16 +269,16 @@ export const UpdateSessionLoggerCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateTrustStoreCommand = /* @__PURE__ */ createCommand(
   operations.UpdateTrustStore,
-  "clientToken",
+  operations.UpdateTrustStore.token,
 );
 export const UpdateUserAccessLoggingSettingsCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateUserAccessLoggingSettings,
-    "clientToken",
+    operations.UpdateUserAccessLoggingSettings.token,
   );
 export const UpdateUserSettingsCommand = /* @__PURE__ */ createCommand(
   operations.UpdateUserSettings,
-  "clientToken",
+  operations.UpdateUserSettings.token,
 );
 export const WorkSpacesWeb = /* @__PURE__ */ createAggregate(service, [
   AssociateBrowserSettingsCommand,

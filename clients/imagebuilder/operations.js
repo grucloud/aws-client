@@ -344,6 +344,7 @@ const shape60 = { body: { tags: shape4 } };
 export const CancelImageCreation = {
   service: "imagebuilder",
   action: "CancelImageCreation",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CancelImageCreation"],
     input: shape1,
@@ -353,6 +354,7 @@ export const CancelImageCreation = {
 export const CancelLifecycleExecution = {
   service: "imagebuilder",
   action: "CancelLifecycleExecution",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CancelLifecycleExecution"],
     input: { body: { lifecycleExecutionId: 0, clientToken: 0 } },
@@ -362,6 +364,7 @@ export const CancelLifecycleExecution = {
 export const CreateComponent = {
   service: "imagebuilder",
   action: "CreateComponent",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CreateComponent"],
     input: {
@@ -393,6 +396,7 @@ export const CreateComponent = {
 export const CreateContainerRecipe = {
   service: "imagebuilder",
   action: "CreateContainerRecipe",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CreateContainerRecipe"],
     input: {
@@ -429,6 +433,7 @@ export const CreateContainerRecipe = {
 export const CreateDistributionConfiguration = {
   service: "imagebuilder",
   action: "CreateDistributionConfiguration",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CreateDistributionConfiguration"],
     input: {
@@ -447,6 +452,7 @@ export const CreateDistributionConfiguration = {
 export const CreateImage = {
   service: "imagebuilder",
   action: "CreateImage",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CreateImage"],
     input: {
@@ -478,6 +484,7 @@ export const CreateImage = {
 export const CreateImagePipeline = {
   service: "imagebuilder",
   action: "CreateImagePipeline",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CreateImagePipeline"],
     input: {
@@ -508,6 +515,7 @@ export const CreateImagePipeline = {
 export const CreateImageRecipe = {
   service: "imagebuilder",
   action: "CreateImageRecipe",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CreateImageRecipe"],
     input: {
@@ -540,6 +548,7 @@ export const CreateImageRecipe = {
 export const CreateInfrastructureConfiguration = {
   service: "imagebuilder",
   action: "CreateInfrastructureConfiguration",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CreateInfrastructureConfiguration"],
     input: {
@@ -570,6 +579,7 @@ export const CreateInfrastructureConfiguration = {
 export const CreateLifecyclePolicy = {
   service: "imagebuilder",
   action: "CreateLifecyclePolicy",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CreateLifecyclePolicy"],
     input: {
@@ -592,6 +602,7 @@ export const CreateLifecyclePolicy = {
 export const CreateWorkflow = {
   service: "imagebuilder",
   action: "CreateWorkflow",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/CreateWorkflow"],
     input: {
@@ -702,6 +713,7 @@ export const DeleteWorkflow = {
 export const DistributeImage = {
   service: "imagebuilder",
   action: "DistributeImage",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/DistributeImage"],
     input: {
@@ -1020,6 +1032,7 @@ export const GetWorkflowStepExecution = {
 export const ImportComponent = {
   service: "imagebuilder",
   action: "ImportComponent",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/ImportComponent"],
     input: {
@@ -1046,6 +1059,7 @@ export const ImportComponent = {
 export const ImportDiskImage = {
   service: "imagebuilder",
   action: "ImportDiskImage",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/ImportDiskImage"],
     input: {
@@ -1071,6 +1085,7 @@ export const ImportDiskImage = {
 export const ImportVmImage = {
   service: "imagebuilder",
   action: "ImportVmImage",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/ImportVmImage"],
     input: {
@@ -1705,11 +1720,13 @@ export const PutImageRecipePolicy = {
 export const RetryImage = {
   service: "imagebuilder",
   action: "RetryImage",
+  token: "clientToken",
   schema: { http: ["PUT", "/RetryImage"], input: shape1, output: shape41 },
 };
 export const SendWorkflowStepAction = {
   service: "imagebuilder",
   action: "SendWorkflowStepAction",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/SendWorkflowStepAction"],
     input: {
@@ -1729,6 +1746,7 @@ export const SendWorkflowStepAction = {
 export const StartImagePipelineExecution = {
   service: "imagebuilder",
   action: "StartImagePipelineExecution",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/StartImagePipelineExecution"],
     input: { body: { imagePipelineArn: 0, clientToken: 0, tags: shape4 } },
@@ -1738,6 +1756,7 @@ export const StartImagePipelineExecution = {
 export const StartResourceStateUpdate = {
   service: "imagebuilder",
   action: "StartResourceStateUpdate",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/StartResourceStateUpdate"],
     input: {
@@ -1771,6 +1790,7 @@ export const UntagResource = {
 export const UpdateDistributionConfiguration = {
   service: "imagebuilder",
   action: "UpdateDistributionConfiguration",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/UpdateDistributionConfiguration"],
     input: {
@@ -1787,6 +1807,7 @@ export const UpdateDistributionConfiguration = {
 export const UpdateImagePipeline = {
   service: "imagebuilder",
   action: "UpdateImagePipeline",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/UpdateImagePipeline"],
     input: {
@@ -1815,6 +1836,7 @@ export const UpdateImagePipeline = {
 export const UpdateInfrastructureConfiguration = {
   service: "imagebuilder",
   action: "UpdateInfrastructureConfiguration",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/UpdateInfrastructureConfiguration"],
     input: {
@@ -1843,6 +1865,7 @@ export const UpdateInfrastructureConfiguration = {
 export const UpdateLifecyclePolicy = {
   service: "imagebuilder",
   action: "UpdateLifecyclePolicy",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/UpdateLifecyclePolicy"],
     input: {

@@ -56,6 +56,7 @@ export const BatchGetView = {
 export const CreateIndex = {
   service: "resource-explorer-2",
   action: "CreateIndex",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/CreateIndex"],
     input: { body: { ClientToken: 0, Tags: shape4 } },
@@ -74,6 +75,7 @@ export const CreateResourceExplorerSetup = {
 export const CreateView = {
   service: "resource-explorer-2",
   action: "CreateView",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/CreateView"],
     input: {

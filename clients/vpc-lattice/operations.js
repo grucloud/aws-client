@@ -147,6 +147,7 @@ export const BatchUpdateRule = {
 export const CreateAccessLogSubscription = {
   service: "vpc-lattice",
   action: "CreateAccessLogSubscription",
+  token: "clientToken",
   schema: {
     http: ["POST", "/accesslogsubscriptions"],
     input: {
@@ -173,6 +174,7 @@ export const CreateAccessLogSubscription = {
 export const CreateListener = {
   service: "vpc-lattice",
   action: "CreateListener",
+  token: "clientToken",
   schema: {
     http: ["POST", "/services/{serviceIdentifier}/listeners"],
     input: {
@@ -191,6 +193,7 @@ export const CreateListener = {
 export const CreateResourceConfiguration = {
   service: "vpc-lattice",
   action: "CreateResourceConfiguration",
+  token: "clientToken",
   schema: {
     http: ["POST", "/resourceconfigurations"],
     input: {
@@ -236,6 +239,7 @@ export const CreateResourceConfiguration = {
 export const CreateResourceGateway = {
   service: "vpc-lattice",
   action: "CreateResourceGateway",
+  token: "clientToken",
   schema: {
     http: ["POST", "/resourcegateways"],
     input: {
@@ -270,6 +274,7 @@ export const CreateResourceGateway = {
 export const CreateRule = {
   service: "vpc-lattice",
   action: "CreateRule",
+  token: "clientToken",
   schema: {
     http: [
       "POST",
@@ -300,6 +305,7 @@ export const CreateRule = {
 export const CreateService = {
   service: "vpc-lattice",
   action: "CreateService",
+  token: "clientToken",
   schema: {
     http: ["POST", "/services"],
     input: {
@@ -333,6 +339,7 @@ export const CreateService = {
 export const CreateServiceNetwork = {
   service: "vpc-lattice",
   action: "CreateServiceNetwork",
+  token: "clientToken",
   schema: {
     http: ["POST", "/servicenetworks"],
     input: {
@@ -358,6 +365,7 @@ export const CreateServiceNetwork = {
 export const CreateServiceNetworkResourceAssociation = {
   service: "vpc-lattice",
   action: "CreateServiceNetworkResourceAssociation",
+  token: "clientToken",
   schema: {
     http: ["POST", "/servicenetworkresourceassociations"],
     input: {
@@ -377,6 +385,7 @@ export const CreateServiceNetworkResourceAssociation = {
 export const CreateServiceNetworkServiceAssociation = {
   service: "vpc-lattice",
   action: "CreateServiceNetworkServiceAssociation",
+  token: "clientToken",
   schema: {
     http: ["POST", "/servicenetworkserviceassociations"],
     input: {
@@ -402,6 +411,7 @@ export const CreateServiceNetworkServiceAssociation = {
 export const CreateServiceNetworkVpcAssociation = {
   service: "vpc-lattice",
   action: "CreateServiceNetworkVpcAssociation",
+  token: "clientToken",
   schema: {
     http: ["POST", "/servicenetworkvpcassociations"],
     input: {
@@ -431,6 +441,7 @@ export const CreateServiceNetworkVpcAssociation = {
 export const CreateTargetGroup = {
   service: "vpc-lattice",
   action: "CreateTargetGroup",
+  token: "clientToken",
   schema: {
     http: ["POST", "/targetgroups"],
     input: {
@@ -1370,6 +1381,7 @@ export const RegisterTargets = {
 export const StartDomainVerification = {
   service: "vpc-lattice",
   action: "StartDomainVerification",
+  token: "clientToken",
   schema: {
     http: ["POST", "/domainverifications"],
     input: { body: { clientToken: 0, domainName: 0, tags: shape4 } },

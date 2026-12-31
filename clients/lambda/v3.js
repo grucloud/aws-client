@@ -198,7 +198,7 @@ export const CancelDurableExecutionJobCommand = /* @__PURE__ */ createCommand(
 );
 export const CheckpointDurableExecutionCommand = /* @__PURE__ */ createCommand(
   operations.CheckpointDurableExecution,
-  "ClientToken",
+  operations.CheckpointDurableExecution.token,
 );
 export const CreateAliasCommand = /* @__PURE__ */ createCommand(
   operations.CreateAlias,
@@ -386,7 +386,7 @@ export const ListVersionsByFunctionCommand = /* @__PURE__ */ createCommand(
 );
 export const PauseDurableExecutionCommand = /* @__PURE__ */ createCommand(
   operations.PauseDurableExecution,
-  "ClientToken",
+  operations.PauseDurableExecution.token,
 );
 export const PublishLayerVersionCommand = /* @__PURE__ */ createCommand(
   operations.PublishLayerVersion,
@@ -422,7 +422,7 @@ export const RemovePermissionCommand = /* @__PURE__ */ createCommand(
 );
 export const ResumeDurableExecutionCommand = /* @__PURE__ */ createCommand(
   operations.ResumeDurableExecution,
-  "ClientToken",
+  operations.ResumeDurableExecution.token,
 );
 export const SendDurableExecutionCallbackFailureCommand =
   /* @__PURE__ */ createCommand(operations.SendDurableExecutionCallbackFailure);

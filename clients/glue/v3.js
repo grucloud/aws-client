@@ -160,7 +160,7 @@ export const VersionMismatchException =
   service.exceptions.VersionMismatchException;
 export const AssociateGlossaryTermsCommand = /* @__PURE__ */ createCommand(
   operations.AssociateGlossaryTerms,
-  "ClientToken",
+  operations.AssociateGlossaryTerms.token,
 );
 export const BatchCreatePartitionCommand = /* @__PURE__ */ createCommand(
   operations.BatchCreatePartition,
@@ -267,7 +267,7 @@ export const CreateCustomEntityTypeCommand = /* @__PURE__ */ createCommand(
 export const CreateDataQualityEvaluationConfigCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateDataQualityEvaluationConfig,
-    "ClientToken",
+    operations.CreateDataQualityEvaluationConfig.token,
   );
 export const CreateDataQualityRulesetCommand = /* @__PURE__ */ createCommand(
   operations.CreateDataQualityRuleset,
@@ -280,11 +280,11 @@ export const CreateDevEndpointCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateGlossaryCommand = /* @__PURE__ */ createCommand(
   operations.CreateGlossary,
-  "ClientToken",
+  operations.CreateGlossary.token,
 );
 export const CreateGlossaryTermCommand = /* @__PURE__ */ createCommand(
   operations.CreateGlossaryTerm,
-  "ClientToken",
+  operations.CreateGlossaryTerm.token,
 );
 export const CreateGlueIdentityCenterConfigurationCommand =
   /* @__PURE__ */ createCommand(
@@ -471,7 +471,7 @@ export const DescribeIntegrationsCommand = /* @__PURE__ */ createCommand(
 );
 export const DisassociateGlossaryTermsCommand = /* @__PURE__ */ createCommand(
   operations.DisassociateGlossaryTerms,
-  "ClientToken",
+  operations.DisassociateGlossaryTerms.token,
 );
 export const GetAssetCommand = /* @__PURE__ */ createCommand(
   operations.GetAsset,
@@ -849,15 +849,15 @@ export const PostLineageEventCommand = /* @__PURE__ */ createCommand(
 );
 export const PublishDataQualityResultV2Command = /* @__PURE__ */ createCommand(
   operations.PublishDataQualityResultV2,
-  "ClientToken",
+  operations.PublishDataQualityResultV2.token,
 );
 export const PutAssetCommand = /* @__PURE__ */ createCommand(
   operations.PutAsset,
-  "ClientToken",
+  operations.PutAsset.token,
 );
 export const PutAttachmentCommand = /* @__PURE__ */ createCommand(
   operations.PutAttachment,
-  "ClientToken",
+  operations.PutAttachment.token,
 );
 export const PutCatalogDiscoveryCommand = /* @__PURE__ */ createCommand(
   operations.PutCatalogDiscovery,
@@ -867,13 +867,13 @@ export const PutDataCatalogEncryptionSettingsCommand =
 export const PutDataCatalogExportConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.PutDataCatalogExportConfiguration,
-    "ClientToken",
+    operations.PutDataCatalogExportConfiguration.token,
   );
 export const PutDataQualityProfileAnnotationCommand =
   /* @__PURE__ */ createCommand(operations.PutDataQualityProfileAnnotation);
 export const PutFormTypeCommand = /* @__PURE__ */ createCommand(
   operations.PutFormType,
-  "ClientToken",
+  operations.PutFormType.token,
 );
 export const PutResourcePolicyCommand = /* @__PURE__ */ createCommand(
   operations.PutResourcePolicy,
@@ -995,7 +995,7 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateAssetCommand = /* @__PURE__ */ createCommand(
   operations.UpdateAsset,
-  "ClientToken",
+  operations.UpdateAsset.token,
 );
 export const UpdateBlueprintCommand = /* @__PURE__ */ createCommand(
   operations.UpdateBlueprint,
@@ -1034,11 +1034,11 @@ export const UpdateDevEndpointCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateGlossaryCommand = /* @__PURE__ */ createCommand(
   operations.UpdateGlossary,
-  "ClientToken",
+  operations.UpdateGlossary.token,
 );
 export const UpdateGlossaryTermCommand = /* @__PURE__ */ createCommand(
   operations.UpdateGlossaryTerm,
-  "ClientToken",
+  operations.UpdateGlossaryTerm.token,
 );
 export const UpdateGlueIdentityCenterConfigurationCommand =
   /* @__PURE__ */ createCommand(

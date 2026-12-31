@@ -27,6 +27,7 @@ const shape14 = { body: { tags: shape4 } };
 export const CreateApplication = {
   service: "appintegrations",
   action: "CreateApplication",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/applications"],
     input: {
@@ -54,6 +55,7 @@ export const CreateApplication = {
 export const CreateDataIntegration = {
   service: "appintegrations",
   action: "CreateDataIntegration",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/dataIntegrations"],
     input: {
@@ -89,6 +91,7 @@ export const CreateDataIntegration = {
 export const CreateDataIntegrationAssociation = {
   service: "appintegrations",
   action: "CreateDataIntegrationAssociation",
+  token: "ClientToken",
   schema: {
     http: [
       "POST",
@@ -112,6 +115,7 @@ export const CreateDataIntegrationAssociation = {
 export const CreateEventIntegration = {
   service: "appintegrations",
   action: "CreateEventIntegration",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/eventIntegrations"],
     input: {

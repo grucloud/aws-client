@@ -74,35 +74,35 @@ export const ClearQuerySuggestionsCommand = /* @__PURE__ */ createCommand(
 export const CreateAccessControlConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateAccessControlConfiguration,
-    "ClientToken",
+    operations.CreateAccessControlConfiguration.token,
   );
 export const CreateDataSourceCommand = /* @__PURE__ */ createCommand(
   operations.CreateDataSource,
-  "ClientToken",
+  operations.CreateDataSource.token,
 );
 export const CreateExperienceCommand = /* @__PURE__ */ createCommand(
   operations.CreateExperience,
-  "ClientToken",
+  operations.CreateExperience.token,
 );
 export const CreateFaqCommand = /* @__PURE__ */ createCommand(
   operations.CreateFaq,
-  "ClientToken",
+  operations.CreateFaq.token,
 );
 export const CreateFeaturedResultsSetCommand = /* @__PURE__ */ createCommand(
   operations.CreateFeaturedResultsSet,
 );
 export const CreateIndexCommand = /* @__PURE__ */ createCommand(
   operations.CreateIndex,
-  "ClientToken",
+  operations.CreateIndex.token,
 );
 export const CreateQuerySuggestionsBlockListCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateQuerySuggestionsBlockList,
-    "ClientToken",
+    operations.CreateQuerySuggestionsBlockList.token,
   );
 export const CreateThesaurusCommand = /* @__PURE__ */ createCommand(
   operations.CreateThesaurus,
-  "ClientToken",
+  operations.CreateThesaurus.token,
 );
 export const DeleteAccessControlConfigurationCommand =
   /* @__PURE__ */ createCommand(operations.DeleteAccessControlConfiguration);

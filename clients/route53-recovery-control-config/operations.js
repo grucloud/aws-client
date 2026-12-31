@@ -57,6 +57,7 @@ const shape14 = { Name: 0, SafetyRuleArn: 0, WaitPeriodMs: 1 };
 export const CreateCluster = {
   service: "route53-recovery-control-config",
   action: "CreateCluster",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/cluster"],
     input: {
@@ -68,6 +69,7 @@ export const CreateCluster = {
 export const CreateControlPanel = {
   service: "route53-recovery-control-config",
   action: "CreateControlPanel",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/controlpanel"],
     input: {
@@ -84,6 +86,7 @@ export const CreateControlPanel = {
 export const CreateRoutingControl = {
   service: "route53-recovery-control-config",
   action: "CreateRoutingControl",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/routingcontrol"],
     input: {
@@ -100,6 +103,7 @@ export const CreateRoutingControl = {
 export const CreateSafetyRule = {
   service: "route53-recovery-control-config",
   action: "CreateSafetyRule",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/safetyrule"],
     input: {

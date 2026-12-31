@@ -125,7 +125,7 @@ export const SubmitJobCommand = /* @__PURE__ */ createCommand(
 );
 export const SubmitServiceJobCommand = /* @__PURE__ */ createCommand(
   operations.SubmitServiceJob,
-  "clientToken",
+  operations.SubmitServiceJob.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,
@@ -150,7 +150,7 @@ export const UpdateComputeEnvironmentCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateConsumableResourceCommand = /* @__PURE__ */ createCommand(
   operations.UpdateConsumableResource,
-  "clientToken",
+  operations.UpdateConsumableResource.token,
 );
 export const UpdateJobQueueCommand = /* @__PURE__ */ createCommand(
   operations.UpdateJobQueue,

@@ -67,6 +67,7 @@ const shape24 = { body: { tags: shape7 } };
 export const CreateAlertManagerDefinition = {
   service: "amp",
   action: "CreateAlertManagerDefinition",
+  token: "clientToken",
   schema: {
     http: ["POST", "/workspaces/{workspaceId}/alertmanager/definition"],
     input: shape1,
@@ -76,6 +77,7 @@ export const CreateAlertManagerDefinition = {
 export const CreateAnomalyDetector = {
   service: "amp",
   action: "CreateAnomalyDetector",
+  token: "clientToken",
   schema: {
     http: ["POST", "/workspaces/{workspaceId}/anomalydetectors"],
     input: {
@@ -95,6 +97,7 @@ export const CreateAnomalyDetector = {
 export const CreateLoggingConfiguration = {
   service: "amp",
   action: "CreateLoggingConfiguration",
+  token: "clientToken",
   schema: {
     http: ["POST", "/workspaces/{workspaceId}/logging"],
     input: shape9,
@@ -104,6 +107,7 @@ export const CreateLoggingConfiguration = {
 export const CreateQueryLoggingConfiguration = {
   service: "amp",
   action: "CreateQueryLoggingConfiguration",
+  token: "clientToken",
   schema: {
     http: ["POST", "/workspaces/{workspaceId}/logging/query"],
     input: shape12,
@@ -113,6 +117,7 @@ export const CreateQueryLoggingConfiguration = {
 export const CreateRuleGroupsNamespace = {
   service: "amp",
   action: "CreateRuleGroupsNamespace",
+  token: "clientToken",
   schema: {
     http: ["POST", "/workspaces/{workspaceId}/rulegroupsnamespaces"],
     input: { body: { name: 0, data: 4, clientToken: 0, tags: shape7 } },
@@ -122,6 +127,7 @@ export const CreateRuleGroupsNamespace = {
 export const CreateScraper = {
   service: "amp",
   action: "CreateScraper",
+  token: "clientToken",
   schema: {
     http: ["POST", "/scrapers"],
     input: {
@@ -142,6 +148,7 @@ export const CreateScraper = {
 export const CreateWorkspace = {
   service: "amp",
   action: "CreateWorkspace",
+  token: "clientToken",
   schema: {
     http: ["POST", "/workspaces"],
     input: { body: { alias: 0, clientToken: 0, tags: shape7, kmsKeyArn: 0 } },
@@ -159,6 +166,7 @@ export const CreateWorkspace = {
 export const DeleteAlertManagerDefinition = {
   service: "amp",
   action: "DeleteAlertManagerDefinition",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/workspaces/{workspaceId}/alertmanager/definition"],
     input: shape20,
@@ -168,6 +176,7 @@ export const DeleteAlertManagerDefinition = {
 export const DeleteAnomalyDetector = {
   service: "amp",
   action: "DeleteAnomalyDetector",
+  token: "clientToken",
   schema: {
     http: [
       "DELETE",
@@ -180,6 +189,7 @@ export const DeleteAnomalyDetector = {
 export const DeleteLoggingConfiguration = {
   service: "amp",
   action: "DeleteLoggingConfiguration",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/workspaces/{workspaceId}/logging"],
     input: shape20,
@@ -189,6 +199,7 @@ export const DeleteLoggingConfiguration = {
 export const DeleteQueryLoggingConfiguration = {
   service: "amp",
   action: "DeleteQueryLoggingConfiguration",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/workspaces/{workspaceId}/logging/query"],
     input: shape20,
@@ -198,6 +209,7 @@ export const DeleteQueryLoggingConfiguration = {
 export const DeleteResourcePolicy = {
   service: "amp",
   action: "DeleteResourcePolicy",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/workspaces/{workspaceId}/policy"],
     input: { query: { clientToken: 0, revisionId: 0 } },
@@ -207,6 +219,7 @@ export const DeleteResourcePolicy = {
 export const DeleteRuleGroupsNamespace = {
   service: "amp",
   action: "DeleteRuleGroupsNamespace",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/workspaces/{workspaceId}/rulegroupsnamespaces/{name}"],
     input: shape20,
@@ -216,6 +229,7 @@ export const DeleteRuleGroupsNamespace = {
 export const DeleteScraper = {
   service: "amp",
   action: "DeleteScraper",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/scrapers/{scraperId}"],
     input: shape20,
@@ -225,6 +239,7 @@ export const DeleteScraper = {
 export const DeleteScraperLoggingConfiguration = {
   service: "amp",
   action: "DeleteScraperLoggingConfiguration",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/scrapers/{scraperId}/logging-configuration"],
     input: shape20,
@@ -234,6 +249,7 @@ export const DeleteScraperLoggingConfiguration = {
 export const DeleteWorkspace = {
   service: "amp",
   action: "DeleteWorkspace",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/workspaces/{workspaceId}"],
     input: shape20,
@@ -558,6 +574,7 @@ export const ListWorkspaces = {
 export const PutAlertManagerDefinition = {
   service: "amp",
   action: "PutAlertManagerDefinition",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/workspaces/{workspaceId}/alertmanager/definition"],
     input: shape1,
@@ -567,6 +584,7 @@ export const PutAlertManagerDefinition = {
 export const PutAnomalyDetector = {
   service: "amp",
   action: "PutAnomalyDetector",
+  token: "clientToken",
   schema: {
     http: [
       "PUT",
@@ -587,6 +605,7 @@ export const PutAnomalyDetector = {
 export const PutResourcePolicy = {
   service: "amp",
   action: "PutResourcePolicy",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/workspaces/{workspaceId}/policy"],
     input: { body: { policyDocument: 0, clientToken: 0, revisionId: 0 } },
@@ -596,6 +615,7 @@ export const PutResourcePolicy = {
 export const PutRuleGroupsNamespace = {
   service: "amp",
   action: "PutRuleGroupsNamespace",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/workspaces/{workspaceId}/rulegroupsnamespaces/{name}"],
     input: shape1,
@@ -619,6 +639,7 @@ export const UntagResource = {
 export const UpdateLoggingConfiguration = {
   service: "amp",
   action: "UpdateLoggingConfiguration",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/workspaces/{workspaceId}/logging"],
     input: shape9,
@@ -628,6 +649,7 @@ export const UpdateLoggingConfiguration = {
 export const UpdateQueryLoggingConfiguration = {
   service: "amp",
   action: "UpdateQueryLoggingConfiguration",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/workspaces/{workspaceId}/logging/query"],
     input: shape12,
@@ -637,6 +659,7 @@ export const UpdateQueryLoggingConfiguration = {
 export const UpdateScraper = {
   service: "amp",
   action: "UpdateScraper",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/scrapers/{scraperId}"],
     input: {
@@ -666,6 +689,7 @@ export const UpdateScraperLoggingConfiguration = {
 export const UpdateWorkspaceAlias = {
   service: "amp",
   action: "UpdateWorkspaceAlias",
+  token: "clientToken",
   schema: {
     http: ["POST", "/workspaces/{workspaceId}/alias"],
     input: { body: { alias: 0, clientToken: 0 } },
@@ -675,6 +699,7 @@ export const UpdateWorkspaceAlias = {
 export const UpdateWorkspaceConfiguration = {
   service: "amp",
   action: "UpdateWorkspaceConfiguration",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/workspaces/{workspaceId}/configuration"],
     input: {

@@ -443,6 +443,7 @@ export const CancelFlowExecutions = {
 export const CreateConnectorProfile = {
   service: "appflow",
   action: "CreateConnectorProfile",
+  token: "clientToken",
   schema: {
     http: ["POST", "/create-connector-profile"],
     input: {
@@ -462,6 +463,7 @@ export const CreateConnectorProfile = {
 export const CreateFlow = {
   service: "appflow",
   action: "CreateFlow",
+  token: "clientToken",
   schema: {
     http: ["POST", "/create-flow"],
     input: {
@@ -756,6 +758,7 @@ export const ListTagsForResource = {
 export const RegisterConnector = {
   service: "appflow",
   action: "RegisterConnector",
+  token: "clientToken",
   schema: {
     http: ["POST", "/register-connector"],
     input: {
@@ -790,6 +793,7 @@ export const ResetConnectorMetadataCache = {
 export const StartFlow = {
   service: "appflow",
   action: "StartFlow",
+  token: "clientToken",
   schema: {
     http: ["POST", "/start-flow"],
     input: { body: { flowName: 0, clientToken: 0 } },
@@ -827,6 +831,7 @@ export const UntagResource = {
 export const UpdateConnectorProfile = {
   service: "appflow",
   action: "UpdateConnectorProfile",
+  token: "clientToken",
   schema: {
     http: ["POST", "/update-connector-profile"],
     input: {
@@ -843,6 +848,7 @@ export const UpdateConnectorProfile = {
 export const UpdateConnectorRegistration = {
   service: "appflow",
   action: "UpdateConnectorRegistration",
+  token: "clientToken",
   schema: {
     http: ["POST", "/update-connector-registration"],
     input: {
@@ -859,6 +865,7 @@ export const UpdateConnectorRegistration = {
 export const UpdateFlow = {
   service: "appflow",
   action: "UpdateFlow",
+  token: "clientToken",
   schema: {
     http: ["POST", "/update-flow"],
     input: {

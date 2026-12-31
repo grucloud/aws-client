@@ -53,81 +53,81 @@ export const BatchGetVpcEndpointCommand = /* @__PURE__ */ createCommand(
 );
 export const CancelIngestionJobCommand = /* @__PURE__ */ createCommand(
   operations.CancelIngestionJob,
-  "clientToken",
+  operations.CancelIngestionJob.token,
 );
 export const CreateAccessPolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreateAccessPolicy,
-  "clientToken",
+  operations.CreateAccessPolicy.token,
 );
 export const CreateCollectionCommand = /* @__PURE__ */ createCommand(
   operations.CreateCollection,
-  "clientToken",
+  operations.CreateCollection.token,
 );
 export const CreateCollectionGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateCollectionGroup,
-  "clientToken",
+  operations.CreateCollectionGroup.token,
 );
 export const CreateIndexCommand = /* @__PURE__ */ createCommand(
   operations.CreateIndex,
 );
 export const CreateIngestionJobCommand = /* @__PURE__ */ createCommand(
   operations.CreateIngestionJob,
-  "clientToken",
+  operations.CreateIngestionJob.token,
 );
 export const CreateIngestionStreamCommand = /* @__PURE__ */ createCommand(
   operations.CreateIngestionStream,
-  "clientToken",
+  operations.CreateIngestionStream.token,
 );
 export const CreateLifecyclePolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreateLifecyclePolicy,
-  "clientToken",
+  operations.CreateLifecyclePolicy.token,
 );
 export const CreateSecurityConfigCommand = /* @__PURE__ */ createCommand(
   operations.CreateSecurityConfig,
-  "clientToken",
+  operations.CreateSecurityConfig.token,
 );
 export const CreateSecurityPolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreateSecurityPolicy,
-  "clientToken",
+  operations.CreateSecurityPolicy.token,
 );
 export const CreateVpcEndpointCommand = /* @__PURE__ */ createCommand(
   operations.CreateVpcEndpoint,
-  "clientToken",
+  operations.CreateVpcEndpoint.token,
 );
 export const DeleteAccessPolicyCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAccessPolicy,
-  "clientToken",
+  operations.DeleteAccessPolicy.token,
 );
 export const DeleteCollectionCommand = /* @__PURE__ */ createCommand(
   operations.DeleteCollection,
-  "clientToken",
+  operations.DeleteCollection.token,
 );
 export const DeleteCollectionGroupCommand = /* @__PURE__ */ createCommand(
   operations.DeleteCollectionGroup,
-  "clientToken",
+  operations.DeleteCollectionGroup.token,
 );
 export const DeleteIndexCommand = /* @__PURE__ */ createCommand(
   operations.DeleteIndex,
 );
 export const DeleteIngestionStreamCommand = /* @__PURE__ */ createCommand(
   operations.DeleteIngestionStream,
-  "clientToken",
+  operations.DeleteIngestionStream.token,
 );
 export const DeleteLifecyclePolicyCommand = /* @__PURE__ */ createCommand(
   operations.DeleteLifecyclePolicy,
-  "clientToken",
+  operations.DeleteLifecyclePolicy.token,
 );
 export const DeleteSecurityConfigCommand = /* @__PURE__ */ createCommand(
   operations.DeleteSecurityConfig,
-  "clientToken",
+  operations.DeleteSecurityConfig.token,
 );
 export const DeleteSecurityPolicyCommand = /* @__PURE__ */ createCommand(
   operations.DeleteSecurityPolicy,
-  "clientToken",
+  operations.DeleteSecurityPolicy.token,
 );
 export const DeleteVpcEndpointCommand = /* @__PURE__ */ createCommand(
   operations.DeleteVpcEndpoint,
-  "clientToken",
+  operations.DeleteVpcEndpoint.token,
 );
 export const GetAccessPolicyCommand = /* @__PURE__ */ createCommand(
   operations.GetAccessPolicy,
@@ -191,37 +191,37 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateAccessPolicyCommand = /* @__PURE__ */ createCommand(
   operations.UpdateAccessPolicy,
-  "clientToken",
+  operations.UpdateAccessPolicy.token,
 );
 export const UpdateAccountSettingsCommand = /* @__PURE__ */ createCommand(
   operations.UpdateAccountSettings,
 );
 export const UpdateCollectionCommand = /* @__PURE__ */ createCommand(
   operations.UpdateCollection,
-  "clientToken",
+  operations.UpdateCollection.token,
 );
 export const UpdateCollectionGroupCommand = /* @__PURE__ */ createCommand(
   operations.UpdateCollectionGroup,
-  "clientToken",
+  operations.UpdateCollectionGroup.token,
 );
 export const UpdateIndexCommand = /* @__PURE__ */ createCommand(
   operations.UpdateIndex,
 );
 export const UpdateLifecyclePolicyCommand = /* @__PURE__ */ createCommand(
   operations.UpdateLifecyclePolicy,
-  "clientToken",
+  operations.UpdateLifecyclePolicy.token,
 );
 export const UpdateSecurityConfigCommand = /* @__PURE__ */ createCommand(
   operations.UpdateSecurityConfig,
-  "clientToken",
+  operations.UpdateSecurityConfig.token,
 );
 export const UpdateSecurityPolicyCommand = /* @__PURE__ */ createCommand(
   operations.UpdateSecurityPolicy,
-  "clientToken",
+  operations.UpdateSecurityPolicy.token,
 );
 export const UpdateVpcEndpointCommand = /* @__PURE__ */ createCommand(
   operations.UpdateVpcEndpoint,
-  "clientToken",
+  operations.UpdateVpcEndpoint.token,
 );
 export const OpenSearchServerless = /* @__PURE__ */ createAggregate(service, [
   BatchGetCollectionCommand,

@@ -38,7 +38,7 @@ export const AddAssociationCommand = /* @__PURE__ */ createCommand(
 );
 export const AddCandidateCommand = /* @__PURE__ */ createCommand(
   operations.AddCandidate,
-  "ClientToken",
+  operations.AddCandidate.token,
 );
 export const AddInferenceGatewayCommand = /* @__PURE__ */ createCommand(
   operations.AddInferenceGateway,
@@ -54,7 +54,7 @@ export const AttachClusterNodeVolumeCommand = /* @__PURE__ */ createCommand(
 );
 export const BatchAddClusterNodesCommand = /* @__PURE__ */ createCommand(
   operations.BatchAddClusterNodes,
-  "ClientToken",
+  operations.BatchAddClusterNodes.token,
 );
 export const BatchDeleteClusterNodesCommand = /* @__PURE__ */ createCommand(
   operations.BatchDeleteClusterNodes,
@@ -103,7 +103,7 @@ export const CreateClusterCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateClusterExtensionCommand = /* @__PURE__ */ createCommand(
   operations.CreateClusterExtension,
-  "ClientToken",
+  operations.CreateClusterExtension.token,
 );
 export const CreateClusterSchedulerConfigCommand =
   /* @__PURE__ */ createCommand(operations.CreateClusterSchedulerConfig);
@@ -154,7 +154,7 @@ export const CreateFlowDefinitionCommand = /* @__PURE__ */ createCommand(
 export const CreateGlobalInferenceGatewayCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateGlobalInferenceGateway,
-    "ClientToken",
+    operations.CreateGlobalInferenceGateway.token,
   );
 export const CreateHubCommand = /* @__PURE__ */ createCommand(
   operations.CreateHub,
@@ -174,7 +174,7 @@ export const CreateImageCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateImageVersionCommand = /* @__PURE__ */ createCommand(
   operations.CreateImageVersion,
-  "ClientToken",
+  operations.CreateImageVersion.token,
 );
 export const CreateInferenceComponentCommand = /* @__PURE__ */ createCommand(
   operations.CreateInferenceComponent,
@@ -186,7 +186,7 @@ export const CreateInferenceRecommendationsJobCommand =
   /* @__PURE__ */ createCommand(operations.CreateInferenceRecommendationsJob);
 export const CreateInferenceRouterCommand = /* @__PURE__ */ createCommand(
   operations.CreateInferenceRouter,
-  "ClientToken",
+  operations.CreateInferenceRouter.token,
 );
 export const CreateJobCommand = /* @__PURE__ */ createCommand(
   operations.CreateJob,
@@ -196,7 +196,7 @@ export const CreateLabelingJobCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateLeaderboardCommand = /* @__PURE__ */ createCommand(
   operations.CreateLeaderboard,
-  "ClientToken",
+  operations.CreateLeaderboard.token,
 );
 export const CreateMlflowAppCommand = /* @__PURE__ */ createCommand(
   operations.CreateMlflowApp,
@@ -221,11 +221,11 @@ export const CreateModelExplainabilityJobDefinitionCommand =
   );
 export const CreateModelMonitorConfigCommand = /* @__PURE__ */ createCommand(
   operations.CreateModelMonitorConfig,
-  "ClientToken",
+  operations.CreateModelMonitorConfig.token,
 );
 export const CreateModelPackageCommand = /* @__PURE__ */ createCommand(
   operations.CreateModelPackage,
-  "ClientToken",
+  operations.CreateModelPackage.token,
 );
 export const CreateModelPackageGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateModelPackageGroup,
@@ -247,13 +247,13 @@ export const CreateOptimizationJobCommand = /* @__PURE__ */ createCommand(
 );
 export const CreatePartnerAppCommand = /* @__PURE__ */ createCommand(
   operations.CreatePartnerApp,
-  "ClientToken",
+  operations.CreatePartnerApp.token,
 );
 export const CreatePartnerAppPresignedUrlCommand =
   /* @__PURE__ */ createCommand(operations.CreatePartnerAppPresignedUrl);
 export const CreatePipelineCommand = /* @__PURE__ */ createCommand(
   operations.CreatePipeline,
-  "ClientRequestToken",
+  operations.CreatePipeline.token,
 );
 export const CreatePresignedDomainUrlCommand = /* @__PURE__ */ createCommand(
   operations.CreatePresignedDomainUrl,
@@ -471,11 +471,11 @@ export const DeleteOptimizationJobCommand = /* @__PURE__ */ createCommand(
 );
 export const DeletePartnerAppCommand = /* @__PURE__ */ createCommand(
   operations.DeletePartnerApp,
-  "ClientToken",
+  operations.DeletePartnerApp.token,
 );
 export const DeletePipelineCommand = /* @__PURE__ */ createCommand(
   operations.DeletePipeline,
-  "ClientRequestToken",
+  operations.DeletePipeline.token,
 );
 export const DeleteProcessingJobCommand = /* @__PURE__ */ createCommand(
   operations.DeleteProcessingJob,
@@ -1122,7 +1122,7 @@ export const ListWorkteamsCommand = /* @__PURE__ */ createCommand(
 );
 export const MoveClusterNodesCommand = /* @__PURE__ */ createCommand(
   operations.MoveClusterNodes,
-  "ClientToken",
+  operations.MoveClusterNodes.token,
 );
 export const PutEndpointPolicyCommand = /* @__PURE__ */ createCommand(
   operations.PutEndpointPolicy,
@@ -1144,7 +1144,7 @@ export const RenderUiTemplateCommand = /* @__PURE__ */ createCommand(
 );
 export const RetryPipelineExecutionCommand = /* @__PURE__ */ createCommand(
   operations.RetryPipelineExecution,
-  "ClientRequestToken",
+  operations.RetryPipelineExecution.token,
 );
 export const SearchCommand = /* @__PURE__ */ createCommand(operations.Search);
 export const SearchTrainingPlanOfferingsCommand = /* @__PURE__ */ createCommand(
@@ -1153,12 +1153,12 @@ export const SearchTrainingPlanOfferingsCommand = /* @__PURE__ */ createCommand(
 export const SendPipelineExecutionStepFailureCommand =
   /* @__PURE__ */ createCommand(
     operations.SendPipelineExecutionStepFailure,
-    "ClientRequestToken",
+    operations.SendPipelineExecutionStepFailure.token,
   );
 export const SendPipelineExecutionStepSuccessCommand =
   /* @__PURE__ */ createCommand(
     operations.SendPipelineExecutionStepSuccess,
-    "ClientRequestToken",
+    operations.SendPipelineExecutionStepSuccess.token,
   );
 export const StartClusterHealthCheckCommand = /* @__PURE__ */ createCommand(
   operations.StartClusterHealthCheck,
@@ -1180,7 +1180,7 @@ export const StartNotebookInstanceCommand = /* @__PURE__ */ createCommand(
 );
 export const StartPipelineExecutionCommand = /* @__PURE__ */ createCommand(
   operations.StartPipelineExecution,
-  "ClientRequestToken",
+  operations.StartPipelineExecution.token,
 );
 export const StartSessionCommand = /* @__PURE__ */ createCommand(
   operations.StartSession,
@@ -1229,7 +1229,7 @@ export const StopOptimizationJobCommand = /* @__PURE__ */ createCommand(
 );
 export const StopPipelineExecutionCommand = /* @__PURE__ */ createCommand(
   operations.StopPipelineExecution,
-  "ClientRequestToken",
+  operations.StopPipelineExecution.token,
 );
 export const StopProcessingJobCommand = /* @__PURE__ */ createCommand(
   operations.StopProcessingJob,
@@ -1257,7 +1257,7 @@ export const UpdateClusterCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateClusterExtensionCommand = /* @__PURE__ */ createCommand(
   operations.UpdateClusterExtension,
-  "ClientToken",
+  operations.UpdateClusterExtension.token,
 );
 export const UpdateClusterSchedulerConfigCommand =
   /* @__PURE__ */ createCommand(operations.UpdateClusterSchedulerConfig);
@@ -1337,7 +1337,7 @@ export const UpdateModelCardCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateModelMonitorConfigCommand = /* @__PURE__ */ createCommand(
   operations.UpdateModelMonitorConfig,
-  "ClientToken",
+  operations.UpdateModelMonitorConfig.token,
 );
 export const UpdateModelPackageCommand = /* @__PURE__ */ createCommand(
   operations.UpdateModelPackage,
@@ -1357,7 +1357,7 @@ export const UpdateNotebookInstanceLifecycleConfigCommand =
   );
 export const UpdatePartnerAppCommand = /* @__PURE__ */ createCommand(
   operations.UpdatePartnerApp,
-  "ClientToken",
+  operations.UpdatePartnerApp.token,
 );
 export const UpdatePipelineCommand = /* @__PURE__ */ createCommand(
   operations.UpdatePipeline,

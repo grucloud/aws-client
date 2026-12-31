@@ -47,50 +47,50 @@ export const BatchUpdateRuleCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateAccessLogSubscriptionCommand = /* @__PURE__ */ createCommand(
   operations.CreateAccessLogSubscription,
-  "clientToken",
+  operations.CreateAccessLogSubscription.token,
 );
 export const CreateListenerCommand = /* @__PURE__ */ createCommand(
   operations.CreateListener,
-  "clientToken",
+  operations.CreateListener.token,
 );
 export const CreateResourceConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.CreateResourceConfiguration,
-  "clientToken",
+  operations.CreateResourceConfiguration.token,
 );
 export const CreateResourceGatewayCommand = /* @__PURE__ */ createCommand(
   operations.CreateResourceGateway,
-  "clientToken",
+  operations.CreateResourceGateway.token,
 );
 export const CreateRuleCommand = /* @__PURE__ */ createCommand(
   operations.CreateRule,
-  "clientToken",
+  operations.CreateRule.token,
 );
 export const CreateServiceCommand = /* @__PURE__ */ createCommand(
   operations.CreateService,
-  "clientToken",
+  operations.CreateService.token,
 );
 export const CreateServiceNetworkCommand = /* @__PURE__ */ createCommand(
   operations.CreateServiceNetwork,
-  "clientToken",
+  operations.CreateServiceNetwork.token,
 );
 export const CreateServiceNetworkResourceAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateServiceNetworkResourceAssociation,
-    "clientToken",
+    operations.CreateServiceNetworkResourceAssociation.token,
   );
 export const CreateServiceNetworkServiceAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateServiceNetworkServiceAssociation,
-    "clientToken",
+    operations.CreateServiceNetworkServiceAssociation.token,
   );
 export const CreateServiceNetworkVpcAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateServiceNetworkVpcAssociation,
-    "clientToken",
+    operations.CreateServiceNetworkVpcAssociation.token,
   );
 export const CreateTargetGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateTargetGroup,
-  "clientToken",
+  operations.CreateTargetGroup.token,
 );
 export const DeleteAccessLogSubscriptionCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAccessLogSubscription,
@@ -239,7 +239,7 @@ export const RegisterTargetsCommand = /* @__PURE__ */ createCommand(
 );
 export const StartDomainVerificationCommand = /* @__PURE__ */ createCommand(
   operations.StartDomainVerification,
-  "clientToken",
+  operations.StartDomainVerification.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,

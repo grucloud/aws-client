@@ -170,6 +170,7 @@ export const CancelJobRun = {
 export const CreateJobTemplate = {
   service: "emr-containers",
   action: "CreateJobTemplate",
+  token: "clientToken",
   schema: {
     http: ["POST", "/jobtemplates"],
     input: {
@@ -187,6 +188,7 @@ export const CreateJobTemplate = {
 export const CreateManagedEndpoint = {
   service: "emr-containers",
   action: "CreateManagedEndpoint",
+  token: "clientToken",
   schema: {
     http: ["POST", "/virtualclusters/{virtualClusterId}/endpoints"],
     input: {
@@ -208,6 +210,7 @@ export const CreateManagedEndpoint = {
 export const CreateSecurityConfiguration = {
   service: "emr-containers",
   action: "CreateSecurityConfiguration",
+  token: "clientToken",
   schema: {
     http: ["POST", "/securityconfigurations"],
     input: {
@@ -225,6 +228,7 @@ export const CreateSecurityConfiguration = {
 export const CreateVirtualCluster = {
   service: "emr-containers",
   action: "CreateVirtualCluster",
+  token: "clientToken",
   schema: {
     http: ["POST", "/virtualclusters"],
     input: {
@@ -325,6 +329,7 @@ export const DescribeVirtualCluster = {
 export const GetManagedEndpointSessionCredentials = {
   service: "emr-containers",
   action: "GetManagedEndpointSessionCredentials",
+  token: "clientToken",
   schema: {
     http: [
       "POST",
@@ -431,6 +436,7 @@ export const ListVirtualClusters = {
 export const StartJobRun = {
   service: "emr-containers",
   action: "StartJobRun",
+  token: "clientToken",
   schema: {
     http: ["POST", "/virtualclusters/{virtualClusterId}/jobruns"],
     input: {
@@ -467,6 +473,7 @@ export const UntagResource = {
 export const UpdateVirtualCluster = {
   service: "emr-containers",
   action: "UpdateVirtualCluster",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/virtualclusters/{id}"],
     input: { body: { schedulerConfiguration: shape14, clientToken: 0 } },

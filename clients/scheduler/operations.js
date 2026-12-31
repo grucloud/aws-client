@@ -69,6 +69,7 @@ const shape9 = { body: { Tags: shape7 } };
 export const CreateSchedule = {
   service: "scheduler",
   action: "CreateSchedule",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/schedules/{Name}"],
     input: shape5,
@@ -78,6 +79,7 @@ export const CreateSchedule = {
 export const CreateScheduleGroup = {
   service: "scheduler",
   action: "CreateScheduleGroup",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/schedule-groups/{Name}"],
     input: { body: { Tags: shape7, ClientToken: 0 } },
@@ -87,6 +89,7 @@ export const CreateScheduleGroup = {
 export const DeleteSchedule = {
   service: "scheduler",
   action: "DeleteSchedule",
+  token: "ClientToken",
   schema: {
     http: ["DELETE", "/schedules/{Name}"],
     input: {
@@ -98,6 +101,7 @@ export const DeleteSchedule = {
 export const DeleteScheduleGroup = {
   service: "scheduler",
   action: "DeleteScheduleGroup",
+  token: "ClientToken",
   schema: {
     http: ["DELETE", "/schedule-groups/{Name}"],
     input: { query: { "ClientToken:clientToken": 0 } },
@@ -203,5 +207,6 @@ export const UntagResource = {
 export const UpdateSchedule = {
   service: "scheduler",
   action: "UpdateSchedule",
+  token: "ClientToken",
   schema: { http: ["PUT", "/schedules/{Name}"], input: shape5, output: shape6 },
 };

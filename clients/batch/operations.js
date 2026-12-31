@@ -1250,6 +1250,7 @@ export const SubmitJob = {
 export const SubmitServiceJob = {
   service: "batch",
   action: "SubmitServiceJob",
+  token: "clientToken",
   schema: {
     http: ["POST", "/v1/submitservicejob"],
     input: {
@@ -1380,6 +1381,7 @@ export const UpdateComputeEnvironment = {
 export const UpdateConsumableResource = {
   service: "batch",
   action: "UpdateConsumableResource",
+  token: "clientToken",
   schema: {
     http: ["POST", "/v1/updateconsumableresource"],
     input: {

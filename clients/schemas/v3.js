@@ -139,7 +139,7 @@ export const UpdateRegistryCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateSchemaCommand = /* @__PURE__ */ createCommand(
   operations.UpdateSchema,
-  "ClientTokenId",
+  operations.UpdateSchema.token,
 );
 export const Schemas = /* @__PURE__ */ createAggregate(service, [
   CreateDiscovererCommand,

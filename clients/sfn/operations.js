@@ -434,6 +434,7 @@ export const PublishStateMachineVersion = {
 export const RedriveExecution = {
   service: "sfn",
   action: "RedriveExecution",
+  token: "clientToken",
   schema: [{ executionArn: 0, clientToken: 0 }, { redriveDate: 3 }],
 };
 export const SendTaskFailure = {

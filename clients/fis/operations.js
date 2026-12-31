@@ -121,6 +121,7 @@ const shape21 = { body: { tags: shape2 } };
 export const CreateExperimentTemplate = {
   service: "fis",
   action: "CreateExperimentTemplate",
+  token: "clientToken",
   schema: {
     http: ["POST", "/experimentTemplates"],
     input: {
@@ -143,6 +144,7 @@ export const CreateExperimentTemplate = {
 export const CreateTargetAccountConfiguration = {
   service: "fis",
   action: "CreateTargetAccountConfiguration",
+  token: "clientToken",
   schema: {
     http: [
       "POST",
@@ -375,6 +377,7 @@ export const ListTargetResourceTypes = {
 export const StartExperiment = {
   service: "fis",
   action: "StartExperiment",
+  token: "clientToken",
   schema: {
     http: ["POST", "/experiments"],
     input: {

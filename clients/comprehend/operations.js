@@ -442,6 +442,7 @@ export const ContainsPiiEntities = {
 export const CreateDataset = {
   service: "comprehend",
   action: "CreateDataset",
+  token: "ClientRequestToken",
   schema: [
     {
       FlywheelArn: 0,
@@ -475,6 +476,7 @@ export const CreateDataset = {
 export const CreateDocumentClassifier = {
   service: "comprehend",
   action: "CreateDocumentClassifier",
+  token: "ClientRequestToken",
   schema: [
     {
       DocumentClassifierName: 0,
@@ -497,6 +499,7 @@ export const CreateDocumentClassifier = {
 export const CreateEndpoint = {
   service: "comprehend",
   action: "CreateEndpoint",
+  token: "ClientRequestToken",
   schema: [
     {
       EndpointName: 0,
@@ -513,6 +516,7 @@ export const CreateEndpoint = {
 export const CreateEntityRecognizer = {
   service: "comprehend",
   action: "CreateEntityRecognizer",
+  token: "ClientRequestToken",
   schema: [
     {
       RecognizerName: 0,
@@ -533,6 +537,7 @@ export const CreateEntityRecognizer = {
 export const CreateFlywheel = {
   service: "comprehend",
   action: "CreateFlywheel",
+  token: "ClientRequestToken",
   schema: [
     {
       FlywheelName: 0,
@@ -984,6 +989,7 @@ export const PutResourcePolicy = {
 export const StartDocumentClassificationJob = {
   service: "comprehend",
   action: "StartDocumentClassificationJob",
+  token: "ClientRequestToken",
   schema: [
     {
       JobName: 0,
@@ -1003,6 +1009,7 @@ export const StartDocumentClassificationJob = {
 export const StartDominantLanguageDetectionJob = {
   service: "comprehend",
   action: "StartDominantLanguageDetectionJob",
+  token: "ClientRequestToken",
   schema: [
     {
       InputDataConfig: shape31,
@@ -1020,6 +1027,7 @@ export const StartDominantLanguageDetectionJob = {
 export const StartEntitiesDetectionJob = {
   service: "comprehend",
   action: "StartEntitiesDetectionJob",
+  token: "ClientRequestToken",
   schema: [
     {
       InputDataConfig: shape31,
@@ -1040,6 +1048,7 @@ export const StartEntitiesDetectionJob = {
 export const StartEventsDetectionJob = {
   service: "comprehend",
   action: "StartEventsDetectionJob",
+  token: "ClientRequestToken",
   schema: [
     {
       InputDataConfig: shape31,
@@ -1062,11 +1071,13 @@ export const StartFlywheelIteration = {
 export const StartKeyPhrasesDetectionJob = {
   service: "comprehend",
   action: "StartKeyPhrasesDetectionJob",
+  token: "ClientRequestToken",
   schema: shape54,
 };
 export const StartPiiEntitiesDetectionJob = {
   service: "comprehend",
   action: "StartPiiEntitiesDetectionJob",
+  token: "ClientRequestToken",
   schema: [
     {
       InputDataConfig: shape31,
@@ -1085,16 +1096,19 @@ export const StartPiiEntitiesDetectionJob = {
 export const StartSentimentDetectionJob = {
   service: "comprehend",
   action: "StartSentimentDetectionJob",
+  token: "ClientRequestToken",
   schema: shape54,
 };
 export const StartTargetedSentimentDetectionJob = {
   service: "comprehend",
   action: "StartTargetedSentimentDetectionJob",
+  token: "ClientRequestToken",
   schema: shape54,
 };
 export const StartTopicsDetectionJob = {
   service: "comprehend",
   action: "StartTopicsDetectionJob",
+  token: "ClientRequestToken",
   schema: [
     {
       InputDataConfig: shape31,

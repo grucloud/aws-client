@@ -101,11 +101,11 @@ export const UnsupportedAvailabilityZone =
 export const ValidationException = service.exceptions.ValidationException;
 export const CreateAccessPointCommand = /* @__PURE__ */ createCommand(
   operations.CreateAccessPoint,
-  "ClientToken",
+  operations.CreateAccessPoint.token,
 );
 export const CreateFileSystemCommand = /* @__PURE__ */ createCommand(
   operations.CreateFileSystem,
-  "CreationToken",
+  operations.CreateFileSystem.token,
 );
 export const CreateMountSessionCommand = /* @__PURE__ */ createCommand(
   operations.CreateMountSession,

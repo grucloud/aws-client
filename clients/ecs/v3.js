@@ -129,7 +129,7 @@ export const CreateExpressGatewayServiceCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateGatewayCommand = /* @__PURE__ */ createCommand(
   operations.CreateGateway,
-  "clientToken",
+  operations.CreateGateway.token,
 );
 export const CreateServiceCommand = /* @__PURE__ */ createCommand(
   operations.CreateService,
@@ -308,7 +308,7 @@ export const RegisterTaskDefinitionCommand = /* @__PURE__ */ createCommand(
 );
 export const RunTaskCommand = /* @__PURE__ */ createCommand(
   operations.RunTask,
-  "clientToken",
+  operations.RunTask.token,
 );
 export const StartTaskCommand = /* @__PURE__ */ createCommand(
   operations.StartTask,

@@ -287,6 +287,7 @@ export const CreateStack = {
 export const CreateStackInstances = {
   service: "cloudformation",
   action: "CreateStackInstances",
+  token: "OperationId",
   schema: shape15,
 };
 export const CreateStackRefactor = {
@@ -305,6 +306,7 @@ export const CreateStackRefactor = {
 export const CreateStackSet = {
   service: "cloudformation",
   action: "CreateStackSet",
+  token: "ClientRequestToken",
   schema: [
     {
       StackSetName: 0,
@@ -367,6 +369,7 @@ export const DeleteStack = {
 export const DeleteStackInstances = {
   service: "cloudformation",
   action: "DeleteStackInstances",
+  token: "OperationId",
   schema: [
     {
       StackSetName: 0,
@@ -977,6 +980,7 @@ export const DetectStackResourceDrift = {
 export const DetectStackSetDrift = {
   service: "cloudformation",
   action: "DetectStackSetDrift",
+  token: "OperationId",
   schema: [
     {
       StackSetName: 0,
@@ -1111,6 +1115,7 @@ export const GetTypePolicy = {
 export const ImportStacksToStackSet = {
   service: "cloudformation",
   action: "ImportStacksToStackSet",
+  token: "OperationId",
   schema: [
     {
       StackSetName: 0,
@@ -1759,11 +1764,13 @@ export const UpdateStack = {
 export const UpdateStackInstances = {
   service: "cloudformation",
   action: "UpdateStackInstances",
+  token: "OperationId",
   schema: shape15,
 };
 export const UpdateStackSet = {
   service: "cloudformation",
   action: "UpdateStackSet",
+  token: "OperationId",
   schema: [
     {
       StackSetName: 0,

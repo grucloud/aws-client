@@ -72,12 +72,12 @@ export const CreateBucketCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateJobCommand = /* @__PURE__ */ createCommand(
   operations.CreateJob,
-  "ClientRequestToken",
+  operations.CreateJob.token,
 );
 export const CreateMultiRegionAccessPointCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateMultiRegionAccessPoint,
-    "ClientToken",
+    operations.CreateMultiRegionAccessPoint.token,
   );
 export const CreateStorageLensGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateStorageLensGroup,
@@ -130,7 +130,7 @@ export const DeleteJobTaggingCommand = /* @__PURE__ */ createCommand(
 export const DeleteMultiRegionAccessPointCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteMultiRegionAccessPoint,
-    "ClientToken",
+    operations.DeleteMultiRegionAccessPoint.token,
   );
 export const DeletePublicAccessBlockCommand = /* @__PURE__ */ createCommand(
   operations.DeletePublicAccessBlock,
@@ -311,7 +311,7 @@ export const PutJobTaggingCommand = /* @__PURE__ */ createCommand(
 export const PutMultiRegionAccessPointPolicyCommand =
   /* @__PURE__ */ createCommand(
     operations.PutMultiRegionAccessPointPolicy,
-    "ClientToken",
+    operations.PutMultiRegionAccessPointPolicy.token,
   );
 export const PutPublicAccessBlockCommand = /* @__PURE__ */ createCommand(
   operations.PutPublicAccessBlock,

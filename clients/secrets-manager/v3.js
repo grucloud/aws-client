@@ -62,7 +62,7 @@ export const CancelRotateSecretCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateSecretCommand = /* @__PURE__ */ createCommand(
   operations.CreateSecret,
-  "ClientRequestToken",
+  operations.CreateSecret.token,
 );
 export const DeleteResourcePolicyCommand = /* @__PURE__ */ createCommand(
   operations.DeleteResourcePolicy,
@@ -98,7 +98,7 @@ export const PutResourcePolicyCommand = /* @__PURE__ */ createCommand(
 );
 export const PutSecretValueCommand = /* @__PURE__ */ createCommand(
   operations.PutSecretValue,
-  "ClientRequestToken",
+  operations.PutSecretValue.token,
 );
 export const RemoveRegionsFromReplicationCommand =
   /* @__PURE__ */ createCommand(operations.RemoveRegionsFromReplication);
@@ -110,7 +110,7 @@ export const RestoreSecretCommand = /* @__PURE__ */ createCommand(
 );
 export const RotateSecretCommand = /* @__PURE__ */ createCommand(
   operations.RotateSecret,
-  "ClientRequestToken",
+  operations.RotateSecret.token,
 );
 export const StopReplicationToReplicaCommand = /* @__PURE__ */ createCommand(
   operations.StopReplicationToReplica,
@@ -123,7 +123,7 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateSecretCommand = /* @__PURE__ */ createCommand(
   operations.UpdateSecret,
-  "ClientRequestToken",
+  operations.UpdateSecret.token,
 );
 export const UpdateSecretVersionStageCommand = /* @__PURE__ */ createCommand(
   operations.UpdateSecretVersionStage,

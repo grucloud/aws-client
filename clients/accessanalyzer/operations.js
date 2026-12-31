@@ -146,6 +146,7 @@ const shape24 = { line: 1, column: 1, offset: 1 };
 export const ApplyArchiveRule = {
   service: "accessanalyzer",
   action: "ApplyArchiveRule",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/archive-rule"],
     input: { body: { analyzerArn: 0, ruleName: 0, clientToken: 0 } },
@@ -199,6 +200,7 @@ export const CheckNoPublicAccess = {
 export const CreateAccessPreview = {
   service: "accessanalyzer",
   action: "CreateAccessPreview",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/access-preview"],
     input: { body: { analyzerArn: 0, configurations: shape6, clientToken: 0 } },
@@ -208,6 +210,7 @@ export const CreateAccessPreview = {
 export const CreateAnalyzer = {
   service: "accessanalyzer",
   action: "CreateAnalyzer",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/analyzer"],
     input: {
@@ -226,6 +229,7 @@ export const CreateAnalyzer = {
 export const CreateArchiveRule = {
   service: "accessanalyzer",
   action: "CreateArchiveRule",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/analyzer/{analyzerName}/archive-rule"],
     input: { body: { ruleName: 0, filter: shape7, clientToken: 0 } },
@@ -235,6 +239,7 @@ export const CreateArchiveRule = {
 export const CreateServiceLinkedAnalyzer = {
   service: "accessanalyzer",
   action: "CreateServiceLinkedAnalyzer",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/service-linked-analyzer"],
     input: {
@@ -251,6 +256,7 @@ export const CreateServiceLinkedAnalyzer = {
 export const DeleteAnalyzer = {
   service: "accessanalyzer",
   action: "DeleteAnalyzer",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/analyzer/{analyzerName}"],
     input: shape11,
@@ -260,6 +266,7 @@ export const DeleteAnalyzer = {
 export const DeleteArchiveRule = {
   service: "accessanalyzer",
   action: "DeleteArchiveRule",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/analyzer/{analyzerName}/archive-rule/{ruleName}"],
     input: shape11,
@@ -269,6 +276,7 @@ export const DeleteArchiveRule = {
 export const DeleteServiceLinkedAnalyzer = {
   service: "accessanalyzer",
   action: "DeleteServiceLinkedAnalyzer",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/service-linked-analyzer/{analyzerName}"],
     input: shape11,
@@ -705,6 +713,7 @@ export const ListTagsForResource = {
 export const StartPolicyGeneration = {
   service: "accessanalyzer",
   action: "StartPolicyGeneration",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/policy/generation"],
     input: {
@@ -759,6 +768,7 @@ export const UpdateAnalyzer = {
 export const UpdateArchiveRule = {
   service: "accessanalyzer",
   action: "UpdateArchiveRule",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/analyzer/{analyzerName}/archive-rule/{ruleName}"],
     input: { body: { filter: shape7, clientToken: 0 } },
@@ -768,6 +778,7 @@ export const UpdateArchiveRule = {
 export const UpdateFindings = {
   service: "accessanalyzer",
   action: "UpdateFindings",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/finding"],
     input: {

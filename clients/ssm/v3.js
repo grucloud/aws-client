@@ -420,7 +420,7 @@ export const CreateDocumentCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateMaintenanceWindowCommand = /* @__PURE__ */ createCommand(
   operations.CreateMaintenanceWindow,
-  "ClientToken",
+  operations.CreateMaintenanceWindow.token,
 );
 export const CreateOpsItemCommand = /* @__PURE__ */ createCommand(
   operations.CreateOpsItem,
@@ -430,7 +430,7 @@ export const CreateOpsMetadataCommand = /* @__PURE__ */ createCommand(
 );
 export const CreatePatchBaselineCommand = /* @__PURE__ */ createCommand(
   operations.CreatePatchBaseline,
-  "ClientToken",
+  operations.CreatePatchBaseline.token,
 );
 export const CreateResourceDataSyncCommand = /* @__PURE__ */ createCommand(
   operations.CreateResourceDataSync,
@@ -449,7 +449,7 @@ export const DeleteDocumentCommand = /* @__PURE__ */ createCommand(
 );
 export const DeleteInventoryCommand = /* @__PURE__ */ createCommand(
   operations.DeleteInventory,
-  "ClientToken",
+  operations.DeleteInventory.token,
 );
 export const DeleteMaintenanceWindowCommand = /* @__PURE__ */ createCommand(
   operations.DeleteMaintenanceWindow,
@@ -756,12 +756,12 @@ export const RegisterPatchBaselineForPatchGroupCommand =
 export const RegisterTargetWithMaintenanceWindowCommand =
   /* @__PURE__ */ createCommand(
     operations.RegisterTargetWithMaintenanceWindow,
-    "ClientToken",
+    operations.RegisterTargetWithMaintenanceWindow.token,
   );
 export const RegisterTaskWithMaintenanceWindowCommand =
   /* @__PURE__ */ createCommand(
     operations.RegisterTaskWithMaintenanceWindow,
-    "ClientToken",
+    operations.RegisterTaskWithMaintenanceWindow.token,
   );
 export const RemoveTagsFromResourceCommand = /* @__PURE__ */ createCommand(
   operations.RemoveTagsFromResource,

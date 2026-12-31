@@ -438,6 +438,7 @@ export const UpdateRegistry = {
 export const UpdateSchema = {
   service: "schemas",
   action: "UpdateSchema",
+  token: "ClientTokenId",
   schema: {
     http: [
       "PUT",

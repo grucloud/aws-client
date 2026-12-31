@@ -843,6 +843,7 @@ export const ExecuteStatement = {
 export const ExecuteTransaction = {
   service: "dynamodb",
   action: "ExecuteTransaction",
+  token: "ClientRequestToken",
   schema: [
     {
       TransactStatements: [
@@ -861,6 +862,7 @@ export const ExecuteTransaction = {
 export const ExportTableToPointInTime = {
   service: "dynamodb",
   action: "ExportTableToPointInTime",
+  token: "ClientToken",
   schema: [
     {
       TableArn: 0,
@@ -903,6 +905,7 @@ export const GetResourcePolicy = {
 export const ImportTable = {
   service: "dynamodb",
   action: "ImportTable",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -1173,6 +1176,7 @@ export const SearchVectors = {
 export const StartBulkPutItems = {
   service: "dynamodb",
   action: "StartBulkPutItems",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -1213,6 +1217,7 @@ export const TransactGetItems = {
 export const TransactWriteItems = {
   service: "dynamodb",
   action: "TransactWriteItems",
+  token: "ClientRequestToken",
   schema: [
     {
       TransactItems: [

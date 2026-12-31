@@ -55,7 +55,7 @@ export const TooManyRequestsException =
 export const ValidationException = service.exceptions.ValidationException;
 export const CreateMonitorCommand = /* @__PURE__ */ createCommand(
   operations.CreateMonitor,
-  "ClientToken",
+  operations.CreateMonitor.token,
 );
 export const DeleteMonitorCommand = /* @__PURE__ */ createCommand(
   operations.DeleteMonitor,
@@ -101,7 +101,7 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateMonitorCommand = /* @__PURE__ */ createCommand(
   operations.UpdateMonitor,
-  "ClientToken",
+  operations.UpdateMonitor.token,
 );
 export const InternetMonitor = /* @__PURE__ */ createAggregate(service, [
   CreateMonitorCommand,

@@ -371,6 +371,7 @@ export const CancelDurableExecutionJob = {
 export const CheckpointDurableExecution = {
   service: "lambda",
   action: "CheckpointDurableExecution",
+  token: "ClientToken",
   schema: {
     http: [
       "POST",
@@ -1466,6 +1467,7 @@ export const ListVersionsByFunction = {
 export const PauseDurableExecution = {
   service: "lambda",
   action: "PauseDurableExecution",
+  token: "ClientToken",
   schema: {
     http: [
       "POST",
@@ -1635,6 +1637,7 @@ export const RemovePermission = {
 export const ResumeDurableExecution = {
   service: "lambda",
   action: "ResumeDurableExecution",
+  token: "ClientToken",
   schema: {
     http: [
       "POST",

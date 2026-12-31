@@ -38,19 +38,19 @@ export const ThrottlingException = service.exceptions.ThrottlingException;
 export const ValidationException = service.exceptions.ValidationException;
 export const CreateScheduleCommand = /* @__PURE__ */ createCommand(
   operations.CreateSchedule,
-  "ClientToken",
+  operations.CreateSchedule.token,
 );
 export const CreateScheduleGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateScheduleGroup,
-  "ClientToken",
+  operations.CreateScheduleGroup.token,
 );
 export const DeleteScheduleCommand = /* @__PURE__ */ createCommand(
   operations.DeleteSchedule,
-  "ClientToken",
+  operations.DeleteSchedule.token,
 );
 export const DeleteScheduleGroupCommand = /* @__PURE__ */ createCommand(
   operations.DeleteScheduleGroup,
-  "ClientToken",
+  operations.DeleteScheduleGroup.token,
 );
 export const GetScheduleCommand = /* @__PURE__ */ createCommand(
   operations.GetSchedule,
@@ -75,7 +75,7 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateScheduleCommand = /* @__PURE__ */ createCommand(
   operations.UpdateSchedule,
-  "ClientToken",
+  operations.UpdateSchedule.token,
 );
 export const Scheduler = /* @__PURE__ */ createAggregate(service, [
   CreateScheduleCommand,

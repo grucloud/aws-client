@@ -1,3 +1,4 @@
+import { addToken } from "./idempotency.js";
 /* eslint-disable riocuru/no-class, riocuru/no-multiple-params -- The classes of the AWS SDK. */
 import { createStack, sendWithMiddleware } from "./middleware.js";
 import {
@@ -271,18 +272,6 @@ const createConnect =
       toConnection,
     );
 
-const isWithoutToken = and(
-  get("token"),
-  eq(({ token, input }) => input[token], undefined),
-);
-
-// The same token for all the attempts: AWS runs the operation once.
-const addToken = switchCase(
-  isWithoutToken,
-  ({ token, input }) => ({ ...input, [token]: crypto.randomUUID() }),
-  get("input"),
-);
-
 const isChecksumDefault = eq(
   get("connection.requestChecksumCalculation"),
   "WHEN_SUPPORTED",
@@ -537,9 +526,7 @@ const createClient = (service) =>
 const capitalize = pipe(trim, toUpperCase);
 
 // "Elastic Load Balancing v2" => ElasticLoadBalancingV2Client
-const toClassName = replace(/(^| )./g, (letter) =>
-  capitalize(letter),
-);
+const toClassName = replace(/(^| )./g, (letter) => capitalize(letter));
 
 const baseExceptionName = ({ className, exceptions }) =>
   pipe(

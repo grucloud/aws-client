@@ -62,6 +62,7 @@ export const DeleteAlternateContact = {
 export const DeleteMpaConfiguration = {
   service: "account",
   action: "DeleteMpaConfiguration",
+  token: "ClientToken",
   schema: [
     { ClientToken: 0, RequesterComment: 0 },
     { MpaSessionArn: 0 },
@@ -205,6 +206,7 @@ export const PutContactInformation = {
 export const PutMpaConfiguration = {
   service: "account",
   action: "PutMpaConfiguration",
+  token: "ClientToken",
   schema: [
     {
       MpaApprovalTeamArn: 0,

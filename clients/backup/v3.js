@@ -58,41 +58,41 @@ export const CreateBackupAccessPointCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateBackupPlanCommand = /* @__PURE__ */ createCommand(
   operations.CreateBackupPlan,
-  "CreatorRequestId",
+  operations.CreateBackupPlan.token,
 );
 export const CreateBackupSelectionCommand = /* @__PURE__ */ createCommand(
   operations.CreateBackupSelection,
-  "CreatorRequestId",
+  operations.CreateBackupSelection.token,
 );
 export const CreateBackupVaultCommand = /* @__PURE__ */ createCommand(
   operations.CreateBackupVault,
-  "CreatorRequestId",
+  operations.CreateBackupVault.token,
 );
 export const CreateFrameworkCommand = /* @__PURE__ */ createCommand(
   operations.CreateFramework,
-  "IdempotencyToken",
+  operations.CreateFramework.token,
 );
 export const CreateLegalHoldCommand = /* @__PURE__ */ createCommand(
   operations.CreateLegalHold,
-  "IdempotencyToken",
+  operations.CreateLegalHold.token,
 );
 export const CreateLocalBackupVaultCommand = /* @__PURE__ */ createCommand(
   operations.CreateLocalBackupVault,
-  "CreatorRequestId",
+  operations.CreateLocalBackupVault.token,
 );
 export const CreateLogicallyAirGappedBackupVaultCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateLogicallyAirGappedBackupVault,
-    "CreatorRequestId",
+    operations.CreateLogicallyAirGappedBackupVault.token,
   );
 export const CreateReportPlanCommand = /* @__PURE__ */ createCommand(
   operations.CreateReportPlan,
-  "IdempotencyToken",
+  operations.CreateReportPlan.token,
 );
 export const CreateRestoreAccessBackupVaultCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateRestoreAccessBackupVault,
-    "CreatorRequestId",
+    operations.CreateRestoreAccessBackupVault.token,
   );
 export const CreateRestoreTestingPlanCommand = /* @__PURE__ */ createCommand(
   operations.CreateRestoreTestingPlan,
@@ -101,7 +101,7 @@ export const CreateRestoreTestingSelectionCommand =
   /* @__PURE__ */ createCommand(operations.CreateRestoreTestingSelection);
 export const CreateTieringConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.CreateTieringConfiguration,
-  "CreatorRequestId",
+  operations.CreateTieringConfiguration.token,
 );
 export const DeleteBackupAccessPointCommand = /* @__PURE__ */ createCommand(
   operations.DeleteBackupAccessPoint,
@@ -338,19 +338,19 @@ export const RevokeRestoreAccessBackupVaultCommand =
   /* @__PURE__ */ createCommand(operations.RevokeRestoreAccessBackupVault);
 export const StartBackupJobCommand = /* @__PURE__ */ createCommand(
   operations.StartBackupJob,
-  "IdempotencyToken",
+  operations.StartBackupJob.token,
 );
 export const StartCopyJobCommand = /* @__PURE__ */ createCommand(
   operations.StartCopyJob,
-  "IdempotencyToken",
+  operations.StartCopyJob.token,
 );
 export const StartReportJobCommand = /* @__PURE__ */ createCommand(
   operations.StartReportJob,
-  "IdempotencyToken",
+  operations.StartReportJob.token,
 );
 export const StartRestoreJobCommand = /* @__PURE__ */ createCommand(
   operations.StartRestoreJob,
-  "IdempotencyToken",
+  operations.StartRestoreJob.token,
 );
 export const StartScanJobCommand = /* @__PURE__ */ createCommand(
   operations.StartScanJob,
@@ -369,7 +369,7 @@ export const UpdateBackupPlanCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateFrameworkCommand = /* @__PURE__ */ createCommand(
   operations.UpdateFramework,
-  "IdempotencyToken",
+  operations.UpdateFramework.token,
 );
 export const UpdateGlobalSettingsCommand = /* @__PURE__ */ createCommand(
   operations.UpdateGlobalSettings,
@@ -383,7 +383,7 @@ export const UpdateRegionSettingsCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateReportPlanCommand = /* @__PURE__ */ createCommand(
   operations.UpdateReportPlan,
-  "IdempotencyToken",
+  operations.UpdateReportPlan.token,
 );
 export const UpdateRestoreTestingPlanCommand = /* @__PURE__ */ createCommand(
   operations.UpdateRestoreTestingPlan,

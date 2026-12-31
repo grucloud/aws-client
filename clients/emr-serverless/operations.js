@@ -109,6 +109,7 @@ export const CancelJobRun = {
 export const CreateApplication = {
   service: "emr-serverless",
   action: "CreateApplication",
+  token: "clientToken",
   schema: {
     http: ["POST", "/applications"],
     input: {
@@ -432,6 +433,7 @@ export const StartApplication = {
 export const StartJobRun = {
   service: "emr-serverless",
   action: "StartJobRun",
+  token: "clientToken",
   schema: {
     http: ["POST", "/applications/{applicationId}/jobruns"],
     input: {
@@ -455,6 +457,7 @@ export const StartJobRun = {
 export const StartSession = {
   service: "emr-serverless",
   action: "StartSession",
+  token: "clientToken",
   schema: {
     http: ["POST", "/applications/{applicationId}/sessions"],
     input: {
@@ -505,6 +508,7 @@ export const UntagResource = {
 export const UpdateApplication = {
   service: "emr-serverless",
   action: "UpdateApplication",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/applications/{applicationId}"],
     input: {

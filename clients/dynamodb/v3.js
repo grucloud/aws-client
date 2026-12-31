@@ -203,11 +203,11 @@ export const ExecuteStatementCommand = /* @__PURE__ */ createCommand(
 );
 export const ExecuteTransactionCommand = /* @__PURE__ */ createCommand(
   operations.ExecuteTransaction,
-  "ClientRequestToken",
+  operations.ExecuteTransaction.token,
 );
 export const ExportTableToPointInTimeCommand = /* @__PURE__ */ createCommand(
   operations.ExportTableToPointInTime,
-  "ClientToken",
+  operations.ExportTableToPointInTime.token,
 );
 export const GetItemCommand = /* @__PURE__ */ createCommand(operations.GetItem);
 export const GetResourcePolicyCommand = /* @__PURE__ */ createCommand(
@@ -215,7 +215,7 @@ export const GetResourcePolicyCommand = /* @__PURE__ */ createCommand(
 );
 export const ImportTableCommand = /* @__PURE__ */ createCommand(
   operations.ImportTable,
-  "ClientToken",
+  operations.ImportTable.token,
 );
 export const ListBackupsCommand = /* @__PURE__ */ createCommand(
   operations.ListBackups,
@@ -258,7 +258,7 @@ export const SearchVectorsCommand = /* @__PURE__ */ createCommand(
 );
 export const StartBulkPutItemsCommand = /* @__PURE__ */ createCommand(
   operations.StartBulkPutItems,
-  "ClientToken",
+  operations.StartBulkPutItems.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,
@@ -268,7 +268,7 @@ export const TransactGetItemsCommand = /* @__PURE__ */ createCommand(
 );
 export const TransactWriteItemsCommand = /* @__PURE__ */ createCommand(
   operations.TransactWriteItems,
-  "ClientRequestToken",
+  operations.TransactWriteItems.token,
 );
 export const UntagResourceCommand = /* @__PURE__ */ createCommand(
   operations.UntagResource,

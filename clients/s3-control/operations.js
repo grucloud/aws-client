@@ -523,6 +523,7 @@ export const CreateBucket = {
 export const CreateJob = {
   service: "s3-control",
   action: "CreateJob",
+  token: "ClientRequestToken",
   schema: {
     http: ["POST", "/v20180820/jobs"],
     input: {
@@ -547,6 +548,7 @@ export const CreateJob = {
 export const CreateMultiRegionAccessPoint = {
   service: "s3-control",
   action: "CreateMultiRegionAccessPoint",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/v20180820/async-requests/mrap/create"],
     input: {
@@ -717,6 +719,7 @@ export const DeleteJobTagging = {
 export const DeleteMultiRegionAccessPoint = {
   service: "s3-control",
   action: "DeleteMultiRegionAccessPoint",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/v20180820/async-requests/mrap/delete"],
     input: {
@@ -1597,6 +1600,7 @@ export const PutJobTagging = {
 export const PutMultiRegionAccessPointPolicy = {
   service: "s3-control",
   action: "PutMultiRegionAccessPointPolicy",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/v20180820/async-requests/mrap/put-policy"],
     input: {

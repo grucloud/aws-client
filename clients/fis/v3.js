@@ -33,12 +33,12 @@ export const ServiceQuotaExceededException =
 export const ValidationException = service.exceptions.ValidationException;
 export const CreateExperimentTemplateCommand = /* @__PURE__ */ createCommand(
   operations.CreateExperimentTemplate,
-  "clientToken",
+  operations.CreateExperimentTemplate.token,
 );
 export const CreateTargetAccountConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateTargetAccountConfiguration,
-    "clientToken",
+    operations.CreateTargetAccountConfiguration.token,
   );
 export const DeleteExperimentTemplateCommand = /* @__PURE__ */ createCommand(
   operations.DeleteExperimentTemplate,
@@ -91,7 +91,7 @@ export const ListTargetResourceTypesCommand = /* @__PURE__ */ createCommand(
 );
 export const StartExperimentCommand = /* @__PURE__ */ createCommand(
   operations.StartExperiment,
-  "clientToken",
+  operations.StartExperiment.token,
 );
 export const StopExperimentCommand = /* @__PURE__ */ createCommand(
   operations.StopExperiment,

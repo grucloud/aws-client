@@ -308,6 +308,7 @@ export const AssociateUserSettings = {
 export const CreateBrowserSettings = {
   service: "workspaces-web",
   action: "CreateBrowserSettings",
+  token: "clientToken",
   schema: {
     http: ["POST", "/browserSettings"],
     input: {
@@ -326,6 +327,7 @@ export const CreateBrowserSettings = {
 export const CreateDataProtectionSettings = {
   service: "workspaces-web",
   action: "CreateDataProtectionSettings",
+  token: "clientToken",
   schema: {
     http: ["POST", "/dataProtectionSettings"],
     input: {
@@ -345,6 +347,7 @@ export const CreateDataProtectionSettings = {
 export const CreateIdentityProvider = {
   service: "workspaces-web",
   action: "CreateIdentityProvider",
+  token: "clientToken",
   schema: {
     http: ["POST", "/identityProviders"],
     input: {
@@ -363,6 +366,7 @@ export const CreateIdentityProvider = {
 export const CreateIpAccessSettings = {
   service: "workspaces-web",
   action: "CreateIpAccessSettings",
+  token: "clientToken",
   schema: {
     http: ["POST", "/ipAccessSettings"],
     input: {
@@ -382,6 +386,7 @@ export const CreateIpAccessSettings = {
 export const CreateNetworkSettings = {
   service: "workspaces-web",
   action: "CreateNetworkSettings",
+  token: "clientToken",
   schema: {
     http: ["POST", "/networkSettings"],
     input: {
@@ -399,6 +404,7 @@ export const CreateNetworkSettings = {
 export const CreatePortal = {
   service: "workspaces-web",
   action: "CreatePortal",
+  token: "clientToken",
   schema: {
     http: ["POST", "/portals"],
     input: {
@@ -420,6 +426,7 @@ export const CreatePortal = {
 export const CreateSessionLogger = {
   service: "workspaces-web",
   action: "CreateSessionLogger",
+  token: "clientToken",
   schema: {
     http: ["POST", "/sessionLoggers"],
     input: {
@@ -439,6 +446,7 @@ export const CreateSessionLogger = {
 export const CreateTrustStore = {
   service: "workspaces-web",
   action: "CreateTrustStore",
+  token: "clientToken",
   schema: {
     http: ["POST", "/trustStores"],
     input: { body: { certificateList: [4], tags: shape9, clientToken: 0 } },
@@ -448,6 +456,7 @@ export const CreateTrustStore = {
 export const CreateUserAccessLoggingSettings = {
   service: "workspaces-web",
   action: "CreateUserAccessLoggingSettings",
+  token: "clientToken",
   schema: {
     http: ["POST", "/userAccessLoggingSettings"],
     input: { body: { kinesisStreamArn: 0, tags: shape9, clientToken: 0 } },
@@ -457,6 +466,7 @@ export const CreateUserAccessLoggingSettings = {
 export const CreateUserSettings = {
   service: "workspaces-web",
   action: "CreateUserSettings",
+  token: "clientToken",
   schema: {
     http: ["POST", "/userSettings"],
     input: {
@@ -1059,6 +1069,7 @@ export const ListUserSettings = {
 export const TagResource = {
   service: "workspaces-web",
   action: "TagResource",
+  token: "clientToken",
   schema: {
     http: ["POST", "/tags/{resourceArn+}"],
     input: { body: { tags: shape9, clientToken: 0 } },
@@ -1077,6 +1088,7 @@ export const UntagResource = {
 export const UpdateBrowserSettings = {
   service: "workspaces-web",
   action: "UpdateBrowserSettings",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/browserSettings/{browserSettingsArn+}"],
     input: {
@@ -1092,6 +1104,7 @@ export const UpdateBrowserSettings = {
 export const UpdateDataProtectionSettings = {
   service: "workspaces-web",
   action: "UpdateDataProtectionSettings",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/dataProtectionSettings/{dataProtectionSettingsArn+}"],
     input: {
@@ -1108,6 +1121,7 @@ export const UpdateDataProtectionSettings = {
 export const UpdateIdentityProvider = {
   service: "workspaces-web",
   action: "UpdateIdentityProvider",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/identityProviders/{identityProviderArn+}"],
     input: {
@@ -1124,6 +1138,7 @@ export const UpdateIdentityProvider = {
 export const UpdateIpAccessSettings = {
   service: "workspaces-web",
   action: "UpdateIpAccessSettings",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/ipAccessSettings/{ipAccessSettingsArn+}"],
     input: {
@@ -1140,6 +1155,7 @@ export const UpdateIpAccessSettings = {
 export const UpdateNetworkSettings = {
   service: "workspaces-web",
   action: "UpdateNetworkSettings",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/networkSettings/{networkSettingsArn+}"],
     input: {
@@ -1179,6 +1195,7 @@ export const UpdateSessionLogger = {
 export const UpdateTrustStore = {
   service: "workspaces-web",
   action: "UpdateTrustStore",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/trustStores/{trustStoreArn+}"],
     input: {
@@ -1194,6 +1211,7 @@ export const UpdateTrustStore = {
 export const UpdateUserAccessLoggingSettings = {
   service: "workspaces-web",
   action: "UpdateUserAccessLoggingSettings",
+  token: "clientToken",
   schema: {
     http: [
       "PATCH",
@@ -1206,6 +1224,7 @@ export const UpdateUserAccessLoggingSettings = {
 export const UpdateUserSettings = {
   service: "workspaces-web",
   action: "UpdateUserSettings",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/userSettings/{userSettingsArn+}"],
     input: {

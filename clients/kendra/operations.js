@@ -511,6 +511,7 @@ export const ClearQuerySuggestions = {
 export const CreateAccessControlConfiguration = {
   service: "kendra",
   action: "CreateAccessControlConfiguration",
+  token: "ClientToken",
   schema: [
     {
       IndexId: 0,
@@ -526,6 +527,7 @@ export const CreateAccessControlConfiguration = {
 export const CreateDataSource = {
   service: "kendra",
   action: "CreateDataSource",
+  token: "ClientToken",
   schema: [
     {
       Name: 0,
@@ -547,6 +549,7 @@ export const CreateDataSource = {
 export const CreateExperience = {
   service: "kendra",
   action: "CreateExperience",
+  token: "ClientToken",
   schema: [
     {
       Name: 0,
@@ -562,6 +565,7 @@ export const CreateExperience = {
 export const CreateFaq = {
   service: "kendra",
   action: "CreateFaq",
+  token: "ClientToken",
   schema: [
     {
       IndexId: 0,
@@ -597,6 +601,7 @@ export const CreateFeaturedResultsSet = {
 export const CreateIndex = {
   service: "kendra",
   action: "CreateIndex",
+  token: "ClientToken",
   schema: [
     {
       Name: 0,
@@ -616,6 +621,7 @@ export const CreateIndex = {
 export const CreateQuerySuggestionsBlockList = {
   service: "kendra",
   action: "CreateQuerySuggestionsBlockList",
+  token: "ClientToken",
   schema: [
     {
       IndexId: 0,
@@ -632,6 +638,7 @@ export const CreateQuerySuggestionsBlockList = {
 export const CreateThesaurus = {
   service: "kendra",
   action: "CreateThesaurus",
+  token: "ClientToken",
   schema: [
     {
       IndexId: 0,

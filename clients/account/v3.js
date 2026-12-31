@@ -51,7 +51,7 @@ export const DeleteAlternateContactCommand = /* @__PURE__ */ createCommand(
 );
 export const DeleteMpaConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.DeleteMpaConfiguration,
-  "ClientToken",
+  operations.DeleteMpaConfiguration.token,
 );
 export const DisableRegionCommand = /* @__PURE__ */ createCommand(
   operations.DisableRegion,
@@ -96,7 +96,7 @@ export const PutContactInformationCommand = /* @__PURE__ */ createCommand(
 );
 export const PutMpaConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.PutMpaConfiguration,
-  "ClientToken",
+  operations.PutMpaConfiguration.token,
 );
 export const SendPhoneNumberVerificationCommand = /* @__PURE__ */ createCommand(
   operations.SendPhoneNumberVerification,

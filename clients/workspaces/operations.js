@@ -460,11 +460,13 @@ export const CreateAccountLinkInvitation = {
 export const CreateAgentEnforcedPolicy = {
   service: "workspaces",
   action: "CreateAgentEnforcedPolicy",
+  token: "ClientToken",
   schema: shape20,
 };
 export const CreateAgenticContext = {
   service: "workspaces",
   action: "CreateAgenticContext",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -481,6 +483,7 @@ export const CreateAgenticContext = {
 export const CreateAgenticPersonaConfiguration = {
   service: "workspaces",
   action: "CreateAgenticPersonaConfiguration",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -562,6 +565,7 @@ export const CreateWorkspaceBundle = {
 export const CreateWorkspaceEnforcedPolicy = {
   service: "workspaces",
   action: "CreateWorkspaceEnforcedPolicy",
+  token: "ClientToken",
   schema: shape20,
 };
 export const CreateWorkspaceImage = {
@@ -1436,6 +1440,7 @@ export const RevokeIpRules = {
 export const StartAgenticAccountSetup = {
   service: "workspaces",
   action: "StartAgenticAccountSetup",
+  token: "ClientToken",
   schema: [{ ClientToken: 0 }, shape56],
 };
 export const StartWorkspaces = {

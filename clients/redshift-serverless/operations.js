@@ -295,6 +295,7 @@ export const CreateNamespace = {
 export const CreateReservation = {
   service: "redshift-serverless",
   action: "CreateReservation",
+  token: "clientToken",
   schema: [{ capacity: 1, offeringId: 0, clientToken: 0 }, shape12],
 };
 export const CreateRoleAssociation = {

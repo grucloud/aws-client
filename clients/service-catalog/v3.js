@@ -55,7 +55,7 @@ export const AssociateProductWithPortfolioCommand =
 export const AssociateServiceActionWithProvisioningArtifactCommand =
   /* @__PURE__ */ createCommand(
     operations.AssociateServiceActionWithProvisioningArtifact,
-    "IdempotencyToken",
+    operations.AssociateServiceActionWithProvisioningArtifact.token,
   );
 export const AssociateTagOptionWithResourceCommand =
   /* @__PURE__ */ createCommand(operations.AssociateTagOptionWithResource);
@@ -69,35 +69,35 @@ export const BatchDisassociateServiceActionFromProvisioningArtifactCommand =
   );
 export const CopyProductCommand = /* @__PURE__ */ createCommand(
   operations.CopyProduct,
-  "IdempotencyToken",
+  operations.CopyProduct.token,
 );
 export const CreateConstraintCommand = /* @__PURE__ */ createCommand(
   operations.CreateConstraint,
-  "IdempotencyToken",
+  operations.CreateConstraint.token,
 );
 export const CreatePortfolioCommand = /* @__PURE__ */ createCommand(
   operations.CreatePortfolio,
-  "IdempotencyToken",
+  operations.CreatePortfolio.token,
 );
 export const CreatePortfolioShareCommand = /* @__PURE__ */ createCommand(
   operations.CreatePortfolioShare,
 );
 export const CreateProductCommand = /* @__PURE__ */ createCommand(
   operations.CreateProduct,
-  "IdempotencyToken",
+  operations.CreateProduct.token,
 );
 export const CreateProvisionedProductPlanCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateProvisionedProductPlan,
-    "IdempotencyToken",
+    operations.CreateProvisionedProductPlan.token,
   );
 export const CreateProvisioningArtifactCommand = /* @__PURE__ */ createCommand(
   operations.CreateProvisioningArtifact,
-  "IdempotencyToken",
+  operations.CreateProvisioningArtifact.token,
 );
 export const CreateServiceActionCommand = /* @__PURE__ */ createCommand(
   operations.CreateServiceAction,
-  "IdempotencyToken",
+  operations.CreateServiceAction.token,
 );
 export const CreateTagOptionCommand = /* @__PURE__ */ createCommand(
   operations.CreateTagOption,
@@ -121,7 +121,7 @@ export const DeleteProvisioningArtifactCommand = /* @__PURE__ */ createCommand(
 );
 export const DeleteServiceActionCommand = /* @__PURE__ */ createCommand(
   operations.DeleteServiceAction,
-  "IdempotencyToken",
+  operations.DeleteServiceAction.token,
 );
 export const DeleteTagOptionCommand = /* @__PURE__ */ createCommand(
   operations.DeleteTagOption,
@@ -182,7 +182,7 @@ export const DisassociateProductFromPortfolioCommand =
 export const DisassociateServiceActionFromProvisioningArtifactCommand =
   /* @__PURE__ */ createCommand(
     operations.DisassociateServiceActionFromProvisioningArtifact,
-    "IdempotencyToken",
+    operations.DisassociateServiceActionFromProvisioningArtifact.token,
   );
 export const DisassociateTagOptionFromResourceCommand =
   /* @__PURE__ */ createCommand(operations.DisassociateTagOptionFromResource);
@@ -191,12 +191,12 @@ export const EnableAWSOrganizationsAccessCommand =
 export const ExecuteProvisionedProductPlanCommand =
   /* @__PURE__ */ createCommand(
     operations.ExecuteProvisionedProductPlan,
-    "IdempotencyToken",
+    operations.ExecuteProvisionedProductPlan.token,
   );
 export const ExecuteProvisionedProductServiceActionCommand =
   /* @__PURE__ */ createCommand(
     operations.ExecuteProvisionedProductServiceAction,
-    "ExecuteToken",
+    operations.ExecuteProvisionedProductServiceAction.token,
   );
 export const GetAWSOrganizationsAccessStatusCommand =
   /* @__PURE__ */ createCommand(operations.GetAWSOrganizationsAccessStatus);
@@ -204,7 +204,7 @@ export const GetProvisionedProductOutputsCommand =
   /* @__PURE__ */ createCommand(operations.GetProvisionedProductOutputs);
 export const ImportAsProvisionedProductCommand = /* @__PURE__ */ createCommand(
   operations.ImportAsProvisionedProduct,
-  "IdempotencyToken",
+  operations.ImportAsProvisionedProduct.token,
 );
 export const ListAcceptedPortfolioSharesCommand = /* @__PURE__ */ createCommand(
   operations.ListAcceptedPortfolioShares,
@@ -265,21 +265,21 @@ export const ListTagOptionsCommand = /* @__PURE__ */ createCommand(
 export const NotifyProvisionProductEngineWorkflowResultCommand =
   /* @__PURE__ */ createCommand(
     operations.NotifyProvisionProductEngineWorkflowResult,
-    "IdempotencyToken",
+    operations.NotifyProvisionProductEngineWorkflowResult.token,
   );
 export const NotifyTerminateProvisionedProductEngineWorkflowResultCommand =
   /* @__PURE__ */ createCommand(
     operations.NotifyTerminateProvisionedProductEngineWorkflowResult,
-    "IdempotencyToken",
+    operations.NotifyTerminateProvisionedProductEngineWorkflowResult.token,
   );
 export const NotifyUpdateProvisionedProductEngineWorkflowResultCommand =
   /* @__PURE__ */ createCommand(
     operations.NotifyUpdateProvisionedProductEngineWorkflowResult,
-    "IdempotencyToken",
+    operations.NotifyUpdateProvisionedProductEngineWorkflowResult.token,
   );
 export const ProvisionProductCommand = /* @__PURE__ */ createCommand(
   operations.ProvisionProduct,
-  "ProvisionToken",
+  operations.ProvisionProduct.token,
 );
 export const RejectPortfolioShareCommand = /* @__PURE__ */ createCommand(
   operations.RejectPortfolioShare,
@@ -298,7 +298,7 @@ export const SearchProvisionedProductsCommand = /* @__PURE__ */ createCommand(
 );
 export const TerminateProvisionedProductCommand = /* @__PURE__ */ createCommand(
   operations.TerminateProvisionedProduct,
-  "TerminateToken",
+  operations.TerminateProvisionedProduct.token,
 );
 export const UpdateConstraintCommand = /* @__PURE__ */ createCommand(
   operations.UpdateConstraint,
@@ -314,12 +314,12 @@ export const UpdateProductCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateProvisionedProductCommand = /* @__PURE__ */ createCommand(
   operations.UpdateProvisionedProduct,
-  "UpdateToken",
+  operations.UpdateProvisionedProduct.token,
 );
 export const UpdateProvisionedProductPropertiesCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateProvisionedProductProperties,
-    "IdempotencyToken",
+    operations.UpdateProvisionedProductProperties.token,
   );
 export const UpdateProvisioningArtifactCommand = /* @__PURE__ */ createCommand(
   operations.UpdateProvisioningArtifact,

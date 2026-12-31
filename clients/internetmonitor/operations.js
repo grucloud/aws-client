@@ -78,6 +78,7 @@ const shape9 = { body: { Tags: shape1 } };
 export const CreateMonitor = {
   service: "internetmonitor",
   action: "CreateMonitor",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/v20210603/Monitors"],
     input: {
@@ -277,6 +278,7 @@ export const UntagResource = {
 export const UpdateMonitor = {
   service: "internetmonitor",
   action: "UpdateMonitor",
+  token: "ClientToken",
   schema: {
     http: ["PATCH", "/v20210603/Monitors/{MonitorName}"],
     input: {

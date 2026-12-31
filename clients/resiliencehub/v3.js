@@ -48,55 +48,55 @@ export const BatchUpdateRecommendationStatusCommand =
   /* @__PURE__ */ createCommand(operations.BatchUpdateRecommendationStatus);
 export const CreateAppCommand = /* @__PURE__ */ createCommand(
   operations.CreateApp,
-  "clientToken",
+  operations.CreateApp.token,
 );
 export const CreateAppVersionAppComponentCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateAppVersionAppComponent,
-    "clientToken",
+    operations.CreateAppVersionAppComponent.token,
   );
 export const CreateAppVersionResourceCommand = /* @__PURE__ */ createCommand(
   operations.CreateAppVersionResource,
-  "clientToken",
+  operations.CreateAppVersionResource.token,
 );
 export const CreateRecommendationTemplateCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateRecommendationTemplate,
-    "clientToken",
+    operations.CreateRecommendationTemplate.token,
   );
 export const CreateResiliencyPolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreateResiliencyPolicy,
-  "clientToken",
+  operations.CreateResiliencyPolicy.token,
 );
 export const DeleteAppCommand = /* @__PURE__ */ createCommand(
   operations.DeleteApp,
-  "clientToken",
+  operations.DeleteApp.token,
 );
 export const DeleteAppAssessmentCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAppAssessment,
-  "clientToken",
+  operations.DeleteAppAssessment.token,
 );
 export const DeleteAppInputSourceCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAppInputSource,
-  "clientToken",
+  operations.DeleteAppInputSource.token,
 );
 export const DeleteAppVersionAppComponentCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteAppVersionAppComponent,
-    "clientToken",
+    operations.DeleteAppVersionAppComponent.token,
   );
 export const DeleteAppVersionResourceCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAppVersionResource,
-  "clientToken",
+  operations.DeleteAppVersionResource.token,
 );
 export const DeleteRecommendationTemplateCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteRecommendationTemplate,
-    "clientToken",
+    operations.DeleteRecommendationTemplate.token,
   );
 export const DeleteResiliencyPolicyCommand = /* @__PURE__ */ createCommand(
   operations.DeleteResiliencyPolicy,
-  "clientToken",
+  operations.DeleteResiliencyPolicy.token,
 );
 export const DescribeAppCommand = /* @__PURE__ */ createCommand(
   operations.DescribeApp,
@@ -210,11 +210,11 @@ export const ResolveAppVersionResourcesCommand = /* @__PURE__ */ createCommand(
 );
 export const StartAppAssessmentCommand = /* @__PURE__ */ createCommand(
   operations.StartAppAssessment,
-  "clientToken",
+  operations.StartAppAssessment.token,
 );
 export const StartMetricsExportCommand = /* @__PURE__ */ createCommand(
   operations.StartMetricsExport,
-  "clientToken",
+  operations.StartMetricsExport.token,
 );
 export const StartResourceGroupingRecommendationTaskCommand =
   /* @__PURE__ */ createCommand(

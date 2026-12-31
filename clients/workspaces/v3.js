@@ -148,16 +148,16 @@ export const CreateAccountLinkInvitationCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateAgentEnforcedPolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreateAgentEnforcedPolicy,
-  "ClientToken",
+  operations.CreateAgentEnforcedPolicy.token,
 );
 export const CreateAgenticContextCommand = /* @__PURE__ */ createCommand(
   operations.CreateAgenticContext,
-  "ClientToken",
+  operations.CreateAgenticContext.token,
 );
 export const CreateAgenticPersonaConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateAgenticPersonaConfiguration,
-    "ClientToken",
+    operations.CreateAgenticPersonaConfiguration.token,
   );
 export const CreateConnectClientAddInCommand = /* @__PURE__ */ createCommand(
   operations.CreateConnectClientAddIn,
@@ -183,7 +183,7 @@ export const CreateWorkspaceBundleCommand = /* @__PURE__ */ createCommand(
 export const CreateWorkspaceEnforcedPolicyCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateWorkspaceEnforcedPolicy,
-    "ClientToken",
+    operations.CreateWorkspaceEnforcedPolicy.token,
   );
 export const CreateWorkspaceImageCommand = /* @__PURE__ */ createCommand(
   operations.CreateWorkspaceImage,
@@ -417,7 +417,7 @@ export const RevokeIpRulesCommand = /* @__PURE__ */ createCommand(
 );
 export const StartAgenticAccountSetupCommand = /* @__PURE__ */ createCommand(
   operations.StartAgenticAccountSetup,
-  "ClientToken",
+  operations.StartAgenticAccountSetup.token,
 );
 export const StartWorkspacesCommand = /* @__PURE__ */ createCommand(
   operations.StartWorkspaces,

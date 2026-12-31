@@ -66,7 +66,7 @@ export const UnknownResourceException =
 export const ValidationException = service.exceptions.ValidationException;
 export const AssociateFirewallRuleGroupCommand = /* @__PURE__ */ createCommand(
   operations.AssociateFirewallRuleGroup,
-  "CreatorRequestId",
+  operations.AssociateFirewallRuleGroup.token,
 );
 export const AssociateResolverEndpointIpAddressCommand =
   /* @__PURE__ */ createCommand(operations.AssociateResolverEndpointIpAddress);
@@ -86,15 +86,15 @@ export const BatchUpdateFirewallRuleCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateFirewallDomainListCommand = /* @__PURE__ */ createCommand(
   operations.CreateFirewallDomainList,
-  "CreatorRequestId",
+  operations.CreateFirewallDomainList.token,
 );
 export const CreateFirewallRuleCommand = /* @__PURE__ */ createCommand(
   operations.CreateFirewallRule,
-  "CreatorRequestId",
+  operations.CreateFirewallRule.token,
 );
 export const CreateFirewallRuleGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateFirewallRuleGroup,
-  "CreatorRequestId",
+  operations.CreateFirewallRuleGroup.token,
 );
 export const CreateOutpostResolverCommand = /* @__PURE__ */ createCommand(
   operations.CreateOutpostResolver,
@@ -105,7 +105,7 @@ export const CreateResolverEndpointCommand = /* @__PURE__ */ createCommand(
 export const CreateResolverQueryLogConfigCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateResolverQueryLogConfig,
-    "CreatorRequestId",
+    operations.CreateResolverQueryLogConfig.token,
   );
 export const CreateResolverRuleCommand = /* @__PURE__ */ createCommand(
   operations.CreateResolverRule,

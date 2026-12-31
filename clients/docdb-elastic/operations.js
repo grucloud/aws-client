@@ -91,6 +91,7 @@ export const CopyClusterSnapshot = {
 export const CreateCluster = {
   service: "docdb-elastic",
   action: "CreateCluster",
+  token: "clientToken",
   schema: {
     http: ["POST", "/cluster"],
     input: {
@@ -273,6 +274,7 @@ export const UntagResource = {
 export const UpdateCluster = {
   service: "docdb-elastic",
   action: "UpdateCluster",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/cluster/{clusterArn}"],
     input: {

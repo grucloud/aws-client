@@ -44,54 +44,54 @@ export const ArchiveFindingsCommand = /* @__PURE__ */ createCommand(
 export const CreateCustomDetectionRuleAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCustomDetectionRuleAssociation,
-    "ClientToken",
+    operations.CreateCustomDetectionRuleAssociation.token,
   );
 export const CreateCustomDetectionRuleOrgConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCustomDetectionRuleOrgConfiguration,
-    "ClientToken",
+    operations.CreateCustomDetectionRuleOrgConfiguration.token,
   );
 export const CreateDetectorCommand = /* @__PURE__ */ createCommand(
   operations.CreateDetector,
-  "ClientToken",
+  operations.CreateDetector.token,
 );
 export const CreateFilterCommand = /* @__PURE__ */ createCommand(
   operations.CreateFilter,
-  "ClientToken",
+  operations.CreateFilter.token,
 );
 export const CreateIPSetCommand = /* @__PURE__ */ createCommand(
   operations.CreateIPSet,
-  "ClientToken",
+  operations.CreateIPSet.token,
 );
 export const CreateInvestigationCommand = /* @__PURE__ */ createCommand(
   operations.CreateInvestigation,
-  "ClientToken",
+  operations.CreateInvestigation.token,
 );
 export const CreateMalwareProtectionPlanCommand = /* @__PURE__ */ createCommand(
   operations.CreateMalwareProtectionPlan,
-  "ClientToken",
+  operations.CreateMalwareProtectionPlan.token,
 );
 export const CreateMembersCommand = /* @__PURE__ */ createCommand(
   operations.CreateMembers,
 );
 export const CreatePublishingDestinationCommand = /* @__PURE__ */ createCommand(
   operations.CreatePublishingDestination,
-  "ClientToken",
+  operations.CreatePublishingDestination.token,
 );
 export const CreateSampleFindingsCommand = /* @__PURE__ */ createCommand(
   operations.CreateSampleFindings,
 );
 export const CreateThreatEntitySetCommand = /* @__PURE__ */ createCommand(
   operations.CreateThreatEntitySet,
-  "ClientToken",
+  operations.CreateThreatEntitySet.token,
 );
 export const CreateThreatIntelSetCommand = /* @__PURE__ */ createCommand(
   operations.CreateThreatIntelSet,
-  "ClientToken",
+  operations.CreateThreatIntelSet.token,
 );
 export const CreateTrustedEntitySetCommand = /* @__PURE__ */ createCommand(
   operations.CreateTrustedEntitySet,
-  "ClientToken",
+  operations.CreateTrustedEntitySet.token,
 );
 export const DeclineInvitationsCommand = /* @__PURE__ */ createCommand(
   operations.DeclineInvitations,
@@ -293,7 +293,7 @@ export const SendObjectMalwareScanCommand = /* @__PURE__ */ createCommand(
 );
 export const StartMalwareScanCommand = /* @__PURE__ */ createCommand(
   operations.StartMalwareScan,
-  "ClientToken",
+  operations.StartMalwareScan.token,
 );
 export const StartMonitoringMembersCommand = /* @__PURE__ */ createCommand(
   operations.StartMonitoringMembers,

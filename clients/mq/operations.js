@@ -76,6 +76,7 @@ const shape16 = {
 export const CreateBroker = {
   service: "mq",
   action: "CreateBroker",
+  token: "CreatorRequestId",
   schema: {
     http: ["POST", "/v1/brokers"],
     input: {

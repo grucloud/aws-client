@@ -2642,6 +2642,7 @@ export const PutPublicAccessBlock = {
 export const RenameObject = {
   service: "s3",
   action: "RenameObject",
+  token: "ClientToken",
   schema: {
     http: ["PUT", "/{Bucket}/{Key+}", "renameObject"],
     input: {

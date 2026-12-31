@@ -579,6 +579,7 @@ export const AssociateTransitGatewayConnectPeer = {
 export const CreateConnectAttachment = {
   service: "networkmanager",
   action: "CreateConnectAttachment",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/connect-attachments"],
     input: {
@@ -600,6 +601,7 @@ export const CreateConnectAttachment = {
 export const CreateConnectPeer = {
   service: "networkmanager",
   action: "CreateConnectPeer",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/connect-peers"],
     input: {
@@ -638,6 +640,7 @@ export const CreateConnection = {
 export const CreateContextStore = {
   service: "networkmanager",
   action: "CreateContextStore",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/global-networks/{GlobalNetworkId}/context-stores"],
     input: { body: { Description: 0, Tags: shape1, ClientToken: 0 } },
@@ -647,6 +650,7 @@ export const CreateContextStore = {
 export const CreateCoreNetwork = {
   service: "networkmanager",
   action: "CreateCoreNetwork",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/core-networks"],
     input: {
@@ -664,6 +668,7 @@ export const CreateCoreNetwork = {
 export const CreateCoreNetworkPrefixListAssociation = {
   service: "networkmanager",
   action: "CreateCoreNetworkPrefixListAssociation",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/prefix-list"],
     input: {
@@ -701,6 +706,7 @@ export const CreateDevice = {
 export const CreateDirectConnectGatewayAttachment = {
   service: "networkmanager",
   action: "CreateDirectConnectGatewayAttachment",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/direct-connect-gateway-attachments"],
     input: {
@@ -749,6 +755,7 @@ export const CreateLink = {
 export const CreateNetworkScope = {
   service: "networkmanager",
   action: "CreateNetworkScope",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/network-scopes"],
     input: {
@@ -775,6 +782,7 @@ export const CreateSite = {
 export const CreateSiteToSiteVpnAttachment = {
   service: "networkmanager",
   action: "CreateSiteToSiteVpnAttachment",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/site-to-site-vpn-attachments"],
     input: {
@@ -795,6 +803,7 @@ export const CreateSiteToSiteVpnAttachment = {
 export const CreateSseConnect = {
   service: "networkmanager",
   action: "CreateSseConnect",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/sse-connects"],
     input: {
@@ -814,6 +823,7 @@ export const CreateSseConnect = {
 export const CreateSseConnectAttachment = {
   service: "networkmanager",
   action: "CreateSseConnectAttachment",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/sse-connect-attachments"],
     input: {
@@ -830,6 +840,7 @@ export const CreateSseConnectAttachment = {
 export const CreateSseConnectTransitGatewayAttachment = {
   service: "networkmanager",
   action: "CreateSseConnectTransitGatewayAttachment",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/sse-connect-tgw-attachments"],
     input: {
@@ -847,6 +858,7 @@ export const CreateSseConnectTransitGatewayAttachment = {
 export const CreateTransitGatewayPeering = {
   service: "networkmanager",
   action: "CreateTransitGatewayPeering",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/transit-gateway-peerings"],
     input: {
@@ -863,6 +875,7 @@ export const CreateTransitGatewayPeering = {
 export const CreateTransitGatewayRouteTableAttachment = {
   service: "networkmanager",
   action: "CreateTransitGatewayRouteTableAttachment",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/transit-gateway-route-table-attachments"],
     input: {
@@ -880,6 +893,7 @@ export const CreateTransitGatewayRouteTableAttachment = {
 export const CreateVpcAttachment = {
   service: "networkmanager",
   action: "CreateVpcAttachment",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/vpc-attachments"],
     input: {
@@ -2122,6 +2136,7 @@ export const ListTagsForResource = {
 export const PutAttachmentRoutingPolicyLabel = {
   service: "networkmanager",
   action: "PutAttachmentRoutingPolicyLabel",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/routing-policy-label"],
     input: {
@@ -2138,6 +2153,7 @@ export const PutAttachmentRoutingPolicyLabel = {
 export const PutCoreNetworkPolicy = {
   service: "networkmanager",
   action: "PutCoreNetworkPolicy",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/core-networks/{CoreNetworkId}/core-network-policy"],
     input: {
@@ -2208,6 +2224,7 @@ export const RestoreCoreNetworkPolicyVersion = {
 export const StartCoreNetworkPolicyDryRun = {
   service: "networkmanager",
   action: "StartCoreNetworkPolicyDryRun",
+  token: "ClientToken",
   schema: {
     http: [
       "POST",
@@ -2263,6 +2280,7 @@ export const UntagResource = {
 export const UpdateAttachmentNatConfiguration = {
   service: "networkmanager",
   action: "UpdateAttachmentNatConfiguration",
+  token: "ClientToken",
   schema: {
     http: ["PATCH", "/attachments/{AttachmentId}/nat-configuration"],
     input: {

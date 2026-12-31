@@ -92,34 +92,34 @@ export const AllowCustomRoutingTrafficCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateAcceleratorCommand = /* @__PURE__ */ createCommand(
   operations.CreateAccelerator,
-  "IdempotencyToken",
+  operations.CreateAccelerator.token,
 );
 export const CreateCrossAccountAttachmentCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCrossAccountAttachment,
-    "IdempotencyToken",
+    operations.CreateCrossAccountAttachment.token,
   );
 export const CreateCustomRoutingAcceleratorCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCustomRoutingAccelerator,
-    "IdempotencyToken",
+    operations.CreateCustomRoutingAccelerator.token,
   );
 export const CreateCustomRoutingEndpointGroupCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCustomRoutingEndpointGroup,
-    "IdempotencyToken",
+    operations.CreateCustomRoutingEndpointGroup.token,
   );
 export const CreateCustomRoutingListenerCommand = /* @__PURE__ */ createCommand(
   operations.CreateCustomRoutingListener,
-  "IdempotencyToken",
+  operations.CreateCustomRoutingListener.token,
 );
 export const CreateEndpointGroupCommand = /* @__PURE__ */ createCommand(
   operations.CreateEndpointGroup,
-  "IdempotencyToken",
+  operations.CreateEndpointGroup.token,
 );
 export const CreateListenerCommand = /* @__PURE__ */ createCommand(
   operations.CreateListener,
-  "IdempotencyToken",
+  operations.CreateListener.token,
 );
 export const DeleteAcceleratorCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAccelerator,

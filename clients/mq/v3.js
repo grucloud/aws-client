@@ -36,7 +36,7 @@ export const NotFoundException = service.exceptions.NotFoundException;
 export const UnauthorizedException = service.exceptions.UnauthorizedException;
 export const CreateBrokerCommand = /* @__PURE__ */ createCommand(
   operations.CreateBroker,
-  "CreatorRequestId",
+  operations.CreateBroker.token,
 );
 export const CreateConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.CreateConfiguration,

@@ -97,6 +97,7 @@ const shape14 = { body: { SecurityGroups: [0] } };
 export const CreateAccessPoint = {
   service: "efs",
   action: "CreateAccessPoint",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/2015-02-01/access-points"],
     input: {
@@ -114,6 +115,7 @@ export const CreateAccessPoint = {
 export const CreateFileSystem = {
   service: "efs",
   action: "CreateFileSystem",
+  token: "CreationToken",
   schema: {
     http: ["POST", "/2015-02-01/file-systems"],
     input: {

@@ -1932,6 +1932,7 @@ export const ClaimDevice = {
 export const CreateChannel = {
   service: "medialive",
   action: "CreateChannel",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/channels"],
     input: {
@@ -1972,6 +1973,7 @@ export const CreateChannel = {
 export const CreateChannelPlacementGroup = {
   service: "medialive",
   action: "CreateChannelPlacementGroup",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/clusters/{ClusterId}/channelplacementgroups"],
     input: {
@@ -1988,6 +1990,7 @@ export const CreateChannelPlacementGroup = {
 export const CreateCloudWatchAlarmTemplate = {
   service: "medialive",
   action: "CreateCloudWatchAlarmTemplate",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/cloudwatch-alarm-templates"],
     input: {
@@ -2014,6 +2017,7 @@ export const CreateCloudWatchAlarmTemplate = {
 export const CreateCloudWatchAlarmTemplateGroup = {
   service: "medialive",
   action: "CreateCloudWatchAlarmTemplateGroup",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/cloudwatch-alarm-template-groups"],
     input: shape52,
@@ -2023,6 +2027,7 @@ export const CreateCloudWatchAlarmTemplateGroup = {
 export const CreateCluster = {
   service: "medialive",
   action: "CreateCluster",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/clusters"],
     input: {
@@ -2041,6 +2046,7 @@ export const CreateCluster = {
 export const CreateEventBridgeRuleTemplate = {
   service: "medialive",
   action: "CreateEventBridgeRuleTemplate",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/eventbridge-rule-templates"],
     input: {
@@ -2060,6 +2066,7 @@ export const CreateEventBridgeRuleTemplate = {
 export const CreateEventBridgeRuleTemplateGroup = {
   service: "medialive",
   action: "CreateEventBridgeRuleTemplateGroup",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/eventbridge-rule-template-groups"],
     input: shape52,
@@ -2069,6 +2076,7 @@ export const CreateEventBridgeRuleTemplateGroup = {
 export const CreateInput = {
   service: "medialive",
   action: "CreateInput",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/inputs"],
     input: {
@@ -2117,6 +2125,7 @@ export const CreateInputSecurityGroup = {
 export const CreateMultiplex = {
   service: "medialive",
   action: "CreateMultiplex",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/multiplexes"],
     input: {
@@ -2134,6 +2143,7 @@ export const CreateMultiplex = {
 export const CreateMultiplexProgram = {
   service: "medialive",
   action: "CreateMultiplexProgram",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/multiplexes/{MultiplexId}/programs"],
     input: {
@@ -2149,6 +2159,7 @@ export const CreateMultiplexProgram = {
 export const CreateNetwork = {
   service: "medialive",
   action: "CreateNetwork",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/networks"],
     input: {
@@ -2166,6 +2177,7 @@ export const CreateNetwork = {
 export const CreateNode = {
   service: "medialive",
   action: "CreateNode",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/clusters/{ClusterId}/nodes"],
     input: {
@@ -2189,6 +2201,7 @@ export const CreateNode = {
 export const CreateNodeRegistrationScript = {
   service: "medialive",
   action: "CreateNodeRegistrationScript",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/clusters/{ClusterId}/nodeRegistrationScript"],
     input: {
@@ -2206,6 +2219,7 @@ export const CreateNodeRegistrationScript = {
 export const CreatePartnerInput = {
   service: "medialive",
   action: "CreatePartnerInput",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/inputs/{InputId}/partners"],
     input: { body: { "RequestId:requestId": 0, "Tags:tags": shape36 } },
@@ -2215,6 +2229,7 @@ export const CreatePartnerInput = {
 export const CreateSdiSource = {
   service: "medialive",
   action: "CreateSdiSource",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/sdiSources"],
     input: {
@@ -2232,6 +2247,7 @@ export const CreateSdiSource = {
 export const CreateSignalMap = {
   service: "medialive",
   action: "CreateSignalMap",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/signal-maps"],
     input: {
@@ -3123,6 +3139,7 @@ export const ListVersions = {
 export const PurchaseOffering = {
   service: "medialive",
   action: "PurchaseOffering",
+  token: "RequestId",
   schema: {
     http: ["POST", "/prod/offerings/{OfferingId}/purchase"],
     input: {

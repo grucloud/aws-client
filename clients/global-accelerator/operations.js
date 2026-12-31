@@ -180,11 +180,13 @@ export const AllowCustomRoutingTraffic = {
 export const CreateAccelerator = {
   service: "global-accelerator",
   action: "CreateAccelerator",
+  token: "IdempotencyToken",
   schema: [shape8, shape11],
 };
 export const CreateCrossAccountAttachment = {
   service: "global-accelerator",
   action: "CreateCrossAccountAttachment",
+  token: "IdempotencyToken",
   schema: [
     {
       Name: 0,
@@ -199,11 +201,13 @@ export const CreateCrossAccountAttachment = {
 export const CreateCustomRoutingAccelerator = {
   service: "global-accelerator",
   action: "CreateCustomRoutingAccelerator",
+  token: "IdempotencyToken",
   schema: [shape8, shape16],
 };
 export const CreateCustomRoutingEndpointGroup = {
   service: "global-accelerator",
   action: "CreateCustomRoutingEndpointGroup",
+  token: "IdempotencyToken",
   schema: [
     {
       ListenerArn: 0,
@@ -217,6 +221,7 @@ export const CreateCustomRoutingEndpointGroup = {
 export const CreateCustomRoutingListener = {
   service: "global-accelerator",
   action: "CreateCustomRoutingListener",
+  token: "IdempotencyToken",
   schema: [
     { AcceleratorArn: 0, PortRanges: shape20, IdempotencyToken: 0 },
     { Listener: shape21 },
@@ -225,6 +230,7 @@ export const CreateCustomRoutingListener = {
 export const CreateEndpointGroup = {
   service: "global-accelerator",
   action: "CreateEndpointGroup",
+  token: "IdempotencyToken",
   schema: [
     {
       ListenerArn: 0,
@@ -245,6 +251,7 @@ export const CreateEndpointGroup = {
 export const CreateListener = {
   service: "global-accelerator",
   action: "CreateListener",
+  token: "IdempotencyToken",
   schema: [
     {
       AcceleratorArn: 0,

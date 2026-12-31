@@ -902,6 +902,7 @@ export const CreateExpressGatewayService = {
 export const CreateGateway = {
   service: "ecs",
   action: "CreateGateway",
+  token: "clientToken",
   schema: [
     {
       name: 0,
@@ -1873,6 +1874,7 @@ export const RegisterTaskDefinition = {
 export const RunTask = {
   service: "ecs",
   action: "RunTask",
+  token: "clientToken",
   schema: [
     {
       capacityProviderStrategy: shape20,

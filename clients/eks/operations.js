@@ -364,6 +364,7 @@ const shape56 = { body: { tags: shape10 } };
 export const ActivateCertificateAuthority = {
   service: "eks",
   action: "ActivateCertificateAuthority",
+  token: "clientRequestToken",
   schema: {
     http: [
       "POST",
@@ -390,6 +391,7 @@ export const AssociateAccessPolicy = {
 export const AssociateEncryptionConfig = {
   service: "eks",
   action: "AssociateEncryptionConfig",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/encryption-config/associate"],
     input: { body: { encryptionConfig: shape8, clientRequestToken: 0 } },
@@ -399,6 +401,7 @@ export const AssociateEncryptionConfig = {
 export const AssociateIdentityProviderConfig = {
   service: "eks",
   action: "AssociateIdentityProviderConfig",
+  token: "clientRequestToken",
   schema: {
     http: [
       "POST",
@@ -426,6 +429,7 @@ export const AssociateIdentityProviderConfig = {
 export const CancelUpdate = {
   service: "eks",
   action: "CancelUpdate",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{name}/updates/{updateId}/cancel-update"],
     input: { body: shape1 },
@@ -435,6 +439,7 @@ export const CancelUpdate = {
 export const CreateAccessEntry = {
   service: "eks",
   action: "CreateAccessEntry",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/access-entries"],
     input: {
@@ -453,6 +458,7 @@ export const CreateAccessEntry = {
 export const CreateAddon = {
   service: "eks",
   action: "CreateAddon",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/addons"],
     input: {
@@ -474,6 +480,7 @@ export const CreateAddon = {
 export const CreateCapability = {
   service: "eks",
   action: "CreateCapability",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/capabilities"],
     input: {
@@ -502,6 +509,7 @@ export const CreateCapability = {
 export const CreateCertificateAuthority = {
   service: "eks",
   action: "CreateCertificateAuthority",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/certificate-authorities"],
     input: { body: shape1 },
@@ -511,6 +519,7 @@ export const CreateCertificateAuthority = {
 export const CreateCluster = {
   service: "eks",
   action: "CreateCluster",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters"],
     input: {
@@ -545,6 +554,7 @@ export const CreateCluster = {
 export const CreateEksAnywhereSubscription = {
   service: "eks",
   action: "CreateEksAnywhereSubscription",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/eks-anywhere-subscriptions"],
     input: {
@@ -564,6 +574,7 @@ export const CreateEksAnywhereSubscription = {
 export const CreateFargateProfile = {
   service: "eks",
   action: "CreateFargateProfile",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/fargate-profiles"],
     input: {
@@ -582,6 +593,7 @@ export const CreateFargateProfile = {
 export const CreateNodegroup = {
   service: "eks",
   action: "CreateNodegroup",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/node-groups"],
     input: {
@@ -613,6 +625,7 @@ export const CreateNodegroup = {
 export const CreatePodIdentityAssociation = {
   service: "eks",
   action: "CreatePodIdentityAssociation",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/pod-identity-associations"],
     input: {
@@ -661,6 +674,7 @@ export const DeleteCapability = {
 export const DeleteCertificateAuthority = {
   service: "eks",
   action: "DeleteCertificateAuthority",
+  token: "clientRequestToken",
   schema: {
     http: [
       "DELETE",
@@ -1052,6 +1066,7 @@ export const DisassociateAccessPolicy = {
 export const DisassociateIdentityProviderConfig = {
   service: "eks",
   action: "DisassociateIdentityProviderConfig",
+  token: "clientRequestToken",
   schema: {
     http: [
       "POST",
@@ -1266,6 +1281,7 @@ export const ListUpdates = {
 export const RegisterCluster = {
   service: "eks",
   action: "RegisterCluster",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/cluster-registrations"],
     input: {
@@ -1305,6 +1321,7 @@ export const UntagResource = {
 export const UpdateAccessEntry = {
   service: "eks",
   action: "UpdateAccessEntry",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/access-entries/{principalArn}"],
     input: {
@@ -1316,6 +1333,7 @@ export const UpdateAccessEntry = {
 export const UpdateAddon = {
   service: "eks",
   action: "UpdateAddon",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/addons/{addonName}/update"],
     input: {
@@ -1334,6 +1352,7 @@ export const UpdateAddon = {
 export const UpdateCapability = {
   service: "eks",
   action: "UpdateCapability",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{clusterName}/capabilities/{capabilityName}"],
     input: {
@@ -1359,6 +1378,7 @@ export const UpdateCapability = {
 export const UpdateClusterConfig = {
   service: "eks",
   action: "UpdateClusterConfig",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{name}/update-config"],
     input: {
@@ -1386,6 +1406,7 @@ export const UpdateClusterConfig = {
 export const UpdateClusterVersion = {
   service: "eks",
   action: "UpdateClusterVersion",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/clusters/{name}/updates"],
     input: {
@@ -1402,6 +1423,7 @@ export const UpdateClusterVersion = {
 export const UpdateEksAnywhereSubscription = {
   service: "eks",
   action: "UpdateEksAnywhereSubscription",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/eks-anywhere-subscriptions/{id}"],
     input: { body: { autoRenew: 2, clientRequestToken: 0 } },
@@ -1411,6 +1433,7 @@ export const UpdateEksAnywhereSubscription = {
 export const UpdateNodegroupConfig = {
   service: "eks",
   action: "UpdateNodegroupConfig",
+  token: "clientRequestToken",
   schema: {
     http: [
       "POST",
@@ -1433,6 +1456,7 @@ export const UpdateNodegroupConfig = {
 export const UpdateNodegroupVersion = {
   service: "eks",
   action: "UpdateNodegroupVersion",
+  token: "clientRequestToken",
   schema: {
     http: [
       "POST",
@@ -1453,6 +1477,7 @@ export const UpdateNodegroupVersion = {
 export const UpdatePodIdentityAssociation = {
   service: "eks",
   action: "UpdatePodIdentityAssociation",
+  token: "clientRequestToken",
   schema: {
     http: [
       "POST",

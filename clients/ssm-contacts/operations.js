@@ -108,6 +108,7 @@ export const ActivateContactChannel = {
 export const CreateContact = {
   service: "ssm-contacts",
   action: "CreateContact",
+  token: "IdempotencyToken",
   schema: [
     {
       Alias: 0,
@@ -123,6 +124,7 @@ export const CreateContact = {
 export const CreateContactChannel = {
   service: "ssm-contacts",
   action: "CreateContactChannel",
+  token: "IdempotencyToken",
   schema: [
     {
       ContactId: 0,
@@ -441,6 +443,7 @@ export const SendActivationCode = {
 export const StartEngagement = {
   service: "ssm-contacts",
   action: "StartEngagement",
+  token: "IdempotencyToken",
   schema: [
     {
       ContactId: 0,

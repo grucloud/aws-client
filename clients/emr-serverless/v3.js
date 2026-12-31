@@ -39,7 +39,7 @@ export const CancelJobRunCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateApplicationCommand = /* @__PURE__ */ createCommand(
   operations.CreateApplication,
-  "clientToken",
+  operations.CreateApplication.token,
 );
 export const DeleteApplicationCommand = /* @__PURE__ */ createCommand(
   operations.DeleteApplication,
@@ -82,11 +82,11 @@ export const StartApplicationCommand = /* @__PURE__ */ createCommand(
 );
 export const StartJobRunCommand = /* @__PURE__ */ createCommand(
   operations.StartJobRun,
-  "clientToken",
+  operations.StartJobRun.token,
 );
 export const StartSessionCommand = /* @__PURE__ */ createCommand(
   operations.StartSession,
-  "clientToken",
+  operations.StartSession.token,
 );
 export const StopApplicationCommand = /* @__PURE__ */ createCommand(
   operations.StopApplication,
@@ -102,7 +102,7 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateApplicationCommand = /* @__PURE__ */ createCommand(
   operations.UpdateApplication,
-  "clientToken",
+  operations.UpdateApplication.token,
 );
 export const EMRServerless = /* @__PURE__ */ createAggregate(service, [
   CancelJobRunCommand,

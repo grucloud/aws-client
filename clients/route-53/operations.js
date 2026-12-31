@@ -314,6 +314,7 @@ export const CreateHealthCheck = {
 export const CreateHealthCheckSource = {
   service: "route-53",
   action: "CreateHealthCheckSource",
+  token: "CallerReference",
   schema: {
     http: ["POST", "/2013-04-01/healthchecksource"],
     input: {

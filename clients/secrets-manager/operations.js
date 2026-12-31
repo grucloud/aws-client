@@ -63,6 +63,7 @@ export const CancelRotateSecret = {
 export const CreateSecret = {
   service: "secrets-manager",
   action: "CreateSecret",
+  token: "ClientRequestToken",
   schema: [
     {
       Name: 0,
@@ -252,6 +253,7 @@ export const PutResourcePolicy = {
 export const PutSecretValue = {
   service: "secrets-manager",
   action: "PutSecretValue",
+  token: "ClientRequestToken",
   schema: [
     {
       SecretId: 0,
@@ -285,6 +287,7 @@ export const RestoreSecret = {
 export const RotateSecret = {
   service: "secrets-manager",
   action: "RotateSecret",
+  token: "ClientRequestToken",
   schema: [
     {
       SecretId: 0,
@@ -316,6 +319,7 @@ export const UntagResource = {
 export const UpdateSecret = {
   service: "secrets-manager",
   action: "UpdateSecret",
+  token: "ClientRequestToken",
   schema: [
     {
       SecretId: 0,

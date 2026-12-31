@@ -44,71 +44,71 @@ export const ValidationException = service.exceptions.ValidationException;
 export const CreateAlertManagerDefinitionCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateAlertManagerDefinition,
-    "clientToken",
+    operations.CreateAlertManagerDefinition.token,
   );
 export const CreateAnomalyDetectorCommand = /* @__PURE__ */ createCommand(
   operations.CreateAnomalyDetector,
-  "clientToken",
+  operations.CreateAnomalyDetector.token,
 );
 export const CreateLoggingConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.CreateLoggingConfiguration,
-  "clientToken",
+  operations.CreateLoggingConfiguration.token,
 );
 export const CreateQueryLoggingConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateQueryLoggingConfiguration,
-    "clientToken",
+    operations.CreateQueryLoggingConfiguration.token,
   );
 export const CreateRuleGroupsNamespaceCommand = /* @__PURE__ */ createCommand(
   operations.CreateRuleGroupsNamespace,
-  "clientToken",
+  operations.CreateRuleGroupsNamespace.token,
 );
 export const CreateScraperCommand = /* @__PURE__ */ createCommand(
   operations.CreateScraper,
-  "clientToken",
+  operations.CreateScraper.token,
 );
 export const CreateWorkspaceCommand = /* @__PURE__ */ createCommand(
   operations.CreateWorkspace,
-  "clientToken",
+  operations.CreateWorkspace.token,
 );
 export const DeleteAlertManagerDefinitionCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteAlertManagerDefinition,
-    "clientToken",
+    operations.DeleteAlertManagerDefinition.token,
   );
 export const DeleteAnomalyDetectorCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAnomalyDetector,
-  "clientToken",
+  operations.DeleteAnomalyDetector.token,
 );
 export const DeleteLoggingConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.DeleteLoggingConfiguration,
-  "clientToken",
+  operations.DeleteLoggingConfiguration.token,
 );
 export const DeleteQueryLoggingConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteQueryLoggingConfiguration,
-    "clientToken",
+    operations.DeleteQueryLoggingConfiguration.token,
   );
 export const DeleteResourcePolicyCommand = /* @__PURE__ */ createCommand(
   operations.DeleteResourcePolicy,
-  "clientToken",
+  operations.DeleteResourcePolicy.token,
 );
 export const DeleteRuleGroupsNamespaceCommand = /* @__PURE__ */ createCommand(
   operations.DeleteRuleGroupsNamespace,
-  "clientToken",
+  operations.DeleteRuleGroupsNamespace.token,
 );
 export const DeleteScraperCommand = /* @__PURE__ */ createCommand(
   operations.DeleteScraper,
-  "clientToken",
+  operations.DeleteScraper.token,
 );
 export const DeleteScraperLoggingConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteScraperLoggingConfiguration,
-    "clientToken",
+    operations.DeleteScraperLoggingConfiguration.token,
   );
 export const DeleteWorkspaceCommand = /* @__PURE__ */ createCommand(
   operations.DeleteWorkspace,
-  "clientToken",
+  operations.DeleteWorkspace.token,
 );
 export const DescribeAlertManagerDefinitionCommand =
   /* @__PURE__ */ createCommand(operations.DescribeAlertManagerDefinition);
@@ -154,19 +154,19 @@ export const ListWorkspacesCommand = /* @__PURE__ */ createCommand(
 );
 export const PutAlertManagerDefinitionCommand = /* @__PURE__ */ createCommand(
   operations.PutAlertManagerDefinition,
-  "clientToken",
+  operations.PutAlertManagerDefinition.token,
 );
 export const PutAnomalyDetectorCommand = /* @__PURE__ */ createCommand(
   operations.PutAnomalyDetector,
-  "clientToken",
+  operations.PutAnomalyDetector.token,
 );
 export const PutResourcePolicyCommand = /* @__PURE__ */ createCommand(
   operations.PutResourcePolicy,
-  "clientToken",
+  operations.PutResourcePolicy.token,
 );
 export const PutRuleGroupsNamespaceCommand = /* @__PURE__ */ createCommand(
   operations.PutRuleGroupsNamespace,
-  "clientToken",
+  operations.PutRuleGroupsNamespace.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,
@@ -176,27 +176,27 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateLoggingConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.UpdateLoggingConfiguration,
-  "clientToken",
+  operations.UpdateLoggingConfiguration.token,
 );
 export const UpdateQueryLoggingConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateQueryLoggingConfiguration,
-    "clientToken",
+    operations.UpdateQueryLoggingConfiguration.token,
   );
 export const UpdateScraperCommand = /* @__PURE__ */ createCommand(
   operations.UpdateScraper,
-  "clientToken",
+  operations.UpdateScraper.token,
 );
 export const UpdateScraperLoggingConfigurationCommand =
   /* @__PURE__ */ createCommand(operations.UpdateScraperLoggingConfiguration);
 export const UpdateWorkspaceAliasCommand = /* @__PURE__ */ createCommand(
   operations.UpdateWorkspaceAlias,
-  "clientToken",
+  operations.UpdateWorkspaceAlias.token,
 );
 export const UpdateWorkspaceConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateWorkspaceConfiguration,
-    "clientToken",
+    operations.UpdateWorkspaceConfiguration.token,
   );
 export const Amp = /* @__PURE__ */ createAggregate(service, [
   CreateAlertManagerDefinitionCommand,

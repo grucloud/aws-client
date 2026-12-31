@@ -49,7 +49,7 @@ export const CancelJobCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateJobCommand = /* @__PURE__ */ createCommand(
   operations.CreateJob,
-  "ClientRequestToken",
+  operations.CreateJob.token,
 );
 export const CreateJobTemplateCommand = /* @__PURE__ */ createCommand(
   operations.CreateJobTemplate,

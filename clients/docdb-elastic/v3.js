@@ -46,7 +46,7 @@ export const CopyClusterSnapshotCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateClusterCommand = /* @__PURE__ */ createCommand(
   operations.CreateCluster,
-  "clientToken",
+  operations.CreateCluster.token,
 );
 export const CreateClusterSnapshotCommand = /* @__PURE__ */ createCommand(
   operations.CreateClusterSnapshot,
@@ -94,7 +94,7 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateClusterCommand = /* @__PURE__ */ createCommand(
   operations.UpdateCluster,
-  "clientToken",
+  operations.UpdateCluster.token,
 );
 export const DocDBElastic = /* @__PURE__ */ createAggregate(service, [
   ApplyPendingMaintenanceActionCommand,

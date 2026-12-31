@@ -1228,6 +1228,7 @@ export const CreateGateway = {
 export const CreateRouterInput = {
   service: "mediaconnect",
   action: "CreateRouterInput",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/v1/routerInput"],
     input: {
@@ -1253,6 +1254,7 @@ export const CreateRouterInput = {
 export const CreateRouterNetworkInterface = {
   service: "mediaconnect",
   action: "CreateRouterNetworkInterface",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/v1/routerNetworkInterface"],
     input: {
@@ -1270,6 +1272,7 @@ export const CreateRouterNetworkInterface = {
 export const CreateRouterOutput = {
   service: "mediaconnect",
   action: "CreateRouterOutput",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/v1/routerOutput"],
     input: {
@@ -1994,6 +1997,7 @@ export const PurchaseOffering = {
 export const RegisterDestinationEndpoint = {
   service: "mediaconnect",
   action: "RegisterDestinationEndpoint",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/v1/destinationEndpoint"],
     input: {
@@ -2011,6 +2015,7 @@ export const RegisterDestinationEndpoint = {
 export const RegisterSourceEndpoint = {
   service: "mediaconnect",
   action: "RegisterSourceEndpoint",
+  token: "ClientToken",
   schema: {
     http: ["POST", "/v1/sourceEndpoint"],
     input: {

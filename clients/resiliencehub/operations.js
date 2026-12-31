@@ -251,6 +251,7 @@ export const BatchUpdateRecommendationStatus = {
 export const CreateApp = {
   service: "resiliencehub",
   action: "CreateApp",
+  token: "clientToken",
   schema: {
     http: ["POST", "/create-app"],
     input: {
@@ -272,6 +273,7 @@ export const CreateApp = {
 export const CreateAppVersionAppComponent = {
   service: "resiliencehub",
   action: "CreateAppVersionAppComponent",
+  token: "clientToken",
   schema: {
     http: ["POST", "/create-app-version-app-component"],
     input: {
@@ -290,6 +292,7 @@ export const CreateAppVersionAppComponent = {
 export const CreateAppVersionResource = {
   service: "resiliencehub",
   action: "CreateAppVersionResource",
+  token: "clientToken",
   schema: {
     http: ["POST", "/create-app-version-resource"],
     input: {
@@ -312,6 +315,7 @@ export const CreateAppVersionResource = {
 export const CreateRecommendationTemplate = {
   service: "resiliencehub",
   action: "CreateRecommendationTemplate",
+  token: "clientToken",
   schema: {
     http: ["POST", "/create-recommendation-template"],
     input: {
@@ -332,6 +336,7 @@ export const CreateRecommendationTemplate = {
 export const CreateResiliencyPolicy = {
   service: "resiliencehub",
   action: "CreateResiliencyPolicy",
+  token: "clientToken",
   schema: {
     http: ["POST", "/create-resiliency-policy"],
     input: {
@@ -351,6 +356,7 @@ export const CreateResiliencyPolicy = {
 export const DeleteApp = {
   service: "resiliencehub",
   action: "DeleteApp",
+  token: "clientToken",
   schema: {
     http: ["POST", "/delete-app"],
     input: { body: { appArn: 0, forceDelete: 2, clientToken: 0 } },
@@ -360,6 +366,7 @@ export const DeleteApp = {
 export const DeleteAppAssessment = {
   service: "resiliencehub",
   action: "DeleteAppAssessment",
+  token: "clientToken",
   schema: {
     http: ["POST", "/delete-app-assessment"],
     input: { body: { assessmentArn: 0, clientToken: 0 } },
@@ -369,6 +376,7 @@ export const DeleteAppAssessment = {
 export const DeleteAppInputSource = {
   service: "resiliencehub",
   action: "DeleteAppInputSource",
+  token: "clientToken",
   schema: {
     http: ["POST", "/delete-app-input-source"],
     input: {
@@ -386,6 +394,7 @@ export const DeleteAppInputSource = {
 export const DeleteAppVersionAppComponent = {
   service: "resiliencehub",
   action: "DeleteAppVersionAppComponent",
+  token: "clientToken",
   schema: {
     http: ["POST", "/delete-app-version-app-component"],
     input: { body: { appArn: 0, id: 0, clientToken: 0 } },
@@ -395,6 +404,7 @@ export const DeleteAppVersionAppComponent = {
 export const DeleteAppVersionResource = {
   service: "resiliencehub",
   action: "DeleteAppVersionResource",
+  token: "clientToken",
   schema: {
     http: ["POST", "/delete-app-version-resource"],
     input: {
@@ -414,6 +424,7 @@ export const DeleteAppVersionResource = {
 export const DeleteRecommendationTemplate = {
   service: "resiliencehub",
   action: "DeleteRecommendationTemplate",
+  token: "clientToken",
   schema: {
     http: ["POST", "/delete-recommendation-template"],
     input: { body: { recommendationTemplateArn: 0, clientToken: 0 } },
@@ -423,6 +434,7 @@ export const DeleteRecommendationTemplate = {
 export const DeleteResiliencyPolicy = {
   service: "resiliencehub",
   action: "DeleteResiliencyPolicy",
+  token: "clientToken",
   schema: {
     http: ["POST", "/delete-resiliency-policy"],
     input: { body: { policyArn: 0, clientToken: 0 } },
@@ -1119,6 +1131,7 @@ export const ResolveAppVersionResources = {
 export const StartAppAssessment = {
   service: "resiliencehub",
   action: "StartAppAssessment",
+  token: "clientToken",
   schema: {
     http: ["POST", "/start-app-assessment"],
     input: {
@@ -1136,6 +1149,7 @@ export const StartAppAssessment = {
 export const StartMetricsExport = {
   service: "resiliencehub",
   action: "StartMetricsExport",
+  token: "clientToken",
   schema: {
     http: ["POST", "/start-metrics-export"],
     input: { body: { bucketName: 0, clientToken: 0 } },

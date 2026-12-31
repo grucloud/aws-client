@@ -122,7 +122,7 @@ export const AddThingToThingGroupCommand = /* @__PURE__ */ createCommand(
 export const AssociateSbomWithPackageVersionCommand =
   /* @__PURE__ */ createCommand(
     operations.AssociateSbomWithPackageVersion,
-    "clientToken",
+    operations.AssociateSbomWithPackageVersion.token,
   );
 export const AssociateTargetsWithJobCommand = /* @__PURE__ */ createCommand(
   operations.AssociateTargetsWithJob,
@@ -163,7 +163,7 @@ export const ConfirmTopicRuleDestinationCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateAuditSuppressionCommand = /* @__PURE__ */ createCommand(
   operations.CreateAuditSuppression,
-  "clientRequestToken",
+  operations.CreateAuditSuppression.token,
 );
 export const CreateAuthorizerCommand = /* @__PURE__ */ createCommand(
   operations.CreateAuthorizer,
@@ -176,18 +176,18 @@ export const CreateCertificateFromCsrCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateCertificateProviderCommand = /* @__PURE__ */ createCommand(
   operations.CreateCertificateProvider,
-  "clientToken",
+  operations.CreateCertificateProvider.token,
 );
 export const CreateCommandCommand = /* @__PURE__ */ createCommand(
   operations.CreateCommand,
 );
 export const CreateCustomMetricCommand = /* @__PURE__ */ createCommand(
   operations.CreateCustomMetric,
-  "clientRequestToken",
+  operations.CreateCustomMetric.token,
 );
 export const CreateDimensionCommand = /* @__PURE__ */ createCommand(
   operations.CreateDimension,
-  "clientRequestToken",
+  operations.CreateDimension.token,
 );
 export const CreateDomainConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.CreateDomainConfiguration,
@@ -215,11 +215,11 @@ export const CreateOTAUpdateCommand = /* @__PURE__ */ createCommand(
 );
 export const CreatePackageCommand = /* @__PURE__ */ createCommand(
   operations.CreatePackage,
-  "clientToken",
+  operations.CreatePackage.token,
 );
 export const CreatePackageVersionCommand = /* @__PURE__ */ createCommand(
   operations.CreatePackageVersion,
-  "clientToken",
+  operations.CreatePackageVersion.token,
 );
 export const CreatePolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreatePolicy,
@@ -320,11 +320,11 @@ export const DeleteOTAUpdateCommand = /* @__PURE__ */ createCommand(
 );
 export const DeletePackageCommand = /* @__PURE__ */ createCommand(
   operations.DeletePackage,
-  "clientToken",
+  operations.DeletePackage.token,
 );
 export const DeletePackageVersionCommand = /* @__PURE__ */ createCommand(
   operations.DeletePackageVersion,
-  "clientToken",
+  operations.DeletePackageVersion.token,
 );
 export const DeletePolicyCommand = /* @__PURE__ */ createCommand(
   operations.DeletePolicy,
@@ -489,7 +489,7 @@ export const DisableTopicRuleCommand = /* @__PURE__ */ createCommand(
 export const DisassociateSbomFromPackageVersionCommand =
   /* @__PURE__ */ createCommand(
     operations.DisassociateSbomFromPackageVersion,
-    "clientToken",
+    operations.DisassociateSbomFromPackageVersion.token,
   );
 export const EnableTopicRuleCommand = /* @__PURE__ */ createCommand(
   operations.EnableTopicRule,
@@ -795,12 +795,12 @@ export const SetV2LoggingOptionsCommand = /* @__PURE__ */ createCommand(
 export const StartAuditMitigationActionsTaskCommand =
   /* @__PURE__ */ createCommand(
     operations.StartAuditMitigationActionsTask,
-    "clientRequestToken",
+    operations.StartAuditMitigationActionsTask.token,
   );
 export const StartDetectMitigationActionsTaskCommand =
   /* @__PURE__ */ createCommand(
     operations.StartDetectMitigationActionsTask,
-    "clientRequestToken",
+    operations.StartDetectMitigationActionsTask.token,
   );
 export const StartOnDemandAuditTaskCommand = /* @__PURE__ */ createCommand(
   operations.StartOnDemandAuditTask,
@@ -880,15 +880,15 @@ export const UpdateMitigationActionCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdatePackageCommand = /* @__PURE__ */ createCommand(
   operations.UpdatePackage,
-  "clientToken",
+  operations.UpdatePackage.token,
 );
 export const UpdatePackageConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.UpdatePackageConfiguration,
-  "clientToken",
+  operations.UpdatePackageConfiguration.token,
 );
 export const UpdatePackageVersionCommand = /* @__PURE__ */ createCommand(
   operations.UpdatePackageVersion,
-  "clientToken",
+  operations.UpdatePackageVersion.token,
 );
 export const UpdateProvisioningTemplateCommand = /* @__PURE__ */ createCommand(
   operations.UpdateProvisioningTemplate,

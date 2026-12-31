@@ -532,6 +532,7 @@ export const CreateCodeSecurityScanConfiguration = {
 export const CreateConnector = {
   service: "inspector2",
   action: "CreateConnector",
+  token: "clientToken",
   schema: {
     http: ["POST", "/connector/create"],
     input: {
@@ -688,6 +689,7 @@ export const DisassociateMember = {
 export const Enable = {
   service: "inspector2",
   action: "Enable",
+  token: "clientToken",
   schema: {
     http: ["POST", "/enable"],
     input: { body: { accountIds: [0], resourceTypes: [0], clientToken: 0 } },
@@ -697,6 +699,7 @@ export const Enable = {
 export const EnableDelegatedAdminAccount = {
   service: "inspector2",
   action: "EnableDelegatedAdminAccount",
+  token: "clientToken",
   schema: {
     http: ["POST", "/delegatedadminaccounts/enable"],
     input: { body: { delegatedAdminAccountId: 0, clientToken: 0 } },
@@ -2069,6 +2072,7 @@ export const StartCisSession = {
 export const StartCodeSecurityScan = {
   service: "inspector2",
   action: "StartCodeSecurityScan",
+  token: "clientToken",
   schema: {
     http: ["POST", "/codesecurity/scan/start"],
     input: { body: { clientToken: 0, resource: { projectId: 0 } } },
@@ -2078,6 +2082,7 @@ export const StartCodeSecurityScan = {
 export const StartOnDemandScan = {
   service: "inspector2",
   action: "StartOnDemandScan",
+  token: "clientToken",
   schema: {
     http: ["POST", "/ondemand/scan"],
     input: { body: { resourceId: 0, resourceType: 0, clientToken: 0 } },

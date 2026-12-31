@@ -169,7 +169,7 @@ export const PublishStateMachineVersionCommand = /* @__PURE__ */ createCommand(
 );
 export const RedriveExecutionCommand = /* @__PURE__ */ createCommand(
   operations.RedriveExecution,
-  "clientToken",
+  operations.RedriveExecution.token,
 );
 export const SendTaskFailureCommand = /* @__PURE__ */ createCommand(
   operations.SendTaskFailure,

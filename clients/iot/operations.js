@@ -592,6 +592,7 @@ export const AddThingToThingGroup = {
 export const AssociateSbomWithPackageVersion = {
   service: "iot",
   action: "AssociateSbomWithPackageVersion",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/packages/{packageName}/versions/{versionName}/sbom"],
     input: { query: shape3, body: { sbom: shape5 } },
@@ -724,6 +725,7 @@ export const ConfirmTopicRuleDestination = {
 export const CreateAuditSuppression = {
   service: "iot",
   action: "CreateAuditSuppression",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/audit/suppressions/create"],
     input: {
@@ -783,6 +785,7 @@ export const CreateCertificateFromCsr = {
 export const CreateCertificateProvider = {
   service: "iot",
   action: "CreateCertificateProvider",
+  token: "clientToken",
   schema: {
     http: ["POST", "/certificate-providers/{certificateProviderName}"],
     input: {
@@ -820,6 +823,7 @@ export const CreateCommand = {
 export const CreateCustomMetric = {
   service: "iot",
   action: "CreateCustomMetric",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/custom-metric/{metricName}"],
     input: {
@@ -836,6 +840,7 @@ export const CreateCustomMetric = {
 export const CreateDimension = {
   service: "iot",
   action: "CreateDimension",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/dimensions/{name}"],
     input: {
@@ -1031,6 +1036,7 @@ export const CreateOTAUpdate = {
 export const CreatePackage = {
   service: "iot",
   action: "CreatePackage",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/packages/{packageName}"],
     input: { query: shape3, body: { description: 0, tags: shape12 } },
@@ -1040,6 +1046,7 @@ export const CreatePackage = {
 export const CreatePackageVersion = {
   service: "iot",
   action: "CreatePackageVersion",
+  token: "clientToken",
   schema: {
     http: ["PUT", "/packages/{packageName}/versions/{versionName}"],
     input: {
@@ -1441,6 +1448,7 @@ export const DeleteOTAUpdate = {
 export const DeletePackage = {
   service: "iot",
   action: "DeletePackage",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/packages/{packageName}"],
     input: { query: shape3 },
@@ -1450,6 +1458,7 @@ export const DeletePackage = {
 export const DeletePackageVersion = {
   service: "iot",
   action: "DeletePackageVersion",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/packages/{packageName}/versions/{versionName}"],
     input: { query: shape3 },
@@ -2306,6 +2315,7 @@ export const DisableTopicRule = {
 export const DisassociateSbomFromPackageVersion = {
   service: "iot",
   action: "DisassociateSbomFromPackageVersion",
+  token: "clientToken",
   schema: {
     http: ["DELETE", "/packages/{packageName}/versions/{versionName}/sbom"],
     input: { query: shape3 },
@@ -3985,6 +3995,7 @@ export const SetV2LoggingOptions = {
 export const StartAuditMitigationActionsTask = {
   service: "iot",
   action: "StartAuditMitigationActionsTask",
+  token: "clientRequestToken",
   schema: {
     http: ["POST", "/audit/mitigationactions/tasks/{taskId}"],
     input: {
@@ -4000,6 +4011,7 @@ export const StartAuditMitigationActionsTask = {
 export const StartDetectMitigationActionsTask = {
   service: "iot",
   action: "StartDetectMitigationActionsTask",
+  token: "clientRequestToken",
   schema: {
     http: ["PUT", "/detect/mitigationactions/tasks/{taskId}"],
     input: {
@@ -4355,6 +4367,7 @@ export const UpdateMitigationAction = {
 export const UpdatePackage = {
   service: "iot",
   action: "UpdatePackage",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/packages/{packageName}"],
     input: {
@@ -4367,6 +4380,7 @@ export const UpdatePackage = {
 export const UpdatePackageConfiguration = {
   service: "iot",
   action: "UpdatePackageConfiguration",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/package-configuration"],
     input: { query: shape3, body: shape96 },
@@ -4376,6 +4390,7 @@ export const UpdatePackageConfiguration = {
 export const UpdatePackageVersion = {
   service: "iot",
   action: "UpdatePackageVersion",
+  token: "clientToken",
   schema: {
     http: ["PATCH", "/packages/{packageName}/versions/{versionName}"],
     input: {

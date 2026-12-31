@@ -51,7 +51,7 @@ export const UnprocessableEntityException =
 export const ValidationException = service.exceptions.ValidationException;
 export const ApplyArchiveRuleCommand = /* @__PURE__ */ createCommand(
   operations.ApplyArchiveRule,
-  "clientToken",
+  operations.ApplyArchiveRule.token,
 );
 export const CancelPolicyGenerationCommand = /* @__PURE__ */ createCommand(
   operations.CancelPolicyGeneration,
@@ -67,31 +67,31 @@ export const CheckNoPublicAccessCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateAccessPreviewCommand = /* @__PURE__ */ createCommand(
   operations.CreateAccessPreview,
-  "clientToken",
+  operations.CreateAccessPreview.token,
 );
 export const CreateAnalyzerCommand = /* @__PURE__ */ createCommand(
   operations.CreateAnalyzer,
-  "clientToken",
+  operations.CreateAnalyzer.token,
 );
 export const CreateArchiveRuleCommand = /* @__PURE__ */ createCommand(
   operations.CreateArchiveRule,
-  "clientToken",
+  operations.CreateArchiveRule.token,
 );
 export const CreateServiceLinkedAnalyzerCommand = /* @__PURE__ */ createCommand(
   operations.CreateServiceLinkedAnalyzer,
-  "clientToken",
+  operations.CreateServiceLinkedAnalyzer.token,
 );
 export const DeleteAnalyzerCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAnalyzer,
-  "clientToken",
+  operations.DeleteAnalyzer.token,
 );
 export const DeleteArchiveRuleCommand = /* @__PURE__ */ createCommand(
   operations.DeleteArchiveRule,
-  "clientToken",
+  operations.DeleteArchiveRule.token,
 );
 export const DeleteServiceLinkedAnalyzerCommand = /* @__PURE__ */ createCommand(
   operations.DeleteServiceLinkedAnalyzer,
-  "clientToken",
+  operations.DeleteServiceLinkedAnalyzer.token,
 );
 export const GenerateFindingRecommendationCommand =
   /* @__PURE__ */ createCommand(operations.GenerateFindingRecommendation);
@@ -151,7 +151,7 @@ export const ListTagsForResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const StartPolicyGenerationCommand = /* @__PURE__ */ createCommand(
   operations.StartPolicyGeneration,
-  "clientToken",
+  operations.StartPolicyGeneration.token,
 );
 export const StartResourceScanCommand = /* @__PURE__ */ createCommand(
   operations.StartResourceScan,
@@ -167,11 +167,11 @@ export const UpdateAnalyzerCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateArchiveRuleCommand = /* @__PURE__ */ createCommand(
   operations.UpdateArchiveRule,
-  "clientToken",
+  operations.UpdateArchiveRule.token,
 );
 export const UpdateFindingsCommand = /* @__PURE__ */ createCommand(
   operations.UpdateFindings,
-  "clientToken",
+  operations.UpdateFindings.token,
 );
 export const ValidatePolicyCommand = /* @__PURE__ */ createCommand(
   operations.ValidatePolicy,

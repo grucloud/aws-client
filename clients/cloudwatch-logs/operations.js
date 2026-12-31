@@ -1507,6 +1507,7 @@ export const PutMetricFilter = {
 export const PutQueryDefinition = {
   service: "cloudwatch-logs",
   action: "PutQueryDefinition",
+  token: "clientToken",
   schema: [
     {
       queryLanguage: 0,

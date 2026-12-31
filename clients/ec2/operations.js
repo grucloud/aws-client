@@ -4784,6 +4784,7 @@ export const AllocateHosts = {
 export const AllocateIpamPoolCidr = {
   service: "ec2",
   action: "AllocateIpamPoolCidr",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -4882,6 +4883,7 @@ export const AssociateAddress = {
 export const AssociateApplicationStatusCheck = {
   service: "ec2",
   action: "AssociateApplicationStatusCheck",
+  token: "ClientToken",
   schema: shape38,
 };
 export const AssociateCapacityReservationBillingOwner = {
@@ -4892,6 +4894,7 @@ export const AssociateCapacityReservationBillingOwner = {
 export const AssociateClientVpnTargetNetwork = {
   service: "ec2",
   action: "AssociateClientVpnTargetNetwork",
+  token: "ClientToken",
   schema: [
     {
       ClientVpnEndpointId: 0,
@@ -4939,6 +4942,7 @@ export const AssociateIpamByoasn = {
 export const AssociateIpamResourceDiscovery = {
   service: "ec2",
   action: "AssociateIpamResourceDiscovery",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -4973,6 +4977,7 @@ export const AssociateNatGatewayAddress = {
 export const AssociateNetworkingFlexCostAllocationPolicy = {
   service: "ec2",
   action: "AssociateNetworkingFlexCostAllocationPolicy",
+  token: "ClientToken",
   schema: [
     {
       FcaPolicyId: 0,
@@ -5040,6 +5045,7 @@ export const AssociateTransitGatewayRouteTable = {
 export const AssociateTrunkInterface = {
   service: "ec2",
   action: "AssociateTrunkInterface",
+  token: "ClientToken",
   schema: [
     {
       BranchInterfaceId: 0,
@@ -5114,6 +5120,7 @@ export const AttachNetworkInterface = {
 export const AttachVerifiedAccessTrustProvider = {
   service: "ec2",
   action: "AttachVerifiedAccessTrustProvider",
+  token: "ClientToken",
   schema: shape74,
 };
 export const AttachVolume = {
@@ -5132,6 +5139,7 @@ export const AttachVpnGateway = {
 export const AuthorizeClientVpnIngress = {
   service: "ec2",
   action: "AuthorizeClientVpnIngress",
+  token: "ClientToken",
   schema: [
     {
       ClientVpnEndpointId: 0,
@@ -5187,6 +5195,7 @@ export const AuthorizeSecurityGroupIngress = {
 export const BatchModifyIpamRoutingPolicyRegistrations = {
   service: "ec2",
   action: "BatchModifyIpamRoutingPolicyRegistrations",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -5360,6 +5369,7 @@ export const CopyFpgaImage = {
 export const CopyImage = {
   service: "ec2",
   action: "CopyImage",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -5404,6 +5414,7 @@ export const CopySnapshot = {
 export const CopyVolumes = {
   service: "ec2",
   action: "CopyVolumes",
+  token: "ClientToken",
   schema: [
     {
       SourceVolumeId: 0,
@@ -5424,6 +5435,7 @@ export const CopyVolumes = {
 export const CreateApplicationStatusCheck = {
   service: "ec2",
   action: "CreateApplicationStatusCheck",
+  token: "ClientToken",
   schema: [
     {
       "HealthCheckPaths:HealthCheckPath": shape95,
@@ -5450,6 +5462,7 @@ export const CreateApplicationStatusCheck = {
 export const CreateCapacityManagerDataExport = {
   service: "ec2",
   action: "CreateCapacityManagerDataExport",
+  token: "ClientToken",
   schema: [
     {
       S3BucketName: 0,
@@ -5494,6 +5507,7 @@ export const CreateCapacityReservation = {
 export const CreateCapacityReservationBySplitting = {
   service: "ec2",
   action: "CreateCapacityReservationBySplitting",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -5508,6 +5522,7 @@ export const CreateCapacityReservationBySplitting = {
 export const CreateCapacityReservationCancellationQuote = {
   service: "ec2",
   action: "CreateCapacityReservationCancellationQuote",
+  token: "ClientToken",
   schema: [
     {
       CapacityReservationId: 0,
@@ -5524,6 +5539,7 @@ export const CreateCapacityReservationCancellationQuote = {
 export const CreateCapacityReservationDateChangeQuote = {
   service: "ec2",
   action: "CreateCapacityReservationDateChangeQuote",
+  token: "ClientToken",
   schema: [
     {
       CapacityReservationId: 0,
@@ -5541,6 +5557,7 @@ export const CreateCapacityReservationDateChangeQuote = {
 export const CreateCapacityReservationFleet = {
   service: "ec2",
   action: "CreateCapacityReservationFleet",
+  token: "ClientToken",
   schema: [
     {
       AllocationStrategy: 0,
@@ -5584,6 +5601,7 @@ export const CreateCapacityReservationFleet = {
 export const CreateCarrierGateway = {
   service: "ec2",
   action: "CreateCarrierGateway",
+  token: "ClientToken",
   schema: [
     {
       VpcId: 0,
@@ -5597,6 +5615,7 @@ export const CreateCarrierGateway = {
 export const CreateClientVpnEndpoint = {
   service: "ec2",
   action: "CreateClientVpnEndpoint",
+  token: "ClientToken",
   schema: [
     {
       ClientCidrBlock: 0,
@@ -5644,6 +5663,7 @@ export const CreateClientVpnEndpoint = {
 export const CreateClientVpnRoute = {
   service: "ec2",
   action: "CreateClientVpnRoute",
+  token: "ClientToken",
   schema: [
     {
       ClientVpnEndpointId: 0,
@@ -5707,6 +5727,7 @@ export const CreateDefaultVpc = {
 export const CreateDelegateMacVolumeOwnershipTask = {
   service: "ec2",
   action: "CreateDelegateMacVolumeOwnershipTask",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -5749,6 +5770,7 @@ export const CreateEgressOnlyInternetGateway = {
 export const CreateFleet = {
   service: "ec2",
   action: "CreateFleet",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -5881,6 +5903,7 @@ export const CreateImage = {
 export const CreateImageUsageReport = {
   service: "ec2",
   action: "CreateImageUsageReport",
+  token: "ClientToken",
   schema: [
     {
       ImageId: 0,
@@ -5896,6 +5919,7 @@ export const CreateImageUsageReport = {
 export const CreateInstanceConnectEndpoint = {
   service: "ec2",
   action: "CreateInstanceConnectEndpoint",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -5956,6 +5980,7 @@ export const CreateInternetGateway = {
 export const CreateInterruptibleCapacityReservationAllocation = {
   service: "ec2",
   action: "CreateInterruptibleCapacityReservationAllocation",
+  token: "ClientToken",
   schema: [
     {
       CapacityReservationId: 0,
@@ -5976,6 +6001,7 @@ export const CreateInterruptibleCapacityReservationAllocation = {
 export const CreateIpam = {
   service: "ec2",
   action: "CreateIpam",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -5993,6 +6019,7 @@ export const CreateIpam = {
 export const CreateIpamExternalResourceVerificationToken = {
   service: "ec2",
   action: "CreateIpamExternalResourceVerificationToken",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6006,6 +6033,7 @@ export const CreateIpamExternalResourceVerificationToken = {
 export const CreateIpamInternetRegistryAssociation = {
   service: "ec2",
   action: "CreateIpamInternetRegistryAssociation",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6022,6 +6050,7 @@ export const CreateIpamInternetRegistryAssociation = {
 export const CreateIpamPolicy = {
   service: "ec2",
   action: "CreateIpamPolicy",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6035,6 +6064,7 @@ export const CreateIpamPolicy = {
 export const CreateIpamPool = {
   service: "ec2",
   action: "CreateIpamPool",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6066,6 +6096,7 @@ export const CreateIpamPool = {
 export const CreateIpamPrefixListResolver = {
   service: "ec2",
   action: "CreateIpamPrefixListResolver",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6082,6 +6113,7 @@ export const CreateIpamPrefixListResolver = {
 export const CreateIpamPrefixListResolverTarget = {
   service: "ec2",
   action: "CreateIpamPrefixListResolverTarget",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6099,6 +6131,7 @@ export const CreateIpamPrefixListResolverTarget = {
 export const CreateIpamResourceDiscovery = {
   service: "ec2",
   action: "CreateIpamResourceDiscovery",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6113,11 +6146,13 @@ export const CreateIpamResourceDiscovery = {
 export const CreateIpamRoutingPolicyRegistration = {
   service: "ec2",
   action: "CreateIpamRoutingPolicyRegistration",
+  token: "ClientToken",
   schema: shape176,
 };
 export const CreateIpamScope = {
   service: "ec2",
   action: "CreateIpamScope",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6153,6 +6188,7 @@ export const CreateKeyPair = {
 export const CreateLaunchTemplate = {
   service: "ec2",
   action: "CreateLaunchTemplate",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6169,6 +6205,7 @@ export const CreateLaunchTemplate = {
 export const CreateLaunchTemplateVersion = {
   service: "ec2",
   action: "CreateLaunchTemplateVersion",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6275,6 +6312,7 @@ export const CreateLocalGatewayVirtualInterfaceGroup = {
 export const CreateMacSystemIntegrityProtectionModificationTask = {
   service: "ec2",
   action: "CreateMacSystemIntegrityProtectionModificationTask",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -6299,6 +6337,7 @@ export const CreateMacSystemIntegrityProtectionModificationTask = {
 export const CreateManagedPrefixList = {
   service: "ec2",
   action: "CreateManagedPrefixList",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -6315,6 +6354,7 @@ export const CreateManagedPrefixList = {
 export const CreateMetricCategory = {
   service: "ec2",
   action: "CreateMetricCategory",
+  token: "ClientToken",
   schema: [
     {
       "Metrics:Metric": [0],
@@ -6328,6 +6368,7 @@ export const CreateMetricCategory = {
 export const CreateNatGateway = {
   service: "ec2",
   action: "CreateNatGateway",
+  token: "ClientToken",
   schema: [
     {
       AvailabilityMode: 0,
@@ -6356,6 +6397,7 @@ export const CreateNatGateway = {
 export const CreateNetworkAcl = {
   service: "ec2",
   action: "CreateNetworkAcl",
+  token: "ClientToken",
   schema: [
     shape231,
     { "NetworkAcl:networkAcl": shape234, "ClientToken:clientToken": 0 },
@@ -6369,6 +6411,7 @@ export const CreateNetworkAclEntry = {
 export const CreateNetworkInsightsAccessScope = {
   service: "ec2",
   action: "CreateNetworkInsightsAccessScope",
+  token: "ClientToken",
   schema: [
     {
       "MatchPaths:MatchPath": shape240,
@@ -6387,6 +6430,7 @@ export const CreateNetworkInsightsAccessScope = {
 export const CreateNetworkInsightsPath = {
   service: "ec2",
   action: "CreateNetworkInsightsPath",
+  token: "ClientToken",
   schema: [
     {
       SourceIp: 0,
@@ -6407,6 +6451,7 @@ export const CreateNetworkInsightsPath = {
 export const CreateNetworkInterface = {
   service: "ec2",
   action: "CreateNetworkInterface",
+  token: "ClientToken",
   schema: [
     {
       "Ipv4Prefixes:Ipv4Prefix": shape182,
@@ -6452,6 +6497,7 @@ export const CreateNetworkInterfacePermission = {
 export const CreateNetworkingFlexCostAllocationPolicy = {
   service: "ec2",
   action: "CreateNetworkingFlexCostAllocationPolicy",
+  token: "ClientToken",
   schema: [
     {
       NetworkResourceType: 0,
@@ -6505,6 +6551,7 @@ export const CreatePublicIpv4Pool = {
 export const CreateReplaceRootVolumeTask = {
   service: "ec2",
   action: "CreateReplaceRootVolumeTask",
+  token: "ClientToken",
   schema: [
     {
       InstanceId: 0,
@@ -6576,6 +6623,7 @@ export const CreateRoute = {
 export const CreateRouteServer = {
   service: "ec2",
   action: "CreateRouteServer",
+  token: "ClientToken",
   schema: [
     {
       AmazonSideAsn: 1,
@@ -6592,6 +6640,7 @@ export const CreateRouteServer = {
 export const CreateRouteServerEndpoint = {
   service: "ec2",
   action: "CreateRouteServerEndpoint",
+  token: "ClientToken",
   schema: [
     {
       RouteServerId: 0,
@@ -6620,6 +6669,7 @@ export const CreateRouteServerPeer = {
 export const CreateRouteTable = {
   service: "ec2",
   action: "CreateRouteTable",
+  token: "ClientToken",
   schema: [
     shape231,
     { "RouteTable:routeTable": shape268, "ClientToken:clientToken": 0 },
@@ -6628,6 +6678,7 @@ export const CreateRouteTable = {
 export const CreateSecondaryNetwork = {
   service: "ec2",
   action: "CreateSecondaryNetwork",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -6646,6 +6697,7 @@ export const CreateSecondaryNetwork = {
 export const CreateSecondaryNetworkAcl = {
   service: "ec2",
   action: "CreateSecondaryNetworkAcl",
+  token: "ClientToken",
   schema: [
     {
       AddressType: 0,
@@ -6660,6 +6712,7 @@ export const CreateSecondaryNetworkAcl = {
 export const CreateSecondaryNetworkAclAssociation = {
   service: "ec2",
   action: "CreateSecondaryNetworkAclAssociation",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -6697,6 +6750,7 @@ export const CreateSecondaryNetworkAclEntries = {
 export const CreateSecondarySubnet = {
   service: "ec2",
   action: "CreateSecondarySubnet",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -6842,6 +6896,7 @@ export const CreateTags = {
 export const CreateTrafficMirrorFilter = {
   service: "ec2",
   action: "CreateTrafficMirrorFilter",
+  token: "ClientToken",
   schema: [
     {
       Description: 0,
@@ -6858,6 +6913,7 @@ export const CreateTrafficMirrorFilter = {
 export const CreateTrafficMirrorFilterRule = {
   service: "ec2",
   action: "CreateTrafficMirrorFilterRule",
+  token: "ClientToken",
   schema: [
     {
       TrafficMirrorFilterId: 0,
@@ -6883,6 +6939,7 @@ export const CreateTrafficMirrorFilterRule = {
 export const CreateTrafficMirrorSession = {
   service: "ec2",
   action: "CreateTrafficMirrorSession",
+  token: "ClientToken",
   schema: [
     {
       NetworkInterfaceId: 0,
@@ -6905,6 +6962,7 @@ export const CreateTrafficMirrorSession = {
 export const CreateTrafficMirrorTarget = {
   service: "ec2",
   action: "CreateTrafficMirrorTarget",
+  token: "ClientToken",
   schema: [
     {
       NetworkInterfaceId: 0,
@@ -7116,6 +7174,7 @@ export const CreateTransitGatewayVpcAttachment = {
 export const CreateVerifiedAccessEndpoint = {
   service: "ec2",
   action: "CreateVerifiedAccessEndpoint",
+  token: "ClientToken",
   schema: [
     {
       VerifiedAccessGroupId: 0,
@@ -7166,6 +7225,7 @@ export const CreateVerifiedAccessEndpoint = {
 export const CreateVerifiedAccessGroup = {
   service: "ec2",
   action: "CreateVerifiedAccessGroup",
+  token: "ClientToken",
   schema: [
     {
       VerifiedAccessInstanceId: 0,
@@ -7182,6 +7242,7 @@ export const CreateVerifiedAccessGroup = {
 export const CreateVerifiedAccessInstance = {
   service: "ec2",
   action: "CreateVerifiedAccessInstance",
+  token: "ClientToken",
   schema: [
     {
       Description: 0,
@@ -7197,6 +7258,7 @@ export const CreateVerifiedAccessInstance = {
 export const CreateVerifiedAccessTrustProvider = {
   service: "ec2",
   action: "CreateVerifiedAccessTrustProvider",
+  token: "ClientToken",
   schema: [
     {
       TrustProviderType: 0,
@@ -7218,6 +7280,7 @@ export const CreateVerifiedAccessTrustProvider = {
 export const CreateVirtualEdgeNetworkGateway = {
   service: "ec2",
   action: "CreateVirtualEdgeNetworkGateway",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -7248,6 +7311,7 @@ export const CreateVirtualEdgeNetworkGatewayAllowedAdvertisement = {
 export const CreateVirtualEdgeNetworkGatewayRouteTable = {
   service: "ec2",
   action: "CreateVirtualEdgeNetworkGatewayRouteTable",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -7262,6 +7326,7 @@ export const CreateVirtualEdgeNetworkGatewayRouteTable = {
 export const CreateVirtualEdgeNetworkGatewayRouteTableAssociation = {
   service: "ec2",
   action: "CreateVirtualEdgeNetworkGatewayRouteTableAssociation",
+  token: "ClientToken",
   schema: [
     {
       BgpOptions: {
@@ -7309,6 +7374,7 @@ export const CreateVirtualEdgeNetworkGatewayRoutes = {
 export const CreateVirtualEdgeNetworkRouteServerPeer = {
   service: "ec2",
   action: "CreateVirtualEdgeNetworkRouteServerPeer",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -7331,6 +7397,7 @@ export const CreateVirtualEdgeNetworkRouteServerPeer = {
 export const CreateVolume = {
   service: "ec2",
   action: "CreateVolume",
+  token: "ClientToken",
   schema: [
     {
       AvailabilityZone: 0,
@@ -7558,6 +7625,7 @@ export const CreateVpnGateway = {
 export const DeleteApplicationStatusCheck = {
   service: "ec2",
   action: "DeleteApplicationStatusCheck",
+  token: "ClientToken",
   schema: [{ ApplicationStatusCheckId: 0, ClientToken: 0, DryRun: 2 }, shape98],
 };
 export const DeleteCapacityManagerDataExport = {
@@ -7724,6 +7792,7 @@ export const DeleteIpamResourceDiscovery = {
 export const DeleteIpamRoutingPolicyRegistration = {
   service: "ec2",
   action: "DeleteIpamRoutingPolicyRegistration",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -7970,16 +8039,19 @@ export const DeleteRouteTable = {
 export const DeleteSecondaryNetwork = {
   service: "ec2",
   action: "DeleteSecondaryNetwork",
+  token: "ClientToken",
   schema: [{ ClientToken: 0, DryRun: 2, SecondaryNetworkId: 0 }, shape271],
 };
 export const DeleteSecondaryNetworkAcl = {
   service: "ec2",
   action: "DeleteSecondaryNetworkAcl",
+  token: "ClientToken",
   schema: [{ ClientToken: 0, DryRun: 2, SecondaryNetworkAclId: 0 }, shape273],
 };
 export const DeleteSecondaryNetworkAclAssociation = {
   service: "ec2",
   action: "DeleteSecondaryNetworkAclAssociation",
+  token: "ClientToken",
   schema: [
     { ClientToken: 0, DryRun: 2, SecondaryNetworkAclAssociationId: 0 },
     shape275,
@@ -8000,6 +8072,7 @@ export const DeleteSecondaryNetworkAclEntries = {
 export const DeleteSecondarySubnet = {
   service: "ec2",
   action: "DeleteSecondarySubnet",
+  token: "ClientToken",
   schema: [{ ClientToken: 0, DryRun: 2, SecondarySubnetId: 0 }, shape279],
 };
 export const DeleteSecurityGroup = {
@@ -8165,6 +8238,7 @@ export const DeleteTransitGatewayVpcAttachment = {
 export const DeleteVerifiedAccessEndpoint = {
   service: "ec2",
   action: "DeleteVerifiedAccessEndpoint",
+  token: "ClientToken",
   schema: [
     { VerifiedAccessEndpointId: 0, ClientToken: 0, DryRun: 2 },
     shape322,
@@ -8173,11 +8247,13 @@ export const DeleteVerifiedAccessEndpoint = {
 export const DeleteVerifiedAccessGroup = {
   service: "ec2",
   action: "DeleteVerifiedAccessGroup",
+  token: "ClientToken",
   schema: [{ VerifiedAccessGroupId: 0, ClientToken: 0, DryRun: 2 }, shape324],
 };
 export const DeleteVerifiedAccessInstance = {
   service: "ec2",
   action: "DeleteVerifiedAccessInstance",
+  token: "ClientToken",
   schema: [
     { VerifiedAccessInstanceId: 0, DryRun: 2, ClientToken: 0 },
     shape325,
@@ -8186,6 +8262,7 @@ export const DeleteVerifiedAccessInstance = {
 export const DeleteVerifiedAccessTrustProvider = {
   service: "ec2",
   action: "DeleteVerifiedAccessTrustProvider",
+  token: "ClientToken",
   schema: [
     { VerifiedAccessTrustProviderId: 0, DryRun: 2, ClientToken: 0 },
     shape328,
@@ -8194,6 +8271,7 @@ export const DeleteVerifiedAccessTrustProvider = {
 export const DeleteVirtualEdgeNetworkGateway = {
   service: "ec2",
   action: "DeleteVirtualEdgeNetworkGateway",
+  token: "ClientToken",
   schema: [
     { ClientToken: 0, VirtualEdgeNetworkGatewayId: 0, DryRun: 2 },
     shape330,
@@ -8215,6 +8293,7 @@ export const DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement = {
 export const DeleteVirtualEdgeNetworkGatewayRouteTable = {
   service: "ec2",
   action: "DeleteVirtualEdgeNetworkGatewayRouteTable",
+  token: "ClientToken",
   schema: [
     { ClientToken: 0, VirtualEdgeNetworkGatewayRouteTableId: 0, DryRun: 2 },
     shape334,
@@ -8223,6 +8302,7 @@ export const DeleteVirtualEdgeNetworkGatewayRouteTable = {
 export const DeleteVirtualEdgeNetworkGatewayRouteTableAssociation = {
   service: "ec2",
   action: "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -8248,6 +8328,7 @@ export const DeleteVirtualEdgeNetworkGatewayRoutes = {
 export const DeleteVirtualEdgeNetworkRouteServerPeer = {
   service: "ec2",
   action: "DeleteVirtualEdgeNetworkRouteServerPeer",
+  token: "ClientToken",
   schema: [
     { ClientToken: 0, VirtualEdgeNetworkRouteServerPeerId: 0, DryRun: 2 },
     shape341,
@@ -13052,6 +13133,7 @@ export const DetachNetworkInterface = {
 export const DetachVerifiedAccessTrustProvider = {
   service: "ec2",
   action: "DetachVerifiedAccessTrustProvider",
+  token: "ClientToken",
   schema: shape74,
 };
 export const DetachVolume = {
@@ -13080,6 +13162,7 @@ export const DisableAllowedImagesSettings = {
 export const DisableApplicationStatusCheckSuppression = {
   service: "ec2",
   action: "DisableApplicationStatusCheckSuppression",
+  token: "ClientToken",
   schema: [
     { "InstanceIds:InstanceId": [0], ClientToken: 0, DryRun: 2 },
     shape464,
@@ -13103,6 +13186,7 @@ export const DisableAwsOrganizationsManagement = {
 export const DisableCapacityManager = {
   service: "ec2",
   action: "DisableCapacityManager",
+  token: "ClientToken",
   schema: [{ DryRun: 2, ClientToken: 0 }, shape467],
 };
 export const DisableEbsEncryptionByDefault = {
@@ -13198,6 +13282,7 @@ export const DisassociateAddress = {
 export const DisassociateApplicationStatusCheck = {
   service: "ec2",
   action: "DisassociateApplicationStatusCheck",
+  token: "ClientToken",
   schema: shape38,
 };
 export const DisassociateCapacityReservationBillingOwner = {
@@ -13303,6 +13388,7 @@ export const DisassociateTransitGatewayRouteTable = {
 export const DisassociateTrunkInterface = {
   service: "ec2",
   action: "DisassociateTrunkInterface",
+  token: "ClientToken",
   schema: [
     { AssociationId: 0, ClientToken: 0, DryRun: 2 },
     { "Return:return": 2, "ClientToken:clientToken": 0 },
@@ -13326,6 +13412,7 @@ export const EnableAllowedImagesSettings = {
 export const EnableApplicationStatusCheckSuppression = {
   service: "ec2",
   action: "EnableApplicationStatusCheckSuppression",
+  token: "ClientToken",
   schema: [
     {
       "InstanceIds:InstanceId": [0],
@@ -13354,6 +13441,7 @@ export const EnableAwsOrganizationsManagement = {
 export const EnableCapacityManager = {
   service: "ec2",
   action: "EnableCapacityManager",
+  token: "ClientToken",
   schema: shape485,
 };
 export const EnableEbsEncryptionByDefault = {
@@ -13412,6 +13500,7 @@ export const EnableInstanceSqlHaStandbyDetections = {
 export const EnableIpamInternetRegistryAssociation = {
   service: "ec2",
   action: "EnableIpamInternetRegistryAssociation",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -13500,6 +13589,7 @@ export const ExportClientVpnClientConfiguration = {
 export const ExportImage = {
   service: "ec2",
   action: "ExportImage",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -15360,6 +15450,7 @@ export const ModifyAddressAttribute = {
 export const ModifyApplicationStatusCheck = {
   service: "ec2",
   action: "ModifyApplicationStatusCheck",
+  token: "ClientToken",
   schema: [
     {
       ApplicationStatusCheckId: 0,
@@ -15456,6 +15547,7 @@ export const ModifyClientVpnEndpoint = {
 export const ModifyClientVpnEndpointAuthorizationPolicy = {
   service: "ec2",
   action: "ModifyClientVpnEndpointAuthorizationPolicy",
+  token: "ClientToken",
   schema: [
     {
       ClientVpnEndpointId: 0,
@@ -15817,6 +15909,7 @@ export const ModifyIpamPrefixListResolver = {
 export const ModifyIpamPrefixListResolverTarget = {
   service: "ec2",
   action: "ModifyIpamPrefixListResolverTarget",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -15865,6 +15958,7 @@ export const ModifyIpamResourceDiscovery = {
 export const ModifyIpamRoutingPolicyRegistration = {
   service: "ec2",
   action: "ModifyIpamRoutingPolicyRegistration",
+  token: "ClientToken",
   schema: shape176,
 };
 export const ModifyIpamScope = {
@@ -15884,6 +15978,7 @@ export const ModifyIpamScope = {
 export const ModifyLaunchTemplate = {
   service: "ec2",
   action: "ModifyLaunchTemplate",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -15965,6 +16060,7 @@ export const ModifyNetworkInterfaceAttribute = {
 export const ModifyNetworkingFlexCostAllocationPolicy = {
   service: "ec2",
   action: "ModifyNetworkingFlexCostAllocationPolicy",
+  token: "ClientToken",
   schema: [
     {
       FcaPolicyId: 0,
@@ -16289,6 +16385,7 @@ export const ModifyTransitGatewayVpcAttachment = {
 export const ModifyVerifiedAccessEndpoint = {
   service: "ec2",
   action: "ModifyVerifiedAccessEndpoint",
+  token: "ClientToken",
   schema: [
     {
       VerifiedAccessEndpointId: 0,
@@ -16316,6 +16413,7 @@ export const ModifyVerifiedAccessEndpoint = {
 export const ModifyVerifiedAccessEndpointPolicy = {
   service: "ec2",
   action: "ModifyVerifiedAccessEndpointPolicy",
+  token: "ClientToken",
   schema: [
     {
       VerifiedAccessEndpointId: 0,
@@ -16331,6 +16429,7 @@ export const ModifyVerifiedAccessEndpointPolicy = {
 export const ModifyVerifiedAccessGroup = {
   service: "ec2",
   action: "ModifyVerifiedAccessGroup",
+  token: "ClientToken",
   schema: [
     {
       VerifiedAccessGroupId: 0,
@@ -16345,6 +16444,7 @@ export const ModifyVerifiedAccessGroup = {
 export const ModifyVerifiedAccessGroupPolicy = {
   service: "ec2",
   action: "ModifyVerifiedAccessGroupPolicy",
+  token: "ClientToken",
   schema: [
     {
       VerifiedAccessGroupId: 0,
@@ -16360,6 +16460,7 @@ export const ModifyVerifiedAccessGroupPolicy = {
 export const ModifyVerifiedAccessInstance = {
   service: "ec2",
   action: "ModifyVerifiedAccessInstance",
+  token: "ClientToken",
   schema: [
     {
       VerifiedAccessInstanceId: 0,
@@ -16374,6 +16475,7 @@ export const ModifyVerifiedAccessInstance = {
 export const ModifyVerifiedAccessInstanceLoggingConfiguration = {
   service: "ec2",
   action: "ModifyVerifiedAccessInstanceLoggingConfiguration",
+  token: "ClientToken",
   schema: [
     {
       VerifiedAccessInstanceId: 0,
@@ -16393,6 +16495,7 @@ export const ModifyVerifiedAccessInstanceLoggingConfiguration = {
 export const ModifyVerifiedAccessTrustProvider = {
   service: "ec2",
   action: "ModifyVerifiedAccessTrustProvider",
+  token: "ClientToken",
   schema: [
     {
       VerifiedAccessTrustProviderId: 0,
@@ -16678,6 +16781,7 @@ export const MoveByoipCidrToIpam = {
 export const MoveCapacityReservationInstances = {
   service: "ec2",
   action: "MoveCapacityReservationInstances",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -16717,6 +16821,7 @@ export const ProvisionIpamByoasn = {
 export const ProvisionIpamPoolCidr = {
   service: "ec2",
   action: "ProvisionIpamPoolCidr",
+  token: "ClientToken",
   schema: [
     {
       DryRun: 2,
@@ -16812,6 +16917,7 @@ export const PurchaseReservedInstancesOffering = {
 export const PurchaseScheduledInstances = {
   service: "ec2",
   action: "PurchaseScheduledInstances",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -17338,6 +17444,7 @@ export const RevokeSecurityGroupIngress = {
 export const RunInstances = {
   service: "ec2",
   action: "RunInstances",
+  token: "ClientToken",
   schema: [
     {
       "BlockDeviceMappings:BlockDeviceMapping": shape149,
@@ -17405,6 +17512,7 @@ export const RunInstances = {
 export const RunScheduledInstances = {
   service: "ec2",
   action: "RunScheduledInstances",
+  token: "ClientToken",
   schema: [
     {
       ClientToken: 0,
@@ -17547,6 +17655,7 @@ export const StartInstances = {
 export const StartNetworkInsightsAccessScopeAnalysis = {
   service: "ec2",
   action: "StartNetworkInsightsAccessScopeAnalysis",
+  token: "ClientToken",
   schema: [
     {
       NetworkInsightsAccessScopeId: 0,
@@ -17563,6 +17672,7 @@ export const StartNetworkInsightsAccessScopeAnalysis = {
 export const StartNetworkInsightsAnalysis = {
   service: "ec2",
   action: "StartNetworkInsightsAnalysis",
+  token: "ClientToken",
   schema: [
     {
       NetworkInsightsPathId: 0,
@@ -17675,6 +17785,7 @@ export const UnmonitorInstances = {
 export const UpdateCapacityManagerMonitoredTagKeys = {
   service: "ec2",
   action: "UpdateCapacityManagerMonitoredTagKeys",
+  token: "ClientToken",
   schema: [
     {
       "ActivateTagKeys:ActivateTagKey": [0],
@@ -17688,6 +17799,7 @@ export const UpdateCapacityManagerMonitoredTagKeys = {
 export const UpdateCapacityManagerOrganizationsAccess = {
   service: "ec2",
   action: "UpdateCapacityManagerOrganizationsAccess",
+  token: "ClientToken",
   schema: shape485,
 };
 export const UpdateInterruptibleCapacityReservationAllocation = {

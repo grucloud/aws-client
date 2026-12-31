@@ -100,6 +100,7 @@ export const BatchGetIncidentFindings = {
 export const CreateReplicationSet = {
   service: "ssm-incidents",
   action: "CreateReplicationSet",
+  token: "clientToken",
   schema: {
     http: ["POST", "/createReplicationSet"],
     input: {
@@ -115,6 +116,7 @@ export const CreateReplicationSet = {
 export const CreateResponsePlan = {
   service: "ssm-incidents",
   action: "CreateResponsePlan",
+  token: "clientToken",
   schema: {
     http: ["POST", "/createResponsePlan"],
     input: {
@@ -136,6 +138,7 @@ export const CreateResponsePlan = {
 export const CreateTimelineEvent = {
   service: "ssm-incidents",
   action: "CreateTimelineEvent",
+  token: "clientToken",
   schema: {
     http: ["POST", "/createTimelineEvent"],
     input: {
@@ -424,6 +427,7 @@ export const PutResourcePolicy = {
 export const StartIncident = {
   service: "ssm-incidents",
   action: "StartIncident",
+  token: "clientToken",
   schema: {
     http: ["POST", "/startIncident"],
     input: {
@@ -456,6 +460,7 @@ export const UntagResource = {
 export const UpdateDeletionProtection = {
   service: "ssm-incidents",
   action: "UpdateDeletionProtection",
+  token: "clientToken",
   schema: {
     http: ["POST", "/updateDeletionProtection"],
     input: { body: { arn: 0, deletionProtected: 2, clientToken: 0 } },
@@ -465,6 +470,7 @@ export const UpdateDeletionProtection = {
 export const UpdateIncidentRecord = {
   service: "ssm-incidents",
   action: "UpdateIncidentRecord",
+  token: "clientToken",
   schema: {
     http: ["POST", "/updateIncidentRecord"],
     input: {
@@ -485,6 +491,7 @@ export const UpdateIncidentRecord = {
 export const UpdateRelatedItems = {
   service: "ssm-incidents",
   action: "UpdateRelatedItems",
+  token: "clientToken",
   schema: {
     http: ["POST", "/updateRelatedItems"],
     input: {
@@ -500,6 +507,7 @@ export const UpdateRelatedItems = {
 export const UpdateReplicationSet = {
   service: "ssm-incidents",
   action: "UpdateReplicationSet",
+  token: "clientToken",
   schema: {
     http: ["POST", "/updateReplicationSet"],
     input: {
@@ -520,6 +528,7 @@ export const UpdateReplicationSet = {
 export const UpdateResponsePlan = {
   service: "ssm-incidents",
   action: "UpdateResponsePlan",
+  token: "clientToken",
   schema: {
     http: ["POST", "/updateResponsePlan"],
     input: {
@@ -545,6 +554,7 @@ export const UpdateResponsePlan = {
 export const UpdateTimelineEvent = {
   service: "ssm-incidents",
   action: "UpdateTimelineEvent",
+  token: "clientToken",
   schema: {
     http: ["POST", "/updateTimelineEvent"],
     input: {

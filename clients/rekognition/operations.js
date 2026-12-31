@@ -172,6 +172,7 @@ const shape52 = [
 export const AssociateFaces = {
   service: "rekognition",
   action: "AssociateFaces",
+  token: "ClientRequestToken",
   schema: [
     {
       CollectionId: 0,
@@ -314,6 +315,7 @@ export const CreateStreamProcessor = {
 export const CreateUser = {
   service: "rekognition",
   action: "CreateUser",
+  token: "ClientRequestToken",
   schema: shape22,
 };
 export const DeleteCollection = {
@@ -357,6 +359,7 @@ export const DeleteStreamProcessor = {
 export const DeleteUser = {
   service: "rekognition",
   action: "DeleteUser",
+  token: "ClientRequestToken",
   schema: shape22,
 };
 export const DescribeCollection = {
@@ -611,6 +614,7 @@ export const DetectText = {
 export const DisassociateFaces = {
   service: "rekognition",
   action: "DisassociateFaces",
+  token: "ClientRequestToken",
   schema: [
     { CollectionId: 0, UserId: 0, ClientRequestToken: 0, FaceIds: [0] },
     {
@@ -1114,6 +1118,7 @@ export const StartLabelDetection = {
 export const StartMediaAnalysisJob = {
   service: "rekognition",
   action: "StartMediaAnalysisJob",
+  token: "ClientRequestToken",
   schema: [
     {
       ClientRequestToken: 0,

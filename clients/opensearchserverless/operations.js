@@ -255,6 +255,7 @@ export const BatchGetVpcEndpoint = {
 export const CancelIngestionJob = {
   service: "opensearchserverless",
   action: "CancelIngestionJob",
+  token: "clientToken",
   schema: [
     { collectionId: 0, ingestionJobId: 0, clientToken: 0 },
     { ingestionJobId: 0, collectionId: 0, ingestionJobName: 0, status: 0 },
@@ -263,11 +264,13 @@ export const CancelIngestionJob = {
 export const CreateAccessPolicy = {
   service: "opensearchserverless",
   action: "CreateAccessPolicy",
+  token: "clientToken",
   schema: [shape9, shape10],
 };
 export const CreateCollection = {
   service: "opensearchserverless",
   action: "CreateCollection",
+  token: "clientToken",
   schema: [
     {
       name: 0,
@@ -303,6 +306,7 @@ export const CreateCollection = {
 export const CreateCollectionGroup = {
   service: "opensearchserverless",
   action: "CreateCollectionGroup",
+  token: "clientToken",
   schema: [
     {
       name: 0,
@@ -336,6 +340,7 @@ export const CreateIndex = {
 export const CreateIngestionJob = {
   service: "opensearchserverless",
   action: "CreateIngestionJob",
+  token: "clientToken",
   schema: [
     {
       collectionId: 0,
@@ -352,6 +357,7 @@ export const CreateIngestionJob = {
 export const CreateIngestionStream = {
   service: "opensearchserverless",
   action: "CreateIngestionStream",
+  token: "clientToken",
   schema: [
     {
       collectionId: 0,
@@ -369,11 +375,13 @@ export const CreateIngestionStream = {
 export const CreateLifecyclePolicy = {
   service: "opensearchserverless",
   action: "CreateLifecyclePolicy",
+  token: "clientToken",
   schema: [shape9, shape19],
 };
 export const CreateSecurityConfig = {
   service: "opensearchserverless",
   action: "CreateSecurityConfig",
+  token: "clientToken",
   schema: [
     {
       type: 0,
@@ -394,11 +402,13 @@ export const CreateSecurityConfig = {
 export const CreateSecurityPolicy = {
   service: "opensearchserverless",
   action: "CreateSecurityPolicy",
+  token: "clientToken",
   schema: [shape9, shape23],
 };
 export const CreateVpcEndpoint = {
   service: "opensearchserverless",
   action: "CreateVpcEndpoint",
+  token: "clientToken",
   schema: [
     {
       name: 0,
@@ -413,11 +423,13 @@ export const CreateVpcEndpoint = {
 export const DeleteAccessPolicy = {
   service: "opensearchserverless",
   action: "DeleteAccessPolicy",
+  token: "clientToken",
   schema: shape25,
 };
 export const DeleteCollection = {
   service: "opensearchserverless",
   action: "DeleteCollection",
+  token: "clientToken",
   schema: [
     shape26,
     {
@@ -433,6 +445,7 @@ export const DeleteCollection = {
 export const DeleteCollectionGroup = {
   service: "opensearchserverless",
   action: "DeleteCollectionGroup",
+  token: "clientToken",
   schema: [shape26, {}],
 };
 export const DeleteIndex = {
@@ -443,6 +456,7 @@ export const DeleteIndex = {
 export const DeleteIngestionStream = {
   service: "opensearchserverless",
   action: "DeleteIngestionStream",
+  token: "clientToken",
   schema: [
     { collectionId: 0, ingestionStreamId: 0, clientToken: 0 },
     {
@@ -456,21 +470,25 @@ export const DeleteIngestionStream = {
 export const DeleteLifecyclePolicy = {
   service: "opensearchserverless",
   action: "DeleteLifecyclePolicy",
+  token: "clientToken",
   schema: shape25,
 };
 export const DeleteSecurityConfig = {
   service: "opensearchserverless",
   action: "DeleteSecurityConfig",
+  token: "clientToken",
   schema: [shape26, {}],
 };
 export const DeleteSecurityPolicy = {
   service: "opensearchserverless",
   action: "DeleteSecurityPolicy",
+  token: "clientToken",
   schema: shape25,
 };
 export const DeleteVpcEndpoint = {
   service: "opensearchserverless",
   action: "DeleteVpcEndpoint",
+  token: "clientToken",
   schema: [shape26, { deleteVpcEndpointDetail: shape24 }],
 };
 export const GetAccessPolicy = {
@@ -673,6 +691,7 @@ export const UntagResource = {
 export const UpdateAccessPolicy = {
   service: "opensearchserverless",
   action: "UpdateAccessPolicy",
+  token: "clientToken",
   schema: [shape33, shape10],
 };
 export const UpdateAccountSettings = {
@@ -683,6 +702,7 @@ export const UpdateAccountSettings = {
 export const UpdateCollection = {
   service: "opensearchserverless",
   action: "UpdateCollection",
+  token: "clientToken",
   schema: [
     {
       id: 0,
@@ -712,6 +732,7 @@ export const UpdateCollection = {
 export const UpdateCollectionGroup = {
   service: "opensearchserverless",
   action: "UpdateCollectionGroup",
+  token: "clientToken",
   schema: [
     { id: 0, description: 0, capacityLimits: shape5, clientToken: 0 },
     {
@@ -736,11 +757,13 @@ export const UpdateIndex = {
 export const UpdateLifecyclePolicy = {
   service: "opensearchserverless",
   action: "UpdateLifecyclePolicy",
+  token: "clientToken",
   schema: [shape33, shape19],
 };
 export const UpdateSecurityConfig = {
   service: "opensearchserverless",
   action: "UpdateSecurityConfig",
+  token: "clientToken",
   schema: [
     {
       id: 0,
@@ -757,11 +780,13 @@ export const UpdateSecurityConfig = {
 export const UpdateSecurityPolicy = {
   service: "opensearchserverless",
   action: "UpdateSecurityPolicy",
+  token: "clientToken",
   schema: [shape33, shape23],
 };
 export const UpdateVpcEndpoint = {
   service: "opensearchserverless",
   action: "UpdateVpcEndpoint",
+  token: "clientToken",
   schema: [
     {
       id: 0,

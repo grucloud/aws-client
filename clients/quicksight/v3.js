@@ -149,7 +149,7 @@ export const CreateDlpSettingCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateFlowCommand = /* @__PURE__ */ createCommand(
   operations.CreateFlow,
-  "ClientToken",
+  operations.CreateFlow.token,
 );
 export const CreateFolderCommand = /* @__PURE__ */ createCommand(
   operations.CreateFolder,
@@ -908,7 +908,7 @@ export const UpdateDlpSettingCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateFlowCommand = /* @__PURE__ */ createCommand(
   operations.UpdateFlow,
-  "ClientToken",
+  operations.UpdateFlow.token,
 );
 export const UpdateFlowPermissionsCommand = /* @__PURE__ */ createCommand(
   operations.UpdateFlowPermissions,

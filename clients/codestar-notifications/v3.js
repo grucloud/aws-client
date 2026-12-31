@@ -43,7 +43,7 @@ export const ResourceNotFoundException =
 export const ValidationException = service.exceptions.ValidationException;
 export const CreateNotificationRuleCommand = /* @__PURE__ */ createCommand(
   operations.CreateNotificationRule,
-  "ClientRequestToken",
+  operations.CreateNotificationRule.token,
 );
 export const DeleteNotificationRuleCommand = /* @__PURE__ */ createCommand(
   operations.DeleteNotificationRule,

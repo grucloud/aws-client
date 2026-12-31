@@ -71,16 +71,16 @@ export const AddTagsToCertificateCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateAcmeDomainValidationCommand = /* @__PURE__ */ createCommand(
   operations.CreateAcmeDomainValidation,
-  "IdempotencyToken",
+  operations.CreateAcmeDomainValidation.token,
 );
 export const CreateAcmeEndpointCommand = /* @__PURE__ */ createCommand(
   operations.CreateAcmeEndpoint,
-  "IdempotencyToken",
+  operations.CreateAcmeEndpoint.token,
 );
 export const CreateAcmeExternalAccountBindingCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateAcmeExternalAccountBinding,
-    "IdempotencyToken",
+    operations.CreateAcmeExternalAccountBinding.token,
   );
 export const DeleteAcmeDomainValidationCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAcmeDomainValidation,

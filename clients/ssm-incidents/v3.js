@@ -45,15 +45,15 @@ export const BatchGetIncidentFindingsCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateReplicationSetCommand = /* @__PURE__ */ createCommand(
   operations.CreateReplicationSet,
-  "clientToken",
+  operations.CreateReplicationSet.token,
 );
 export const CreateResponsePlanCommand = /* @__PURE__ */ createCommand(
   operations.CreateResponsePlan,
-  "clientToken",
+  operations.CreateResponsePlan.token,
 );
 export const CreateTimelineEventCommand = /* @__PURE__ */ createCommand(
   operations.CreateTimelineEvent,
-  "clientToken",
+  operations.CreateTimelineEvent.token,
 );
 export const DeleteIncidentRecordCommand = /* @__PURE__ */ createCommand(
   operations.DeleteIncidentRecord,
@@ -111,7 +111,7 @@ export const PutResourcePolicyCommand = /* @__PURE__ */ createCommand(
 );
 export const StartIncidentCommand = /* @__PURE__ */ createCommand(
   operations.StartIncident,
-  "clientToken",
+  operations.StartIncident.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,
@@ -121,27 +121,27 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateDeletionProtectionCommand = /* @__PURE__ */ createCommand(
   operations.UpdateDeletionProtection,
-  "clientToken",
+  operations.UpdateDeletionProtection.token,
 );
 export const UpdateIncidentRecordCommand = /* @__PURE__ */ createCommand(
   operations.UpdateIncidentRecord,
-  "clientToken",
+  operations.UpdateIncidentRecord.token,
 );
 export const UpdateRelatedItemsCommand = /* @__PURE__ */ createCommand(
   operations.UpdateRelatedItems,
-  "clientToken",
+  operations.UpdateRelatedItems.token,
 );
 export const UpdateReplicationSetCommand = /* @__PURE__ */ createCommand(
   operations.UpdateReplicationSet,
-  "clientToken",
+  operations.UpdateReplicationSet.token,
 );
 export const UpdateResponsePlanCommand = /* @__PURE__ */ createCommand(
   operations.UpdateResponsePlan,
-  "clientToken",
+  operations.UpdateResponsePlan.token,
 );
 export const UpdateTimelineEventCommand = /* @__PURE__ */ createCommand(
   operations.UpdateTimelineEvent,
-  "clientToken",
+  operations.UpdateTimelineEvent.token,
 );
 export const SSMIncidents = /* @__PURE__ */ createAggregate(service, [
   BatchGetIncidentFindingsCommand,

@@ -64,27 +64,27 @@ export const AssociateTransitGatewayConnectPeerCommand =
   /* @__PURE__ */ createCommand(operations.AssociateTransitGatewayConnectPeer);
 export const CreateConnectAttachmentCommand = /* @__PURE__ */ createCommand(
   operations.CreateConnectAttachment,
-  "ClientToken",
+  operations.CreateConnectAttachment.token,
 );
 export const CreateConnectPeerCommand = /* @__PURE__ */ createCommand(
   operations.CreateConnectPeer,
-  "ClientToken",
+  operations.CreateConnectPeer.token,
 );
 export const CreateConnectionCommand = /* @__PURE__ */ createCommand(
   operations.CreateConnection,
 );
 export const CreateContextStoreCommand = /* @__PURE__ */ createCommand(
   operations.CreateContextStore,
-  "ClientToken",
+  operations.CreateContextStore.token,
 );
 export const CreateCoreNetworkCommand = /* @__PURE__ */ createCommand(
   operations.CreateCoreNetwork,
-  "ClientToken",
+  operations.CreateCoreNetwork.token,
 );
 export const CreateCoreNetworkPrefixListAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCoreNetworkPrefixListAssociation,
-    "ClientToken",
+    operations.CreateCoreNetworkPrefixListAssociation.token,
   );
 export const CreateDeviceCommand = /* @__PURE__ */ createCommand(
   operations.CreateDevice,
@@ -92,7 +92,7 @@ export const CreateDeviceCommand = /* @__PURE__ */ createCommand(
 export const CreateDirectConnectGatewayAttachmentCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateDirectConnectGatewayAttachment,
-    "ClientToken",
+    operations.CreateDirectConnectGatewayAttachment.token,
   );
 export const CreateGlobalNetworkCommand = /* @__PURE__ */ createCommand(
   operations.CreateGlobalNetwork,
@@ -102,7 +102,7 @@ export const CreateLinkCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateNetworkScopeCommand = /* @__PURE__ */ createCommand(
   operations.CreateNetworkScope,
-  "ClientToken",
+  operations.CreateNetworkScope.token,
 );
 export const CreateSiteCommand = /* @__PURE__ */ createCommand(
   operations.CreateSite,
@@ -110,33 +110,33 @@ export const CreateSiteCommand = /* @__PURE__ */ createCommand(
 export const CreateSiteToSiteVpnAttachmentCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateSiteToSiteVpnAttachment,
-    "ClientToken",
+    operations.CreateSiteToSiteVpnAttachment.token,
   );
 export const CreateSseConnectCommand = /* @__PURE__ */ createCommand(
   operations.CreateSseConnect,
-  "ClientToken",
+  operations.CreateSseConnect.token,
 );
 export const CreateSseConnectAttachmentCommand = /* @__PURE__ */ createCommand(
   operations.CreateSseConnectAttachment,
-  "ClientToken",
+  operations.CreateSseConnectAttachment.token,
 );
 export const CreateSseConnectTransitGatewayAttachmentCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateSseConnectTransitGatewayAttachment,
-    "ClientToken",
+    operations.CreateSseConnectTransitGatewayAttachment.token,
   );
 export const CreateTransitGatewayPeeringCommand = /* @__PURE__ */ createCommand(
   operations.CreateTransitGatewayPeering,
-  "ClientToken",
+  operations.CreateTransitGatewayPeering.token,
 );
 export const CreateTransitGatewayRouteTableAttachmentCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateTransitGatewayRouteTableAttachment,
-    "ClientToken",
+    operations.CreateTransitGatewayRouteTableAttachment.token,
   );
 export const CreateVpcAttachmentCommand = /* @__PURE__ */ createCommand(
   operations.CreateVpcAttachment,
-  "ClientToken",
+  operations.CreateVpcAttachment.token,
 );
 export const DeleteAttachmentCommand = /* @__PURE__ */ createCommand(
   operations.DeleteAttachment,
@@ -382,11 +382,11 @@ export const ListTagsForResourceCommand = /* @__PURE__ */ createCommand(
 export const PutAttachmentRoutingPolicyLabelCommand =
   /* @__PURE__ */ createCommand(
     operations.PutAttachmentRoutingPolicyLabel,
-    "ClientToken",
+    operations.PutAttachmentRoutingPolicyLabel.token,
   );
 export const PutCoreNetworkPolicyCommand = /* @__PURE__ */ createCommand(
   operations.PutCoreNetworkPolicy,
-  "ClientToken",
+  operations.PutCoreNetworkPolicy.token,
 );
 export const PutResourcePolicyCommand = /* @__PURE__ */ createCommand(
   operations.PutResourcePolicy,
@@ -404,7 +404,7 @@ export const RestoreCoreNetworkPolicyVersionCommand =
 export const StartCoreNetworkPolicyDryRunCommand =
   /* @__PURE__ */ createCommand(
     operations.StartCoreNetworkPolicyDryRun,
-    "ClientToken",
+    operations.StartCoreNetworkPolicyDryRun.token,
   );
 export const StartOrganizationServiceAccessUpdateCommand =
   /* @__PURE__ */ createCommand(
@@ -422,7 +422,7 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 export const UpdateAttachmentNatConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateAttachmentNatConfiguration,
-    "ClientToken",
+    operations.UpdateAttachmentNatConfiguration.token,
   );
 export const UpdateConnectionCommand = /* @__PURE__ */ createCommand(
   operations.UpdateConnection,

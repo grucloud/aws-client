@@ -46,20 +46,20 @@ export const UnsupportedOperationException =
   service.exceptions.UnsupportedOperationException;
 export const CreateApplicationCommand = /* @__PURE__ */ createCommand(
   operations.CreateApplication,
-  "ClientToken",
+  operations.CreateApplication.token,
 );
 export const CreateDataIntegrationCommand = /* @__PURE__ */ createCommand(
   operations.CreateDataIntegration,
-  "ClientToken",
+  operations.CreateDataIntegration.token,
 );
 export const CreateDataIntegrationAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateDataIntegrationAssociation,
-    "ClientToken",
+    operations.CreateDataIntegrationAssociation.token,
   );
 export const CreateEventIntegrationCommand = /* @__PURE__ */ createCommand(
   operations.CreateEventIntegration,
-  "ClientToken",
+  operations.CreateEventIntegration.token,
 );
 export const DeleteApplicationCommand = /* @__PURE__ */ createCommand(
   operations.DeleteApplication,

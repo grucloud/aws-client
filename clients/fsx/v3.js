@@ -134,137 +134,137 @@ export const UnsupportedOperation = service.exceptions.UnsupportedOperation;
 export const VolumeNotFound = service.exceptions.VolumeNotFound;
 export const AssociateFileSystemAliasesCommand = /* @__PURE__ */ createCommand(
   operations.AssociateFileSystemAliases,
-  "ClientRequestToken",
+  operations.AssociateFileSystemAliases.token,
 );
 export const CancelDataRepositoryTaskCommand = /* @__PURE__ */ createCommand(
   operations.CancelDataRepositoryTask,
 );
 export const CopyBackupCommand = /* @__PURE__ */ createCommand(
   operations.CopyBackup,
-  "ClientRequestToken",
+  operations.CopyBackup.token,
 );
 export const CopySnapshotAndUpdateVolumeCommand = /* @__PURE__ */ createCommand(
   operations.CopySnapshotAndUpdateVolume,
-  "ClientRequestToken",
+  operations.CopySnapshotAndUpdateVolume.token,
 );
 export const CreateAndAttachS3AccessPointCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateAndAttachS3AccessPoint,
-    "ClientRequestToken",
+    operations.CreateAndAttachS3AccessPoint.token,
   );
 export const CreateBackupCommand = /* @__PURE__ */ createCommand(
   operations.CreateBackup,
-  "ClientRequestToken",
+  operations.CreateBackup.token,
 );
 export const CreateClusterPeerCommand = /* @__PURE__ */ createCommand(
   operations.CreateClusterPeer,
-  "ClientRequestToken",
+  operations.CreateClusterPeer.token,
 );
 export const CreateDataRepositoryAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateDataRepositoryAssociation,
-    "ClientRequestToken",
+    operations.CreateDataRepositoryAssociation.token,
   );
 export const CreateDataRepositoryTaskCommand = /* @__PURE__ */ createCommand(
   operations.CreateDataRepositoryTask,
-  "ClientRequestToken",
+  operations.CreateDataRepositoryTask.token,
 );
 export const CreateFileCacheCommand = /* @__PURE__ */ createCommand(
   operations.CreateFileCache,
-  "ClientRequestToken",
+  operations.CreateFileCache.token,
 );
 export const CreateFileSystemCommand = /* @__PURE__ */ createCommand(
   operations.CreateFileSystem,
-  "ClientRequestToken",
+  operations.CreateFileSystem.token,
 );
 export const CreateFileSystemFromBackupCommand = /* @__PURE__ */ createCommand(
   operations.CreateFileSystemFromBackup,
-  "ClientRequestToken",
+  operations.CreateFileSystemFromBackup.token,
 );
 export const CreateSnapmirrorPolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreateSnapmirrorPolicy,
-  "ClientRequestToken",
+  operations.CreateSnapmirrorPolicy.token,
 );
 export const CreateSnapmirrorRelationshipCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateSnapmirrorRelationship,
-    "ClientRequestToken",
+    operations.CreateSnapmirrorRelationship.token,
   );
 export const CreateSnapshotCommand = /* @__PURE__ */ createCommand(
   operations.CreateSnapshot,
-  "ClientRequestToken",
+  operations.CreateSnapshot.token,
 );
 export const CreateSnapshotPolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreateSnapshotPolicy,
-  "ClientRequestToken",
+  operations.CreateSnapshotPolicy.token,
 );
 export const CreateStorageVirtualMachineCommand = /* @__PURE__ */ createCommand(
   operations.CreateStorageVirtualMachine,
-  "ClientRequestToken",
+  operations.CreateStorageVirtualMachine.token,
 );
 export const CreateStorageVirtualMachinePeerCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateStorageVirtualMachinePeer,
-    "ClientRequestToken",
+    operations.CreateStorageVirtualMachinePeer.token,
   );
 export const CreateVolumeCommand = /* @__PURE__ */ createCommand(
   operations.CreateVolume,
-  "ClientRequestToken",
+  operations.CreateVolume.token,
 );
 export const CreateVolumeFromBackupCommand = /* @__PURE__ */ createCommand(
   operations.CreateVolumeFromBackup,
-  "ClientRequestToken",
+  operations.CreateVolumeFromBackup.token,
 );
 export const DeleteBackupCommand = /* @__PURE__ */ createCommand(
   operations.DeleteBackup,
-  "ClientRequestToken",
+  operations.DeleteBackup.token,
 );
 export const DeleteClusterPeerCommand = /* @__PURE__ */ createCommand(
   operations.DeleteClusterPeer,
-  "ClientRequestToken",
+  operations.DeleteClusterPeer.token,
 );
 export const DeleteDataRepositoryAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteDataRepositoryAssociation,
-    "ClientRequestToken",
+    operations.DeleteDataRepositoryAssociation.token,
   );
 export const DeleteFileCacheCommand = /* @__PURE__ */ createCommand(
   operations.DeleteFileCache,
-  "ClientRequestToken",
+  operations.DeleteFileCache.token,
 );
 export const DeleteFileSystemCommand = /* @__PURE__ */ createCommand(
   operations.DeleteFileSystem,
-  "ClientRequestToken",
+  operations.DeleteFileSystem.token,
 );
 export const DeleteSnapmirrorPolicyCommand = /* @__PURE__ */ createCommand(
   operations.DeleteSnapmirrorPolicy,
-  "ClientRequestToken",
+  operations.DeleteSnapmirrorPolicy.token,
 );
 export const DeleteSnapmirrorRelationshipCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteSnapmirrorRelationship,
-    "ClientRequestToken",
+    operations.DeleteSnapmirrorRelationship.token,
   );
 export const DeleteSnapshotCommand = /* @__PURE__ */ createCommand(
   operations.DeleteSnapshot,
-  "ClientRequestToken",
+  operations.DeleteSnapshot.token,
 );
 export const DeleteSnapshotPolicyCommand = /* @__PURE__ */ createCommand(
   operations.DeleteSnapshotPolicy,
-  "ClientRequestToken",
+  operations.DeleteSnapshotPolicy.token,
 );
 export const DeleteStorageVirtualMachineCommand = /* @__PURE__ */ createCommand(
   operations.DeleteStorageVirtualMachine,
-  "ClientRequestToken",
+  operations.DeleteStorageVirtualMachine.token,
 );
 export const DeleteStorageVirtualMachinePeerCommand =
   /* @__PURE__ */ createCommand(
     operations.DeleteStorageVirtualMachinePeer,
-    "ClientRequestToken",
+    operations.DeleteStorageVirtualMachinePeer.token,
   );
 export const DeleteVolumeCommand = /* @__PURE__ */ createCommand(
   operations.DeleteVolume,
-  "ClientRequestToken",
+  operations.DeleteVolume.token,
 );
 export const DescribeBackupsCommand = /* @__PURE__ */ createCommand(
   operations.DescribeBackups,
@@ -282,7 +282,7 @@ export const DescribeFileCachesCommand = /* @__PURE__ */ createCommand(
 );
 export const DescribeFileSystemAliasesCommand = /* @__PURE__ */ createCommand(
   operations.DescribeFileSystemAliases,
-  "ClientRequestToken",
+  operations.DescribeFileSystemAliases.token,
 );
 export const DescribeFileSystemsCommand = /* @__PURE__ */ createCommand(
   operations.DescribeFileSystems,
@@ -312,28 +312,28 @@ export const DescribeVolumesCommand = /* @__PURE__ */ createCommand(
 export const DetachAndDeleteS3AccessPointCommand =
   /* @__PURE__ */ createCommand(
     operations.DetachAndDeleteS3AccessPoint,
-    "ClientRequestToken",
+    operations.DetachAndDeleteS3AccessPoint.token,
   );
 export const DisassociateFileSystemAliasesCommand =
   /* @__PURE__ */ createCommand(
     operations.DisassociateFileSystemAliases,
-    "ClientRequestToken",
+    operations.DisassociateFileSystemAliases.token,
   );
 export const ListTagsForResourceCommand = /* @__PURE__ */ createCommand(
   operations.ListTagsForResource,
 );
 export const ReleaseFileSystemNfsV3LocksCommand = /* @__PURE__ */ createCommand(
   operations.ReleaseFileSystemNfsV3Locks,
-  "ClientRequestToken",
+  operations.ReleaseFileSystemNfsV3Locks.token,
 );
 export const RestoreVolumeFromSnapshotCommand = /* @__PURE__ */ createCommand(
   operations.RestoreVolumeFromSnapshot,
-  "ClientRequestToken",
+  operations.RestoreVolumeFromSnapshot.token,
 );
 export const StartMisconfiguredStateRecoveryCommand =
   /* @__PURE__ */ createCommand(
     operations.StartMisconfiguredStateRecovery,
-    "ClientRequestToken",
+    operations.StartMisconfiguredStateRecovery.token,
   );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,
@@ -343,55 +343,55 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateClusterPeerCommand = /* @__PURE__ */ createCommand(
   operations.UpdateClusterPeer,
-  "ClientRequestToken",
+  operations.UpdateClusterPeer.token,
 );
 export const UpdateDataRepositoryAssociationCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateDataRepositoryAssociation,
-    "ClientRequestToken",
+    operations.UpdateDataRepositoryAssociation.token,
   );
 export const UpdateFileCacheCommand = /* @__PURE__ */ createCommand(
   operations.UpdateFileCache,
-  "ClientRequestToken",
+  operations.UpdateFileCache.token,
 );
 export const UpdateFileSystemCommand = /* @__PURE__ */ createCommand(
   operations.UpdateFileSystem,
-  "ClientRequestToken",
+  operations.UpdateFileSystem.token,
 );
 export const UpdateSharedVpcConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateSharedVpcConfiguration,
-    "ClientRequestToken",
+    operations.UpdateSharedVpcConfiguration.token,
   );
 export const UpdateSnapmirrorPolicyCommand = /* @__PURE__ */ createCommand(
   operations.UpdateSnapmirrorPolicy,
-  "ClientRequestToken",
+  operations.UpdateSnapmirrorPolicy.token,
 );
 export const UpdateSnapmirrorRelationshipCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateSnapmirrorRelationship,
-    "ClientRequestToken",
+    operations.UpdateSnapmirrorRelationship.token,
   );
 export const UpdateSnapshotCommand = /* @__PURE__ */ createCommand(
   operations.UpdateSnapshot,
-  "ClientRequestToken",
+  operations.UpdateSnapshot.token,
 );
 export const UpdateSnapshotPolicyCommand = /* @__PURE__ */ createCommand(
   operations.UpdateSnapshotPolicy,
-  "ClientRequestToken",
+  operations.UpdateSnapshotPolicy.token,
 );
 export const UpdateStorageVirtualMachineCommand = /* @__PURE__ */ createCommand(
   operations.UpdateStorageVirtualMachine,
-  "ClientRequestToken",
+  operations.UpdateStorageVirtualMachine.token,
 );
 export const UpdateStorageVirtualMachinePeerCommand =
   /* @__PURE__ */ createCommand(
     operations.UpdateStorageVirtualMachinePeer,
-    "ClientRequestToken",
+    operations.UpdateStorageVirtualMachinePeer.token,
   );
 export const UpdateVolumeCommand = /* @__PURE__ */ createCommand(
   operations.UpdateVolume,
-  "ClientRequestToken",
+  operations.UpdateVolume.token,
 );
 export const FSx = /* @__PURE__ */ createAggregate(service, [
   AssociateFileSystemAliasesCommand,

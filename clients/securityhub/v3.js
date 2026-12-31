@@ -109,25 +109,25 @@ export const CreateActionTargetCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateAggregatorV2Command = /* @__PURE__ */ createCommand(
   operations.CreateAggregatorV2,
-  "ClientToken",
+  operations.CreateAggregatorV2.token,
 );
 export const CreateAutomationRuleCommand = /* @__PURE__ */ createCommand(
   operations.CreateAutomationRule,
 );
 export const CreateAutomationRuleV2Command = /* @__PURE__ */ createCommand(
   operations.CreateAutomationRuleV2,
-  "ClientToken",
+  operations.CreateAutomationRuleV2.token,
 );
 export const CreateConfigurationPolicyCommand = /* @__PURE__ */ createCommand(
   operations.CreateConfigurationPolicy,
 );
 export const CreateConnectorCommand = /* @__PURE__ */ createCommand(
   operations.CreateConnector,
-  "ClientToken",
+  operations.CreateConnector.token,
 );
 export const CreateConnectorV2Command = /* @__PURE__ */ createCommand(
   operations.CreateConnectorV2,
-  "ClientToken",
+  operations.CreateConnectorV2.token,
 );
 export const CreateFindingAggregatorCommand = /* @__PURE__ */ createCommand(
   operations.CreateFindingAggregator,
@@ -140,15 +140,15 @@ export const CreateMembersCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateProviderDeploymentCommand = /* @__PURE__ */ createCommand(
   operations.CreateProviderDeployment,
-  "ClientToken",
+  operations.CreateProviderDeployment.token,
 );
 export const CreateProviderTenantCommand = /* @__PURE__ */ createCommand(
   operations.CreateProviderTenant,
-  "ClientToken",
+  operations.CreateProviderTenant.token,
 );
 export const CreateTicketV2Command = /* @__PURE__ */ createCommand(
   operations.CreateTicketV2,
-  "ClientToken",
+  operations.CreateTicketV2.token,
 );
 export const DeclineInvitationsCommand = /* @__PURE__ */ createCommand(
   operations.DeclineInvitations,
@@ -185,11 +185,11 @@ export const DeleteMembersCommand = /* @__PURE__ */ createCommand(
 );
 export const DeleteProviderDeploymentCommand = /* @__PURE__ */ createCommand(
   operations.DeleteProviderDeployment,
-  "ClientToken",
+  operations.DeleteProviderDeployment.token,
 );
 export const DeleteProviderTenantCommand = /* @__PURE__ */ createCommand(
   operations.DeleteProviderTenant,
-  "ClientToken",
+  operations.DeleteProviderTenant.token,
 );
 export const DescribeActionTargetsCommand = /* @__PURE__ */ createCommand(
   operations.DescribeActionTargets,
@@ -402,7 +402,7 @@ export const ListTagsForResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const PutProviderParametersCommand = /* @__PURE__ */ createCommand(
   operations.PutProviderParameters,
-  "ClientToken",
+  operations.PutProviderParameters.token,
 );
 export const RegisterConnectorV2Command = /* @__PURE__ */ createCommand(
   operations.RegisterConnectorV2,
@@ -415,11 +415,11 @@ export const StartConfigurationPolicyDisassociationCommand =
   );
 export const StartExportJobV2Command = /* @__PURE__ */ createCommand(
   operations.StartExportJobV2,
-  "ClientToken",
+  operations.StartExportJobV2.token,
 );
 export const StartProviderDeploymentCommand = /* @__PURE__ */ createCommand(
   operations.StartProviderDeployment,
-  "ClientToken",
+  operations.StartProviderDeployment.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,
@@ -458,11 +458,11 @@ export const UpdateOrganizationConfigurationCommand =
   /* @__PURE__ */ createCommand(operations.UpdateOrganizationConfiguration);
 export const UpdateProviderDeploymentCommand = /* @__PURE__ */ createCommand(
   operations.UpdateProviderDeployment,
-  "ClientToken",
+  operations.UpdateProviderDeployment.token,
 );
 export const UpdateProviderTenantCommand = /* @__PURE__ */ createCommand(
   operations.UpdateProviderTenant,
-  "ClientToken",
+  operations.UpdateProviderTenant.token,
 );
 export const UpdateSecurityControlCommand = /* @__PURE__ */ createCommand(
   operations.UpdateSecurityControl,

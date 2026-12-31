@@ -223,6 +223,7 @@ export const AssociateProductWithPortfolio = {
 export const AssociateServiceActionWithProvisioningArtifact = {
   service: "service-catalog",
   action: "AssociateServiceActionWithProvisioningArtifact",
+  token: "IdempotencyToken",
   schema: shape4,
 };
 export const AssociateTagOptionWithResource = {
@@ -243,6 +244,7 @@ export const BatchDisassociateServiceActionFromProvisioningArtifact = {
 export const CopyProduct = {
   service: "service-catalog",
   action: "CopyProduct",
+  token: "IdempotencyToken",
   schema: [
     {
       AcceptLanguage: 0,
@@ -259,6 +261,7 @@ export const CopyProduct = {
 export const CreateConstraint = {
   service: "service-catalog",
   action: "CreateConstraint",
+  token: "IdempotencyToken",
   schema: [
     {
       AcceptLanguage: 0,
@@ -275,6 +278,7 @@ export const CreateConstraint = {
 export const CreatePortfolio = {
   service: "service-catalog",
   action: "CreatePortfolio",
+  token: "IdempotencyToken",
   schema: [
     {
       AcceptLanguage: 0,
@@ -295,6 +299,7 @@ export const CreatePortfolioShare = {
 export const CreateProduct = {
   service: "service-catalog",
   action: "CreateProduct",
+  token: "IdempotencyToken",
   schema: [
     {
       AcceptLanguage: 0,
@@ -321,6 +326,7 @@ export const CreateProduct = {
 export const CreateProvisionedProductPlan = {
   service: "service-catalog",
   action: "CreateProvisionedProductPlan",
+  token: "IdempotencyToken",
   schema: [
     {
       AcceptLanguage: 0,
@@ -347,6 +353,7 @@ export const CreateProvisionedProductPlan = {
 export const CreateProvisioningArtifact = {
   service: "service-catalog",
   action: "CreateProvisioningArtifact",
+  token: "IdempotencyToken",
   schema: [
     {
       AcceptLanguage: 0,
@@ -360,6 +367,7 @@ export const CreateProvisioningArtifact = {
 export const CreateServiceAction = {
   service: "service-catalog",
   action: "CreateServiceAction",
+  token: "IdempotencyToken",
   schema: [
     {
       Name: 0,
@@ -418,6 +426,7 @@ export const DeleteProvisioningArtifact = {
 export const DeleteServiceAction = {
   service: "service-catalog",
   action: "DeleteServiceAction",
+  token: "IdempotencyToken",
   schema: [{ Id: 0, AcceptLanguage: 0, IdempotencyToken: 0 }, {}],
 };
 export const DeleteTagOption = {
@@ -679,6 +688,7 @@ export const DisassociateProductFromPortfolio = {
 export const DisassociateServiceActionFromProvisioningArtifact = {
   service: "service-catalog",
   action: "DisassociateServiceActionFromProvisioningArtifact",
+  token: "IdempotencyToken",
   schema: shape4,
 };
 export const DisassociateTagOptionFromResource = {
@@ -694,11 +704,13 @@ export const EnableAWSOrganizationsAccess = {
 export const ExecuteProvisionedProductPlan = {
   service: "service-catalog",
   action: "ExecuteProvisionedProductPlan",
+  token: "IdempotencyToken",
   schema: [{ AcceptLanguage: 0, PlanId: 0, IdempotencyToken: 0 }, shape38],
 };
 export const ExecuteProvisionedProductServiceAction = {
   service: "service-catalog",
   action: "ExecuteProvisionedProductServiceAction",
+  token: "ExecuteToken",
   schema: [
     {
       ProvisionedProductId: 0,
@@ -733,6 +745,7 @@ export const GetProvisionedProductOutputs = {
 export const ImportAsProvisionedProduct = {
   service: "service-catalog",
   action: "ImportAsProvisionedProduct",
+  token: "IdempotencyToken",
   schema: [
     {
       AcceptLanguage: 0,
@@ -952,6 +965,7 @@ export const ListTagOptions = {
 export const NotifyProvisionProductEngineWorkflowResult = {
   service: "service-catalog",
   action: "NotifyProvisionProductEngineWorkflowResult",
+  token: "IdempotencyToken",
   schema: [
     {
       WorkflowToken: 0,
@@ -968,6 +982,7 @@ export const NotifyProvisionProductEngineWorkflowResult = {
 export const NotifyTerminateProvisionedProductEngineWorkflowResult = {
   service: "service-catalog",
   action: "NotifyTerminateProvisionedProductEngineWorkflowResult",
+  token: "IdempotencyToken",
   schema: [
     {
       WorkflowToken: 0,
@@ -982,6 +997,7 @@ export const NotifyTerminateProvisionedProductEngineWorkflowResult = {
 export const NotifyUpdateProvisionedProductEngineWorkflowResult = {
   service: "service-catalog",
   action: "NotifyUpdateProvisionedProductEngineWorkflowResult",
+  token: "IdempotencyToken",
   schema: [
     {
       WorkflowToken: 0,
@@ -997,6 +1013,7 @@ export const NotifyUpdateProvisionedProductEngineWorkflowResult = {
 export const ProvisionProduct = {
   service: "service-catalog",
   action: "ProvisionProduct",
+  token: "ProvisionToken",
   schema: [
     {
       AcceptLanguage: 0,
@@ -1126,6 +1143,7 @@ export const SearchProvisionedProducts = {
 export const TerminateProvisionedProduct = {
   service: "service-catalog",
   action: "TerminateProvisionedProduct",
+  token: "TerminateToken",
   schema: [
     {
       ProvisionedProductName: 0,
@@ -1188,6 +1206,7 @@ export const UpdateProduct = {
 export const UpdateProvisionedProduct = {
   service: "service-catalog",
   action: "UpdateProvisionedProduct",
+  token: "UpdateToken",
   schema: [
     {
       AcceptLanguage: 0,
@@ -1218,6 +1237,7 @@ export const UpdateProvisionedProduct = {
 export const UpdateProvisionedProductProperties = {
   service: "service-catalog",
   action: "UpdateProvisionedProductProperties",
+  token: "IdempotencyToken",
   schema: [
     {
       AcceptLanguage: 0,

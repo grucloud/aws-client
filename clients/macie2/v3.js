@@ -54,19 +54,19 @@ export const BatchUpdateAutomatedDiscoveryAccountsCommand =
   );
 export const CreateAllowListCommand = /* @__PURE__ */ createCommand(
   operations.CreateAllowList,
-  "clientToken",
+  operations.CreateAllowList.token,
 );
 export const CreateClassificationJobCommand = /* @__PURE__ */ createCommand(
   operations.CreateClassificationJob,
-  "clientToken",
+  operations.CreateClassificationJob.token,
 );
 export const CreateCustomDataIdentifierCommand = /* @__PURE__ */ createCommand(
   operations.CreateCustomDataIdentifier,
-  "clientToken",
+  operations.CreateCustomDataIdentifier.token,
 );
 export const CreateFindingsFilterCommand = /* @__PURE__ */ createCommand(
   operations.CreateFindingsFilter,
-  "clientToken",
+  operations.CreateFindingsFilter.token,
 );
 export const CreateInvitationsCommand = /* @__PURE__ */ createCommand(
   operations.CreateInvitations,
@@ -119,12 +119,12 @@ export const DisassociateMemberCommand = /* @__PURE__ */ createCommand(
 );
 export const EnableMacieCommand = /* @__PURE__ */ createCommand(
   operations.EnableMacie,
-  "clientToken",
+  operations.EnableMacie.token,
 );
 export const EnableOrganizationAdminAccountCommand =
   /* @__PURE__ */ createCommand(
     operations.EnableOrganizationAdminAccount,
-    "clientToken",
+    operations.EnableOrganizationAdminAccount.token,
   );
 export const GetAdministratorAccountCommand = /* @__PURE__ */ createCommand(
   operations.GetAdministratorAccount,
@@ -238,7 +238,7 @@ export const PutClassificationExportConfigurationCommand =
 export const PutFindingsPublicationConfigurationCommand =
   /* @__PURE__ */ createCommand(
     operations.PutFindingsPublicationConfiguration,
-    "clientToken",
+    operations.PutFindingsPublicationConfiguration.token,
   );
 export const SearchResourcesCommand = /* @__PURE__ */ createCommand(
   operations.SearchResources,
@@ -267,7 +267,7 @@ export const UpdateClassificationScopeCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateFindingsFilterCommand = /* @__PURE__ */ createCommand(
   operations.UpdateFindingsFilter,
-  "clientToken",
+  operations.UpdateFindingsFilter.token,
 );
 export const UpdateMacieSessionCommand = /* @__PURE__ */ createCommand(
   operations.UpdateMacieSession,

@@ -244,7 +244,7 @@ export const RollbackStageCommand = /* @__PURE__ */ createCommand(
 );
 export const StartPipelineExecutionCommand = /* @__PURE__ */ createCommand(
   operations.StartPipelineExecution,
-  "clientRequestToken",
+  operations.StartPipelineExecution.token,
 );
 export const StopPipelineExecutionCommand = /* @__PURE__ */ createCommand(
   operations.StopPipelineExecution,

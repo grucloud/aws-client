@@ -40,19 +40,19 @@ export const CancelJobRunCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateJobTemplateCommand = /* @__PURE__ */ createCommand(
   operations.CreateJobTemplate,
-  "clientToken",
+  operations.CreateJobTemplate.token,
 );
 export const CreateManagedEndpointCommand = /* @__PURE__ */ createCommand(
   operations.CreateManagedEndpoint,
-  "clientToken",
+  operations.CreateManagedEndpoint.token,
 );
 export const CreateSecurityConfigurationCommand = /* @__PURE__ */ createCommand(
   operations.CreateSecurityConfiguration,
-  "clientToken",
+  operations.CreateSecurityConfiguration.token,
 );
 export const CreateVirtualClusterCommand = /* @__PURE__ */ createCommand(
   operations.CreateVirtualCluster,
-  "clientToken",
+  operations.CreateVirtualCluster.token,
 );
 export const DeleteJobTemplateCommand = /* @__PURE__ */ createCommand(
   operations.DeleteJobTemplate,
@@ -83,7 +83,7 @@ export const DescribeVirtualClusterCommand = /* @__PURE__ */ createCommand(
 export const GetManagedEndpointSessionCredentialsCommand =
   /* @__PURE__ */ createCommand(
     operations.GetManagedEndpointSessionCredentials,
-    "clientToken",
+    operations.GetManagedEndpointSessionCredentials.token,
   );
 export const ListJobRunsCommand = /* @__PURE__ */ createCommand(
   operations.ListJobRuns,
@@ -105,7 +105,7 @@ export const ListVirtualClustersCommand = /* @__PURE__ */ createCommand(
 );
 export const StartJobRunCommand = /* @__PURE__ */ createCommand(
   operations.StartJobRun,
-  "clientToken",
+  operations.StartJobRun.token,
 );
 export const TagResourceCommand = /* @__PURE__ */ createCommand(
   operations.TagResource,
@@ -115,7 +115,7 @@ export const UntagResourceCommand = /* @__PURE__ */ createCommand(
 );
 export const UpdateVirtualClusterCommand = /* @__PURE__ */ createCommand(
   operations.UpdateVirtualCluster,
-  "clientToken",
+  operations.UpdateVirtualCluster.token,
 );
 export const EMRContainers = /* @__PURE__ */ createAggregate(service, [
   CancelJobRunCommand,

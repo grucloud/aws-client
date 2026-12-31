@@ -93,7 +93,7 @@ export const CreateCertificateAuthorityAuditReportCommand =
 export const CreateCertificateAuthorityReplicaCommand =
   /* @__PURE__ */ createCommand(
     operations.CreateCertificateAuthorityReplica,
-    "IdempotencyToken",
+    operations.CreateCertificateAuthorityReplica.token,
   );
 export const CreatePermissionCommand = /* @__PURE__ */ createCommand(
   operations.CreatePermission,

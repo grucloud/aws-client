@@ -14,8 +14,20 @@ The errors have the names of the AWS SDK. `error.Code` is the code that AWS answ
 
 ## Retries and pagination
 
-A request is sent once, and an operation gives one page. To retry, call the client again after an error. For the next page,
-pass the token of the answer, such as `NextToken`, in the next input. The [v3 entry point](V3.md) does both.
+Each call sends one request. Operations with a Smithy idempotency token generate a UUID
+when the field is missing. An explicit token is preserved and the input stays unchanged.
+
+For retries, prepare the request once and pass the returned function to your retry loop.
+Each attempt signs a fresh request with the same token. Calling the client directly again
+starts a new operation with a new token.
+
+```js
+const attempt = send.prepare(CreateSecret, { Name: "example", SecretString: value });
+await retry(attempt);
+```
+
+Each operation returns one page. For the next page,
+pass the token of the answer, such as `NextToken`, in the next input. The [v3 entry point](V3.md) provides retries and paginators.
 
 ## Credentials
 

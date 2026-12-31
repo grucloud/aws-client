@@ -235,7 +235,7 @@ export const CreateHealthCheckCommand = /* @__PURE__ */ createCommand(
 );
 export const CreateHealthCheckSourceCommand = /* @__PURE__ */ createCommand(
   operations.CreateHealthCheckSource,
-  "CallerReference",
+  operations.CreateHealthCheckSource.token,
 );
 export const CreateHostedZoneCommand = /* @__PURE__ */ createCommand(
   operations.CreateHostedZone,

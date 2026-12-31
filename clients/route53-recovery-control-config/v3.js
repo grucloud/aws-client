@@ -42,19 +42,19 @@ export const ThrottlingException = service.exceptions.ThrottlingException;
 export const ValidationException = service.exceptions.ValidationException;
 export const CreateClusterCommand = /* @__PURE__ */ createCommand(
   operations.CreateCluster,
-  "ClientToken",
+  operations.CreateCluster.token,
 );
 export const CreateControlPanelCommand = /* @__PURE__ */ createCommand(
   operations.CreateControlPanel,
-  "ClientToken",
+  operations.CreateControlPanel.token,
 );
 export const CreateRoutingControlCommand = /* @__PURE__ */ createCommand(
   operations.CreateRoutingControl,
-  "ClientToken",
+  operations.CreateRoutingControl.token,
 );
 export const CreateSafetyRuleCommand = /* @__PURE__ */ createCommand(
   operations.CreateSafetyRule,
-  "ClientToken",
+  operations.CreateSafetyRule.token,
 );
 export const DeleteClusterCommand = /* @__PURE__ */ createCommand(
   operations.DeleteCluster,
