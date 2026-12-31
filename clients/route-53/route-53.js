@@ -4,6 +4,7 @@ import {
   and,
   assign,
   eq,
+  evolve,
   get,
   isIn,
   isString,
@@ -59,24 +60,14 @@ const normalizeIds = (names) => (value) => ({
 
 const normalizeChange = when(
   get("ResourceRecordSet.AliasTarget"),
-  assign({
-    ResourceRecordSet: ({ ResourceRecordSet }) => ({
-      ...ResourceRecordSet,
-      AliasTarget: normalizeIds(["HostedZoneId"])(
-        ResourceRecordSet.AliasTarget,
-      ),
-    }),
+  evolve({
+    ResourceRecordSet: evolve({ AliasTarget: normalizeIds(["HostedZoneId"]) }),
   }),
 );
 
 const normalizeChanges = when(
   pipe(get("ChangeBatch.Changes"), Array.isArray),
-  assign({
-    ChangeBatch: ({ ChangeBatch }) => ({
-      ...ChangeBatch,
-      Changes: ChangeBatch.Changes.map(normalizeChange),
-    }),
-  }),
+  evolve({ ChangeBatch: evolve({ Changes: map(normalizeChange) }) }),
 );
 
 const adapter = () => () =>

@@ -3,6 +3,7 @@ import {
   and,
   assign,
   eq,
+  evolve,
   filter,
   filterOut,
   find,
@@ -267,9 +268,7 @@ const UNWRAPPED = "aws.customizations#s3UnwrappedXmlOutput";
 // The model only has the text of this date, the AWS SDK takes a Date.
 const expiresAsDate = when(
   pipe(get("headers"), has("Expires")),
-  assign({
-    headers: ({ headers }) => ({ ...headers, Expires: HTTP_DATE }),
-  }),
+  evolve({ headers: assign({ Expires: HTTP_DATE }) }),
 );
 
 // The fields of a request which are not elsewhere are in one element.
