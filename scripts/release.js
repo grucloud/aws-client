@@ -4,7 +4,6 @@ import { once } from "node:events";
 import { glob, writeFile } from "node:fs/promises";
 import { dirname, matchesGlob } from "node:path";
 import { promisify, isDeepStrictEqual } from "node:util";
-import { inc, satisfies, valid } from "semver";
 import {
   pipe,
   get,
@@ -36,6 +35,7 @@ import {
   applyTo,
 } from "riocuru";
 import { run, readText } from "./schema.js";
+import { increase, isVersion, satisfies } from "./version.js";
 
 const capture = promisify(execFile);
 const git = (...args) => pipe(() => capture("git", args), get("stdout"), trim);
@@ -72,7 +72,7 @@ const updateSection = ({ manifest, section, versions }) =>
     get(section, {}),
     Object.entries,
     filter(([name]) => versions[name]),
-    filterOut(([name, range]) => satisfies(versions[name], range)),
+    filterOut(([name, range]) => satisfies({ version: versions[name], range })),
     forEach(
       ([name, range]) =>
         (manifest[section][name] = pipe(
@@ -114,10 +114,10 @@ const bump = ({ workspace, versions, kind }) =>
       Boolean,
       tap(
         (release) =>
-          (release.manifest.version = inc(
-            release.previous,
-            pipe(release, switchCase(get("direct"), kind, "patch")),
-          )),
+          (release.manifest.version = increase({
+            version: release.previous,
+            kind: pipe(release, switchCase(get("direct"), kind, "patch")),
+          })),
       ),
     ),
   );
@@ -253,9 +253,9 @@ const release = pipe(
   assign({
     base: git("describe", "--tags", "--abbrev=0", "--match", "v[0-9]*"),
   }),
-  tap(({ base }) => assert(valid(base), "Invalid release tag " + base)),
+  tap(({ base }) => assert(isVersion(base), "Invalid release tag " + base)),
   assign({
-    tag: ({ base, kind }) => "v" + inc(base, kind),
+    tag: ({ base, kind }) => "v" + increase({ version: base, kind }),
     workspaces: discover,
     paths: pipe(
       get("base"),
