@@ -36,7 +36,7 @@ import {
   toLowerCase,
 } from "riocuru";
 import { field } from "../aws-client-core/query.js";
-import { parse } from "../aws-client-core/xml.js";
+import { parseXml } from "../aws-client-core/parseXml.js";
 import { eventsReply, readEvents } from "./events.js";
 import { config } from "./mock.js";
 import { regions } from "./sdk.js";
@@ -304,7 +304,7 @@ const sorted = ({ name, attributes, text, children }) => ({
 
 const bodyOf = pipe(
   ({ body }) => Buffer.from(body ?? "").toString("latin1"),
-  when(startsWith("<"), pipe(parse(), sorted)),
+  when(startsWith("<"), pipe(parseXml, sorted)),
 );
 
 const summary = ({ request, output }) =>

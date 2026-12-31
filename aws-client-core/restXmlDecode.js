@@ -31,10 +31,10 @@ import {
   children,
   detailsOf,
   messageOf,
-  parse,
   repeated,
   text,
 } from "./xml.js";
+import { parseXml } from "./parseXml.js";
 
 // The answers of the REST-XML protocol. See README.md for the shapes.
 
@@ -135,7 +135,7 @@ const parseBody = ({ response, source }) =>
     source,
     unless(
       isEmpty,
-      tryCatch(parse(), unreadable({ response, prefix: "XML parse error: " })),
+      tryCatch(parseXml, unreadable({ response, prefix: "XML parse error: " })),
     ),
   );
 
@@ -265,7 +265,7 @@ const streamBody = ({ output, response }) => ({
 });
 
 const decode = ({ shape, text }) =>
-  pipe(text, switchCase(isEmpty, {}, pipe(parse(), fromNode(shape))));
+  pipe(text, switchCase(isEmpty, {}, pipe(parseXml, fromNode(shape))));
 
 const eventsOf = ({ output, response }) =>
   readEventStream({ output, response, parse: decode });

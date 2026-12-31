@@ -1,7 +1,7 @@
 import { field, isList } from "./query.js";
 import { metadataOf } from "./metadata.js";
 import { serviceError, unreadable } from "./serviceError.js";
-import { SaxesParser } from "saxes";
+import { parseXml } from "./parseXml.js";
 import {
   all,
   and,
@@ -13,53 +13,15 @@ import {
   get,
   isEmpty,
   isPlainObject,
-  last,
   map,
   not,
   objOf,
   pipe,
   switchCase,
-  tap,
   tryCatch,
   unless,
   trim,
 } from "riocuru";
-
-const element = ({ name, attributes }) => ({
-  name: last(name.split(":")),
-  attributes,
-  text: "",
-  children: [],
-});
-
-const append = (stack) => (text) => (last(stack).text += text);
-
-const push = (stack) => (node) => stack.push(node);
-
-const open = (stack) => pipe(element, push(stack));
-
-const close = (stack) =>
-  pipe(
-    () => stack.pop(),
-    (node) => last(stack).children.push(node),
-  );
-
-const on = (event) => (handler) => tap(callProp("on", event, handler));
-
-export const parse =
-  (stack = [element({ name: "" })]) =>
-  (xml) =>
-    pipe(
-      xml,
-      () => new SaxesParser(),
-      pipe(stack, open, on("opentag")),
-      pipe(stack, append, on("text")),
-      pipe(stack, append, on("cdata")),
-      pipe(stack, close, on("closetag")),
-      callProp("write", xml),
-      callProp("close"),
-      () => stack[0].children[0],
-    );
 
 export const children = (name) =>
   pipe(get("children"), filter(eq(get("name"), name)));
@@ -183,7 +145,7 @@ export const read =
       unless(
         isEmpty,
         tryCatch(
-          parse(),
+          parseXml,
           unreadable({ response, prefix: "XML parse error: " }),
         ),
       ),
