@@ -2,16 +2,16 @@
 
 | Service | GruCloud installed | AWS SDK v3 installed | Installed | GruCloud bundled | AWS SDK v3 bundled | Bundled |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| EC2 | 1,385 kB | 24,886 kB | **18x smaller** | 81 kB | 918 kB | **11x smaller** |
-| S3 | 683 kB | 8,859 kB | **13x smaller** | 79 kB | 448 kB | **5.7x smaller** |
-| RDS | 719 kB | 10,453 kB | **15x smaller** | 84 kB | 430 kB | **5.1x smaller** |
-| Lambda | 616 kB | 7,553 kB | **12x smaller** | 76 kB | 395 kB | **5.2x smaller** |
-| DynamoDB | 606 kB | 7,671 kB | **13x smaller** | 75 kB | 360 kB | **4.8x smaller** |
-| IAM | 629 kB | 8,718 kB | **14x smaller** | 77 kB | 346 kB | **4.5x smaller** |
-| SQS | 543 kB | 5,940 kB | **11x smaller** | 76 kB | 348 kB | **4.5x smaller** |
-| SNS | 546 kB | 6,101 kB | **11x smaller** | 75 kB | 340 kB | **4.5x smaller** |
-| ECS | 617 kB | 8,211 kB | **13x smaller** | 74 kB | 342 kB | **4.6x smaller** |
-| CloudWatch Logs | 595 kB | 7,393 kB | **12x smaller** | 74 kB | 340 kB | **4.6x smaller** |
+| EC2 | 1,386 kB | 24,886 kB | **18x smaller** | 81 kB | 918 kB | **11x smaller** |
+| S3 | 684 kB | 8,859 kB | **13x smaller** | 79 kB | 448 kB | **5.7x smaller** |
+| RDS | 720 kB | 10,453 kB | **15x smaller** | 84 kB | 430 kB | **5.1x smaller** |
+| Lambda | 618 kB | 7,553 kB | **12x smaller** | 76 kB | 395 kB | **5.2x smaller** |
+| DynamoDB | 608 kB | 7,671 kB | **13x smaller** | 75 kB | 360 kB | **4.8x smaller** |
+| IAM | 630 kB | 8,718 kB | **14x smaller** | 77 kB | 346 kB | **4.5x smaller** |
+| SQS | 544 kB | 5,940 kB | **11x smaller** | 76 kB | 348 kB | **4.5x smaller** |
+| SNS | 547 kB | 6,101 kB | **11x smaller** | 75 kB | 340 kB | **4.5x smaller** |
+| ECS | 618 kB | 8,211 kB | **13x smaller** | 74 kB | 342 kB | **4.6x smaller** |
+| CloudWatch Logs | 596 kB | 7,393 kB | **12x smaller** | 74 kB | 340 kB | **4.6x smaller** |
 
 - **Installed**: all the files in `node_modules` after installing the client, with its dependencies.
   - GruCloud includes the `/v3` entry point, which replaces the AWS SDK. These examples do not use it, so it is not in their bundles.
@@ -19,8 +19,8 @@
 - **Bundled**: the minified file that esbuild makes of an example which calls one operation, without the unused code.
   The GruCloud bundles keep only this operation, and `CreateSession` for S3.
 
-Measured with Node 26.15.1, esbuild 0.28.2, GruCloud core 0.1.7 and AWS SDK v3 3.1199.0.
-GruCloud clients: EC2 0.2.2, S3 0.2.2, RDS 0.1.1, Lambda 0.1.1, DynamoDB 0.1.1, IAM 0.2.2, SQS 0.1.1, SNS 0.2.2, ECS 0.1.1, CloudWatch Logs 0.1.1.
+Measured with Node 26.15.1, esbuild 0.28.2, GruCloud core 0.2.1 and AWS SDK v3 3.1199.0.
+GruCloud clients: EC2 0.3.0, S3 0.3.0, RDS 0.2.0, Lambda 0.2.0, DynamoDB 0.2.0, IAM 0.3.0, SQS 0.2.0, SNS 0.3.0, ECS 0.2.0, CloudWatch Logs 0.2.0.
 
 ## Run the benchmark
 

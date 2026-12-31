@@ -4,8 +4,8 @@ AWS clients for Node.js, about 10x smaller to install than the AWS SDK v3, and [
 
 | Installed size | GruCloud | AWS SDK v3 |                 |
 | -------------- | -------: | ---------: | --------------: |
-| EC2            | 1,385 kB |  24,886 kB | **18x smaller** |
-| S3             |   683 kB |   8,859 kB | **13x smaller** |
+| EC2            | 1,386 kB |  24,886 kB | **18x smaller** |
+| S3             |   684 kB |   8,859 kB | **13x smaller** |
 
 See [the benchmark](benchmark/README.md) for 10 services and the bundled sizes, and [the gaps](GAPS.md) for the remaining differences with the AWS SDK.
 
