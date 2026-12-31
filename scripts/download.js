@@ -23,7 +23,7 @@ const notice = new URL("../NOTICE", import.meta.url);
 const source = ({ service }) =>
   pipe(
     service,
-    (name) => new URL(name + "/package.json", clients),
+    (name) => new URL(`${name}/package.json`, clients),
     readText("utf8"),
     JSON.parse,
     get("awsApiVersion"),
@@ -31,7 +31,7 @@ const source = ({ service }) =>
       (version) => /^\d{4}-\d{2}-\d{2}$/.test(version),
       (version) =>
         `https://raw.githubusercontent.com/aws/api-models-aws/main/models/${service}/service/${version}/${service}-${version}.json`,
-      () => reject(new Error("Invalid awsApiVersion for " + service)),
+      () => reject(new Error(`Invalid awsApiVersion for ${service}`)),
     ),
   );
 
@@ -40,7 +40,7 @@ const download = ({ url }) =>
     url,
     (address) => fetch(address, { signal: AbortSignal.timeout(30000) }),
     switchCase(get("ok"), callProp("text"), (response) =>
-      reject(new Error(url + " returned HTTP " + response.status)),
+      reject(new Error(`${url} returned HTTP ${response.status}`)),
     ),
   );
 
@@ -56,10 +56,10 @@ const saveSource = ({ service, raw }) =>
 const saveText = (file) => (text) => writeFile(file, text);
 
 const entry = ({ url, raw }) =>
-  url + "\nSource SHA-256: " + hash("sha256", raw);
+  `${url}\nSource SHA-256: ${hash("sha256", raw)}`;
 
 const pattern = ({ url }) =>
-  new RegExp(url.replaceAll(".", "\\.") + "\nSource SHA-256: [a-f0-9]{64}");
+  new RegExp(`${url.replaceAll(".", "\\.")}\nSource SHA-256: [a-f0-9]{64}`);
 
 const changed = (text) =>
   and(
@@ -84,7 +84,7 @@ export const noticeChanges = (results) => (text) =>
 const report = switchCase(
   isEmpty,
   () => console.log("No schemas updated."),
-  (services) => console.log("Updated schemas: " + services.join(", ")),
+  (services) => console.log(`Updated schemas: ${services.join(", ")}`),
 );
 
 const updateNotice = (results) =>

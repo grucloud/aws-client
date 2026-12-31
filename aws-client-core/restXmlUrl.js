@@ -112,7 +112,7 @@ const pathOf = ({ bucket, key }) =>
   pipe(key, when(isEmpty, "/"), prepend(bucket));
 
 const addQuery = ({ query }) =>
-  unless(() => isEmpty(query), append("?" + query));
+  unless(() => isEmpty(query), append(`?${query}`));
 
 // Route 53 has its fields in the path as they are.
 const plainUrl = pipe(

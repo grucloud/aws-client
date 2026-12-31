@@ -84,5 +84,5 @@ test("only missing official exports are advisory", () =>
     [diagnostic, mismatch, localError],
     join("\n"),
     sharedDiagnostics,
-    expect(mismatch + "\n" + localError),
+    expect(`${mismatch}\n${localError}`),
   ));

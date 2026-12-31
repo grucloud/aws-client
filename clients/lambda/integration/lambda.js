@@ -21,7 +21,7 @@ import { emulator, emulatorClient } from "../../../test/emulator.js";
 
 const send = emulator(lambda);
 
-const LayerName = "client-" + randomUUID();
+const LayerName = `client-${randomUUID()}`;
 
 // An empty zip file
 const ZipFile = Uint8Array.of(80, 75, 5, 6, ...Array(18).fill(0));
@@ -62,7 +62,7 @@ const STREAMING_CODE =
   "Xql/A1BLAQIeAxQAAAAIAACon1v0w52SZAAAAHoAAAAJAAAAAAAAAAEAAACkgQAAAABpbmRleC5tanNQSwUGAAAAAA" +
   "EAAQA3AAAAiwAAAAAA";
 
-const FunctionName = "client-" + randomUUID();
+const FunctionName = `client-${randomUUID()}`;
 
 const streamingFunction = {
   FunctionName,

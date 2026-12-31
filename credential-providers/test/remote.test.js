@@ -106,7 +106,7 @@ const eachFile = (use) => () => pipe(FILES, Object.entries, forEach(use));
 
 before(
   eachFile(([name, setting]) =>
-    writeFile(fileOf(name), "[default]\n" + setting),
+    writeFile(fileOf(name), `[default]\n${setting}`),
   ),
 );
 
@@ -128,7 +128,7 @@ afterEach(() => useEnv({}));
 
 const INSTANCE = { AWS_EC2_METADATA_SERVICE_ENDPOINT: url };
 
-const CONTAINER = { AWS_CONTAINER_CREDENTIALS_FULL_URI: url + "/container" };
+const CONTAINER = { AWS_CONTAINER_CREDENTIALS_FULL_URI: `${url}/container` };
 
 const toList = (answer) => [answer];
 
@@ -240,7 +240,7 @@ const SAME = {
     provider: "fromHttp",
     env: {},
     options: {
-      awsContainerCredentialsFullUri: url + "/container",
+      awsContainerCredentialsFullUri: `${url}/container`,
       awsContainerAuthorizationToken: "option",
     },
   },

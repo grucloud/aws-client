@@ -56,7 +56,7 @@ const createClient = ({ library, requestHandler, options }) =>
 
 const send = tryCatch(
   ({ library, client, action, createInput }) =>
-    client.send(new library[action + "Command"](createInput())),
+    client.send(new library[`${action}Command`](createInput())),
   identity,
 );
 

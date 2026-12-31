@@ -13,7 +13,7 @@ export const serviceError = ({
 }) =>
   pipe(
     message,
-    when(isEmpty, "HTTP " + metadata.httpStatusCode),
+    when(isEmpty, `HTTP ${metadata.httpStatusCode}`),
     (message) =>
       Object.assign(new Error(message, { cause }), {
         ...details,
@@ -63,7 +63,7 @@ export const unreadable =
         Object.defineProperty(error, "$responseBodyText", { value: text }),
       ),
       tap(() => {
-        error.message = prefix + error.message + HINT;
+        error.message = `${prefix}${error.message}${HINT}`;
         error.$metadata = metadataOf(response);
       }),
       reject,

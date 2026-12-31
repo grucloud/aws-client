@@ -34,7 +34,7 @@ import {
 const joinPath = (path) =>
   pipe(
     String,
-    when(() => path, prepend(path + ".")),
+    when(() => path, prepend(`${path}.`)),
   );
 
 // The fields of { shape, value } which have a value: { name, type, value, path }

@@ -15,7 +15,7 @@ import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(cloudwatchLogs);
 
-const logGroupName = "client-" + randomUUID();
+const logGroupName = `client-${randomUUID()}`;
 
 const stream = { logGroupName, logStreamName: "stream" };
 

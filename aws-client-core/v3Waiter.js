@@ -25,6 +25,7 @@ import {
   tryCatch,
   unless,
   when,
+  append,
 } from "riocuru";
 import { toSignal } from "./signal.js";
 
@@ -88,7 +89,7 @@ const messageOf = switchCase(
   ({ message = "Unknown" }) => String(message),
   or(get("$response"), get("message")),
   (reason) => `${statusOf(reason)}: ${reason.message}`,
-  (reason) => `${statusOf(reason)}: OK`,
+  pipe(statusOf, append(": OK")),
 );
 
 const countReason = ({ observedResponses, reason }) =>

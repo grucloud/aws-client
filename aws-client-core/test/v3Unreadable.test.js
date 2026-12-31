@@ -58,7 +58,7 @@ const describeError = pipe(
     name: get("error.name"),
     class: get("error.constructor.name"),
     isService: ({ error, library, name }) =>
-      error instanceof library[name + "ServiceException"],
+      error instanceof library[`${name}ServiceException`],
     status: get("error.$metadata.httpStatusCode"),
     response: get("error.$response.statusCode"),
     attempts: get("requests.length"),
@@ -69,11 +69,11 @@ const describeError = pipe(
 
 const send = tryCatch(
   ({ library, name, action, input = {}, body, statusCode, requests }) =>
-    new library[name + "Client"]({
+    new library[`${name}Client`]({
       ...config,
       maxAttempts: 2,
       requestHandler: createHandler({ requests, body, statusCode }),
-    }).send(new library[action + "Command"](input)),
+    }).send(new library[`${action}Command`](input)),
   (error, context) => describeError({ ...context, error }),
 );
 
@@ -115,10 +115,10 @@ const fail = (body) =>
     assign({ body, library: pipe(load, first), requests: () => [] }),
     tryCatch(
       ({ library, name, action, input = {}, requests, body }) =>
-        new library[name + "Client"]({
+        new library[`${name}Client`]({
           ...config,
           requestHandler: createHandler({ requests, body }),
-        }).send(new library[action + "Command"](input)),
+        }).send(new library[`${action}Command`](input)),
       get("$response.body"),
     ),
   );

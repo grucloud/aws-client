@@ -141,7 +141,7 @@ const booleanSetting = ({ field, name }) =>
       field,
       selectors: {
         environmentVariableSelector: pipe(
-          get("AWS_" + name.toUpperCase()),
+          get(`AWS_${name.toUpperCase()}`),
           toBoolean,
         ),
         configFileSelector: pipe(get(name), toBoolean),
@@ -196,7 +196,7 @@ const checksumSetting = ({ field, name }) =>
     readSetting({
       field,
       selectors: {
-        environmentVariableSelector: get("AWS_" + name.toUpperCase()),
+        environmentVariableSelector: get(`AWS_${name.toUpperCase()}`),
         configFileSelector: get(name),
         default: "WHEN_SUPPORTED",
       },
@@ -264,10 +264,10 @@ const settingName = pipe(
 // AWS_ENDPOINT_URL_SNS, AWS_ENDPOINT_URL, or endpoint_url in the files
 const endpointSelectors = pipe(settingName, (name) => ({
   environmentVariableSelector: (env) =>
-    env["AWS_ENDPOINT_URL_" + name.toUpperCase()] ?? env.AWS_ENDPOINT_URL,
+    env[`AWS_ENDPOINT_URL_${name.toUpperCase()}`] ?? env.AWS_ENDPOINT_URL,
   // eslint-disable-next-line riocuru/no-multiple-params -- The API of loadConfig.
   configFileSelector: (profile, sections) =>
-    sections["services." + profile.services]?.[name + ".endpoint_url"] ??
+    sections[`services.${profile.services}`]?.[`${name}.endpoint_url`] ??
     profile.endpoint_url,
 }));
 

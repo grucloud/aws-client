@@ -45,10 +45,10 @@ const REQUESTS = [
 ];
 
 const send = ({ library, name, action, input = () => ({}), requests }) =>
-  new library[name + "Client"]({
+  new library[`${name}Client`]({
     ...config,
     requestHandler: createHandler({ requests }),
-  }).send(new library[action + "Command"](input()));
+  }).send(new library[`${action}Command`](input()));
 
 const observe = pipe(
   assign({ requests: () => [] }),

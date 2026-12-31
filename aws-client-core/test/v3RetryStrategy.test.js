@@ -105,11 +105,11 @@ const createHandler = ({ requests, answer }) => ({
 });
 
 const createClient = ({ library, name, options, requestHandler }) =>
-  new library[name + "Client"]({ ...config, requestHandler, ...options });
+  new library[`${name}Client`]({ ...config, requestHandler, ...options });
 
 const send = tryCatch(
   ({ client, library, action, input, sendOptions }) =>
-    client.send(new library[action + "Command"](input), sendOptions),
+    client.send(new library[`${action}Command`](input), sendOptions),
   identity,
 );
 

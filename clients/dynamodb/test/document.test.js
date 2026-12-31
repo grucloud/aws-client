@@ -253,12 +253,12 @@ const SENDERS = {
     translate,
   }) =>
     library.DynamoDBDocumentClient.from(client, translate()).send(
-      new library[name + "Command"](input),
+      new library[`${name}Command`](input),
     ),
   "with DynamoDBDocument": ({ library, client, name, input, translate }) =>
     library.DynamoDBDocument.from(client, translate())[toMethod(name)](input),
   "with DynamoDBClient": ({ library, client, name, input }) =>
-    client.send(new library[name + "Command"](input)),
+    client.send(new library[`${name}Command`](input)),
 };
 
 const errorOf = pick(["name", "message", "Item"]);

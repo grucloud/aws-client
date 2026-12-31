@@ -48,7 +48,7 @@ const execute = (...command) =>
     ([program, ...args]) => spawn(program, args, { stdio: "inherit" }),
     onEvent("close"),
     first,
-    (code) => assert.equal(code, 0, command.join(" ") + " failed"),
+    (code) => assert.equal(code, 0, `${command.join(" ")} failed`),
   );
 const read = pipe(readText("utf8"), JSON.parse);
 const sections = ["dependencies", "optionalDependencies", "peerDependencies"];
@@ -61,7 +61,7 @@ const changed =
       some((path) =>
         pipe(
           ["package.json", "README*", "LICENSE*", ...manifest.files],
-          some((pattern) => matchesGlob(path, dir + "/" + pattern)),
+          some((pattern) => matchesGlob(path, `${dir}/${pattern}`)),
         ),
       ),
     );
@@ -79,8 +79,8 @@ const updateSection = ({ manifest, section, versions }) =>
           section,
           switchCase(
             eq("peerDependencies"),
-            range + " || ^" + versions[name],
-            "^" + versions[name],
+            `${range} || ^${versions[name]}`,
+            `^${versions[name]}`,
           ),
         )),
     ),
@@ -169,9 +169,9 @@ const clean = pipe(
   git("status", "--porcelain"),
   expect("", "Commit or stash changes before releasing."),
 );
-const fileOf = ({ dir }) => dir + "/package.json";
+const fileOf = ({ dir }) => `${dir}/package.json`;
 const save = (release) =>
-  writeFile(fileOf(release), JSON.stringify(release.manifest, null, 2) + "\n");
+  writeFile(fileOf(release), `${JSON.stringify(release.manifest, null, 2)}\n`);
 
 const publish = ({ tag, releases }) =>
   pipe(
@@ -184,7 +184,7 @@ const publish = ({ tag, releases }) =>
     ),
     tap(clean),
     tap(
-      pipe(git("tag", "--list", tag), expect("", "Tag already exists: " + tag)),
+      pipe(git("tag", "--list", tag), expect("", `Tag already exists: ${tag}`)),
     ),
     tap(() => execute("npm", "run", "lint")),
     tap(() => execute("npm", "run", "test:coverage")),
@@ -206,7 +206,7 @@ const publish = ({ tag, releases }) =>
         "git",
         "commit",
         "-m",
-        "Release " + tag,
+        `Release ${tag}`,
         "--",
         "package-lock.json",
         ...files,
@@ -214,25 +214,23 @@ const publish = ({ tag, releases }) =>
     ),
     tap(() => execute("git", "tag", tag)),
     tap(() =>
-      execute("git", "push", "--atomic", "origin", "main", "refs/tags/" + tag),
+      execute("git", "push", "--atomic", "origin", "main", `refs/tags/${tag}`),
     ),
   );
 
 const show = ({ base, tag, releases }) =>
   pipe(
     releases,
-    tap(() =>
-      console.log(base + " -> " + tag + " (" + releases.length + " packages)"),
-    ),
+    tap(() => console.log(`${base} -> ${tag} (${releases.length} packages)`)),
     filter(get("direct")),
     tap(
       forEach(({ manifest, previous }) =>
-        console.log(manifest.name + " " + previous + " -> " + manifest.version),
+        console.log(`${manifest.name} ${previous} -> ${manifest.version}`),
       ),
     ),
     tap((direct) =>
       console.log(
-        "Dependency-only patch bumps: " + (releases.length - direct.length),
+        `Dependency-only patch bumps: ${releases.length - direct.length}`,
       ),
     ),
   );
@@ -253,9 +251,9 @@ const release = pipe(
   assign({
     base: git("describe", "--tags", "--abbrev=0", "--match", "v[0-9]*"),
   }),
-  tap(({ base }) => assert(isVersion(base), "Invalid release tag " + base)),
+  tap(({ base }) => assert(isVersion(base), `Invalid release tag ${base}`)),
   assign({
-    tag: ({ base, kind }) => "v" + increase({ version: base, kind }),
+    tag: ({ base, kind }) => `v${increase({ version: base, kind })}`,
     workspaces: discover,
     paths: pipe(
       get("base"),

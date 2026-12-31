@@ -249,7 +249,7 @@ const compare = ({ sdk, name, action, operation, ...options }) =>
       ...sample,
       action,
       Client: sdk[name],
-      Command: sdk[action + "Command"],
+      Command: sdk[`${action}Command`],
       ...options,
     }),
     all([run(ours), run(theirs)]),

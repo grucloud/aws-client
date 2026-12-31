@@ -160,7 +160,7 @@ const hasChecksum = pipe(
 const ALGORITHM = "x-amz-sdk-checksum-algorithm";
 
 const takesChecksum = eq(
-  get(["operation", "input", "headers", "ChecksumAlgorithm:" + ALGORITHM]),
+  get(["operation", "input", "headers", `ChecksumAlgorithm:${ALGORITHM}`]),
   0,
 );
 

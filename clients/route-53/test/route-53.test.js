@@ -182,7 +182,7 @@ const waitWith =
           requestHandler,
         }),
       (client) =>
-        library["waitFor" + name](
+        library[`waitFor${name}`](
           { client, minDelay: 1, maxDelay: 1, maxWaitTime: 3 },
           { Id: "Z1", HealthCheckSourceId: "Z1" },
         ),

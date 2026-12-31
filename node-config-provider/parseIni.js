@@ -24,7 +24,7 @@ const types = ["profile", "sso-session", "services"];
 // aws CLI, although the AWS SDK ignores it.
 const typedSection = switchCase(
   pipe(get(1), isIn(types)),
-  ([, type, , name]) => type + "." + name,
+  ([, type, , name]) => `${type}.${name}`,
   get("input"),
 );
 
@@ -68,7 +68,7 @@ const addSetting =
               value,
               name: pipe(
                 name,
-                when(() => state.group, prepend(state.group + ".")),
+                when(() => state.group, prepend(`${state.group}.`)),
               ),
             },
           ]),

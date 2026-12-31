@@ -32,7 +32,7 @@ const seen = new Set();
 const report = pipe(
   when(
     not(seen.has.bind(seen)),
-    tap((value) => console.warn("AWS SDK gap: " + value)),
+    tap((value) => console.warn(`AWS SDK gap: ${value}`)),
   ),
   seen.add.bind(seen),
 );
@@ -53,14 +53,14 @@ export const sharedActions = (sdk) =>
         forEach((name) =>
           assert.ok(
             actions.includes(name.slice(0, -7)),
-            "Missing local operation " + name,
+            `Missing local operation ${name}`,
           ),
         ),
       ),
     ),
     filter(
       switchCase(
-        (action) => sdk[action + "Command"],
+        (action) => sdk[`${action}Command`],
         true,
         unsupported("operation "),
       ),
@@ -94,7 +94,7 @@ const members = (schema) =>
         switchCase(
           (key) => Object.hasOwn(schema.getMemberSchemas(), key),
           true,
-          unsupported(schema.getName() + "."),
+          unsupported(`${schema.getName()}.`),
         ),
       ),
     ),
@@ -163,7 +163,7 @@ export const compareShared = ({ sdk, action, operation, compare }) =>
             operation,
             (original) => ({
               operation: original,
-              Command: sdk[action + "Command"],
+              Command: sdk[`${action}Command`],
             }),
             sharedOperation,
             switchCase(
@@ -187,7 +187,7 @@ export const sharedDiagnostics = pipe(
       match(missingExport),
       when(
         Boolean,
-        tap(([, service, name]) => report(service + "." + name)),
+        tap(pipe(([, service, name]) => `${service}.${name}`, report)),
       ),
     ),
   ),

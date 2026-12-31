@@ -376,12 +376,12 @@ const createHandler = ({ requests }) => ({
 
 const send = tryCatch(
   ({ library, name, action, input = {}, options, requestHandler }) =>
-    new library[name + "Client"]({
+    new library[`${name}Client`]({
       ...config,
       maxAttempts: 1,
       requestHandler,
       ...options,
-    }).send(new library[action + "Command"](input)),
+    }).send(new library[`${action}Command`](input)),
   pick(["name", "message"]),
 );
 
@@ -614,12 +614,12 @@ const checkStacks = ({ name, action, input = {} }) =>
   pipe(
     all({
       client: (library) =>
-        new library[name + "Client"]({
+        new library[`${name}Client`]({
           ...config,
           maxAttempts: 1,
           requestHandler: middlewareHandler,
         }),
-      command: (library) => new library[action + "Command"](input),
+      command: (library) => new library[`${action}Command`](input),
     }),
     tap(({ client }) =>
       client.middlewareStack.add(stamp("x-client", "clientName"), {
@@ -633,7 +633,7 @@ const checkStacks = ({ name, action, input = {} }) =>
     ),
     ({ client, command }) =>
       assert.rejects(client.send(command), {
-        message: name + "Client/" + action + "Command",
+        message: `${name}Client/${action}Command`,
       }),
   );
 

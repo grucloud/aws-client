@@ -13,7 +13,7 @@ const modules = { "http:": http, "https:": https };
 export const agentOptions = { keepAlive: true, maxSockets: 50, timeout: 4e3 };
 
 const timeoutError = (connectionTimeout) =>
-  Object.assign(new Error("No connection after " + connectionTimeout + " ms"), {
+  Object.assign(new Error(`No connection after ${connectionTimeout} ms`), {
     name: "TimeoutError",
   });
 

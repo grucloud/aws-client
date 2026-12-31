@@ -38,7 +38,7 @@ const healthy = tryCatch(
   pipe(
     () => readFile(certificate),
     (ca) =>
-      request(endpoint + "/__admin/health", {
+      request(`${endpoint}/__admin/health`, {
         ca,
         signal: AbortSignal.timeout(2000),
         agent: false,
@@ -58,15 +58,15 @@ const localDocker = pipe(
 
 const create = ({ container }) =>
   container.create({
-    name: "aws-client-" + randomUUID(),
+    name: `aws-client-${randomUUID()}`,
     body: {
       Image: image,
       Cmd: ["-p", port],
-      Env: ["HOME=" + homedir()],
+      Env: [`HOME=${homedir()}`],
       ExposedPorts: { [`${port}/tcp`]: {} },
       HostConfig: {
         Memory: 2 * 1024 ** 3,
-        Binds: [directory + ":" + directory],
+        Binds: [`${directory}:${directory}`],
         PortBindings: {
           [`${port}/tcp`]: [{ HostIp: "127.0.0.1", HostPort: port }],
         },

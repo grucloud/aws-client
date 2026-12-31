@@ -164,7 +164,7 @@ const signRequest = ({
 }) =>
   pipe(
     names,
-    map((name) => name + ":" + canonicalValue(headers[name]) + "\n"),
+    map((name) => `${name}:${canonicalValue(headers[name])}\n`),
     join(""),
     (lines) => [
       method,
@@ -190,15 +190,8 @@ const withAuthorization = ({
 }) => ({
   ...headers,
   authorization:
-    algorithm +
-    " Credential=" +
-    credentials.accessKeyId +
-    "/" +
-    scope +
-    ", SignedHeaders=" +
-    signedHeaders +
-    ", Signature=" +
-    signed,
+    `${algorithm} Credential=${credentials.accessKeyId}/${scope}, ` +
+    `SignedHeaders=${signedHeaders}, Signature=${signed}`,
 });
 
 const withScope = pipe(

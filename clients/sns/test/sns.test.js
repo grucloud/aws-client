@@ -18,17 +18,8 @@ const metadata = { httpStatusCode: 200, requestId: "id" };
 
 const ok = (action) => (content) =>
   new Response(
-    "<" +
-      action +
-      "Response><" +
-      action +
-      "Result>" +
-      content +
-      "</" +
-      action +
-      "Result><ResponseMetadata><RequestId>id</RequestId></ResponseMetadata></" +
-      action +
-      "Response>",
+    `<${action}Response><${action}Result>${content}</${action}Result>` +
+      `<ResponseMetadata><RequestId>id</RequestId></ResponseMetadata></${action}Response>`,
   );
 
 const reply =

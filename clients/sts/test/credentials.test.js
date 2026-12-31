@@ -43,7 +43,7 @@ const setup = ({ provide, state = { now: 0, calls: 0, keys: [] } }) => ({
   }),
 });
 
-const key = (call) => ({ accessKeyId: "KEY" + call, secretAccessKey: "s" });
+const key = (call) => ({ accessKeyId: `KEY${call}`, secretAccessKey: "s" });
 
 const sendAt = ({ state, send }) =>
   pipe(

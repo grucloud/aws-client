@@ -54,7 +54,7 @@ const capitalize = (name) => name[0].toUpperCase() + name.slice(1);
 
 const typeName = pipe(localName, capitalize, when(isIn(GLOBALS), prepend("_")));
 
-const traitOf = (name) => get(["traits", "smithy.api#" + name]);
+const traitOf = (name) => get(["traits", `smithy.api#${name}`]);
 
 const has = (name) => pipe(traitOf(name), not(eq(undefined)));
 

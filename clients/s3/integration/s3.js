@@ -18,7 +18,7 @@ import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(s3);
 const presign = emulator(s3Presigner);
-const Bucket = "client-" + randomUUID();
+const Bucket = `client-${randomUUID()}`;
 const Key = "dir/é a+b.txt";
 
 const removeAll = () =>

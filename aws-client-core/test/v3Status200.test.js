@@ -92,7 +92,7 @@ const run = ({ action, input, body }) =>
       tryCatch(
         pipe(
           ({ library, client, action, input }) =>
-            client.send(new library[action + "Command"]({ ...input })),
+            client.send(new library[`${action}Command`]({ ...input })),
           describeOutput,
         ),
         describeError,

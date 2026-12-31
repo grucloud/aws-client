@@ -124,7 +124,7 @@ const xml = (options) =>
             ...options,
             parent: key,
             element:
-              options.names[options.parent + "." + key] ?? options.member,
+              options.names[`${options.parent}.${key}`] ?? options.member,
           }),
           tag(name),
         ),
@@ -178,9 +178,9 @@ const xmlAnswer = ({ action, output, ec2Query, names = {} }) =>
     switchCase(
       () => ec2Query,
       xml({ member: "item", names }),
-      pipe(xml({ member: "member", names }), tag(action + "Result")),
+      pipe(xml({ member: "member", names }), tag(`${action}Result`)),
     ),
-    tag(action + "Response"),
+    tag(`${action}Response`),
   );
 
 const bodyOfEvent = pipe((shape) => json(shape), JSON.stringify);
@@ -323,7 +323,7 @@ const compare = ({ sdk, name, action, ...options }) =>
         send,
         action,
         Client: sdk[name],
-        Command: sdk[action + "Command"],
+        Command: sdk[`${action}Command`],
       }),
     ),
     ([actual, expected]) => assert.deepEqual(actual, expected, action),
@@ -440,8 +440,8 @@ const FAILURES = {
   restXml: pipe(inXml({ Detail: "more", RequestId: "id" }), toReply),
   json: (code) => [
     inHeader(code),
-    inHeader(code + ":http://internal.amazon.com/coral/"),
-    inBody({ __type: "com.amazonaws.test#" + code }),
+    inHeader(`${code}:http://internal.amazon.com/coral/`),
+    inBody({ __type: `com.amazonaws.test#${code}` }),
     inBody({ code }),
   ],
 };
@@ -493,7 +493,7 @@ const compareError =
         input,
         status: 400,
         Client: sdk[name],
-        Command: sdk[action + "Command"],
+        Command: sdk[`${action}Command`],
       })),
       forEach((options) =>
         pipe(

@@ -27,7 +27,7 @@ export const isVersion = (text) => VERSION.test(text);
 
 // "v0.3.1" => [0, 3, 1]
 const toParts = pipe(
-  tap((text) => assert(isVersion(text), "Invalid version " + text)),
+  tap((text) => assert(isVersion(text), `Invalid version ${text}`)),
   replace("v", ""),
   split("."),
   map(Number),
@@ -59,7 +59,7 @@ const isBefore = ({ version, limit }) =>
 
 // "^0.2.0" => { from: "0.2.0", to: "0.3.0" }
 const toLimits = pipe(
-  tap((range) => assert(range.startsWith("^"), "Unsupported range " + range)),
+  tap((range) => assert(range.startsWith("^"), `Unsupported range ${range}`)),
   slice(1),
   all({
     from: identity,

@@ -12,7 +12,7 @@ import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(sfn);
 
-const name = "client-" + randomUUID();
+const name = `client-${randomUUID()}`;
 
 const definition = JSON.stringify({
   StartAt: "Pass",

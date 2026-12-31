@@ -19,7 +19,7 @@ import { expect } from "../../../test/mock.js";
 
 const send = emulator(dynamodb);
 
-const TableName = "client-" + randomUUID();
+const TableName = `client-${randomUUID()}`;
 
 const Item = {
   id: { S: "1" },
@@ -62,7 +62,7 @@ test("DynamoDB gives the name of an error", () =>
 
 const vectorTable = {
   ...definition,
-  TableName: TableName + "-vectors",
+  TableName: `${TableName}-vectors`,
   VectorIndexes: [
     {
       IndexName: "by-vector",
@@ -113,7 +113,7 @@ test("DynamoDB searches the closest vectors", (testContext) =>
 
 const documents = DynamoDBDocument.from(emulatorClient(DynamoDBClient));
 
-const documentTable = { TableName: TableName + "-documents" };
+const documentTable = { TableName: `${TableName}-documents` };
 
 const createDocumentTable = () =>
   send(CreateTable, { ...definition, ...documentTable });

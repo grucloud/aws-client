@@ -86,7 +86,7 @@ export const validate = (service) =>
   pipe(
     get("shapes"),
     unless(matches(service), () =>
-      reject(new Error("Service does not match Smithy model: " + service)),
+      reject(new Error(`Service does not match Smithy model: ${service}`)),
     ),
   );
 

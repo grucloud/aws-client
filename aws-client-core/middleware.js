@@ -48,9 +48,12 @@ export const createStack = () => ({
       entry,
       switchCase(
         not(() => Object.hasOwn(order, step)),
-        () => invalid("Unknown middleware step: " + step),
+        pipe(({ step }) => `Unknown middleware step: ${step}`, invalid),
         not(() => Object.hasOwn(rank, priority)),
-        () => invalid("Unknown middleware priority: " + priority),
+        pipe(
+          ({ priority }) => `Unknown middleware priority: ${priority}`,
+          invalid,
+        ),
         lt(index, 0),
         () => {
           this.entries.push(entry);
@@ -59,7 +62,7 @@ export const createStack = () => ({
         () => {
           this.entries[index] = entry;
         },
-        () => invalid("Duplicate middleware name: " + name),
+        pipe(({ name }) => `Duplicate middleware name: ${name}`, invalid),
       ),
     );
   },

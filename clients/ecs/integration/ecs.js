@@ -13,7 +13,7 @@ import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(ecs);
 
-const clusterName = "client-" + randomUUID();
+const clusterName = `client-${randomUUID()}`;
 
 test("ECS creates, describes and deletes a cluster", (testContext) =>
   pipe(

@@ -12,7 +12,7 @@ const empty = {
 };
 const interactiveEmpty = {
   status: 0,
-  stdout: "Authenticate your account\r\n" + empty.stdout,
+  stdout: `Authenticate your account\r\n${empty.stdout}`,
 };
 const existing = {
   status: 0,
@@ -121,7 +121,7 @@ test("EOTP uses the interactive trust record without another lookup", () =>
   ));
 
 const spinner = "⠙\x1b[1G\x1b[0K⠹\x1b[1G\x1b[0K";
-const afterSpinner = { status: 0, stdout: spinner + empty.stdout };
+const afterSpinner = { status: 0, stdout: `${spinner}${empty.stdout}` };
 
 test("recognizes an explicit empty lookup after npm clears its spinner", () =>
   pipe(
@@ -133,8 +133,7 @@ test("recognizes an explicit empty lookup after npm clears its spinner", () =>
 const terminalRecord = {
   status: 0,
   stdout:
-    "Press ENTER to open in the browser...\r\n" +
-    spinner +
+    `Press ENTER to open in the browser...\r\n${spinner}` +
     "type: \x1b[32mgithub\x1b[0m\r\n" +
     "id: sample\r\nfile: publish.yml\r\nrepository: grucloud/aws-client\r\n" +
     "permissions: publish, stage publish\r\n",

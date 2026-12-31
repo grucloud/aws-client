@@ -140,7 +140,7 @@ const wrongFrom = (index) =>
     PRIORITY,
     slice(index),
     callProp("reverse"),
-    map((name) => [HEADER + name, WRONG]),
+    map((name) => [`${HEADER}${name}`, WRONG]),
     Object.fromEntries,
   );
 

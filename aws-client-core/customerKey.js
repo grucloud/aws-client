@@ -31,7 +31,7 @@ const encode = (name) =>
     pipe(input, get(name), toBytes, (bytes) => ({
       ...input,
       [name]: bytes.toString("base64"),
-      [name + "MD5"]: createHash("md5").update(bytes).digest("base64"),
+      [`${name}MD5`]: createHash("md5").update(bytes).digest("base64"),
     })),
   );
 

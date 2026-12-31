@@ -55,7 +55,7 @@ import { serviceError, unreadable } from "./serviceError.js";
 const join = (path) =>
   pipe(
     String,
-    when(() => path, prepend(path + ".")),
+    when(() => path, prepend(`${path}.`)),
   );
 
 const toSeconds = (date) => date.getTime() / 1000;

@@ -99,7 +99,7 @@ const sendWith =
     new S3Client({
       ...config,
       requestHandler: { handle: pipe(tap(keepIn(requests)), answer) },
-    }).send(new library[action + "Command"](input));
+    }).send(new library[`${action}Command`](input));
 
 const plainFetch = (requests) =>
   pipe(

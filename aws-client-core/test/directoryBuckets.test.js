@@ -134,7 +134,7 @@ const createClient = ({ library, requests, time, ...options }) =>
 
 const send = ({ library, client }) =>
   tryCatch(
-    ([action, input]) => client.send(new library[action + "Command"](input)),
+    ([action, input]) => client.send(new library[`${action}Command`](input)),
     errorOf,
   );
 
@@ -175,11 +175,11 @@ describe("The requests for a directory bucket are the ones of the AWS SDK", () =
     CONFIGURATIONS,
     Object.entries,
     forEach(([name, options]) => {
-      test("the objects " + name, () =>
+      test(`the objects ${name}`, () =>
         compare({ ...options, commands: OBJECTS }),
       );
 
-      test("the buckets " + name, () =>
+      test(`the buckets ${name}`, () =>
         compare({ ...options, commands: BUCKETS }),
       );
     }),
@@ -254,7 +254,7 @@ test("A session which expires within a minute is replaced", () =>
 // A new key for each request, as the client does not keep the ones of such a provider
 const rotatingCredentials = Object.defineProperty(
   () => ({
-    accessKeyId: "KEY" + crypto.getRandomValues(new Uint32Array(1))[0],
+    accessKeyId: `KEY${crypto.getRandomValues(new Uint32Array(1))[0]}`,
     secretAccessKey: "secret",
   }),
   "memoized",

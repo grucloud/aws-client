@@ -52,12 +52,12 @@ const createHandler = () => ({
 
 const send = tryCatch(
   ({ library, name, action, input, options, requestHandler }) =>
-    new library[name + "Client"]({
+    new library[`${name}Client`]({
       ...config,
       maxAttempts: 1,
       requestHandler,
       ...options,
-    }).send(new library[action + "Command"](input)),
+    }).send(new library[`${action}Command`](input)),
   noop,
 );
 

@@ -32,7 +32,7 @@ const addTo = (list) => (value) => list.push(value);
 // It gives a new key at each call.
 const createProvider = ({ calls, expiration }) =>
   pipe(get("forceRefresh", false), addTo(calls), (count) => ({
-    accessKeyId: "KEY" + count,
+    accessKeyId: `KEY${count}`,
     secretAccessKey: "secret",
     expiration,
   }));

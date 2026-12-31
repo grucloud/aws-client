@@ -20,7 +20,7 @@ const CallerReference = randomUUID();
 const Name = `client-${CallerReference}.com.`;
 
 const ResourceRecordSet = {
-  Name: "a." + Name,
+  Name: `a.${Name}`,
   Type: "A",
   TTL: 60,
   ResourceRecords: [{ Value: "192.0.2.1" }],

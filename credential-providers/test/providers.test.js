@@ -71,7 +71,7 @@ test.before(() =>
     (cache) => mkdir(cache, { recursive: true }),
     () => [
       [tokenFile, "a.b.c"],
-      [join(cache, hash(START_URL) + ".json"), JSON.stringify(ssoToken)],
+      [join(cache, `${hash(START_URL)}.json`), JSON.stringify(ssoToken)],
     ],
     forEach(write),
   ),
@@ -586,7 +586,7 @@ const CASES = {
     },
     Object.entries,
     map(([name, { body, message }]) => [
-      "fromCognitoIdentity: " + name,
+      `fromCognitoIdentity: ${name}`,
       {
         provider: "fromCognitoIdentity",
         options: { identityId: "us:1" },

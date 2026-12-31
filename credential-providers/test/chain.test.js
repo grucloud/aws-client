@@ -118,7 +118,7 @@ const keyOf = ({ variables, options }) =>
 const keys = { AWS_ACCESS_KEY_ID: "KEY", AWS_SECRET_ACCESS_KEY: "s" };
 
 const container = (path) => ({
-  AWS_CONTAINER_CREDENTIALS_FULL_URI: url + path,
+  AWS_CONTAINER_CREDENTIALS_FULL_URI: `${url}${path}`,
 });
 
 const ecs = container("/ecs");
@@ -265,7 +265,7 @@ describe("the usual address", () =>
     ),
   ));
 
-const roleAssumer = ({ accessKeyId }) => ({ accessKeyId: "OF-" + accessKeyId });
+const roleAssumer = ({ accessKeyId }) => ({ accessKeyId: `OF-${accessKeyId}` });
 
 const credentialSources = [
   ["container", "OF-CONTAINER"],

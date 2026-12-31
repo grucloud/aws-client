@@ -47,7 +47,7 @@ const CHECKSUMS = {
   xxhash128: "tenBrQcbPn/Hec+qXlI4GA==",
 };
 
-const toHeaders = ([name, value]) => ({ ["x-amz-checksum-" + name]: value });
+const toHeaders = ([name, value]) => ({ [`x-amz-checksum-${name}`]: value });
 
 const OBJECT = { Bucket: "b", Key: "k" };
 
@@ -108,7 +108,7 @@ const startServer = pipe(
   tap(({ context, server }) => context.after(() => server.close())),
   get("server"),
   tap(pipe(listen, waitForServer)),
-  (server) => "http://127.0.0.1:" + server.address().port,
+  (server) => `http://127.0.0.1:${server.address().port}`,
 );
 
 const readBytes = pipe(

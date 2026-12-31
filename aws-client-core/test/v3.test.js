@@ -416,7 +416,7 @@ const echo = (...[request, response]) =>
   pipe(
     text(request),
     size,
-    (length) => TOPICS.replace("next", request.headers.host + " " + length),
+    (length) => TOPICS.replace("next", `${request.headers.host} ${length}`),
     end(response),
   );
 
@@ -424,14 +424,14 @@ const startServer = pipe(
   (context) => ({ context, server: http.createServer(echo) }),
   tap(({ context, server }) => context.after(() => server.close())),
   tap(({ server }) => once(server.listen(0, "127.0.0.1"), "listening")),
-  ({ server }) => "127.0.0.1:" + server.address().port,
+  ({ server }) => `127.0.0.1:${server.address().port}`,
 );
 
 const listWithHandler = pipe(
   (host) => ({
     ...config,
     requestHandler: new NodeHttpHandler(),
-    endpoint: "http://" + host,
+    endpoint: `http://${host}`,
   }),
   (options) => new SNS(options),
   tryCatch(callProp("listTopics"), reject, callProp("destroy")),

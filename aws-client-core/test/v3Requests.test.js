@@ -73,13 +73,13 @@ const call =
       createHandler,
       (requestHandler) => ({
         requestHandler,
-        client: new library[service + "Client"]({
+        client: new library[`${service}Client`]({
           ...config,
           maxAttempts: 1,
           requestHandler,
           ...options,
         }),
-        command: new library[action + "Command"](input),
+        command: new library[`${action}Command`](input),
       }),
       assign({ output: outcomeOf }),
       ({ requestHandler, output }) => ({
@@ -281,7 +281,7 @@ const QUERIES = [
   {
     ...UNTAG,
     expected: {
-      path: "/2017-03-31/tags/" + encodeURIComponent(FUNCTION),
+      path: `/2017-03-31/tags/${encodeURIComponent(FUNCTION)}`,
       query: { tagKeys: ["a b", "c/d+é"] },
     },
   },

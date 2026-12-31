@@ -27,7 +27,7 @@ const send = ({ library, name, requestHandler, action, input, options }) =>
     logger,
     requestHandler,
     ...options,
-  }).send(new library[action + "Command"](input));
+  }).send(new library[`${action}Command`](input));
 
 const describeError = assign({
   name: get("name"),

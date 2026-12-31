@@ -48,7 +48,7 @@ const cache = join(home, ".aws", "sso", "cache");
 test.before(() => mkdir(cache, { recursive: true }));
 
 const fileOf = (key) =>
-  join(cache, createHash("sha1").update(key).digest("hex") + ".json");
+  join(cache, `${createHash("sha1").update(key).digest("hex")}.json`);
 
 const inMinutes = (count) => new Date(Date.now() + count * 60e3).toISOString();
 

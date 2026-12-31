@@ -106,12 +106,12 @@ const edits = [
   {
     title: "adds a setting at the end",
     profile: "last",
-    after: before + "\nregion = here",
+    after: `${before}\nregion = here`,
   },
   {
     title: "adds a profile",
     profile: "new",
-    after: before + "\n[profile new]\nregion = here\n",
+    after: `${before}\n[profile new]\nregion = here\n`,
   },
 ];
 

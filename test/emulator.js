@@ -5,7 +5,7 @@ import { pipe, all, get, match } from "riocuru";
 
 const credential = (key) =>
   pipe(
-    match(new RegExp("^" + key + "[ \\t]*=[ \\t]*(\\S+)", "m")),
+    match(new RegExp(`^${key}[ \\t]*=[ \\t]*(\\S+)`, "m")),
     get(1),
   );
 

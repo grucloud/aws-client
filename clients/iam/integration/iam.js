@@ -11,7 +11,7 @@ import {
 import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(iam);
-const UserName = "client-" + randomUUID();
+const UserName = `client-${randomUUID()}`;
 
 test("IAM creates, lists and deletes a user", (testContext) =>
   pipe(

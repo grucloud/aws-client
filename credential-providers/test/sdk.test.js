@@ -183,7 +183,7 @@ test("fromIni assumes a role with the keys of the environment", () =>
 
 test("fromIni sends the MFA code", () =>
   pipe(
-    { profile: "mfa", mfaCodeProvider: (serial) => serial.length + "000" },
+    { profile: "mfa", mfaCodeProvider: (serial) => `${serial.length}000` },
     requestsOf,
     get("0.parameters"),
     pick(["SerialNumber", "TokenCode"]),

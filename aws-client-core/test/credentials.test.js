@@ -39,7 +39,7 @@ const answerAll = tap(({ order, calls }) =>
     order,
     map.series(
       pipe(
-        tap((index) => calls[index].resolve({ accessKeyId: "KEY" + index })),
+        tap((index) => calls[index].resolve({ accessKeyId: `KEY${index}` })),
         () => setImmediate(),
       ),
     ),

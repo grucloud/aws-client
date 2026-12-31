@@ -12,7 +12,7 @@ import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(apigatewayv2);
 
-const Name = "client-" + randomUUID();
+const Name = `client-${randomUUID()}`;
 
 test("API Gateway V2 creates and reads an API", (testContext) =>
   pipe(

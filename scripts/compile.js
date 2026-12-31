@@ -64,7 +64,7 @@ const requestName = (key) =>
 const fieldName =
   (direction) =>
   ([key, member]) =>
-    pipe(member, direction(key), when(not(eq(key)), prepend(key + ":")));
+    pipe(member, direction(key), when(not(eq(key)), prepend(`${key}:`)));
 
 const isStructure = or(type("structure"), type("union"));
 

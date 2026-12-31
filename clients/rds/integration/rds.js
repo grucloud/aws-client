@@ -13,7 +13,7 @@ import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(rds);
 
-const DBParameterGroupName = "client-" + randomUUID();
+const DBParameterGroupName = `client-${randomUUID()}`;
 
 test("RDS creates and reads a parameter group", (testContext) =>
   pipe(

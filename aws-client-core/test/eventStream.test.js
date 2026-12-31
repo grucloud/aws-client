@@ -314,7 +314,7 @@ pipe(
   TRANSPORTS,
   Object.entries,
   forEach(([name, transport]) =>
-    describe("With " + name, () => {
+    describe(`With ${name}`, () => {
       test("the connection is closed when the caller stops", () =>
         pipe({ transport }, withAnswer(checkClosed)));
 

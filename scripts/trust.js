@@ -70,10 +70,8 @@ const npm = tryCatch(
 // Only fixed arguments enter the shell command. The name comes from the environment.
 const linuxCommand = switchCase(
   eq(get(1), "list"),
-  'exec npm trust list "$TRUST_PACKAGE" --no-color --no-json --no-progress ' +
-    registry,
-  'exec npm trust github "$TRUST_PACKAGE" --repo grucloud/aws-client --file publish.yml --allow-publish --yes ' +
-    registry,
+  `exec npm trust list "$TRUST_PACKAGE" --no-color --no-json --no-progress ${registry}`,
+  `exec npm trust github "$TRUST_PACKAGE" --repo grucloud/aws-client --file publish.yml --allow-publish --yes ${registry}`,
 );
 
 const terminalArgs = (args) =>
@@ -169,7 +167,7 @@ const readTrust = (options) =>
       false,
       () =>
         reject(
-          new Error("Unexpected npm trust list output for " + options.name),
+          new Error(`Unexpected npm trust list output for ${options.name}`),
         ),
     ),
   );
@@ -222,7 +220,7 @@ const writeTrust = (options) =>
         pipe(
           () => readTrust(options),
           unless(Boolean, () =>
-            reject(new Error("Unconfirmed trust conflict for " + options.name)),
+            reject(new Error(`Unconfirmed trust conflict for ${options.name}`)),
           ),
         ),
       ),
@@ -277,7 +275,7 @@ const fromPackage = (name) => (packages) =>
     findIndex(eq(get("name"), name)),
     switchCase(
       eq(-1),
-      () => reject(new Error("Unknown workspace: " + name)),
+      () => reject(new Error(`Unknown workspace: ${name}`)),
       (index) => packages.slice(index),
     ),
   );
@@ -286,7 +284,7 @@ const namedPackages = (names) =>
   pipe(
     filter(pipe(get("name"), isIn(names))),
     unless(eq(size, names.length), () =>
-      reject(new Error("Unknown workspace in " + names.join(", "))),
+      reject(new Error(`Unknown workspace in ${names.join(", ")}`)),
     ),
   );
 

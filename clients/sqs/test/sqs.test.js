@@ -139,7 +139,7 @@ const sent = (texts) =>
   JSON.stringify({
     Successful: texts.map(([Id, text]) => ({
       Id,
-      MessageId: "message-" + Id,
+      MessageId: `message-${Id}`,
       MD5OfMessageBody: md5(text),
     })),
   });
@@ -236,7 +236,7 @@ describe("SQS verifies the MD5 as the AWS SDK does, for", () =>
     forEach(([name, context]) => {
       test(name, () => withOptions(context));
 
-      test(name + ", which is not verified", () => withoutDigest(context));
+      test(`${name}, which is not verified`, () => withoutDigest(context));
     }),
   ));
 
@@ -259,7 +259,7 @@ const failure = ({ body = errorBody, statusCode = 400, ...headers }) => ({
 
 const FAILURES = {
   "the code of the older protocol": failure({
-    "x-amzn-query-error": NON_EXISTENT + ";Sender",
+    "x-amzn-query-error": `${NON_EXISTENT};Sender`,
   }),
   "no code of the older protocol": failure({}),
   "a code which is not in the model": failure({
@@ -320,7 +320,7 @@ test("the client which is not v3 has the same name of error", () =>
       fetch: () =>
         new Response(errorBody, {
           status: 400,
-          headers: { "x-amzn-query-error": NON_EXISTENT + ";Sender" },
+          headers: { "x-amzn-query-error": `${NON_EXISTENT};Sender` },
         }),
     })(GetQueueUrl, { QueueName: "missing" }),
     { name: "QueueDoesNotExist", Code: NON_EXISTENT, Type: "Sender" },

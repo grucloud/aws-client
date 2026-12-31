@@ -12,7 +12,7 @@ import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(acm);
 
-const DomainName = randomUUID() + ".example.com";
+const DomainName = `${randomUUID()}.example.com`;
 
 test("ACM requests and reads a certificate", (testContext) =>
   pipe(

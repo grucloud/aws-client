@@ -28,7 +28,7 @@ export const asClient =
   ({ v3, name }) =>
   (config) =>
   (action, input) =>
-    new v3[name](config).send(new v3[action + "Command"](input));
+    new v3[name](config).send(new v3[`${action}Command`](input));
 
 const isException = (value) => value?.prototype instanceof Error;
 
@@ -96,7 +96,7 @@ const parametersOf = ({ module, name }) =>
     (action) => ({ module, name, action, sent: [] }),
     assign({
       client: createClient,
-      command: ({ action }) => new module[action + "Command"]({}),
+      command: ({ action }) => new module[`${action}Command`]({}),
     }),
     tryCatch(
       ({ client, command }) => client.send(command),

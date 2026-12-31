@@ -120,7 +120,7 @@ export const askChecksum = when(
 const isComposite = match(/-[1-9]\d*$/);
 
 const isUsable = (output) =>
-  pipe((name) => output["Checksum" + name], and(Boolean, not(isComposite)));
+  pipe((name) => output[`Checksum${name}`], and(Boolean, not(isComposite)));
 
 const findAlgorithm = ({ algorithms, output }) =>
   pipe(algorithms, keys, find(isUsable(output)));
@@ -170,7 +170,7 @@ const verifyChunks = ({ algorithms, name, output }) =>
         chunks,
         all({
           name: () => name,
-          expected: () => output["Checksum" + name],
+          expected: () => output[`Checksum${name}`],
           hasher: () => create(),
           iterator: callProp(Symbol.asyncIterator),
         }),

@@ -224,7 +224,7 @@ const headerText = switchCase(
 
 const prefixHeaders = switchCase(
   Boolean,
-  ([, prefix]) => [[prefix + "key1", "v 1"]],
+  ([, prefix]) => [[`${prefix}key1`, "v 1"]],
   () => [],
 );
 
@@ -427,7 +427,7 @@ const compare = ({
         reply: replyOf(operation),
         headers: replyHeaders(operation),
         Client: sdk[name],
-        Command: sdk[action + "Command"],
+        Command: sdk[`${action}Command`],
       }),
     ),
     ([actual, expected]) => assert.deepEqual(actual, expected, action),

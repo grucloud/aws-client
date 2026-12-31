@@ -486,7 +486,7 @@ export class Client {
 
 const createClient = (service) =>
   named({
-    name: service.className + "Client",
+    name: `${service.className}Client`,
     definition: class extends Client {
       constructor(options = {}) {
         super();
@@ -520,7 +520,7 @@ const createClient = (service) =>
             get("sendTo"),
             callProp("sendTo", target),
             sendWithMiddleware({
-              clientName: service.className + "Client",
+              clientName: `${service.className}Client`,
               stack: this.middlewareStack,
               send,
             }),
@@ -578,7 +578,7 @@ export class Command {
 // token: the field that AWS uses to recognize a request which is sent again
 export const createCommand = (operation, token) =>
   named({
-    name: operation.action + "Command",
+    name: `${operation.action}Command`,
     definition: class extends Command {
       operation = operation;
       token = token;

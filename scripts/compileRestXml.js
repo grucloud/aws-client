@@ -45,7 +45,7 @@ const has = (key) => (value) => Object.hasOwn({ ...value }, key);
 export const hasTrait = (name) =>
   pipe(get("traits"), has(`smithy.api#${name}`));
 
-const label = (key) => pipe(String, when(not(eq(key)), prepend(key + ":")));
+const label = (key) => pipe(String, when(not(eq(key)), prepend(`${key}:`)));
 
 const isTimestamp = type("timestamp");
 

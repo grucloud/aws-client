@@ -15,7 +15,7 @@ export default [
   {
     files: ["clients/*/v3.js"],
     rules: Object.fromEntries(
-      EXPRESSIONS.map((name) => ["riocuru/" + name, "off"]),
+      EXPRESSIONS.map((name) => [`riocuru/${name}`, "off"]),
     ),
   },
 ];

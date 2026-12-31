@@ -86,7 +86,7 @@ export const fromProcess = pipe(
     stdout: tryCatch(
       pipe(get("profile.credential_process"), run, get("stdout")),
       ({ stderr = "" }, context) =>
-        failProcess("failed: " + stderr.trim())(context),
+        failProcess(`failed: ${stderr.trim()}`)(context),
     ),
   }),
   assign({
@@ -200,7 +200,7 @@ const callSts = (method) =>
     compact,
   );
 
-export const sessionName = (name) => name ?? "grucloud-" + Date.now();
+export const sessionName = (name) => name ?? `grucloud-${Date.now()}`;
 
 const assumeRole = pipe(
   assign({ region: regionOfRole }),

@@ -12,7 +12,7 @@ import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(secretsManager);
 
-const Name = "client/" + randomUUID();
+const Name = `client/${randomUUID()}`;
 
 const SecretString = JSON.stringify({ password: "not a real one" });
 

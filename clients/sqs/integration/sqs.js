@@ -15,7 +15,7 @@ import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(sqs);
 
-const QueueName = "client-" + randomUUID();
+const QueueName = `client-${randomUUID()}`;
 
 const Entries = [
   { Id: "a", MessageBody: "one" },

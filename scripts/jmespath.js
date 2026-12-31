@@ -79,7 +79,7 @@ const readOnly = (token) =>
   pipe(
     unless(
       isNext(token),
-      fail((state) => `Expected ${token}, got ${nextToken(state)}`),
+      fail(pipe(nextToken, prepend(`Expected ${token}, got `))),
     ),
     read,
   );
@@ -263,10 +263,7 @@ const readOr = pipe(
 export const toSource = pipe(
   all({ text: identity, tokens: tokenize, scope: () => "x", count: () => 0 }),
   readOr,
-  tap.if(
-    nextToken,
-    fail((state) => `Unexpected ${nextToken(state)}`),
-  ),
+  tap.if(nextToken, fail(pipe(nextToken, prepend("Unexpected ")))),
   get("source"),
   prepend("(x) => "),
 );

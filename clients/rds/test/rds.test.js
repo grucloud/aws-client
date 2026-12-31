@@ -89,9 +89,9 @@ const credentials = { ...config.credentials, sessionToken: "a+b/c=" };
 
 const toCases = ([action, input]) => [
   { name: action, action, input: { ...input, KmsKeyId } },
-  { name: action + " without a key", action, input },
+  { name: `${action} without a key`, action, input },
   {
-    name: action + " with a session and FIPS",
+    name: `${action} with a session and FIPS`,
     action,
     input: { ...input, KmsKeyId },
     options: { credentials, useFipsEndpoint: true },

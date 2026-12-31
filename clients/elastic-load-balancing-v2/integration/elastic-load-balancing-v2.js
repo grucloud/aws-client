@@ -12,7 +12,7 @@ import { emulator } from "../../../test/emulator.js";
 const send = emulator(elasticLoadBalancingV2);
 
 // At most 32 characters
-const Name = "client-" + Date.now();
+const Name = `client-${Date.now()}`;
 
 test("Elastic Load Balancing V2 creates and reads a target group", (testContext) =>
   pipe(

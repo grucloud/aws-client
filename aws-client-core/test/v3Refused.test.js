@@ -190,7 +190,7 @@ const send = tryCatch(
   ({ library, service, action, sender }) =>
     pipe(
       {},
-      (input) => new library[service][action + "Command"](input),
+      (input) => new library[service][`${action}Command`](input),
       sendWith(sender),
       noop,
     ),

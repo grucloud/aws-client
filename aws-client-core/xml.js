@@ -115,14 +115,14 @@ const failed = ({
 
 const result = ({ response, action, shape, ec2Query, errors }) =>
   switchCase(
-    and(() => response.ok, eq(get("root.name"), action + "Response")),
+    and(() => response.ok, eq(get("root.name"), `${action}Response`)),
     ({ root, metadata }) => ({
       ...pipe(
         root,
         switchCase(
           () => ec2Query,
           decode(shape),
-          pipe(child(action + "Result"), decode(shape)),
+          pipe(child(`${action}Result`), decode(shape)),
         ),
       ),
       $metadata: metadata,

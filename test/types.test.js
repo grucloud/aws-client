@@ -231,8 +231,8 @@ const check = pipe(runCompiler, get("stdout"), readAll);
 const save = ({ file, source }) =>
   pipe(
     mkdir(inRoot(workspace), { recursive: true }),
-    () => writeFile(inRoot(workspace + file), source),
-    () => workspace + file,
+    () => writeFile(inRoot(`${workspace}${file}`), source),
+    () => `${workspace}${file}`,
   );
 
 const namesIn = (pattern) =>
@@ -380,7 +380,7 @@ const saveDocumentComparisons = ([entry, { file, sdk }]) =>
     map((name) => comparisonOf({ service: entry, name })),
     join(""),
     (comparisons) => ({
-      file: file + ".ts",
+      file: `${file}.ts`,
       source: `
 import type * as Ours from "@grucloud/aws-client-dynamodb/${entry}";
 import type * as Sdk from "${sdk}";

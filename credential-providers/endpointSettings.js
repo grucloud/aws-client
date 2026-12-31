@@ -22,7 +22,7 @@ const setting = ({ field, name }) =>
         get(["options", "clientConfig", field]),
         when(isFunction, applyTo()),
       ),
-      () => toBoolean(process.env["AWS_" + name.toUpperCase()]),
+      () => toBoolean(process.env[`AWS_${name.toUpperCase()}`]),
       pipe(get(["settings", name]), toBoolean),
     ]),
     find(not(eq(undefined))),

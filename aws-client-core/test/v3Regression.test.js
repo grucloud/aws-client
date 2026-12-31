@@ -151,7 +151,7 @@ const startServer = pipe(
   tap(({ context, server }) => context.after(() => server.close())),
   get("server"),
   tap(pipe(listen, waitFor("listening"))),
-  (server) => "http://127.0.0.1:" + server.address().port,
+  (server) => `http://127.0.0.1:${server.address().port}`,
 );
 
 const getFrom = pipe(

@@ -11,7 +11,7 @@ import {
 import { emulator } from "../../../test/emulator.js";
 
 const send = emulator(sns);
-const topic = "client-" + randomUUID();
+const topic = `client-${randomUUID()}`;
 
 test("SNS creates, lists and deletes a topic", (testContext) =>
   pipe(

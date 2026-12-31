@@ -32,7 +32,7 @@ const expected = (what) => (path) => () =>
   pipe(
     path,
     when(isEmpty, "the input"),
-    prepend("Expected " + what + " for "),
+    prepend(`Expected ${what} for `),
     (message) => reject(new TypeError(message)),
   );
 
@@ -115,7 +115,7 @@ const fields = ({ shape, path = "", separator }) =>
           fields({
             separator,
             shape: { [shape[0]]: 0, [shape[1]]: shape[2] },
-            path: path + ".entry." + (i + 1),
+            path: `${path}.entry.${i + 1}`,
           }),
         ),
       ),
@@ -136,7 +136,7 @@ const fields = ({ shape, path = "", separator }) =>
               separator,
               path: pipe(
                 name,
-                when(() => path, prepend(path + ".")),
+                when(() => path, prepend(`${path}.`)),
               ),
             }),
           ),

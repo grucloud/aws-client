@@ -28,7 +28,7 @@ const escape = pipe(
   replace(/[!'()*]/g, (character) => pipe(ESCAPED, get([character]))),
 );
 
-const toParameter = (key) => (value) => escape(key) + "=" + escape(value);
+const toParameter = (key) => pipe(escape, prepend(`${escape(key)}=`));
 
 const toParameters = switchCase(
   pipe(get(1), isIn([null, undefined])),

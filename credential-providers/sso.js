@@ -42,7 +42,7 @@ const refresh =
 const hash = (text) => createHash("sha1").update(text).digest("hex");
 
 const fileOf = (key) =>
-  join(homedir(), ".aws", "sso", "cache", hash(key) + ".json");
+  join(homedir(), ".aws", "sso", "cache", `${hash(key)}.json`);
 
 const readText = (encoding) => (file) => readFile(file, encoding);
 
@@ -61,7 +61,7 @@ const addSession = when(
   pipe(
     assign({
       session: ({ files, profile }) =>
-        files.config.get("sso-session." + profile.sso_session),
+        files.config.get(`sso-session.${profile.sso_session}`),
     }),
     switchCase(
       not(get("session")),

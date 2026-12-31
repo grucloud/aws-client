@@ -12,7 +12,7 @@ import {
 import { emulatorClient } from "../../../test/emulator.js";
 import { expect } from "../../../test/mock.js";
 
-const Bucket = "client-" + randomUUID();
+const Bucket = `client-${randomUUID()}`;
 
 const CHUNKS = Array.from({ length: 300 }, (_, index) =>
   Buffer.alloc(1000, String(index % 10)),
