@@ -40,12 +40,14 @@ If the push fails, the commit and tag remain local.
    `npm run release:publish -- --dry-run`.
 3. Commit the changes and push `main`.
 4. Push a new `v*` tag or run the [publish workflow](.github/workflows/publish.yml)
-   manually on `main`. The workflow runs lint and coverage before publishing.
+   manually on `main`. The workflow does not run the tests: wait until CI passes
+   on this commit first.
 
-`npm run release:publish` publishes missing workspace versions in dependency
-order. The tag triggers the workflow. Each package gets the version from its
-own `package.json`. If a release fails partway through, rerun the workflow.
-It skips versions already on npm.
+`npm run release:publish` publishes missing workspace versions: the shared
+packages first, then the others, eight at a time. The tag triggers the
+workflow. Each package gets the version from its own `package.json`. If a
+release fails partway through, rerun the workflow. It skips versions already on
+npm.
 
 ## First publication
 

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { setImmediate as nextTurn } from "node:timers/promises";
 import {
+  all,
   callProp,
   eq,
   get,
@@ -8,8 +10,10 @@ import {
   noop,
   pick,
   pipe,
+  pluck,
   reject,
   size,
+  slice,
   switchCase,
   tap,
 } from "riocuru";
@@ -200,3 +204,58 @@ test("stops if npm cannot confirm the version after a publish failure", (context
         /registry request for @grucloud\/old failed with code 503/,
       ),
   ));
+
+const CLIENTS = Array.from({ length: 20 }, (_, index) => ({
+  name: `@grucloud/client-${index}`,
+  version: "0.1.0",
+}));
+
+// The shared packages are the last ones, to check that they are published first.
+const PACKAGES = [
+  ...CLIENTS,
+  { name: "@grucloud/aws-client-core", version: "0.1.0" },
+  { name: "@grucloud/node-config-provider", version: "0.1.0" },
+];
+
+// Keeps how many packages are being published when each one starts.
+const start = ({ running, starts, name }) => {
+  running.add(name);
+  starts.push({ name, count: running.size });
+};
+
+const trackPublish = (state) =>
+  pipe(
+    ({ name }) => ({ ...state, name }),
+    tap(start),
+    tap(() => nextTurn()),
+    ({ running, name }) => running.delete(name),
+  );
+
+const toState = (context) => ({ context, running: new Set(), starts: [] });
+
+test(
+  "publishes the shared packages one by one, then the others eight at a time",
+  pipe(
+    toState,
+    tap(
+      pipe(
+        get("context"),
+        stub(() => respond(404)),
+      ),
+    ),
+    tap((state) => pipe(PACKAGES, publishPackages(pipe(state, trackPublish)))),
+    get("starts"),
+    tap(
+      pipe(
+        slice(0, 2),
+        expect([
+          { name: "@grucloud/aws-client-core", count: 1 },
+          { name: "@grucloud/node-config-provider", count: 1 },
+        ]),
+      ),
+    ),
+    pluck("count"),
+    all({ total: size, most: (counts) => Math.max(...counts) }),
+    expect({ total: 22, most: 8 }),
+  ),
+);

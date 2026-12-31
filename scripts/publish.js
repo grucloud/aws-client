@@ -10,8 +10,11 @@ import {
   gt,
   identity,
   isFunction,
+  isIn,
+  last,
   map,
   objOf,
+  partition,
   pipe,
   reject,
   set,
@@ -136,20 +139,36 @@ const checkStatus = map.pool(
   ),
 );
 
+// The other packages depend on these ones: npm must have them first.
+const isShared = pipe(
+  get("npmPackage.name"),
+  isIn([
+    "@grucloud/aws-client-core",
+    "@grucloud/aws-client-types",
+    "@grucloud/node-config-provider",
+  ]),
+);
+
+const publishPending = ({ options, concurrency }) =>
+  map.pool(
+    concurrency,
+    pipe(
+      get("npmPackage"),
+      tap(pipe((npmPackage) => ({ ...toOptions(options), npmPackage }), retry)),
+    ),
+  );
+
 // Skips the versions which npm already has: the same release can run again after a failure.
 export const publishPackages = (options) =>
   pipe(
     checkStatus,
     filterOut(get("published")),
-    map.pool(
-      1,
-      pipe(
-        get("npmPackage"),
-        tap(
-          pipe((npmPackage) => ({ ...toOptions(options), npmPackage }), retry),
-        ),
-      ),
-    ),
+    partition(isShared),
+    all.series({
+      shared: pipe(first, publishPending({ options, concurrency: 1 })),
+      others: pipe(last, publishPending({ options, concurrency: 8 })),
+    }),
+    ({ shared, others }) => [...shared, ...others],
   );
 
 const publishAll = (options) =>

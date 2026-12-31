@@ -13,6 +13,7 @@ import {
   map,
   objOf,
   omit,
+  or,
   pipe,
   switchCase,
   tryCatch,
@@ -274,12 +275,24 @@ const compareItem = (options) => (item) =>
 export const compareOperations = ({ model, ...options }) =>
   pipe(model, operationsOf(options.sdk), forEach(compareItem(options)));
 
+// The full answers are in compareOperations: here, they are empty.
+const emptyReplyOf = switchCase(
+  or(get("output.events"), get("output.payload")),
+  replyOf,
+  "{}",
+);
+
 // Every operation, with only the fields of its path
 export const compareEmpty = ({ model, ...options }) =>
   pipe(
     model,
     operationsOf(options.sdk),
-    map(assign({ input: pipe(get("operation"), labelsOf) })),
+    map(
+      assign({
+        input: pipe(get("operation"), labelsOf),
+        reply: pipe(get("operation"), emptyReplyOf),
+      }),
+    ),
     forEach(compareItem(options)),
   );
 
@@ -287,7 +300,12 @@ export const compareEmpty = ({ model, ...options }) =>
 export const compareOne =
   ({ model, action, ...options }) =>
   (region = config.region) =>
-    compare({ ...options, action, region, operation: operationOf(model)(action) });
+    compare({
+      ...options,
+      action,
+      region,
+      operation: operationOf(model)(action),
+    });
 
 // The endpoint and the signature scope, in every partition
 export const compareRegions = (options) =>
