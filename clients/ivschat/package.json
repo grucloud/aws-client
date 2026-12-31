@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-ivschat",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2020-07-14",
   "description": "AWS Ivschat client for GruCloud",
   "license": "ISC",
@@ -30,10 +30,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@grucloud/aws-client-core": "^0.2.0"
+    "@grucloud/aws-client-core": "^0.3.0"
   },
   "peerDependencies": {
-    "@grucloud/credential-providers": "^0.2.0",
+    "@grucloud/credential-providers": "^0.2.0 || ^0.3.0",
     "@grucloud/aws-client-types": "^0.1.0 || ^0.2.0"
   },
   "peerDependenciesMeta": {
