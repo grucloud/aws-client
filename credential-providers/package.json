@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/credential-providers",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "The credentials of AWS, with the API of @aws-sdk/credential-providers",
   "license": "ISC",
   "repository": {

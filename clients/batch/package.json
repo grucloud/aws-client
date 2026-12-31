@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-batch",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2016-08-10",
   "description": "AWS Batch client for GruCloud",
   "license": "ISC",

@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-efs",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2015-02-01",
   "description": "AWS EFS client for GruCloud",
   "license": "ISC",

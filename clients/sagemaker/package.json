@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-sagemaker",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2017-07-24",
   "description": "AWS SageMaker client for GruCloud",
   "license": "ISC",

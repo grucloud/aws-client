@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-route53-recovery-control-config",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2020-11-02",
   "description": "AWS Route53RecoveryControlConfig client for GruCloud",
   "license": "ISC",

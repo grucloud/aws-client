@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-cost-explorer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2017-10-25",
   "description": "AWS CostExplorer client for GruCloud",
   "license": "ISC",

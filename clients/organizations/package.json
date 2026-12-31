@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-organizations",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2016-11-28",
   "description": "AWS Organizations client for GruCloud",
   "license": "ISC",

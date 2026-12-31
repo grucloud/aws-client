@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-route-53",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2013-04-01",
   "description": "AWS Route 53 client for GruCloud",
   "license": "ISC",

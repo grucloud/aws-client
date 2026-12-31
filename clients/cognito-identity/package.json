@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-cognito-identity",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2014-06-30",
   "description": "AWS Cognito Identity client for GruCloud",
   "license": "ISC",

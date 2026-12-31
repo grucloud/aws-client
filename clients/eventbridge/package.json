@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-eventbridge",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2015-10-07",
   "description": "AWS EventBridge client for GruCloud",
   "license": "ISC",

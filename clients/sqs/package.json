@@ -1,6 +1,6 @@
 {
   "name": "@grucloud/aws-client-sqs",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "awsApiVersion": "2012-11-05",
   "description": "AWS SQS client for GruCloud",
   "license": "ISC",
