@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { pipe, tap } from "riocuru";
-import { operationOf } from "../../src/schema.js";
+import { operationOf } from "../../aws-client-core/schema.js";
 import { compact } from "../compact.js";
 
 const tags = [{ Key: 0, Value: 0 }];

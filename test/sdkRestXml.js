@@ -1,5 +1,5 @@
 import { sharedActions, compareShared } from "./compatibility.js";
-import { operationOf } from "../src/schema.js";
+import { operationOf } from "../aws-client-core/schema.js";
 import assert from "node:assert/strict";
 import { hash } from "node:crypto";
 import { crc32 } from "node:zlib";
@@ -35,8 +35,8 @@ import {
   startsWith,
   toLowerCase,
 } from "riocuru";
-import { field } from "../src/query.js";
-import { parse } from "../src/xml.js";
+import { field } from "../aws-client-core/query.js";
+import { parse } from "../aws-client-core/xml.js";
 import { eventsReply, readEvents } from "./events.js";
 import { config } from "./mock.js";
 import { regions } from "./sdk.js";

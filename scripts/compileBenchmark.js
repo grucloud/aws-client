@@ -10,7 +10,7 @@ import {
   tap,
 } from "riocuru";
 import { benchmark, comparison, esbuildVersion } from "../benchmark/run.js";
-import core from "../src/package.json" with { type: "json" };
+import core from "../aws-client-core/package.json" with { type: "json" };
 import { run } from "./schema.js";
 
 const output = new URL("../benchmark/README.md", import.meta.url);

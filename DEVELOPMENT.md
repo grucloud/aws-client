@@ -1,7 +1,7 @@
 # Development
 
 Each folder in `clients/` contains the service factory and its operations, compiled from the Smithy model.
-Shared signing, serialization, XML and JSON handling live in `src/`.
+Shared signing, serialization, XML and JSON handling live in `aws-client-core/`.
 
 Run `npm ci` at the repository root to link the workspaces. To test or pack one client:
 

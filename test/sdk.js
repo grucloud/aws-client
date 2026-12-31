@@ -1,5 +1,5 @@
 import { sharedActions, compareShared } from "./compatibility.js";
-import { operationOf } from "../src/schema.js";
+import { operationOf } from "../aws-client-core/schema.js";
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import {
@@ -31,7 +31,7 @@ import {
   or,
   match,
 } from "riocuru";
-import { field, isList as list } from "../src/query.js";
+import { field, isList as list } from "../aws-client-core/query.js";
 import { eventsReply, readEvents } from "./events.js";
 import { config } from "./mock.js";
 

@@ -14,7 +14,7 @@ import {
   split,
 } from "riocuru";
 import * as bindings from "@grucloud/aws-client-s3";
-import { sign, signUrl } from "../../../src/sign.js";
+import { sign, signUrl } from "../../../aws-client-core/sign.js";
 import { config, expect } from "../../../test/mock.js";
 import { byName } from "../../../test/model.js";
 

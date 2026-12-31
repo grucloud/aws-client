@@ -26,7 +26,7 @@ import {
   prepend,
   eq,
 } from "riocuru";
-import { field } from "../src/query.js";
+import { field } from "../aws-client-core/query.js";
 
 const seen = new Set();
 const report = pipe(

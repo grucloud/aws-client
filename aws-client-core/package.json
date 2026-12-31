@@ -6,7 +6,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/grucloud/aws-client.git",
-    "directory": "src"
+    "directory": "aws-client-core"
   },
   "type": "module",
   "engines": {

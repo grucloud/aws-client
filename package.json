@@ -19,7 +19,7 @@
     "release:major": "node scripts/release.js major",
     "release:publish": "node scripts/publish.js",
     "release:trust": "node scripts/trust.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-include='credential-providers/*.js' --test-coverage-include='node-config-provider/*.js' --test-coverage-include='node-http-handler/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 '**/*.test.js'",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='aws-client-core/*.js' --test-coverage-include='clients/*/*.js' --test-coverage-include='credential-providers/*.js' --test-coverage-include='node-config-provider/*.js' --test-coverage-include='node-http-handler/*.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 '**/*.test.js'",
     "test:emulator": "node --test --test-global-setup=./test/setup.js --test-concurrency=1 --test-timeout=60000 './clients/*/integration/*.js'"
   },
   "devDependencies": {
@@ -204,7 +204,7 @@
     "typescript": "7.1.2"
   },
   "workspaces": [
-    "src",
+    "aws-client-core",
     "types",
     "clients/*",
     "node-config-provider",

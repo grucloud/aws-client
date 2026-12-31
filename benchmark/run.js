@@ -296,7 +296,7 @@ const localDirectories = (service) =>
     readJson,
     get(["dependencies", "@grucloud/node-http-handler"]),
     switchCase(isEmpty, [], ["node-http-handler"]),
-    (handler) => ["src", ...handler, `clients/${service}`],
+    (handler) => ["aws-client-core", ...handler, `clients/${service}`],
   );
 
 const measureLocal = (service) =>

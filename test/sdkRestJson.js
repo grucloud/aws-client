@@ -21,9 +21,9 @@ import {
   replace,
   startsWith,
 } from "riocuru";
-import { field } from "../src/query.js";
-import { operationOf } from "../src/schema.js";
-import { sign } from "../src/sign.js";
+import { field } from "../aws-client-core/query.js";
+import { operationOf } from "../aws-client-core/schema.js";
+import { sign } from "../aws-client-core/sign.js";
 import { eventsReply, readEvents } from "./events.js";
 import { config } from "./mock.js";
 import { jsonOf, regions, sampleOf } from "./sdk.js";
