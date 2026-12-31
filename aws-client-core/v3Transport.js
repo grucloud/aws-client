@@ -5,6 +5,7 @@ import {
   assign,
   callProp,
   eq,
+  evolve,
   filterOut,
   first,
   groupBy,
@@ -194,8 +195,8 @@ const toFetchStream = pipe(
 );
 
 // fetch computes the length of the bytes, and refuses another one.
-const withoutLength = assign({
-  headers: pipe(get("headers"), omit(["content-length"])),
+const withoutLength = evolve({
+  headers: omit(["content-length"]),
 });
 
 // As fetch-http-handler of the AWS SDK

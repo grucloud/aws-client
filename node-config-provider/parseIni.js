@@ -1,4 +1,5 @@
 import {
+  evolve,
   pipe,
   get,
   and,
@@ -10,7 +11,6 @@ import {
   append,
   omit,
   all,
-  assign,
   when,
   prepend,
   match,
@@ -59,20 +59,17 @@ const addSetting =
   ({ setting: [, name, value] }) =>
     pipe(
       state,
-      assign({
-        settings: pipe(
-          get("settings"),
-          append([
-            {
-              section: state.section,
-              value,
-              name: pipe(
-                name,
-                when(() => state.group, prepend(`${state.group}.`)),
-              ),
-            },
-          ]),
-        ),
+      evolve({
+        settings: append([
+          {
+            section: state.section,
+            value,
+            name: pipe(
+              name,
+              when(() => state.group, prepend(`${state.group}.`)),
+            ),
+          },
+        ]),
       }),
     );
 

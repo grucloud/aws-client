@@ -4,6 +4,7 @@ import {
   append,
   assign,
   eq,
+  evolve,
   find,
   get,
   identity,
@@ -100,7 +101,7 @@ const readInto =
     }));
 
 const nameItem = pipe(
-  assign({ count: ({ count }) => count + 1 }),
+  evolve({ count: (count) => count + 1 }),
   assign({ item: pipe(get("count"), prepend("x")) }),
 );
 

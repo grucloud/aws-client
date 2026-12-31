@@ -5,6 +5,7 @@ import {
   assign,
   callProp,
   eq,
+  evolve,
   filterOut,
   first,
   get,
@@ -263,7 +264,7 @@ const withStream = pipe(
 );
 
 export const toRequest = pipe(
-  assign({ input: pipe(get("input"), encodeCustomerKeys) }),
+  evolve({ input: encodeCustomerKeys }),
   assign({ template: get("operation.http.1"), query: toQuery, body: toBody }),
   assign({
     url: toUrl,

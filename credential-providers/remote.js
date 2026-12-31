@@ -5,6 +5,7 @@ import {
   assign,
   callProp,
   eq,
+  evolve,
   first,
   get,
   identity,
@@ -47,7 +48,7 @@ const withRetries = (read) =>
         pipe(
           context,
           waitBefore,
-          assign({ maxRetries: ({ maxRetries }) => maxRetries - 1 }),
+          evolve({ maxRetries: (maxRetries) => maxRetries - 1 }),
           withRetries(read),
         ),
       reject,

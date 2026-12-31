@@ -7,6 +7,7 @@ import { Xxh3_128, Xxh3_64, Xxh64 } from "@aws-sdk/checksums/xxh";
 import {
   assign,
   callProp,
+  evolve,
   first,
   forEach,
   get,
@@ -67,7 +68,7 @@ const put = (context) =>
         () => requests,
         first,
         pick(["headers", "body"]),
-        assign({ headers: pipe(get("headers"), pick(HEADERS)) }),
+        evolve({ headers: pick(HEADERS) }),
       ),
   });
 

@@ -5,6 +5,7 @@ import {
   assign,
   eq,
   every,
+  evolve,
   find,
   filter,
   get,
@@ -130,7 +131,7 @@ const again = pipe(
     }),
     pipe(
       tap(wait),
-      assign({ attempts: ({ attempts }) => attempts + 1 }),
+      evolve({ attempts: (attempts) => attempts + 1 }),
       // poll is defined below.
       (context) => poll(context),
     ),

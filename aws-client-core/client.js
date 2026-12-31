@@ -1,6 +1,7 @@
 import { addToken } from "./idempotency.js";
 import {
   and,
+  evolve,
   filterOut,
   isEmpty,
   keys,
@@ -227,8 +228,8 @@ const withAdapter = (send) =>
 
 const withCredentials = (send) =>
   pipe(
-    assign({
-      credentials: pipe(get("credentials"), when(isFunction, applyTo())),
+    evolve({
+      credentials: when(isFunction, applyTo()),
     }),
     switchCase(
       or(

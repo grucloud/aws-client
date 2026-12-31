@@ -1,5 +1,5 @@
 import test from "node:test";
-import { assign, get, omit, pipe } from "riocuru";
+import { assign, evolve, get, omit, pipe } from "riocuru";
 import * as sdk from "@aws-sdk/client-sesv2";
 import { sesv2 } from "@grucloud/aws-client-sesv2";
 import * as v3 from "@grucloud/aws-client-sesv2/v3";
@@ -15,10 +15,7 @@ import { asClient, compareExceptions } from "../../../test/v3.js";
 const baseModel = toModel(bindings);
 
 const withoutEndpointId = assign({
-  input: pipe(
-    get("input"),
-    assign({ body: pipe(get("body"), omit(["EndpointId"])) }),
-  ),
+  input: pipe(get("input"), evolve({ body: omit(["EndpointId"]) })),
 });
 
 // SendEmail and SendBulkEmail with EndpointId use SES global endpoints (SigV4a).
