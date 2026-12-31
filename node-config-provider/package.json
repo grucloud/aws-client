@@ -25,7 +25,7 @@
     "access": "public"
   },
   "dependencies": {
-    "riocuru": "^0.22.0"
+    "riocuru": "^0.24.0"
   },
   "scripts": {
     "test": "node --test"
