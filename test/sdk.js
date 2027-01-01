@@ -292,7 +292,7 @@ const theirs = ({
 const toPlain = switchCase(
   get("deserializeJSON"),
   all({
-    text: callProp("toString"),
+    text: String,
     json: callProp("toJSON"),
     parsed: callProp("deserializeJSON"),
   }),

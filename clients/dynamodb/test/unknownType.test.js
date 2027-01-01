@@ -1,7 +1,7 @@
 import "../../../test/fakeAwsEnv.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { all, assign, callProp, forEach, get, map, pipe } from "riocuru";
+import { all, assign, forEach, get, map, pipe } from "riocuru";
 import * as sdk from "@aws-sdk/client-dynamodb";
 import * as ours from "@grucloud/aws-client-dynamodb/v3";
 import { createHandler, send } from "../../../test/answer.js";
@@ -51,12 +51,7 @@ const observe = pipe(
   }),
   all({
     Item: get("Item"),
-    sent: pipe(
-      get("requests.1.body"),
-      Buffer.from,
-      callProp("toString"),
-      JSON.parse,
-    ),
+    sent: pipe(get("requests.1.body"), Buffer.from, String, JSON.parse),
   }),
 );
 

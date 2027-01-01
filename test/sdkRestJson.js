@@ -214,7 +214,7 @@ const toPlain = switchCase(
   pipe(callProp("transformToByteArray"), (bytes) => new Uint8Array(bytes)),
   get("deserializeJSON"),
   all({
-    text: callProp("toString"),
+    text: String,
     json: callProp("toJSON"),
     parsed: callProp("deserializeJSON"),
   }),
