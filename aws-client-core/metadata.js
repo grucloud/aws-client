@@ -1,4 +1,4 @@
-import { all, filter, find, get, map, pipe } from "riocuru";
+import { filterMap, all, find, get, map, pipe } from "riocuru";
 
 // The first one which is in the answer, as the AWS SDK does
 const REQUEST_ID = [
@@ -19,7 +19,7 @@ const requestIdOf = ({ headers }) =>
   pipe(REQUEST_ID, map(headerOf(headers)), find(Boolean));
 
 const otherIdsOf = ({ headers }) =>
-  pipe(OTHER_IDS, map(headerOf(headers)), filter(Boolean));
+  pipe(OTHER_IDS, filterMap(headerOf(headers)));
 
 // The $metadata of an answer, or of an error
 export const metadataOf = pipe(

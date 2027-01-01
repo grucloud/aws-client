@@ -197,9 +197,9 @@
     "@smithy/node-http-handler": "4.14.2",
     "@smithy/signature-v4": "5.7.6",
     "eslint": "10.17.0",
-    "eslint-plugin-riocuru": "0.75.0",
+    "eslint-plugin-riocuru": "0.76.0",
     "prettier": "^3.3.3",
-    "riocuru": "0.26.0",
+    "riocuru": "0.27.0",
     "typescript": "7.1.2"
   },
   "workspaces": [

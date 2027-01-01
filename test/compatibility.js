@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { isDeepStrictEqual } from "node:util";
 import { NormalizedSchema } from "@smithy/core/schema";
 import {
+  dropLast,
   pipe,
   filter,
   filterOut,
@@ -52,7 +53,7 @@ export const sharedActions = (sdk) =>
         filterOut(and(() => sdk.S3Client, eq(objectLambdaCommand))),
         forEach((name) =>
           assert.ok(
-            actions.includes(name.slice(0, -7)),
+            actions.includes(pipe(name, dropLast(7))),
             `Missing local operation ${name}`,
           ),
         ),

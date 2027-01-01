@@ -5,6 +5,7 @@ import { glob, writeFile } from "node:fs/promises";
 import { dirname, matchesGlob } from "node:path";
 import { promisify, isDeepStrictEqual } from "node:util";
 import {
+  filterMap,
   pipe,
   get,
   map,
@@ -128,8 +129,7 @@ const resolvePlan =
   (versions = {}) =>
     pipe(
       workspaces,
-      map((workspace) => bump({ workspace, versions, kind })),
-      filter(Boolean),
+      filterMap((workspace) => bump({ workspace, versions, kind })),
       (releases) =>
         pipe(
           releases,

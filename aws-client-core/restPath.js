@@ -1,4 +1,5 @@
 import {
+  dropLast,
   get,
   isEmpty,
   map,
@@ -10,7 +11,6 @@ import {
   when,
   endsWith,
   join,
-  slice,
   split,
   isNil,
 } from "riocuru";
@@ -37,7 +37,7 @@ const labelText = (input) => (raw) =>
   pipe(raw, endsWith("+"), (isGreedy) =>
     pipe(
       raw,
-      when(() => isGreedy, slice(0, -1)),
+      when(() => isGreedy, dropLast(1)),
       (name) =>
         pipe(
           input,

@@ -15,6 +15,7 @@ import { build } from "esbuild";
 import { run } from "../scripts/schema.js";
 export { version as esbuildVersion } from "esbuild";
 import {
+  sum,
   all,
   and,
   append,
@@ -35,7 +36,6 @@ import {
   not,
   omit,
   pipe,
-  reduce,
   reject,
   set,
   switchCase,
@@ -114,7 +114,7 @@ const diskBytes = pipe(
     64,
     pipe(({ parentPath, name }) => join(parentPath, name), stat, get("size")),
   ),
-  reduce((total, bytes) => total + bytes, 0),
+  sum,
 );
 
 const createPackage = ({ directory }) =>
