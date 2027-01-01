@@ -46,6 +46,7 @@ import {
   endsWith,
   trim,
   includes,
+  sort,
 } from "riocuru";
 
 const require = createRequire(import.meta.url);
@@ -169,7 +170,7 @@ const describeOperations = pipe(
       names.filter(isRetained(Buffer.from(contents).toString())),
   }),
   assign({
-    found: pipe(get("retained"), callProp("toSorted"), joinNames),
+    found: pipe(get("retained"), sort(), joinNames),
     expected: ({ service }) => pipe(SERVICES, get([service, "expected"])),
   }),
   checkRetained,

@@ -22,6 +22,7 @@ import {
   uniq,
   join,
   replaceAll,
+  sort,
 } from "riocuru";
 
 // The declarations are compared with the ones of the AWS SDK by the compiler of TypeScript.
@@ -294,7 +295,7 @@ const sameValues = pipe(
     declared: pipe(declarationsOf, declaredValues, append(BASES)),
     exported: exportsOf,
   }),
-  map(callProp("toSorted")),
+  map(sort()),
   ({ declared, exported }) => assert.deepEqual(declared, exported),
 );
 

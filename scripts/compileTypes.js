@@ -4,7 +4,6 @@ import {
   and,
   append,
   assign,
-  callProp,
   eq,
   filter,
   filterOut,
@@ -32,6 +31,7 @@ import {
   join,
   split,
   startsWith,
+  sort,
 } from "riocuru";
 import { findShape, isJsonString, toClassName, type } from "./shapes.js";
 
@@ -254,13 +254,13 @@ const enumMembers = (separator) =>
       pipe(
         traitOf("enum"),
         map(({ name, value }) => [name, value]),
-        callProp("toSorted"),
+        sort(),
       ),
       pipe(
         get("members"),
         Object.entries,
         map(([name, member]) => [name, traitOf("enumValue")(member) ?? name]),
-        callProp("toSorted"),
+        sort(),
       ),
     ),
     map(([name, value]) => name + separator + JSON.stringify(value)),
