@@ -17,6 +17,7 @@ import {
   join,
   replace,
   startsWith,
+  isNil,
 } from "riocuru";
 import {
   binary,
@@ -25,7 +26,6 @@ import {
   expectedValue,
   field,
   isDate,
-  missing,
   timestamp,
 } from "./query.js";
 
@@ -43,7 +43,7 @@ const presentFields = ({ shape, value, path = "" }) =>
     shape,
     Object.entries,
     map(field),
-    filterOut(({ key }) => missing(value[key])),
+    filterOut(({ key }) => isNil(value[key])),
     map(
       all({
         name: get("name"),
@@ -190,7 +190,7 @@ const toList = switchCase(
 
 // { name, type, value, path, attributes } => XML
 export const toXml = switchCase(
-  pipe(get("value"), missing),
+  pipe(get("value"), isNil),
   convert(expectedValue),
   pipe(get("type"), isPlainObject),
   toStructure,

@@ -4,7 +4,6 @@ import {
   flatMap,
   get,
   isEmpty,
-  isIn,
   map,
   pipe,
   prepend,
@@ -13,6 +12,7 @@ import {
   join,
   replace,
   flatten,
+  isNil,
 } from "riocuru";
 
 const ESCAPED = {
@@ -31,7 +31,7 @@ const escape = pipe(
 const toParameter = (key) => pipe(escape, prepend(`${escape(key)}=`));
 
 const toParameters = switchCase(
-  pipe(get(1), isIn([null, undefined])),
+  pipe(get(1), isNil),
   ([key]) => [escape(key)],
   ([key, value]) => pipe([value], flatten, map(toParameter(key))),
 );

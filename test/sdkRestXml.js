@@ -36,6 +36,7 @@ import {
   startsWith,
   toLowerCase,
   flatten,
+  matchAll,
 } from "riocuru";
 import { field } from "../aws-client-core/query.js";
 import { parseXml } from "../aws-client-core/parseXml.js";
@@ -91,8 +92,7 @@ const LABEL = "a b/é+(1)&'*~.txt";
 
 // The fields of the path, besides the ones of S3
 const labelsOf = pipe(
-  callProp("matchAll", /\{(\w+)\+?\}/g),
-  (matches) => [...matches],
+  matchAll(/\{(\w+)\+?\}/g),
   pluck("1"),
   filterOut(or(eq("Bucket"), eq("Key"))),
   map((name) => [name, LABEL]),

@@ -33,6 +33,8 @@ import {
   when,
   split,
   toLowerCase,
+  filterOut,
+  isNil,
 } from "riocuru";
 import {
   binary,
@@ -42,7 +44,6 @@ import {
   field,
   isDate,
   isList,
-  missing,
   timestamp,
 } from "./query.js";
 import { readEventStream } from "./eventStream.js";
@@ -94,7 +95,7 @@ const encoding = {
   seconds: (path) => switchCase(isDate, toSeconds, expectedDate(path)),
   dateTime: timestamp,
   binary,
-  isKept: not(missing),
+  isKept: not(isNil),
   number: when(isNotFinite, String),
 };
 
@@ -166,7 +167,7 @@ const convertStructure = (context) => (input) =>
     Object.entries,
     map(field),
     map(context.direction.names),
-    filter(({ from }) => input[from] != null),
+    filterOut(({ from }) => isNil(input[from])),
     map(({ from, to, type }) =>
       pipe(
         context,
@@ -195,7 +196,7 @@ const convertStructure = (context) => (input) =>
 // parents: the structures which contain the value, the closest one first
 const convertShape = (context) =>
   switchCase(
-    missing,
+    isNil,
     context.direction.whenMissing(context.path),
     () => isList(context.shape),
     convertList(context),

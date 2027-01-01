@@ -7,7 +7,6 @@ import { fileURLToPath } from "node:url";
 import {
   all,
   append,
-  callProp,
   eq,
   get,
   identity,
@@ -23,6 +22,7 @@ import {
   join,
   replaceAll,
   sort,
+  matchAll,
 } from "riocuru";
 
 // The declarations are compared with the ones of the AWS SDK by the compiler of TypeScript.
@@ -237,7 +237,7 @@ const save = ({ file, source }) =>
   );
 
 const namesIn = (pattern) =>
-  pipe(callProp("matchAll", pattern), Array.from, pluck(1), uniq);
+  pipe(matchAll(pattern), pluck(1), uniq);
 
 // The shapes, the inputs, the outputs and the errors. Client and command classes
 // have different middleware support.

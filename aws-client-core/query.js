@@ -2,7 +2,6 @@ import {
   get,
   pipe,
   flatMap,
-  filter,
   eq,
   isPlainObject,
   isEmpty,
@@ -18,13 +17,13 @@ import {
   map,
   callProp,
   split,
+  filterOut,
+  isNil,
 } from "riocuru";
 
 // Smithy structures, lists and maps use different AWS Query paths.
 // [type], or [type, "Filter"] with the name of its elements. A map has three items.
 export const isList = and(Array.isArray, not(eq(size, 3)));
-
-export const missing = (value) => value == null;
 
 const utf8 = (text) => new TextEncoder().encode(text);
 
@@ -84,7 +83,7 @@ const elementsOf = ({ shape: [, name = "member"], path, separator }) =>
 
 const fields = ({ shape, path = "", separator }) =>
   switchCase(
-    missing,
+    isNil,
     expectedValue(path),
     () => isList(shape),
     switchCase(
@@ -107,7 +106,7 @@ const fields = ({ shape, path = "", separator }) =>
     () => Array.isArray(shape),
     pipe(
       Object.entries,
-      filter(([, value]) => value != null),
+      filterOut(pipe(get(1), isNil)),
       flatMap((entry, i) =>
         pipe(
           entry,
@@ -126,7 +125,7 @@ const fields = ({ shape, path = "", separator }) =>
         shape,
         Object.entries,
         map(field),
-        filter(({ key }) => input[key] != null),
+        filterOut(({ key }) => isNil(input[key])),
         flatMap(({ key, name, type }) =>
           pipe(
             input,

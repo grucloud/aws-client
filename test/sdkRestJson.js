@@ -22,6 +22,7 @@ import {
   replace,
   startsWith,
   flatten,
+  matchAll,
 } from "riocuru";
 import { field } from "../aws-client-core/query.js";
 import { operationOf } from "../aws-client-core/schema.js";
@@ -40,8 +41,7 @@ const LABEL = "arn:aws:lambda:eu-west-1:1:function:a b/é+(1)&'*~.txt";
 
 const labelsOf = pipe(
   get("http.1"),
-  callProp("matchAll", /\{(\w+)\+?\}/g),
-  (matches) => [...matches],
+  matchAll(/\{(\w+)\+?\}/g),
   map(({ 1: name }) => [name, LABEL]),
   Object.fromEntries,
 );

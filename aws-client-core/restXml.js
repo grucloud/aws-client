@@ -24,9 +24,10 @@ import {
   join,
   startsWith,
   flatten,
+  isNil,
 } from "riocuru";
 import { encodeCustomerKeys } from "./customerKey.js";
-import { missing, toBytes } from "./query.js";
+import { toBytes } from "./query.js";
 import { toPairs, toQueryPairs, toXml } from "./restXmlEncode.js";
 import { toUrl } from "./restXmlUrl.js";
 import { encodeUri, sha256 } from "./sign.js";
@@ -121,7 +122,7 @@ const isStream = (value) => Symbol.asyncIterator in Object(value);
 const toBody = switchCase(
   hasBody,
   inputBody,
-  pipe(payloadOf, missing),
+  pipe(payloadOf, isNil),
   undefined,
   // Only the v3 clients send a stream.
   and(get("checksum"), pipe(payloadOf, isStream)),

@@ -8,6 +8,7 @@ import {
   isEmpty,
   last,
   map,
+  matchAll,
   not,
   pipe,
   reduce,
@@ -71,8 +72,7 @@ const toAttributes = switchCase(
   isEmpty,
   () => ({}),
   pipe(
-    callProp("matchAll", ATTRIBUTE),
-    Array.from,
+    matchAll(ATTRIBUTE),
     map(([, name, value]) => [name, decodeReferences(value.slice(1, -1))]),
     Object.fromEntries,
   ),

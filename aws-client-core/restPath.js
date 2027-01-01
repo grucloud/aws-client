@@ -12,8 +12,8 @@ import {
   join,
   slice,
   split,
+  isNil,
 } from "riocuru";
-import { missing } from "./query.js";
 import { encodeUri } from "./sign.js";
 
 // The path of an operation of the REST protocols, with the fields of the input
@@ -23,7 +23,7 @@ export const isDots = (segment) => /^\.{1,2}$/.test(segment);
 
 // Without its name, DeleteFunction would be for another path.
 const checkLabel = (name) =>
-  when(or(missing, isEmpty, isDots), () =>
+  when(or(isNil, isEmpty, isDots), () =>
     reject(new TypeError(`Expected a value for ${name}`)),
   );
 
@@ -42,7 +42,7 @@ const labelText = (input) => (raw) =>
         pipe(
           input,
           get([name]),
-          unless(missing, String),
+          unless(isNil, String),
           checkLabel(name),
           switchCase(() => isGreedy, encodeGreedy, encodeUri),
         ),

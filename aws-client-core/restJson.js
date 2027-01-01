@@ -21,11 +21,12 @@ import {
   when,
   join,
   flatten,
+  isNil,
 } from "riocuru";
 import * as json from "./json.js";
 import { readEventStream } from "./eventStream.js";
 import { metadataOf } from "./metadata.js";
-import { field, missing, toBytes } from "./query.js";
+import { field, toBytes } from "./query.js";
 import { toPairs, toText } from "./restXmlEncode.js";
 import { fromHeaders } from "./restXmlDecode.js";
 import { toPath } from "./restPath.js";
@@ -54,7 +55,7 @@ const queryPairs = ({ shape, input }) =>
     Object.entries,
     map(field),
     map(({ key, name, type }) => ({ label: name, type, value: input[key] })),
-    filterOut(pipe(get("value"), missing)),
+    filterOut(pipe(get("value"), isNil)),
     flatMap(toItems),
     map(all([get("name"), toText])),
   );
@@ -85,8 +86,8 @@ const mapPairs = (request) =>
     request,
     get("input"),
     get([queryMapName(request)]),
-    unless(missing, Object.entries),
-    unless(isEmpty, pipe(filterOut(pipe(last, missing)), flatMap(expandPair))),
+    unless(isNil, Object.entries),
+    unless(isEmpty, pipe(filterOut(pipe(last, isNil)), flatMap(expandPair))),
   );
 
 // As in the AWS SDK, a field of the operation replaces the same name of the map.
@@ -114,7 +115,7 @@ const isBlob = eq(get("operation.input.payload.1"), BLOB);
 const payloadOf = ({ operation, input }) =>
   pipe(operation, get("input.payload"), ([key]) => input[key]);
 
-const blobBody = pipe(payloadOf, unless(missing, toBytes("the payload")));
+const blobBody = pipe(payloadOf, unless(isNil, toBytes("the payload")));
 
 const payloadBody = ({ operation, input }) =>
   json.encode({

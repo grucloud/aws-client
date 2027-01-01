@@ -19,6 +19,7 @@ import {
   tap,
   tryCatch,
   slice,
+  reverse,
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-s3";
 import * as own from "@grucloud/aws-client-s3/v3";
@@ -140,7 +141,7 @@ const wrongFrom = (index) =>
   pipe(
     PRIORITY,
     slice(index),
-    callProp("reverse"),
+    reverse,
     map((name) => [`${HEADER}${name}`, WRONG]),
     Object.fromEntries,
   );
