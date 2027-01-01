@@ -1,7 +1,6 @@
 import {
   all,
   and,
-  callProp,
   eq,
   filter,
   get,
@@ -18,6 +17,7 @@ import {
   switchCase,
   values,
   split,
+  flatten,
 } from "riocuru";
 import { toSource } from "./jmespath.js";
 import { type } from "./shapes.js";
@@ -147,6 +147,6 @@ const toWaiter =
 export const waiters = pipe(
   all({ names: errors, operations: traitsOf(WAITABLE) }),
   ({ names, operations }) => operations.map(toWaiter(names)),
-  callProp("flat"),
+  flatten,
   Object.fromEntries,
 );

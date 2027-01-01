@@ -3,7 +3,6 @@ import {
   all,
   and,
   assign,
-  callProp,
   eq,
   evolve,
   filterOut,
@@ -24,6 +23,7 @@ import {
   when,
   join,
   startsWith,
+  flatten,
 } from "riocuru";
 import { encodeCustomerKeys } from "./customerKey.js";
 import { missing, toBytes } from "./query.js";
@@ -147,7 +147,7 @@ const defaultHeaders = switchCase(
 
 const toHeaders = pipe(
   all([defaultHeaders, pairsOf("headers"), metadataPairs]),
-  callProp("flat"),
+  flatten,
   map(lowerCase),
   Object.fromEntries,
 );

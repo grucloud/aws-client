@@ -23,6 +23,7 @@ import {
   endsWith,
   startsWith,
   set,
+  flatten,
 } from "riocuru";
 import { readEventStream } from "./eventStream.js";
 import { metadataOf } from "./metadata.js";
@@ -305,6 +306,6 @@ export const read = ({ action, operation, streaming, errorShapes }) =>
       ({ metadata }) => ({ $metadata: metadata }),
     ]),
     map(Object.entries),
-    callProp("flat"),
+    flatten,
     Object.fromEntries,
   );

@@ -21,6 +21,7 @@ import {
   match,
   replace,
   startsWith,
+  flatten,
 } from "riocuru";
 import { field } from "../aws-client-core/query.js";
 import { operationOf } from "../aws-client-core/schema.js";
@@ -69,7 +70,7 @@ const inputOf = pipe(
     pipe(get("input.queryMap"), mapSample),
   ]),
   map(Object.entries),
-  callProp("flat"),
+  flatten,
   Object.fromEntries,
 );
 

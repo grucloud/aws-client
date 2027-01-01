@@ -20,6 +20,7 @@ import {
   unless,
   when,
   join,
+  flatten,
 } from "riocuru";
 import * as json from "./json.js";
 import { readEventStream } from "./eventStream.js";
@@ -98,7 +99,7 @@ const allPairs = switchCase(
   pipe(
     all({ fields: fieldPairs, others: mapPairs }),
     all([get("fields"), withoutFields]),
-    callProp("flat"),
+    flatten,
   ),
 );
 

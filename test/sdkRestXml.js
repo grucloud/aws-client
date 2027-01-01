@@ -35,6 +35,7 @@ import {
   replaceAll,
   startsWith,
   toLowerCase,
+  flatten,
 } from "riocuru";
 import { field } from "../aws-client-core/query.js";
 import { parseXml } from "../aws-client-core/parseXml.js";
@@ -143,7 +144,7 @@ const inputOf = pipe(
     pipe(get("input.payload"), payloadSample),
     pipe(get("input.body", {}), structure, Object.entries),
   ]),
-  callProp("flat"),
+  flatten,
 );
 
 const tag =
@@ -239,7 +240,7 @@ const replyHeaders = pipe(
     ),
     pipe(get("prefix"), prefixHeaders),
   ]),
-  callProp("flat"),
+  flatten,
   Object.fromEntries,
   // The checksum which is verified first: the other ones are not the ones of the content.
   when(

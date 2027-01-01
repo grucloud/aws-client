@@ -1,5 +1,4 @@
 import {
-  callProp,
   first,
   sortBy,
   flatMap,
@@ -13,6 +12,7 @@ import {
   unless,
   join,
   replace,
+  flatten,
 } from "riocuru";
 
 const ESCAPED = {
@@ -33,7 +33,7 @@ const toParameter = (key) => pipe(escape, prepend(`${escape(key)}=`));
 const toParameters = switchCase(
   pipe(get(1), isIn([null, undefined])),
   ([key]) => [escape(key)],
-  ([key, value]) => pipe([value], callProp("flat"), map(toParameter(key))),
+  ([key, value]) => pipe([value], flatten, map(toParameter(key))),
 );
 
 // { path, query } => /path?name=value
