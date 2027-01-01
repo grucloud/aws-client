@@ -7,6 +7,7 @@ import {
 import {
   assign,
   eq,
+  evolve,
   get,
   includes,
   pipe,
@@ -26,7 +27,7 @@ const globalRegion = switchCase(
 const isRegional = pipe(get("action"), includes("NetworkScope"));
 
 const endpointForRegion = pipe(
-  assign({ region: pipe(get("region"), globalRegion) }),
+  evolve({ region: globalRegion }),
   when(eq(get("region"), "us-gov-west-1"), set("useFipsEndpoint", false)),
   endpointFor({ service: "networkmanager" }),
 );

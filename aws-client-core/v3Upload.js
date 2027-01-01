@@ -7,6 +7,7 @@ import {
   assign,
   callProp,
   eq,
+  evolve,
   get,
   gte,
   not,
@@ -137,9 +138,7 @@ const LARGE = 2 * 1024 * 1024;
 
 const askBefore = when(
   gte(get("contentLength"), LARGE),
-  assign({
-    headers: pipe(get("headers"), set("expect", "100-continue")),
-  }),
+  evolve({ headers: set("expect", "100-continue") }),
 );
 
 // { headers, body, contentLength, algorithms, algorithm } => { headers, body }, where algorithm is

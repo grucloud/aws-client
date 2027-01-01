@@ -6,8 +6,8 @@ import {
 } from "@grucloud/aws-client-core";
 import {
   and,
-  assign,
   eq,
+  evolve,
   get,
   identity,
   not,
@@ -31,7 +31,7 @@ const endpointForRegion = switchCase(
     "https://route53-recovery-control-config.us-west-2.amazonaws.com",
   ),
   pipe(
-    assign({ region: pipe(get("region"), globalRegionOf) }),
+    evolve({ region: globalRegionOf }),
     endpointFor({ service: "route53-recovery-control-config" }),
   ),
 );

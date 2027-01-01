@@ -1,5 +1,5 @@
 import { client, endpointFor, globalRegionOf } from "@grucloud/aws-client-core";
-import { and, assign, eq, get, not, pipe, set, when } from "riocuru";
+import { and, eq, evolve, get, not, pipe, set, when } from "riocuru";
 import { model } from "./operations.js";
 export * from "./operations.js";
 
@@ -10,7 +10,7 @@ const isEuscPlain = and(
 );
 
 const endpointForRegion = pipe(
-  assign({ region: pipe(get("region"), globalRegionOf) }),
+  evolve({ region: globalRegionOf }),
   when(isEuscPlain, set("useDualstackEndpoint", true)),
   endpointFor({ service: "ce" }),
 );

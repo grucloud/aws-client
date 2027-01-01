@@ -2,7 +2,6 @@ import { client, globalRegionOf, suffixOf } from "@grucloud/aws-client-core";
 import {
   all,
   and,
-  assign,
   eq,
   evolve,
   get,
@@ -28,7 +27,7 @@ const hasGlobalName = pipe(
 
 // What precedes the suffix of the partition. In GovCloud, FIPS has no endpoint of its own.
 const nameOf = pipe(
-  assign({ region: pipe(get("region"), globalRegionOf) }),
+  evolve({ region: globalRegionOf }),
   switchCase(
     eq(get("region"), "us-gov-west-1"),
     "route53.us-gov",
@@ -71,9 +70,8 @@ const normalizeChanges = when(
 );
 
 const adapter = () => () =>
-  assign({
+  evolve({
     input: pipe(
-      get("input"),
       normalizeIds(["DelegationSetId", "HostedZoneId", "Id"]),
       normalizeChanges,
     ),

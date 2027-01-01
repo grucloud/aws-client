@@ -4,6 +4,7 @@ import {
   and,
   callProp,
   eq,
+  evolve,
   filter,
   get,
   identity,
@@ -21,6 +22,7 @@ import {
   unless,
   endsWith,
   startsWith,
+  set,
 } from "riocuru";
 import { readEventStream } from "./eventStream.js";
 import { metadataOf } from "./metadata.js";
@@ -214,8 +216,8 @@ const isLateError = pipe(
   endsWith("</Error>"),
 );
 
-const asUnavailable = assign({
-  metadata: ({ metadata }) => ({ ...metadata, httpStatusCode: 503 }),
+const asUnavailable = evolve({
+  metadata: set("httpStatusCode", 503),
 });
 
 // These ones always answer with XML.

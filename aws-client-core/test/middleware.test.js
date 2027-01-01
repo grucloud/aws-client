@@ -13,6 +13,7 @@ import {
   all,
   assign,
   callProp,
+  evolve,
   forEach,
   get,
   identity,
@@ -251,7 +252,7 @@ test("S3 middleware preserves streaming GetObject responses", () =>
   ));
 
 const changeRequest = (fields) => (next) =>
-  pipe(assign({ request: ({ request }) => ({ ...request, ...fields }) }), next);
+  pipe(evolve({ request: (request) => ({ ...request, ...fields }) }), next);
 
 const noFetch = () => assert.fail("The request must not be sent");
 

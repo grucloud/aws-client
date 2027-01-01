@@ -6,6 +6,7 @@ import { Readable } from "node:stream";
 import { setTimeout as delay } from "node:timers/promises";
 import { text } from "node:stream/consumers";
 import {
+  evolve,
   pipe,
   all,
   applyTo,
@@ -828,9 +829,7 @@ pipe(
                 pipe(handle(), readBody),
                 pipe(
                   pick(["name", "message"]),
-                  assign({
-                    message: pipe(get("message"), slice(0, 90)),
-                  }),
+                  evolve({ message: slice(0, 90) }),
                 ),
               ),
             ),

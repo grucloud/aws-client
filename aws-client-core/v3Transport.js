@@ -187,10 +187,7 @@ const toRequest = pipe(
 
 // fetch wants a web stream, and refuses the header expect.
 const toFetchStream = pipe(
-  assign({
-    headers: pipe(get("headers"), omit(["expect"])),
-    body: pipe(get("body"), Readable.toWeb),
-  }),
+  evolve({ headers: omit(["expect"]), body: Readable.toWeb }),
   set("duplex", "half"),
 );
 

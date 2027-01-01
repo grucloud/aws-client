@@ -6,6 +6,7 @@ import {
   all,
   assign,
   callProp,
+  evolve,
   flatMap,
   forEach,
   get,
@@ -337,10 +338,8 @@ const answers = (pages) =>
           },
         }),
     }),
-    assign({
-      client: pipe(get("client"), (client) =>
-        document.DynamoDBDocument.from(client),
-      ),
+    evolve({
+      client: (client) => document.DynamoDBDocument.from(client),
     }),
   );
 

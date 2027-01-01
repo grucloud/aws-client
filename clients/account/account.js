@@ -1,4 +1,4 @@
-import { assign, eq, get, pipe, when } from "riocuru";
+import { eq, evolve, pipe, when } from "riocuru";
 import { client, endpointFor, globalRegionOf } from "@grucloud/aws-client-core";
 import { model } from "./operations.js";
 export * from "./operations.js";
@@ -8,7 +8,7 @@ export const account = client({
   service: "account",
   model,
   endpointForRegion: pipe(
-    assign({ region: pipe(get("region"), globalRegionOf) }),
+    evolve({ region: globalRegionOf }),
     endpointFor({ service: "account" }),
   ),
   signingRegion: globalRegionOf,

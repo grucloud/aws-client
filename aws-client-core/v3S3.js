@@ -6,6 +6,7 @@ import {
   assign,
   callProp,
   eq,
+  evolve,
   identity,
   get,
   isEmpty,
@@ -123,11 +124,8 @@ export const prepareInput = pipe(
     isElsewhere,
     assign({ input: ({ input, region }) => addLocation(region)(input) }),
   ),
-  assign({
-    operation: ({ operation }) => ({
-      ...operation,
-      field: bodyField(operation.schema.input),
-    }),
+  evolve({
+    operation: assign({ field: pipe(get("schema.input"), bodyField) }),
   }),
   switchCase(get("operation.field"), prepareBody, get("input")),
 );
