@@ -4,11 +4,11 @@ import { test } from "node:test";
 import { Readable } from "node:stream";
 import {
   all,
-  callProp,
   filter,
   first,
   forEach,
   get,
+  includes,
   map,
   noop,
   pipe,
@@ -77,7 +77,7 @@ const INPUTS = [
   ["GetObject", OBJECT],
 ];
 
-const isCustomerHeader = pipe(first, callProp("includes", "customer"));
+const isCustomerHeader = pipe(first, includes("customer"));
 
 const headersOf = pipe(
   get("headers"),

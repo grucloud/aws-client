@@ -45,6 +45,7 @@ import {
   values,
   endsWith,
   trim,
+  includes,
 } from "riocuru";
 
 const require = createRequire(import.meta.url);
@@ -178,7 +179,7 @@ const describeOperations = pipe(
 
 const isCommand = (service) =>
   and(
-    pipe(first, callProp("includes", `/client-${service}/dist-es/commands/`)),
+    pipe(first, includes(`/client-${service}/dist-es/commands/`)),
     pipe(first, endsWith("Command.js")),
     pipe(get("1.bytesInOutput"), lt(0)),
   );
