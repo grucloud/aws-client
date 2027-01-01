@@ -16,6 +16,7 @@ import {
   match,
   split,
   trim,
+  lines,
 } from "riocuru";
 
 const types = ["profile", "sso-session", "services"];
@@ -97,7 +98,7 @@ const readLine = (state, line) =>
 
 // The settings of a file: { section, name, value }
 export const parseIni = pipe(
-  split(/\r?\n/),
+  lines,
   reduce(readLine, { settings: [] }),
   get("settings"),
 );

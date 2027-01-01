@@ -6,6 +6,7 @@ const EXPRESSIONS = [
   "no-logical-operators",
   "no-method-chain",
   "no-strict-equality",
+  "prefer-count",
   "prefer-get",
   "prefer-is-empty",
 ];

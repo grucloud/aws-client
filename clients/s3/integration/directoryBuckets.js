@@ -1,5 +1,5 @@
 import test from "node:test";
-import { callProp, eq, filter, get, pipe, pluck, size, tap } from "riocuru";
+import { callProp, eq, get, pipe, pluck, tap, count } from "riocuru";
 import { S3 } from "@grucloud/aws-client-s3/v3";
 import { emulatorClient } from "../../../test/emulator.js";
 import { expect } from "../../../test/mock.js";
@@ -37,8 +37,7 @@ const countBuckets = pipe(
   listBuckets,
   get("Buckets"),
   pluck("Name"),
-  filter(eq(Bucket)),
-  size,
+  count(eq(Bucket)),
 );
 
 test("S3 keeps an object in a directory bucket", (testContext) =>

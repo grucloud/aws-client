@@ -27,8 +27,8 @@ import {
   unless,
   when,
   replaceAll,
-  split,
   trim,
+  lines,
 } from "riocuru";
 import { listPackages } from "./publish.js";
 import { run } from "./schema.js";
@@ -159,7 +159,7 @@ const readTrust = (options) =>
       (output) => /^\s*type:\s*\S+/m.test(output),
       true,
       pipe(
-        split(/\r?\n/),
+        lines,
         last,
         trim,
         eq(`No trust configurations found for package (${options.name})`),

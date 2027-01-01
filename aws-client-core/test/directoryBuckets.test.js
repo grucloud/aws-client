@@ -13,12 +13,12 @@ import {
   map,
   pipe,
   pluck,
-  size,
   switchCase,
   tap,
   tryCatch,
   match,
   startsWith,
+  count,
 } from "riocuru";
 import * as sdk from "@aws-sdk/client-s3";
 import {
@@ -227,8 +227,7 @@ const countSessions = pipe(
   run,
   get("requests"),
   pluck("query"),
-  filter((query) => "session" in query),
-  size,
+  count((query) => "session" in query),
 );
 
 test("A session is used again", () =>

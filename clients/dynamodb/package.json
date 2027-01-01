@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "@grucloud/aws-client-core": "^0.3.0",
-    "riocuru": "^0.27.0"
+    "riocuru": "^0.28.0"
   },
   "peerDependencies": {
     "@grucloud/credential-providers": "^0.2.0 || ^0.3.0",

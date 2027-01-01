@@ -16,6 +16,7 @@ import {
   slice,
   switchCase,
   tap,
+  max,
 } from "riocuru";
 import { publishPackages } from "../publish.js";
 
@@ -255,7 +256,7 @@ test(
       ),
     ),
     pluck("count"),
-    all({ total: size, most: (counts) => Math.max(...counts) }),
+    all({ total: size, most: max }),
     expect({ total: 22, most: 8 }),
   ),
 );
