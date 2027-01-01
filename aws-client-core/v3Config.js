@@ -2,6 +2,7 @@ import {
   all,
   applyTo,
   assign,
+  evolve,
   eq,
   get,
   identity,
@@ -317,8 +318,8 @@ const defaultCredentials = ({ config, loadDefaults }) =>
     fromNodeProviderChain({ profile: config.profile }),
   );
 
-const withLoader = assign({
-  loadDefaults: ({ loadDefaults }) => tryCatch(loadDefaults, explainMissing),
+const withLoader = evolve({
+  loadDefaults: (loadDefaults) => tryCatch(loadDefaults, explainMissing),
 });
 
 export const resolveCredentials = switchCase(

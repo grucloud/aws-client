@@ -11,7 +11,7 @@ import {
   switchCase,
   map,
   reject,
-  callProp,
+  sort,
   tap,
   tryCatch,
   when,
@@ -30,7 +30,7 @@ const discover = pipe(
   () => glob("*/package.json", { cwd: clients }),
   Array.fromAsync,
   map(dirname),
-  callProp("sort"),
+  sort(),
 );
 
 export const readText = (encoding) => (file) => readFile(file, encoding);

@@ -159,8 +159,8 @@ const isChunked = and(
 
 const addChunked = when(
   isChunked,
-  assign({
-    headers: pipe(get("headers"), set("transfer-encoding", "chunked")),
+  evolve({
+    headers: set("transfer-encoding", "chunked"),
   }),
 );
 

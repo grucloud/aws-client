@@ -9,6 +9,7 @@ import {
   and,
   assign,
   callProp,
+  sort,
   eq,
   filterOut,
   first,
@@ -298,7 +299,7 @@ const sorted = ({ name, attributes, text, children }) => ({
   children: pipe(
     children,
     map((child) => sorted(child)),
-    callProp("sort", byName),
+    sort(byName),
   ),
 });
 

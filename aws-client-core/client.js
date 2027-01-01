@@ -96,8 +96,8 @@ const awsJson = (version) => ({
         contentType: `application/x-amz-json-${version}`,
         encode: json.encode,
       }),
-      assign({
-        headers: ({ headers }) => ({
+      evolve({
+        headers: (headers) => ({
           ...headers,
           "x-amz-target": toTarget(config),
           ...(config.queryCompatible && { "x-amzn-query-mode": "true" }),

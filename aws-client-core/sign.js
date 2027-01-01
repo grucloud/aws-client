@@ -18,6 +18,7 @@ import {
   keys,
   map,
   callProp,
+  sort,
   join,
   match,
   replace,
@@ -125,7 +126,7 @@ const canonicalQuery = pipe(
       join("\t"),
     ),
   ),
-  callProp("sort"),
+  sort(),
   map(replace("\t", "=")),
   join("&"),
 );
@@ -234,7 +235,7 @@ const isUnsigned = or(isIn(UNSIGNED), match(/^(proxy|sec)-/));
 
 const withSignature = pipe(
   assign({
-    names: pipe(get("headers"), keys, filterOut(isUnsigned), callProp("sort")),
+    names: pipe(get("headers"), keys, filterOut(isUnsigned), sort()),
   }),
   assign({ signedHeaders: pipe(get("names"), join(";")) }),
   assign({ signed: signRequest }),

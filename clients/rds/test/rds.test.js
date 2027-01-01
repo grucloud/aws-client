@@ -10,6 +10,7 @@ import {
   get,
   last,
   pipe,
+  sort,
   tap,
   when,
 } from "riocuru";
@@ -28,7 +29,7 @@ const describeUrl = pipe(
     parameters: pipe(
       ({ searchParams }) => [...searchParams],
       filter(last),
-      callProp("sort"),
+      sort(),
     ),
   }),
 );

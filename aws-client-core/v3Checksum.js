@@ -3,6 +3,7 @@ import {
   all,
   and,
   assign,
+  evolve,
   callProp,
   eq,
   find,
@@ -113,7 +114,7 @@ export const askChecksum = when(
     eq(get("checksumValidation"), "WHEN_SUPPORTED"),
     not(get("input.ChecksumMode")),
   ),
-  assign({ input: ({ input }) => ({ ...input, ChecksumMode: "ENABLED" }) }),
+  evolve({ input: assign({ ChecksumMode: "ENABLED" }) }),
 );
 
 // "Q2hlY2tzdW0=-3" is a checksum of the checksums of 3 parts, not of the bytes.

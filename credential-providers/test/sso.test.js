@@ -10,7 +10,7 @@ import {
   all,
   applyTo,
   assign,
-  callProp,
+  sort,
   flatten,
   forEach,
   get,
@@ -275,7 +275,7 @@ test("two profiles of a session renew its token once", () =>
     map(ours),
     map(pipe(get("requests"), pluck("path"))),
     flatten,
-    callProp("sort"),
+    sort(),
     expect(["/federation/credentials", "/federation/credentials", "/token"]),
   ));
 
