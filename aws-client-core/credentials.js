@@ -4,7 +4,6 @@ import {
   eq,
   get,
   gt,
-  identity,
   lt,
   noop,
   and,
@@ -13,6 +12,7 @@ import {
   switchCase,
   tap,
   tryCatch,
+  unless,
   when,
 } from "riocuru";
 
@@ -129,9 +129,8 @@ const addInvalidate = (options) => (provider) =>
 // canInvalidate: its invalidate({ accessKeyId }) forgets the credentials that AWS refuses.
 // As in the AWS SDK, memoized tells that a provider already does it.
 export const cacheCredentials = ({ state = {}, ...options }) =>
-  switchCase(
+  unless(
     get("memoized"),
-    identity,
     pipe(
       createCache({ ...options, state }),
       addInvalidate({ ...options, state }),
