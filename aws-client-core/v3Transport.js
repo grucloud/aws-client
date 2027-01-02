@@ -30,6 +30,7 @@ import {
   values,
   when,
   startsWith,
+  compact,
 } from "riocuru";
 
 // The names and the codes that Node.js gives to the errors of undici
@@ -210,7 +211,7 @@ const startTimer = ({ controller, requestTimeout }) =>
   );
 
 const anySignal = ({ controller, options: { signal } }) =>
-  AbortSignal.any([controller.signal, signal].filter(Boolean));
+  AbortSignal.any(compact([controller.signal, signal]));
 
 // { send, options, requestTimeout }: the time until the answer, without its body
 const sendWithTimeout = pipe(

@@ -35,6 +35,7 @@ import {
   toLowerCase,
   filterOut,
   isNil,
+  compact,
 } from "riocuru";
 import {
   binary,
@@ -304,7 +305,7 @@ const repeatedFields = switchCase(
 
 const queryDetails = pipe(
   all({ Error: repeatedFields, RequestId: get("metadata.requestId") }),
-  filter(Boolean),
+  compact,
 );
 
 // The errors of SQS have the names of the model, and the codes of the older protocol.

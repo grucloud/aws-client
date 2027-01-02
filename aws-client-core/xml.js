@@ -21,6 +21,7 @@ import {
   tryCatch,
   unless,
   trim,
+  compact,
 } from "riocuru";
 
 export const children = (name) =>
@@ -92,7 +93,7 @@ export const repeated = switchCase(
   text("Code"),
   pipe(
     all({ Type: text("Type"), Code: text("Code"), Message: text("Message") }),
-    filter(Boolean),
+    compact,
     objOf("Error"),
   ),
   () => ({}),

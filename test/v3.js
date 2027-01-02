@@ -4,11 +4,9 @@ import assert from "node:assert/strict";
 import {
   assign,
   filter,
-  filterOut,
   find,
   forEach,
   get,
-  isIn,
   keys,
   map,
   pick,
@@ -20,6 +18,7 @@ import {
   values,
   endsWith,
   startsWith,
+  difference,
 } from "riocuru";
 import { config } from "./mock.js";
 
@@ -110,7 +109,7 @@ export const compareDefaults = ({ v3, sdk, name, model, except = [] }) =>
     model,
     get("operations"),
     sharedActions(sdk),
-    filterOut(isIn(except)),
+    difference(except),
     forEach((action) =>
       pipe(
         [v3, sdk],

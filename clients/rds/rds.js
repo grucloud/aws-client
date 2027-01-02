@@ -4,13 +4,13 @@ import {
   and,
   assign,
   eq,
-  filter,
   get,
   isString,
   not,
   pipe,
   when,
   match,
+  compact,
 } from "riocuru";
 import { model } from "./operations.js";
 export * from "./operations.js";
@@ -48,7 +48,7 @@ const toParameters = pipe(
     DestinationRegion: region,
     [SOURCES[action]]: source,
   }),
-  filter(Boolean),
+  compact,
 );
 
 // RDS sends this request to the other region, in the name of the caller.

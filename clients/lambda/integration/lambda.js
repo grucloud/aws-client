@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
-import { all, eq, filter, get, last, pipe, pluck, tap } from "riocuru";
+import { all, eq, get, last, pipe, pluck, tap, compact } from "riocuru";
 import {
   CreateFunction,
   DeleteFunction,
@@ -97,7 +97,7 @@ test("Lambda gives an answer in several parts", (testContext) =>
     get("EventStream"),
     Array.fromAsync,
     all({
-      text: pipe(pluck("PayloadChunk.Payload"), filter(Boolean), decode),
+      text: pipe(pluck("PayloadChunk.Payload"), compact, decode),
       last,
     }),
     (answer) =>

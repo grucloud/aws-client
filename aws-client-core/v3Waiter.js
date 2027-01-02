@@ -7,12 +7,10 @@ import {
   every,
   evolve,
   find,
-  filter,
   get,
   gt,
   identity,
   includes,
-  isEmpty,
   isObject,
   lt,
   lte,
@@ -27,6 +25,8 @@ import {
   unless,
   when,
   append,
+  compact,
+  isNotEmpty,
 } from "riocuru";
 import { toSignal } from "./signal.js";
 
@@ -48,7 +48,7 @@ const MATCHERS = {
   stringEquals: compareOutput(eq),
   booleanEquals: compareOutput(eq),
   allStringEquals: compareOutput((expected) =>
-    and(not(isEmpty), every(eq(expected))),
+    and(isNotEmpty, every(eq(expected))),
   ),
   anyStringEquals: compareOutput(includes),
 };
@@ -192,7 +192,7 @@ const signalOf = pipe(
     get("abortController.signal"),
     get("ending.signal"),
   ]),
-  filter(Boolean),
+  compact,
   map(toSignal),
   // eslint-disable-next-line riocuru/prefer-curried-method -- A method of the platform.
   (signals) => AbortSignal.any(signals),

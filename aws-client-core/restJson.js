@@ -13,7 +13,6 @@ import {
   isIn,
   last,
   map,
-  not,
   pipe,
   prepend,
   switchCase,
@@ -22,6 +21,7 @@ import {
   join,
   flatten,
   isNil,
+  isNotEmpty,
 } from "riocuru";
 import * as json from "./json.js";
 import { readEventStream } from "./eventStream.js";
@@ -218,7 +218,7 @@ const statusOf = ({ output, response }) =>
     output,
     get("status"),
     switchCase(
-      not(isEmpty),
+      isNotEmpty,
       (key) => ({ [key]: response.status }),
       () => ({}),
     ),

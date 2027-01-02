@@ -18,6 +18,7 @@ import {
   values,
   split,
   flatten,
+  compact,
 } from "riocuru";
 import { toSource } from "./jmespath.js";
 import { type } from "./shapes.js";
@@ -75,7 +76,7 @@ export const paginators = pipe(
       map(([action, trait]) => [action, { ...defaults, ...trait }]),
       map(([action, { inputToken, outputToken, pageSize }]) => [
         action,
-        [inputToken, outputToken, pageSize].filter(Boolean),
+        compact([inputToken, outputToken, pageSize]),
       ]),
       Object.fromEntries,
     ),

@@ -17,6 +17,7 @@ import {
   switchCase,
   tap,
   unless,
+  isNotEmpty,
 } from "riocuru";
 
 const order = {
@@ -128,7 +129,7 @@ const changedFields = ({ request, current }) =>
           after: (field) => pipe(request, get([field])),
         }),
         and(
-          pipe(get("after"), not(isEmpty)),
+          pipe(get("after"), isNotEmpty),
           not(eq(get("before"), pipe(get("after"), String))),
         ),
       ),

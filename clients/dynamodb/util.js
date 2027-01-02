@@ -21,6 +21,7 @@ import {
   switchCase,
   tap,
   tryCatch,
+  isNotEmpty,
 } from "riocuru";
 
 // The values of JavaScript and the ones of DynamoDB, { S: "text" }, as @aws-sdk/util-dynamodb
@@ -246,7 +247,7 @@ const fromSet = ({ data, options }) =>
     filterOut(isRemoved),
     tap.if(some(dataIs(isUndefined)), refuseUndefined),
     switchCase(
-      not(isEmpty),
+      isNotEmpty,
       fromValues,
       () => options.convertEmptyValues,
       toNull,

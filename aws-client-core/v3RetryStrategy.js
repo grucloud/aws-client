@@ -15,6 +15,7 @@ import {
   switchCase,
   tap,
   unless,
+  clamp,
 } from "riocuru";
 import { createRateLimiter } from "./v3RateLimiter.js";
 import { sleep } from "./signal.js";
@@ -53,9 +54,11 @@ export const delayOf = pipe(
   switchCase(
     get("info.retryAfterHint"),
     ({ random, info }) =>
-      Math.max(
-        random,
-        Math.min(info.retryAfterHint - Date.now(), random + LONGEST_EXTRA),
+      pipe(
+        info,
+        get("retryAfterHint"),
+        (time) => time - Date.now(),
+        clamp(random, random + LONGEST_EXTRA),
       ),
     get("random"),
   ),

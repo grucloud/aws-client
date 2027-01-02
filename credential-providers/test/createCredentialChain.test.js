@@ -3,15 +3,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   applyTo,
-  filterOut,
   forEach,
-  isIn,
   keys,
   map,
   pick,
   pipe,
   tap,
   tryCatch,
+  difference,
 } from "riocuru";
 import * as sdk from "@aws-sdk/credential-providers";
 import * as own from "@grucloud/credential-providers";
@@ -132,6 +131,6 @@ test("the names are the ones of the AWS SDK, except aws login", () =>
   pipe(
     sdk,
     keys,
-    filterOut(isIn([...INTEROP, ...keys(own)])),
+    difference([...INTEROP, ...keys(own)]),
     expect(["fromLoginCredentials"]),
   ));

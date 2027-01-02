@@ -32,6 +32,7 @@ import {
   split,
   startsWith,
   sort,
+  compact,
 } from "riocuru";
 import { findShape, isJsonString, toClassName, type } from "./shapes.js";
 
@@ -318,7 +319,7 @@ const targetsOf = pipe(
     get("value"),
   ]),
   flatten,
-  filter(Boolean),
+  compact,
   pluck("target"),
 );
 

@@ -10,7 +10,6 @@ import {
   assign,
   callProp,
   join as joinWith,
-  filter,
   get,
   gt,
   isFunction,
@@ -23,6 +22,7 @@ import {
   tap,
   tryCatch,
   when,
+  compact,
 } from "riocuru";
 import { endpointFor } from "@grucloud/aws-client-core";
 import { firstOf } from "./firstOf.js";
@@ -125,7 +125,7 @@ const failure = pipe(
     ({ status }) => `The SSO request failed with the status ${status}.`,
     ({ body }) => body.message ?? body.error_description,
   ]),
-  filter(Boolean),
+  compact,
   joinWith(" "),
 );
 
